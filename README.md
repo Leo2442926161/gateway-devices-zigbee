@@ -47,3 +47,7 @@ python3 tests/catalog.py
 ```
 
 需要 CMake 3.16 及 C++17 编译器。使用 CMake 3.16 时可在 build 目录执行 ctest。作为子项目接入时链接接口目标 devices_zigbee。测试使用公开或合成样本。提交规则见 [贡献指南](CONTRIBUTING.md)。新增代码采用 Apache-2.0。
+
+## GitHub Actions
+
+合并前须通过 `CI gate`。请阅读[仓库保护、检查及发布流程](docs/github.md)。
