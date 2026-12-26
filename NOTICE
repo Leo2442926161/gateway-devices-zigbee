@@ -1,0 +1,10 @@
+The catalog is a generated metadata snapshot. It does not contain executable upstream converters.
+zigbee-herdsman-converters 26.146.0, Copyright (c) 2018 Koen Kanters, MIT (LICENSE.z2m).
+https://github.com/Koenkk/zigbee-herdsman-converters
+zha-device-handlers 2.5.1 and ZHA 2.5.2, respective contributors, Apache-2.0 (LICENSE).
+https://github.com/zigpy/zha-device-handlers
+https://github.com/zigpy/zha
+Profile and cluster identifiers were enumerated with zigpy 2.5.2, GPL-3.0 (LICENSE.zigpy and COPYING.zigpy).
+https://github.com/zigpy/zigpy
+Changes: extracted and normalized model names, fingerprints, signatures and capability metadata.
+Original code in this repository uses Apache-2.0. Third-party materials retain their own terms.
