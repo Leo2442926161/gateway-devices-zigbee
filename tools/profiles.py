@@ -1,0 +1,77 @@
+"""Compile explicit product IDs into a sorted, read-only dispatch table."""
+import argparse
+import re
+from pathlib import Path
+
+from find import profiles
+
+RULES = (
+    "switch level mired temperature humidity occupancy battery battery_full voltage local_temperature "
+    "heating pressure contact motion contact_attribute motion_attribute lift_inverse lift "
+    "action_on action_off action_toggle action_stop tamper low_battery"
+).split()
+
+
+def _validate(row: dict) -> None:
+    if not re.fullmatch(r"[a-z0-9_]{1,64}\.[a-z0-9_]{1,64}", row["id"]):
+        raise ValueError("Invalid product ID")
+    rules = row["decoders"]
+    if rules != sorted(set(rules)) or set(rules) - set(RULES):
+        raise ValueError("Invalid decoder list")
+    for a, b in [("battery", "battery_full"), ("lift", "lift_inverse"), ("contact", "motion"),
+                 ("contact_attribute", "motion_attribute")]:
+        if a in rules and b in rules:
+            raise ValueError("Ambiguous decoder")
+    if any(not re.fullmatch(r"[A-Za-z0-9_.]{1,128}", s) for s in row["messages"]):
+        raise ValueError("Invalid message")
+    seen = set()
+    for number, key, divisor in row["points"]:
+        if (type(number) is not int or number in seen or not 1 <= number <= 255 or
+                not re.fullmatch(r"[a-zA-Z_][a-zA-Z0-9_]{0,95}", key) or
+                type(divisor) is not int or divisor not in (0, 1, 10, 100, 1000)):
+            raise ValueError("Invalid or duplicate data point")
+        seen.add(number)
+
+
+def generate(path: Path, selected: str) -> None:
+    """Emit one table for all products or a selected product."""
+    rows = sorted(profiles(), key=lambda x: x["id"])
+    names = set()
+    products = set()
+    points = ['    {"", 0, 0},']
+    records = []
+    messages = {}
+    active = 0
+    for row in rows:
+        _validate(row)
+        name = row["id"]
+        key = (row["manufacturer"], row["product"])
+        if name in names or key in products:
+            raise ValueError(f"Duplicate product {name}")
+        names.add(name)
+        products.add(key)
+        if selected and name != selected:
+            continue
+        mask = sum(1 << RULES.index(rule) for rule in row["decoders"])
+        start = len(points)
+        for number, field, divisor in row["points"]:
+            points.append(f'    {{"{field}", {number}, {divisor}}},')
+        group = messages.setdefault("|" + "|".join(row["messages"]) + "|", len(messages))
+        records.append(f'    {{"{name}", {mask}u, {start}, {len(points)-start}, {group}}},')
+        active += bool(mask or row["points"])
+    if not records:
+        raise ValueError("No matching profile")
+    flags = [f"constexpr uint32_t k{r.title().replace('_', '')} = 1u << {i};" for i, r in enumerate(RULES)]
+    groups = [f'    "{s}",' for s in messages]
+    path.write_text("\n".join([*flags, "constexpr Point kPoints[] = {", *points, "};",
+                              "constexpr const char * kMessages[] = {", *groups, "};",
+                              "constexpr Profile kProfiles[] = {", *records, "};", ""]))
+    print(f"{len(records)} products, {active} with decoder rules, {len(points)-1} data points")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--only", default="")
+    args = parser.parse_args()
+    generate(args.output, args.only)

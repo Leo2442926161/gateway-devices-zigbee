@@ -5,7 +5,10 @@ import sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-rows = json.loads((root / "catalog/candidates.json").read_text())["entries"]
+sys.path.insert(0, str(root / "tools"))
+from find import candidates
+
+rows = list(candidates())
 products = [x for x in rows if x["kind"] == "product"]
 assert len(rows) == 6007 and len(products) == 4816
 assert sum(len(x["aliases"]) for x in products) == 1325
@@ -18,3 +21,13 @@ for vendor, model, count in [("HEIMAN", "DoorSensor-N", 1), ("AEOTEC", "ZGA002",
                              ("_TZ3000_3zofvcaa", "TS011F", 53)]:
     matches = json.loads(subprocess.check_output([sys.executable, root / "tools/find.py", vendor, model]))
     assert len(matches) >= count
+
+assert len({x["id"] for x in products}) == len(products)
+assert len({x["manufacturer"] for x in products}) == 500
+assert sum(bool(x["decoders"] or x["points"]) for x in products) == 4466
+assert sum(len(x["points"]) for x in products) == 3772
+for name in ("heiman.hs3ds", "sonoff.snzb_02", "automaton.ch8z"):
+    product = next(x for x in products if x["id"] == name)
+    found = json.loads(subprocess.check_output([sys.executable, root / "tools/find.py", "--product",
+                                               product["manufacturer"], product["product"]]))
+    assert found == [product]

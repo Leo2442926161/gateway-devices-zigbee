@@ -1,0 +1,4 @@
+{"schema":1,"protocol":"zigbee","entries":[
+{"kind":"product","manufacturer":"EchoStar","product":"SAGE206611","matches":[{"modelID":" Switch"}],"aliases":[],"conditional":false,"capabilities":[{"type":"enum","name":"action","property":"action","access":1,"values":["on","off"]}],"decoders":["action_off","action_on"],"points":[],"messages":["gen_on_off.command_off","gen_on_off.command_on"],"id":"echostar.sage206611"},
+{"kind":"product","manufacturer":"EchoStar","product":"SAGE206612","matches":[{"modelID":"   Bell"}],"aliases":[],"conditional":false,"capabilities":[{"type":"numeric","name":"battery","property":"battery","access":1,"unit":"%","value_min":0,"value_max":100},{"type":"enum","name":"action","property":"action","access":1,"values":["bell1","bell2"]}],"decoders":["voltage"],"points":[],"messages":["gen_on_off.command_off","gen_on_off.command_on","gen_power_cfg.attribute_report","gen_power_cfg.read_response"],"id":"echostar.sage206612"}
+]}

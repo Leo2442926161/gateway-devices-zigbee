@@ -1,30 +1,34 @@
-# Zigbee 设备目录与解析样例
+# Zigbee device adapters
 
-按厂商与型号查询候选记录。目录包含 4,816 条产品定义、1,325 个别名、1,191 条签名和 8,421 个去重查询键。记录之间存在重叠。来源与许可见 NOTICE。
+## Product adapters
 
-```bash
+Start with the [integration contract](docs/adapters.md) and the [product coverage report](docs/coverage.md). The [product profiles](devices/profiles) group 4,816 products by 500 manufacturers. Each entry has a stable ID. The registry also tracks 1,325 aliases through their parent products. The additional 1,191 signatures are discovery hints.
+
+```sh
 python3 tools/find.py HEIMAN DoorSensor-N
 python3 tools/find.py _TZ3000_3zofvcaa TS011F
+python3 -B tests/catalog.py
 ```
 
-catalog/candidates.json 的 entries 包含 product 和 signature 两类记录。matches 保存识别条件，aliases 提供额外匹配项。conditional 表示能力或匹配依赖额外逻辑。operations 仅描述转换种类。catalog/identifiers.json 收录 Profile 和 Cluster 编号。
+Find all matching candidates, check the fingerprint and endpoint, then select a profile explicitly. Some products have message routing information only. Check the list of decoders before relying on any reading. See NOTICE for attribution.
 
-在 C 或 C++ 中包含 ZigbeeCatalog.h 并调用 zigbeeCandidates(manufacturer, model)。输入须为已校验、以零结尾的字符串。结果位 1 表示产品，位 2 表示签名，0 表示未知。查询区分大小写，同时返回精确厂商和通配条目。更新后运行 python3 tools/index.py 和 python3 tests/catalog.py。
+## Build and replay
 
-查询只比较型号和厂商。请另行核对端点、固件、输入 Cluster 和扩展条件。目录不包含动态过滤器或完整设备行为，不能根据候选结果直接控制设备或触发告警。
+Use CMake 3.16 or later, a C++17 compiler and Python 3.11 or later. Run these commands at the repository root.
 
-## 本地开发
-
-准备 CMake 3.16+、Python 3.11+ 和 C++17 编译器。以下操作仅使用合成样本。
-
-```bash
+```sh
 cmake -S . -B build/all
 cmake --build build/all
 (cd build/all && ctest --output-on-failure)
 python3 -B tests/test_samples.py
-python3 -B tools/watch.py example.temperature
 ```
 
-最后一条命令在保存后自动重新编译选中的样例并回放测试，按 Ctrl+C 停止。省略 ID 可验证全部样例。一次性单例构建可在配置时加 -DDEVICE_SAMPLE=example.temperature。引入头文件接口目标 devices_zigbee 时无需运行样例工具。
+Run `python3 -B tools/watch.py example.temperature` to rebuild and replay synthetic cases after each edit. Stop with Ctrl+C. Omit the ID to exercise every sample. To compile a single sample once, configure a separate build with `-DDEVICE_SAMPLE=example.temperature`.
 
-从 [温度样例](devices/example/temperature/README.md) 开始。另见[贡献指南](CONTRIBUTING.md)和[检查与发布](docs/github.md)。
+## Temperature example
+
+Include `DeviceSamples.h` and call `zigbee_samples::Decode("example.temperature", frame)`. The result is an optional integer in hundredths of a degree Celsius. An empty result means no reading.
+
+For this synthetic sample, first extract the temperature value from cluster 0x0402, attribute 0, type 0x29. Pass exactly two little-endian bytes. The bytes 83 FF give -125. Reject 00 80 and incomplete input. The product adapter API is documented separately in docs/adapters.md.
+
+The `devices_zigbee` interface target provides the headers. The standalone build also produces `samples_zigbee` and the replay executable. See the [sample files](devices/example/temperature), [contribution guide](CONTRIBUTING.md), [AI instructions](AGENTS.md) and [release checks](docs/github.md).

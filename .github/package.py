@@ -9,7 +9,7 @@ from zipfile import ZipFile
 
 ARCHIVE = "devices-zigbee.zip"
 ROOT_FILES = {
-    "CMakeLists.txt", "README.md", "CONTRIBUTING.md", "LICENSE", "NOTICE",
+    "AGENTS.md", "CMakeLists.txt", "README.md", "CONTRIBUTING.md", "LICENSE", "NOTICE",
     "COPYING.zigpy", "LICENSE.zigpy", "LICENSE.z2m",
     ".gitignore",
 }
@@ -31,6 +31,7 @@ PRIVATE = re.compile(
     rb"\b(?:password|api[_-]?key|access[_-]?token|network[_-]?key)\b[\"']?\s*[:=]\s*[\"']?[^\s\"']{6,})",
     re.IGNORECASE,
 )
+PROFILE = re.compile(r"devices/profiles/[a-z0-9_]{1,64}\.json")
 DEVICE = re.compile(r"devices/[a-z][a-z0-9_]{0,39}/[a-z][a-z0-9_]{0,39}/"
                     r"(?:device\.json|tests\.json|decoder\.cpp|README\.md)")
 
@@ -40,10 +41,13 @@ def _check(path: str, mode: str, data: bytes) -> bool:
         raise ValueError(f"Unsupported Git mode for {path}")
     if b"\0" in data or CREDENTIAL.search(data) or PRIVATE.search(data):
         raise ValueError(f"Review binary, local detail or credential in {path}")
-    data.decode("utf-8")
+    if not data.isascii() or not path.isascii():
+        raise ValueError("Use English ASCII text and escape protocol values")
     if path in {".github/workflows/ci.yml", ".github/workflows/cd.yml",
                 ".github/dependabot.yml", ".github/package.py", ".github/test_package.py"}:
         return False
+    if PROFILE.fullmatch(path) or path == "src/ZigbeeAdapter.cpp":
+        return True
     if DEVICE.fullmatch(path) or path in ROOT_FILES:
         return path != ".gitignore"
     folder, _, name = path.partition("/")
@@ -73,10 +77,11 @@ def _review(base: str) -> None:
         raise ValueError("Expected a base commit")
     paths = _git("diff", "--name-only", "--no-renames", "-z", base, "HEAD").decode().split("\0")[:-1]
     devices = {"/".join(p.split("/")[1:3]) for p in paths if DEVICE.fullmatch(p)}
-    shared = sum(p.startswith((".github/", "tools/", "include/", "catalog/")) or
+    shared = sum(p.startswith((".github/", "src/", "tools/", "include/", "catalog/")) or
                  p in ROOT_FILES for p in paths if not p.endswith(".md"))
     code = sum(p.endswith("/decoder.cpp") for p in paths)
     print("### Review scope")
+    print(f"- Profile files changed: {sum(bool(PROFILE.fullmatch(p)) for p in paths)}")
     print(f"- Changed files: {len(paths)}")
     print(f"- Samples touched: {len(devices)}")
     print(f"- Decoder implementations changed: {code}")

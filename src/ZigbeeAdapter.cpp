@@ -1,0 +1,218 @@
+#include "ZigbeeAdapter.h"
+
+#include <algorithm>
+#include <iterator>
+
+namespace zigbee {
+
+struct Profile
+{
+    const char * id;
+    uint32_t rules;
+    uint16_t firstPoint;
+    uint8_t pointCount;
+    uint16_t group;
+};
+
+namespace {
+struct Point
+{
+    const char * property;
+    uint8_t number;
+    uint16_t divisor;
+};
+
+#include "Profiles.inc"
+
+struct Attribute
+{
+    uint32_t rule;
+    uint16_t cluster;
+    uint16_t attribute;
+    uint8_t type;
+    const char * property;
+    int32_t min;
+    int32_t max;
+    uint16_t divisor;
+};
+
+constexpr Attribute kAttributes[] = {
+    { kSwitch, 6, 0, 0x10, "state", 0, 1, 1 },
+    { kLevel, 8, 0, 0x20, "brightness", 0, 254, 1 },
+    { kMired, 0x0300, 7, 0x21, "color_temp", 1, 65534, 1 },
+    { kTemperature, 0x0402, 0, 0x29, "temperature", -27315, 32767, 100 },
+    { kHumidity, 0x0405, 0, 0x21, "humidity", 0, 10000, 100 },
+    { kOccupancy, 0x0406, 0, 0x18, "occupancy", 0, 1, 1 },
+    { kBattery, 1, 0x21, 0x20, "battery", 0, 200, 2 },
+    { kBatteryFull, 1, 0x21, 0x20, "battery", 0, 100, 1 },
+    { kVoltage, 1, 0x20, 0x20, "voltage", 0, 254, 1 },
+    { kLocalTemperature, 0x0201, 0, 0x29, "local_temperature", -27315, 32767, 100 },
+    { kHeating, 0x0201, 0x12, 0x29, "occupied_heating_setpoint", -27315, 32767, 100 },
+    { kPressure, 0x0403, 0, 0x29, "pressure", 0, 32767, 1 },
+    { kLift, 0x0102, 8, 0x20, "position", 0, 100, 1 },
+    { kLiftInverse, 0x0102, 8, 0x20, "position", 0, 100, 1 },
+    { kContactAttribute, 0x0500, 2, 0x19, "contact", 0, 65534, 1 },
+    { kMotionAttribute, 0x0500, 2, 0x19, "occupancy", 0, 65534, 1 },
+};
+} // namespace
+
+size_t ProfileCount()
+{
+    return std::size(kProfiles);
+}
+
+const Profile * FindProfile(std::string_view id)
+{
+    const auto * end = std::end(kProfiles);
+    const auto * it  = std::lower_bound(std::begin(kProfiles), end, id,
+                                      [](const Profile & row, std::string_view key) { return row.id < key; });
+    return it != end && id == it->id ? it : nullptr;
+}
+
+bool HasDecoder(const Profile & profile)
+{
+    return profile.rules || profile.pointCount;
+}
+
+bool AcceptsMessage(const Profile & profile, std::string_view message)
+{
+    if (message.empty() || message.find('|') != message.npos)
+    {
+        return false;
+    }
+    std::string_view list(kMessages[profile.group]);
+    while (list.size() > 1)
+    {
+        list.remove_prefix(1);
+        const size_t end = list.find('|');
+        if (list.substr(0, end) == message)
+        {
+            return true;
+        }
+        list.remove_prefix(end);
+    }
+    return false;
+}
+
+std::optional<Reading> DecodeAttribute(const Profile & profile, uint16_t cluster, uint16_t attribute, uint8_t type,
+                                       std::string_view bytes)
+{
+    for (const auto & row : kAttributes)
+    {
+        if (!(profile.rules & row.rule) || cluster != row.cluster || attribute != row.attribute || type != row.type)
+        {
+            continue;
+        }
+        const size_t width = (type == 0x29 || type == 0x21 || type == 0x19) ? 2 : 1;
+        if (bytes.size() != width)
+        {
+            return std::nullopt;
+        }
+        int32_t value = static_cast<uint8_t>(bytes[0]);
+        if (width == 2)
+        {
+            value |= static_cast<uint8_t>(bytes[1]) << 8;
+            if (type == 0x29 && value >= 32768)
+            {
+                value -= 65536;
+            }
+        }
+        if (value < row.min || value > row.max)
+        {
+            return std::nullopt;
+        }
+        switch (row.rule)
+        {
+        case kVoltage:
+            value *= 100;
+            break;
+        case kLiftInverse:
+            value = 100 - value;
+            break;
+        case kContactAttribute:
+            value = !(value & 1);
+            break;
+        case kMotionAttribute:
+            value &= 1;
+            break;
+        default:
+            break;
+        }
+        return Reading{ row.property, value, row.divisor };
+    }
+    return std::nullopt;
+}
+
+std::optional<Reading> DecodeZone(const Profile & profile, std::string_view property, uint16_t status)
+{
+    if (status == 0xffff)
+    {
+        return std::nullopt;
+    }
+    if (property == "contact" && (profile.rules & kContact))
+    {
+        return Reading{ "contact", !(status & 1), 1 };
+    }
+    if (property == "occupancy" && (profile.rules & kMotion))
+    {
+        return Reading{ "occupancy", status & 1, 1 };
+    }
+    if (property == "tamper" && (profile.rules & kTamper))
+    {
+        return Reading{ "tamper", (status >> 2) & 1, 1 };
+    }
+    if (property == "battery_low" && (profile.rules & kLowBattery))
+    {
+        return Reading{ "battery_low", (status >> 3) & 1, 1 };
+    }
+    return std::nullopt;
+}
+
+std::optional<std::string_view> DecodeAction(const Profile & profile, uint16_t cluster, uint8_t command)
+{
+    if (cluster == 6 && command == 0 && (profile.rules & kActionOff))
+    {
+        return "off";
+    }
+    if (cluster == 6 && command == 1 && (profile.rules & kActionOn))
+    {
+        return "on";
+    }
+    if (cluster == 6 && command == 2 && (profile.rules & kActionToggle))
+    {
+        return "toggle";
+    }
+    if (cluster == 8 && (command == 3 || command == 7) && (profile.rules & kActionStop))
+    {
+        return "stop";
+    }
+    return std::nullopt;
+}
+
+std::optional<Reading> DecodePoint(const Profile & profile, uint8_t number, uint8_t type, std::string_view bytes)
+{
+    for (size_t i = 0; i < profile.pointCount; ++i)
+    {
+        const auto & point = kPoints[profile.firstPoint + i];
+        if (point.number != number)
+        {
+            continue;
+        }
+        if (point.divisor == 0 && type == 1 && bytes.size() == 1 && static_cast<uint8_t>(bytes[0]) <= 1)
+        {
+            return Reading{ point.property, bytes[0], 1 };
+        }
+        if (point.divisor && type == 2 && bytes.size() == 4)
+        {
+            uint32_t value = 0;
+            for (unsigned char byte : bytes)
+            {
+                value = (value << 8) | byte;
+            }
+            return Reading{ point.property, value, point.divisor };
+        }
+    }
+    return std::nullopt;
+}
+
+} // namespace zigbee

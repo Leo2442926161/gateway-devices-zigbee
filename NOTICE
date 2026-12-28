@@ -9,3 +9,6 @@ https://github.com/zigpy/zigpy
 Changes: extracted and normalized model names, fingerprints, signatures and capability metadata.
 Original code in this repository uses Apache-2.0. Third-party materials retain their own terms.
 Additional changes: reorganized public metadata into a versioned, protocol-specific inventory. Original attribution and license terms remain applicable.
+Product profiles also include normalized message identifiers and independently
+tested conversion parameters derived from the pinned MIT-licensed metadata
+and synthetic observations. The decoder implementation uses no upstream runtime.

@@ -13,7 +13,7 @@ def _state():
                   for p in (ROOT / folder, *(ROOT / folder).rglob("*")) if p.is_file() and p.suffix != ".pyc")
 
 
-def _run(sample: str) -> None:
+def _run(sample: str, profile: str) -> None:
     output = ROOT / "build/watch"
     previous = None
     while True:
@@ -21,7 +21,8 @@ def _run(sample: str) -> None:
         if current != previous:
             previous = current
             try:
-                subprocess.run(["cmake", "-S", ROOT, "-B", output, f"-DDEVICE_SAMPLE={sample}"], check=True)
+                subprocess.run(["cmake", "-S", ROOT, "-B", output, f"-DDEVICE_SAMPLE={sample}",
+                                f"-DZIGBEE_PROFILE={profile}"], check=True)
                 subprocess.run(["cmake", "--build", output], check=True)
                 subprocess.run(["ctest", "--output-on-failure"], cwd=output, check=True)
             except subprocess.CalledProcessError:
@@ -32,7 +33,9 @@ def _run(sample: str) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("sample", nargs="?", default="")
+    parser.add_argument("--profile", default="")
+    args = parser.parse_args()
     try:
-        _run(parser.parse_args().sample)
+        _run(args.sample, args.profile)
     except KeyboardInterrupt:
         pass

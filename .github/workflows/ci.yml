@@ -39,6 +39,7 @@ jobs:
           persist-credentials: false
       - run: python3 -B tools/index.py && git diff --exit-code -- include/ZigbeeKeys.inc
       - run: python3 -B tests/catalog.py
+      - run: python3 -B tools/coverage_report.py --check
 
   package:
     runs-on: ubuntu-24.04
@@ -65,7 +66,7 @@ jobs:
           ctest --test-dir build --output-on-failure --no-tests=error --timeout 60
       - name: Build one sample and report the contribution
         run: |
-          cmake -S . -B single -G Ninja -DDEVICE_SAMPLE=example.temperature -DCMAKE_BUILD_TYPE=Release
+          cmake -S . -B single -G Ninja -DDEVICE_SAMPLE=example.temperature -DZIGBEE_PROFILE=sonoff.snzb_02 -DCMAKE_BUILD_TYPE=Release
           cmake --build single
           ctest --test-dir single --output-on-failure
           {

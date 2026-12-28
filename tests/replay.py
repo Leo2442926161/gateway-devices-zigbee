@@ -1,0 +1,64 @@
+"""Replay synthetic value and rejection cases through every compiled product ID."""
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from find import profiles
+
+# Operation, cluster, attribute/command/status, type, bytes, property, numerator, divisor.
+CASES = {
+    "switch": "attr 6 0 16 01 state 1 1",
+    "level": "attr 8 0 32 2b brightness 43 1",
+    "mired": "attr 768 7 33 2201 color_temp 290 1",
+    "temperature": "attr 1026 0 41 83ff temperature -125 100",
+    "humidity": "attr 1029 0 33 8813 humidity 5000 100",
+    "occupancy": "attr 1030 0 24 01 occupancy 1 1",
+    "battery": "attr 1 33 32 4a battery 74 2",
+    "battery_full": "attr 1 33 32 4a battery 74 1",
+    "voltage": "attr 1 32 32 1e voltage 3000 1",
+    "local_temperature": "attr 513 0 41 9cff local_temperature -100 100",
+    "heating": "attr 513 18 41 0208 occupied_heating_setpoint 2050 100",
+    "pressure": "attr 1027 0 41 0104 pressure 1025 1",
+    "contact": "zone 0 1 0 00 contact 0 1",
+    "motion": "zone 0 1 0 00 occupancy 1 1",
+    "tamper": "zone 0 4 0 00 tamper 1 1",
+    "low_battery": "zone 0 8 0 00 battery_low 1 1",
+    "contact_attribute": "attr 1280 2 25 0000 contact 1 1",
+    "motion_attribute": "attr 1280 2 25 0100 occupancy 1 1",
+    "lift": "attr 258 8 32 21 position 33 1",
+    "lift_inverse": "attr 258 8 32 21 position 67 1",
+    "action_on": "action 6 1 0 00 on 0 1",
+    "action_off": "action 6 0 0 00 off 0 1",
+    "action_toggle": "action 6 2 0 00 toggle 0 1",
+    "action_stop": "action 8 3 0 00 stop 0 1",
+}
+
+
+def _cases(row: dict):
+    yield "profile " + str(int(bool(row["decoders"] or row["points"])))
+    for name in row["messages"]:
+        yield "message " + name
+    for rule in row["decoders"]:
+        yield CASES[rule]
+    for number, field, divisor in row["points"]:
+        if divisor:
+            yield f"point 0 {number} 2 000001a5 {field} 421 {divisor}"
+        else:
+            yield f"point 0 {number} 1 01 {field} 1 1"
+            yield f"point 0 {number} 1 ff reject 0 1"
+    yield "attr 1026 0 41 0080 reject 0 1"
+    yield "attr 1029 0 33 1127 reject 0 1"
+    yield "attr 6 0 16 ff reject 0 1"
+    yield "point 0 0 1 01 reject 0 1"
+    if "temperature" not in row["decoders"]:
+        yield "attr 1026 0 41 83ff reject 0 1"
+
+
+if __name__ == "__main__":
+    executable, selected = sys.argv[1:]
+    rows = [row for row in profiles() if not selected or selected == row["id"]]
+    cases = [row["id"] + " " + case for row in rows for case in _cases(row)]
+    subprocess.run([executable], text=True, input=str(len(rows)) + "\n" + "\n".join(cases) + "\n",
+                   check=True, timeout=45)
+    print(f"Checked {len(cases)} inputs across {len(rows)} products")

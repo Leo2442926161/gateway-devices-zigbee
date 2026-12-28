@@ -29,3 +29,25 @@ if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
     target_link_libraries(replay PRIVATE samples_zigbee)
     add_test(NAME replay COMMAND replay)
 endif()
+
+option(BUILD_ZIGBEE_ADAPTERS "Build the product adapter library" ON)
+if(BUILD_ZIGBEE_ADAPTERS)
+    find_package(Python3 3.11 REQUIRED COMPONENTS Interpreter)
+    set(ZIGBEE_PROFILE "" CACHE STRING "Compile one product ID, or all if empty")
+    set(registry "${CMAKE_CURRENT_BINARY_DIR}/Profiles.inc")
+    file(GLOB profiles CONFIGURE_DEPENDS devices/profiles/*.json)
+    add_custom_command(OUTPUT "${registry}"
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tools/profiles.py"
+                "${registry}" "--only=${ZIGBEE_PROFILE}"
+        DEPENDS ${profiles} tools/find.py tools/profiles.py
+        VERBATIM)
+    add_library(zigbee_adapters STATIC src/ZigbeeAdapter.cpp "${registry}")
+    target_include_directories(zigbee_adapters PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
+    target_link_libraries(zigbee_adapters PUBLIC devices_zigbee)
+    if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
+        add_executable(test_profiles tests/profiles.cpp)
+        target_link_libraries(test_profiles PRIVATE zigbee_adapters)
+        add_test(NAME profiles COMMAND "${Python3_EXECUTABLE}" -B
+                 "${CMAKE_CURRENT_SOURCE_DIR}/tests/replay.py" "$<TARGET_FILE:test_profiles>" "${ZIGBEE_PROFILE}")
+    endif()
+endif()
