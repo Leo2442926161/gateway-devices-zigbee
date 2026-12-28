@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <string.h>
 
-enum { CATALOG_Z2M = 1, CATALOG_ZHA = 2 };
+enum { CATALOG_PRODUCT = 1, CATALOG_SIGNATURE = 2 };
 
 typedef struct
 {

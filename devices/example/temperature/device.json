@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "id": "example.temperature",
+  "protocol": "zigbee",
+  "capability": "temperature",
+  "unit": "centi_celsius",
+  "mode": "sample"
+}

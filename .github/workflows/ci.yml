@@ -37,23 +37,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: '24'
-          package-manager-cache: false
-      - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: npm run generate
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.14'
-      - run: python -m pip install -r requirements.txt
-      - run: python -I tools/zha.py
-      - run: python tools/index.py
-      - run: python3 tests/catalog.py
-      - name: Check regenerated files
-        run: |
-          git diff --exit-code --stat HEAD
-          test -z "$(git ls-files --others --exclude-standard -- catalog include)"
+      - run: python3 -B tools/index.py && git diff --exit-code -- include/ZigbeeKeys.inc
+      - run: python3 -B tests/catalog.py
 
   package:
     runs-on: ubuntu-24.04
@@ -62,6 +47,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2
+      - name: Summarize changed samples
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python3 -I .github/package.py --review "$BASE_SHA" >> "$GITHUB_STEP_SUMMARY"
+      - run: python3 -B tests/test_samples.py
       - run: python3 -B .github/test_package.py
       - run: python3 -I .github/package.py
       - name: Verify standalone source archive
@@ -71,6 +63,17 @@ jobs:
           cmake -S "$RUNNER_TEMP/source" -B build -G Ninja
           cmake --build build
           ctest --test-dir build --output-on-failure --no-tests=error --timeout 60
+      - name: Build one sample and report the contribution
+        run: |
+          cmake -S . -B single -G Ninja -DDEVICE_SAMPLE=example.temperature -DCMAKE_BUILD_TYPE=Release
+          cmake --build single
+          ctest --test-dir single --output-on-failure
+          {
+            echo "### Device checks"
+            echo "- Sample definitions: $(find devices -name device.json | wc -l)"
+            echo "- Source archive bytes: $(stat -c %s devices-*.zip)"
+            echo "- Standalone replay and archive rebuild passed"
+          } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
         with:

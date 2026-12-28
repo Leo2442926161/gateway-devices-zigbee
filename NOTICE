@@ -8,3 +8,4 @@ Profile and cluster identifiers were enumerated with zigpy 2.5.2, GPL-3.0 (LICEN
 https://github.com/zigpy/zigpy
 Changes: extracted and normalized model names, fingerprints, signatures and capability metadata.
 Original code in this repository uses Apache-2.0. Third-party materials retain their own terms.
+Additional changes: reorganized public metadata into a versioned, protocol-specific inventory. Original attribution and license terms remain applicable.

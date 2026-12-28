@@ -1,10 +1,10 @@
 """Build a compact candidate index from two public catalogs."""
 
-import json
+from find import candidates, fingerprints
 from collections import defaultdict
 from pathlib import Path
 
-Z2M, ZHA = 1, 2
+PRODUCT, SIGNATURE = 1, 2
 
 
 def _quote(text: str) -> str:
@@ -24,16 +24,10 @@ def _generate() -> None:
             return
         keys[name, vendor] |= source
 
-    definitions = json.loads(Path("catalog/z2m.json").read_text())["definitions"]
-    for device in definitions:
-        for name in device["models"]:
-            add(name, None, Z2M)
-        for rule in device["fingerprints"] + [f for a in device["aliases"] for f in a.get("fingerprint", [])]:
-            add(rule.get("modelID"), rule.get("manufacturerName"), Z2M)
-    zha = json.loads(Path("catalog/zha.json").read_text())
-    for entry in zha["legacy"] + zha["modern"]:
-        for vendor, model in entry.get("pairs", []):
-            add(model, vendor, ZHA)
+    for entry in candidates():
+        source = PRODUCT if entry["kind"] == "product" else SIGNATURE
+        for rule in fingerprints(entry):
+            add(rule.get("modelID"), rule.get("manufacturerName"), source)
     with Path("include/ZigbeeKeys.inc").open("w", encoding="ascii") as output:
         for (model, vendor), sources in sorted(keys.items()):
             output.write(f"{{ {_quote(model)}, {_quote(vendor)}, {sources} }},\n")

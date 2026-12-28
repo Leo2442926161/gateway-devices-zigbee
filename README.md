@@ -1,53 +1,30 @@
-# Zigbee 公开设备目录
+# Zigbee 设备目录与解析样例
 
-从公开发行包生成可查询的候选目录。适合 Linux Host、设备访谈和适配开发。运行 C 接口不需要 Python、Node.js、Home Assistant 或 MQTT。
-
-| 数据源 | 本次快照 | 可查询内容 |
-| --- | --- | --- |
-| zigbee-herdsman-converters 26.146.0 | 4816 条定义，1325 个额外白标条目 | 型号、厂商、指纹、能力、读写标记、范围和单位 |
-| zha-quirks 2.5.1 + zha 2.5.2 | 427 个旧版处理类，764 条新版注册项 | 型号组合、旧端点签名、新版匹配条件摘要、转换类型及 Green Power 条目 |
-| zigpy 2.5.2 | 55 个 HA、13 个 ZLL 类型，130 个 Cluster | 通用类型和 Cluster 标识 |
-
-这些统计互有重叠。ZHA 还可按标准 Cluster 识别没有专用 Quirk 的设备，无法给出固定的全部商品型号数。数据出处和许可见 NOTICE。
-
-## 查询和接入
+按厂商与型号查询候选记录。目录包含 4,816 条产品定义、1,325 个别名、1,191 条签名和 8,421 个去重查询键。记录之间存在重叠。来源与许可见 NOTICE。
 
 ```bash
 python3 tools/find.py HEIMAN DoorSensor-N
-python3 tools/find.py eWeLink SNZB-02
+python3 tools/find.py _TZ3000_3zofvcaa TS011F
 ```
 
-C 或 C++ 包含 `ZigbeeCatalog.h`，调用 `zigbeeCandidates(manufacturer, model)`。返回值是来源位图，1 表示 Z2M，2 表示 ZHA，3 表示同时命中，0 表示无候选。查找区分大小写，精确厂商条目与不限厂商的条目取并集。索引有 8421 个去重键，包含 7 个超出常见 Basic 字符串长度的键。输入前应先校验设备字符串长度和终止符。
+catalog/candidates.json 的 entries 包含 product 和 signature 两类记录。matches 保存识别条件，aliases 提供额外匹配项。conditional 表示能力或匹配依赖额外逻辑。operations 仅描述转换种类。catalog/identifiers.json 收录 Profile 和 Cluster 编号。
 
-命中只能用于筛选候选。匹配时还需要比对实际端点、Cluster、固件、厂商扩展和设备响应。不要单凭此结果执行控制、解锁或安全告警。JSON 保留了没有型号键的定义和动态规则标记。281 条动态定义使用模拟设备生成能力快照，32 条定义没有可枚举的能力。未执行具体设备的 configure、转换函数、Quirk 过滤器或自定义状态机。型号目录不等于所有设备已可读写。
+在 C 或 C++ 中包含 ZigbeeCatalog.h 并调用 zigbeeCandidates(manufacturer, model)。输入须为已校验、以零结尾的字符串。结果位 1 表示产品，位 2 表示签名，0 表示未知。查询区分大小写，同时返回精确厂商和通配条目。更新后运行 python3 tools/index.py 和 python3 tests/catalog.py。
 
-## 重建快照
+查询只比较型号和厂商。请另行核对端点、固件、输入 Cluster 和扩展条件。目录不包含动态过滤器或完整设备行为，不能根据候选结果直接控制设备或触发告警。
 
-在独立环境运行。已验证 Node.js 24、Python 3.14 和 Linux。仅使用公开包，禁止加载本地设备配置和自定义插件。
+## 本地开发
+
+准备 CMake 3.16+、Python 3.11+ 和 C++17 编译器。以下操作仅使用合成样本。
 
 ```bash
-npm ci --ignore-scripts
-npm run generate
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -I tools/zha.py
-python3 tools/index.py
-git diff --stat
+cmake -S . -B build/all
+cmake --build build/all
+(cd build/all && ctest --output-on-failure)
+python3 -B tests/test_samples.py
+python3 -B tools/watch.py example.temperature
 ```
 
-更新时一并审核版本、锁文件、生成物统计和许可证。缺少模型 ID 的条目需要查看 catalog 的原始匹配条件。候选索引只使用可转成字符串键的条目。跨平台项目可以只带 include 和所需许可证。
+最后一条命令在保存后自动重新编译选中的样例并回放测试，按 Ctrl+C 停止。省略 ID 可验证全部样例。一次性单例构建可在配置时加 -DDEVICE_SAMPLE=example.temperature。引入头文件接口目标 devices_zigbee 时无需运行样例工具。
 
-## 编译与测试
-
-```bash
-cmake -S . -B build
-cmake --build build
-ctest --test-dir build --output-on-failure
-python3 tests/catalog.py
-```
-
-需要 CMake 3.16 及 C++17 编译器。使用 CMake 3.16 时可在 build 目录执行 ctest。作为子项目接入时链接接口目标 devices_zigbee。测试使用公开或合成样本。提交规则见 [贡献指南](CONTRIBUTING.md)。新增代码采用 Apache-2.0。
-
-## GitHub Actions
-
-合并前须通过 `CI gate`。请阅读[仓库保护、检查及发布流程](docs/github.md)。
+从 [温度样例](devices/example/temperature/README.md) 开始。另见[贡献指南](CONTRIBUTING.md)和[检查与发布](docs/github.md)。

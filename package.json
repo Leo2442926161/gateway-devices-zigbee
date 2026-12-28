@@ -1,1 +1,0 @@
-{"name":"public-zigbee-catalog","private":true,"dependencies":{"zigbee-herdsman-converters":"26.146.0"},"scripts":{"generate":"node tools/z2m.cjs"}}
