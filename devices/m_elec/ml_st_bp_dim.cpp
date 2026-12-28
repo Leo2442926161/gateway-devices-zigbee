@@ -1,0 +1,3 @@
+ZB_DEVICE("M-ELEC", "ML-ST-BP-DIM")
+ZB_MODEL("ML-ST-BP-DIM")
+ZB_RULES(level, switch)

@@ -1,0 +1,5 @@
+ZB_DEVICE("Tuya", "IH-K009")
+ZB_MATCH("_TZ3000_8ybe88nf", "TS0201")
+ZB_MATCH("_TZ3000_akqdg6g7", "TS0201")
+ZB_FINGERPRINT(R"fp({"manufacturerName":"_TZ3000_zl1kmjqx"})fp")
+ZB_RULES(battery, humidity, temperature, voltage)

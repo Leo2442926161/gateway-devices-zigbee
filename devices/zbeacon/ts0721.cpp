@@ -1,0 +1,3 @@
+ZB_DEVICE("Zbeacon", "TS0721")
+ZB_MODEL("TS0721")
+ZB_RULES(switch)

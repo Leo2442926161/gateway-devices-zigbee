@@ -1,0 +1,3 @@
+ZB_DEVICE("Bosch", "BMCT-RZ")
+ZB_MODEL("RBSH-MMR-ZB-EU")
+ZB_RULES(switch)

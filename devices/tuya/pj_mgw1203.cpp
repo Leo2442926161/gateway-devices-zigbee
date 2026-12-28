@@ -1,0 +1,8 @@
+ZB_DEVICE("Tuya", "PJ-MGW1203")
+ZB_MATCH("_TZE204_cjbofhxw", "TS0601")
+ZB_MATCH("_TZE284_cjbofhxw", "TS0601")
+ZB_MATCH("_TZE28C1000000_cjbofhxw", "TS0601")
+ZB_POINT(18, "current", 1000)
+ZB_POINT(19, "power", 10)
+ZB_POINT(20, "voltage", 10)
+ZB_POINT(101, "energy", 1000)

@@ -1,0 +1,3 @@
+ZB_DEVICE("Immax", "07752L")
+ZB_MATCH("_TZ3000_jak16dll", "TS011F")
+ZB_RULES(switch)

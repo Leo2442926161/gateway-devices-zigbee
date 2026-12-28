@@ -1,0 +1,5 @@
+ZB_DEVICE("AduroSmart", "81863")
+ZB_MATCH("AduroSmart ERIA", "Extended Color LED Strip V1.0")
+ZB_MATCH("ERIA", "Extended Color LED Strip V1.0")
+ZB_MATCH("AduroSmart Eria", "Extended Color LED Strip V1.0")
+ZB_RULES(level, mired, switch)

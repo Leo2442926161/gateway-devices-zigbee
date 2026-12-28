@@ -1,0 +1,8 @@
+ZB_DEVICE("Tuya", "TLC2206")
+ZB_MATCH("_TZE200_lvkk0hdg", "TS0601")
+ZB_POINT(2, "liquid_depth", 100)
+ZB_POINT(7, "max_set", 1)
+ZB_POINT(8, "min_set", 1)
+ZB_POINT(19, "installation_height", 1000)
+ZB_POINT(21, "liquid_depth_max", 1000)
+ZB_POINT(22, "liquid_level_percent", 1)

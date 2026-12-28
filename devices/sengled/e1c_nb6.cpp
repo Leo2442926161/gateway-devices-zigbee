@@ -1,0 +1,3 @@
+ZB_DEVICE("Sengled", "E1C-NB6")
+ZB_MODEL("E1C-NB6")
+ZB_RULES(switch)

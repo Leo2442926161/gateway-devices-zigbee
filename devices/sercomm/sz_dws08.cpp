@@ -1,0 +1,5 @@
+ZB_DEVICE("Sercomm", "SZ-DWS08")
+ZB_MODEL("SZ-DWS08N")
+ZB_MODEL("SZ-DWS08")
+ZB_MODEL("SZ-DWS08N-CZ3")
+ZB_RULES(contact, low_battery, tamper, temperature, voltage)

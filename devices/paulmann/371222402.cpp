@@ -1,0 +1,3 @@
+ZB_DEVICE("Paulmann", "371222402")
+ZB_MODEL("371222402")
+ZB_RULES(level, switch)

@@ -1,0 +1,5 @@
+ZB_DEVICE("AduroSmart", "81822")
+ZB_MATCH("AduroSmart ERIA", "CSW_ADUROLIGHT")
+ZB_MATCH("ERIA", "CSW_ADUROLIGHT")
+ZB_MATCH("AduroSmart Eria", "CSW_ADUROLIGHT")
+ZB_RULES(battery, contact, contact_attribute)

@@ -1,0 +1,8 @@
+ZB_DEVICE("Moes", "UFO-R11")
+ZB_MATCH("_TZ3290_j37rooaxrcdcqo5n", "TS1201")
+ZB_MATCH("_TZ3290_ot6ewjvmejq5ekhl", "TS1201")
+ZB_MATCH("_TZ3290_xjpbcxn92aaxvmlz", "TS1201")
+ZB_MATCH("_TZ3290_yyax9ajf", "TS1201")
+ZB_MATCH("_TZ3290_nkpxapoz", "TS1201")
+ZB_MATCH("_TZ3290_785fbxik", "TS1201")
+ZB_RULES(battery, voltage)

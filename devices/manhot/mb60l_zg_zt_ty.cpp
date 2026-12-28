@@ -1,0 +1,6 @@
+ZB_DEVICE("Manhot", "MB60L-ZG-ZT-TY")
+ZB_MATCH("_TZE284_2gi1hy8s", "TS0601")
+ZB_MATCH("_TZE2841000000_2gi1hy8s", "TS0601")
+ZB_POINT(13, "battery", 1)
+ZB_POINT(101, "child_lock", 0)
+ZB_POINT(103, "tilt_mode", 0)

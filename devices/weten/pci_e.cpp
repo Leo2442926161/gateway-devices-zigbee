@@ -1,0 +1,7 @@
+ZB_DEVICE("WETEN", "PCI E")
+ZB_MATCH("_TZE204_6fk3gewc", "TS0601")
+ZB_MATCH("_TZE284_6fk3gewc", "TS0601")
+ZB_MATCH("_TZE28C1000000_6fk3gewc", "TS0601")
+ZB_POINT(1, "state", 0)
+ZB_POINT(103, "rf_pairing", 0)
+ZB_POINT(104, "buzzer_feedback", 0)

@@ -1,0 +1,3 @@
+ZB_DEVICE("YOKIS", "MVR500E-UP")
+ZB_MODEL("MVR500E-UP")
+ZB_RULES(lift_inverse)

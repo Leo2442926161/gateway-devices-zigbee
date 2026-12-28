@@ -1,0 +1,3 @@
+ZB_DEVICE("TLW Global", "K10-1250Z")
+ZB_MODEL("K10-1250Z")
+ZB_RULES(level, switch)

@@ -1,0 +1,6 @@
+ZB_DEVICE("Qingping", "CGG1")
+ZB_MODEL("CGG1-z")
+ZB_MODEL("CGG1-bz")
+ZB_MODEL("CGG1N-z")
+ZB_MODEL("CGG1N-bz")
+ZB_RULES(battery, humidity, temperature, voltage)

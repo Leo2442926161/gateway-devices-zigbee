@@ -1,0 +1,6 @@
+ZB_DEVICE("Zemismart", "ZM25RX-08/30")
+ZB_MATCH("_TZE200_7eue9vhc", "TS0601")
+ZB_MATCH("_TZE200_bv1jcqqu", "TS0601")
+ZB_MATCH("_TZE200_wehza30a", "TS0601")
+ZB_POINT(13, "battery", 1)
+ZB_POINT(103, "battery", 1)

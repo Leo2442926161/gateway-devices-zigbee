@@ -1,0 +1,7 @@
+ZB_DEVICE("Tuya", "JKD-816COM-Z")
+ZB_MATCH("_TZE204_qaxkdgyt", "TS0601")
+ZB_POINT(1, "gas", 1)
+ZB_POINT(2, "gas_value", 1)
+ZB_POINT(18, "carbon_monoxide", 1)
+ZB_POINT(19, "co", 1)
+ZB_POINT(16, "silence", 1)

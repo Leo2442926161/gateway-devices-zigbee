@@ -1,0 +1,8 @@
+ZB_DEVICE("Tuya", "TS0601_thermostat_2")
+ZB_MATCH("_TZE200_0hg58wyk", "TS0601")
+ZB_POINT(8, "open_window", 0)
+ZB_POINT(10, "frost_protection", 0)
+ZB_POINT(16, "current_heating_setpoint", 10)
+ZB_POINT(24, "local_temperature", 10)
+ZB_POINT(27, "local_temperature_calibration", 10)
+ZB_POINT(45, "error_status", 1)

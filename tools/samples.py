@@ -54,9 +54,7 @@ def _generate(output: Path, selected: str | None) -> None:
     calls = []
     tests = ['#include "DeviceSamples.h"', 'int main()', '{']
     sources = []
-    for folder in sorted((ROOT / "devices").glob("*/*")):
-        if folder.parent.name == "profiles":
-            continue
+    for folder in sorted((ROOT / "samples").glob("*/*")):
         name, cases = _validate(folder)
         if selected and name != selected:
             continue

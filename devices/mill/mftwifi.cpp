@@ -1,0 +1,6 @@
+ZB_DEVICE("Mill", "MFTWIFI")
+ZB_MODEL("Mill International\u0000Threa")
+ZB_MODEL("Mill InternationalThrea")
+ZB_FINGERPRINT(R"fp({"manufacturerName":"Mill International\u0000Threa"})fp")
+ZB_FINGERPRINT(R"fp({"manufacturerName":"Mill InternationalThrea"})fp")
+ZB_RULES(heating, local_temperature)

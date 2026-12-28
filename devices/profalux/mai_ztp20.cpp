@@ -1,0 +1,4 @@
+ZB_DEVICE("Profalux", "MAI-ZTP20")
+ZB_MODEL("MAI-ZTP20C")
+ZB_MODEL("MAI-ZTP22C")
+ZB_RULES(battery, voltage)

@@ -1,0 +1,3 @@
+ZB_DEVICE("SONOFF", "MINI-ZBDIM")
+ZB_MODEL("MINI-ZBDIM")
+ZB_RULES(level, switch)

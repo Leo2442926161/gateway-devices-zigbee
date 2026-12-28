@@ -1,0 +1,4 @@
+ZB_DEVICE("Smart Home Pty", "HGZB-07A")
+ZB_MODEL("FB56-ZCW11HG1.2")
+ZB_MODEL("FB56-ZCW11HG1.4")
+ZB_RULES(level, mired, switch)

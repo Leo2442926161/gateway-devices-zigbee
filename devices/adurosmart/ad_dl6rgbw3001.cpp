@@ -1,0 +1,5 @@
+ZB_DEVICE("AduroSmart", "AD-DL6RGBW3001")
+ZB_MATCH("AduroSmart ERIA", "AD-DL6RGBW3001")
+ZB_MATCH("ERIA", "AD-DL6RGBW3001")
+ZB_MATCH("AduroSmart Eria", "AD-DL6RGBW3001")
+ZB_RULES(level, mired, switch)

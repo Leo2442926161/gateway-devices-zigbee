@@ -1,0 +1,5 @@
+ZB_DEVICE("Tuya", "_TZE204_w2vunxzm")
+ZB_MATCH("_TZE204_w2vunxzm", "TS0601")
+ZB_POINT(101, "pressure", 10)
+ZB_POINT(8, "temperature", 100)
+ZB_POINT(102, "display_brightness", 1)

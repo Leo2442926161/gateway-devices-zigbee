@@ -1,0 +1,7 @@
+ZB_DEVICE("Tuya", "RSH-HS06")
+ZB_MATCH("_TZE200_ysm4dsb1", "TS0601")
+ZB_POINT(1, "temperature", 10)
+ZB_POINT(2, "humidity", 1)
+ZB_POINT(4, "battery", 1)
+ZB_POINT(23, "temperature_calibration", 10)
+ZB_POINT(24, "humidity_calibration", 1)

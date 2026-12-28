@@ -1,0 +1,3 @@
+ZB_DEVICE("Feibit", "TZSC302W-V1")
+ZB_MODEL("FB56+ZSC02KJ1.0")
+ZB_RULES(level, switch)

@@ -1,0 +1,3 @@
+ZB_DEVICE("IKEA", "E22xx")
+ZB_MODEL("INSPELNING Smart plug")
+ZB_RULES(switch)

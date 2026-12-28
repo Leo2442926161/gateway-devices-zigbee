@@ -1,0 +1,3 @@
+ZB_DEVICE("VSmart", "HS-SEOC00ZB-VNM")
+ZB_MODEL("HS-SEOC00ZB-VNM")
+ZB_RULES(battery, occupancy)

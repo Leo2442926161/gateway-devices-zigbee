@@ -1,0 +1,3 @@
+ZB_DEVICE("GS", "BDHM8E27W70-I1")
+ZB_MODEL("BDHM8E27W70-I1")
+ZB_RULES(level, mired, switch)

@@ -1,0 +1,4 @@
+ZB_DEVICE("Sylvania", "73739")
+ZB_MODEL("LIGHTIFY BR RGBW")
+ZB_MODEL("BR30 RGBW")
+ZB_RULES(level, mired, switch)

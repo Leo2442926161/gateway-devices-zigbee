@@ -1,0 +1,5 @@
+ZB_DEVICE("Candeo", "C210")
+ZB_FINGERPRINT(R"fp({"modelID":"Dimmer-Switch-ZB3.0","manufacturerID":4098})fp")
+ZB_MATCH("Candeo", "C210")
+ZB_MATCH("Smart Dim", "Dimmer-Switch-ZB3.0")
+ZB_RULES(level, switch)

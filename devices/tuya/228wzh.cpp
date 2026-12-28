@@ -1,0 +1,6 @@
+ZB_DEVICE("Tuya", "228WZH")
+ZB_MATCH("_TZE284_gyzlwu5q", "TS0601")
+ZB_POINT(16, "silence", 0)
+ZB_POINT(23, "temperature", 10)
+ZB_POINT(24, "humidity", 1)
+ZB_POINT(103, "version", 1)

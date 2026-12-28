@@ -1,0 +1,7 @@
+ZB_DEVICE("MoveSmart", "MS-JT-63")
+ZB_MATCH("_TZE204_lnsk1ead", "TS0601")
+ZB_POINT(1, "energy", 100)
+ZB_POINT(16, "state", 0)
+ZB_POINT(102, "recover_cnt", 1)
+ZB_POINT(104, "recover_enable", 0)
+ZB_POINT(107, "leak_delay", 1)

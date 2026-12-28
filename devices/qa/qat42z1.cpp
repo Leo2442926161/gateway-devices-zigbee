@@ -1,0 +1,3 @@
+ZB_DEVICE("QA", "QAT42Z1")
+ZB_MATCH("_TZ3000_wopf2sox", "TS0726")
+ZB_RULES(switch)

@@ -1,0 +1,5 @@
+ZB_DEVICE("Iris", "3450-L")
+ZB_MODEL("3450-L")
+ZB_MODEL("3450-L2")
+ZB_MODEL("3450-Geu")
+ZB_RULES(action_off, voltage)

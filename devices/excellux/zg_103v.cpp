@@ -1,0 +1,5 @@
+ZB_DEVICE("Excellux", "ZG-103V")
+ZB_MATCH("VABRATE", "Excellux")
+ZB_POINT(4, "battery", 1)
+ZB_POINT(3, "vibration", 1)
+ZB_POINT(6, "vibration_sensitivity", 1)

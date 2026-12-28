@@ -1,0 +1,6 @@
+ZB_DEVICE("MiaoMiaoCe", "MHO-C401")
+ZB_MODEL("MHO-C401-z")
+ZB_MODEL("MHO-C401-bz")
+ZB_MODEL("MHO-C401N-z")
+ZB_MODEL("MHO-C401N-bz")
+ZB_RULES(battery, humidity, temperature, voltage)

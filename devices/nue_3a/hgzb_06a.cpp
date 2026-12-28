@@ -1,0 +1,4 @@
+ZB_DEVICE("Nue / 3A", "HGZB-06A")
+ZB_MODEL("FNB56-ZCW25FB1.6")
+ZB_MODEL("FNB56-ZCW25FB2.1")
+ZB_RULES(level, mired, switch)

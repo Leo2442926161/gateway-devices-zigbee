@@ -1,0 +1,5 @@
+ZB_DEVICE("Mill", "Mill-gen-4")
+ZB_MODEL("Panel gen4")
+ZB_MODEL("Mill Wi-Fi Panel Heater Gen4")
+ZB_MODEL("Mill Wi-Fi Panel Heater Gen4\u0000\u0000\u0000\u0018Mill Int")
+ZB_RULES(heating, local_temperature)

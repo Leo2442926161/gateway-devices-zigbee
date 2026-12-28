@@ -1,0 +1,3 @@
+ZB_DEVICE("Samotech", "SM308-2CH")
+ZB_MODEL("SM308-2CH")
+ZB_RULES(switch)

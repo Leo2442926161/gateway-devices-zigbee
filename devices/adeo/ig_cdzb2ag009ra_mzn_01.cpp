@@ -1,0 +1,3 @@
+ZB_DEVICE("ADEO", "IG-CDZB2AG009RA-MZN-01")
+ZB_MODEL("ZBEK-6")
+ZB_RULES(level, mired, switch)

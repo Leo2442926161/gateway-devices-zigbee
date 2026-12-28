@@ -1,0 +1,5 @@
+ZB_DEVICE("LED-Trading", "9134")
+ZB_MODEL("HK-LN-SOCKET-A")
+ZB_MODEL("HK-LN-SOCKET-EU-5")
+ZB_FINGERPRINT(R"fp({"modelID":"HK-LN-SOCKET-A","manufacturerName":"Sunricher","endpoints":[{"ID":1},{"ID":2},{"ID":3},{"ID":4},{"ID":5},{"ID":242}],"priority":1})fp")
+ZB_RULES(switch)

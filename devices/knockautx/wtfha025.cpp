@@ -1,0 +1,7 @@
+ZB_DEVICE("KnockautX", "WTFHA025")
+ZB_MATCH("_TZE200_kafooqvr", "TS0601")
+ZB_POINT(109, "local_temperature_calibration", 10)
+ZB_POINT(110, "deadzone_temperature", 10)
+ZB_POINT(123, "auto_heating_setpoint", 10)
+ZB_POINT(126, "current_heating_setpoint", 10)
+ZB_POINT(127, "local_temperature", 10)

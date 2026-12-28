@@ -1,3 +1,0 @@
-{"schema":1,"protocol":"zigbee","entries":[
-{"kind":"product","manufacturer":"Quirky","product":"POFLW-WH02","matches":[{"modelID":"Overflow"}],"aliases":[],"conditional":false,"capabilities":[{"type":"binary","name":"water_leak","property":"water_leak","access":1,"value_on":true,"value_off":false},{"type":"binary","name":"battery_low","property":"battery_low","access":1,"value_on":true,"value_off":false}],"decoders":["low_battery"],"points":[],"messages":["ss_ias_zone.attribute_report","ss_ias_zone.command_status_change_notification","ss_ias_zone.read_response"],"id":"quirky.poflw_wh02"}
-]}

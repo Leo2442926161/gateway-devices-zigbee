@@ -1,0 +1,3 @@
+ZB_DEVICE("Sengled", "Z01-CIA19NAE26")
+ZB_MODEL("Z01-CIA19NAE26")
+ZB_RULES(level, switch)

@@ -1,0 +1,5 @@
+ZB_DEVICE("Oz Smart Things", "DL41-03-10-R-ZB")
+ZB_MATCH("_TZ3210_mcm6m1ma", "TS0505B")
+ZB_MATCH("_TZ3210_klsm24op", "TS0505B")
+ZB_MATCH("_TZ3210_pdqu9pot", "TS0505B")
+ZB_RULES(level, mired, switch)

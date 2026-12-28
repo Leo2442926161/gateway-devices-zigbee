@@ -1,3 +1,0 @@
-{"schema":1,"protocol":"zigbee","entries":[
-{"kind":"product","manufacturer":"Novo","product":"C10-3E-1.2","matches":[{"modelID":"TS0601","manufacturerName":"_TZE200_swhwv3k3"}],"aliases":[],"conditional":false,"capabilities":[{"type":"cover","features":[{"type":"enum","name":"state","property":"state","access":3,"values":["OPEN","CLOSE","STOP"]},{"type":"numeric","name":"position","property":"position","access":3,"unit":"%","value_min":0,"value_max":100}]}],"decoders":[],"points":[],"messages":["manu_specific_tuya.command_data_report","manu_specific_tuya.command_data_response"],"id":"novo.c10_3e_1_2"}
-]}

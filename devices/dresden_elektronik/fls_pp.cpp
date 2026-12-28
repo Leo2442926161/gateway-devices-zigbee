@@ -1,0 +1,5 @@
+ZB_DEVICE("Dresden Elektronik", "FLS-PP")
+ZB_MODEL("FLS-PP3")
+ZB_MODEL("FLS-PP3\u0000")
+ZB_MODEL("FLS-PP3 White\u0000")
+ZB_RULES(level, mired, switch)

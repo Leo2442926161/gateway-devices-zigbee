@@ -1,0 +1,5 @@
+ZB_DEVICE("OSRAM", "4058075816459")
+ZB_MODEL("Switch 4x EU-LIGHTIFY")
+ZB_MODEL("Switch 4x-LIGHTIFY")
+ZB_MODEL("Switch-LIGHTIFY")
+ZB_RULES(action_off, action_on, action_stop, voltage)

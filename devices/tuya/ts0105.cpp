@@ -1,0 +1,5 @@
+ZB_DEVICE("Tuya", "TS0105")
+ZB_MODEL("TS0105")
+ZB_POINT(1, "state_l1", 0)
+ZB_POINT(2, "state_l2", 0)
+ZB_POINT(3, "state_l3", 0)

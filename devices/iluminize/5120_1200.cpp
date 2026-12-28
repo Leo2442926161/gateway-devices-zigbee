@@ -1,0 +1,3 @@
+ZB_DEVICE("Iluminize", "5120.1200")
+ZB_MODEL("5120.1200")
+ZB_RULES(switch)

@@ -1,0 +1,5 @@
+ZB_DEVICE("EyZEE", "TS011F-GPO")
+ZB_MATCH("_TZ3000_6ycqll7a", "TS011F")
+ZB_RULES(switch)
+ZB_POINT(1, "state_left", 0)
+ZB_POINT(2, "state_right", 0)

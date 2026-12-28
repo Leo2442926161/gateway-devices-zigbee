@@ -1,0 +1,8 @@
+ZB_DEVICE("Heiman", "HS1WL/HS3WL")
+ZB_MODEL("WaterSensor-N")
+ZB_MODEL("WaterSensor-EM")
+ZB_MODEL("WaterSensor-N-3.0")
+ZB_MODEL("WaterSensor-EF-3.0")
+ZB_MODEL("WATER_TPV13")
+ZB_MODEL("TY0207")
+ZB_RULES(battery, low_battery, tamper, voltage)

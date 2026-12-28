@@ -1,0 +1,3 @@
+ZB_DEVICE("eWeLink", "ZB-SW04")
+ZB_MODEL("ZB-SW04")
+ZB_RULES(switch)

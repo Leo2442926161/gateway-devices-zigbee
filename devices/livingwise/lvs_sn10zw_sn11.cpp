@@ -1,0 +1,4 @@
+ZB_DEVICE("LivingWise", "LVS-SN10ZW_SN11")
+ZB_MODEL("895a2d80097f4ae2b2d40500d5e03dcc")
+ZB_MODEL("700ae5aab3414ec09c1872efe7b8755a")
+ZB_RULES(battery, voltage)

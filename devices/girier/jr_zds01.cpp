@@ -1,0 +1,5 @@
+ZB_DEVICE("Girier", "JR-ZDS01")
+ZB_MATCH("_TZ3000_majwnphg", "TS0001")
+ZB_MATCH("_TZ3000_6axxqqi2", "TS0001")
+ZB_MATCH("_TZ3000_zw7yf6yk", "TS0001")
+ZB_RULES(switch)

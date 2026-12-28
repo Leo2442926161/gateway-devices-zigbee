@@ -1,0 +1,5 @@
+ZB_DEVICE("IKEA", "LED2111G6")
+ZB_MODEL("TRADFRI bulb E14 CWS globe 806lm")
+ZB_MODEL("TRADFRI bulb E12 CWS globe 800lm")
+ZB_MODEL("TRADFRI bulb E17 CWS globe 810lm")
+ZB_RULES(level, mired, switch)

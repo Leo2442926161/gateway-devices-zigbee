@@ -1,0 +1,7 @@
+ZB_DEVICE("Moes", "ZHT-S03")
+ZB_MATCH("_TZE204_zxkwaztm", "TS0601")
+ZB_POINT(10, "frost_protection", 0)
+ZB_POINT(16, "current_heating_setpoint", 10)
+ZB_POINT(24, "local_temperature", 10)
+ZB_POINT(109, "local_temperature_calibration", 10)
+ZB_POINT(112, "temperature_delta", 10)

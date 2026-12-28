@@ -1,0 +1,3 @@
+ZB_DEVICE("LEDVANCE", "4058075364561")
+ZB_MODEL("PL_HCL625_01")
+ZB_RULES(level, mired, switch)

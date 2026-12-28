@@ -1,0 +1,8 @@
+ZB_DEVICE("Videosec", "KRC-103")
+ZB_MATCH("_TZE200_raz9qavg", "TS0601")
+ZB_POINT(19, "state_l1", 0)
+ZB_POINT(20, "state_l2", 0)
+ZB_POINT(21, "state_l3", 0)
+ZB_POINT(22, "state_l4", 0)
+ZB_POINT(23, "state_l5", 0)
+ZB_POINT(24, "state_l6", 0)

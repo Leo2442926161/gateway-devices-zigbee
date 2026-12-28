@@ -1,0 +1,6 @@
+ZB_DEVICE("CTM Lyng", "mStikk_Outlet")
+ZB_MODEL("mStikk Outlet")
+ZB_MODEL("mStikk 16A")
+ZB_MODEL("mStikk 25A")
+ZB_MODEL("Tavlerele 25A")
+ZB_RULES(switch)

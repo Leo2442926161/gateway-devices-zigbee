@@ -1,0 +1,3 @@
+ZB_DEVICE("Linkind", "ZL1000700-22-EU-V1A02")
+ZB_MODEL("ZBT-DIMLight-A4700003")
+ZB_RULES(level, switch)

@@ -1,0 +1,4 @@
+ZB_DEVICE("OSRAM", "4062172044776_1")
+ZB_MODEL("Zigbee 3.0 DALI CONV LI")
+ZB_MODEL("Zigbee 3.0 DALI CONV LI\u0000")
+ZB_RULES(level, mired, switch)

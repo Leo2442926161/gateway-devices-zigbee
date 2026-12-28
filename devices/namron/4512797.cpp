@@ -1,0 +1,5 @@
+ZB_DEVICE("Namron", "4512797")
+ZB_MODEL("4512797")
+ZB_MODEL("4512797_98")
+ZB_MODEL("4512798")
+ZB_RULES(action_stop, battery, voltage)

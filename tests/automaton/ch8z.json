@@ -1,0 +1,7 @@
+[
+  {"cluster": 61184, "zcl": "19010200010101000101", "property": "state_l1", "expected": [1, 1]},
+  {"cluster": 61184, "zcl": "190102000109020004000001a5", "property": "countdown_l1", "expected": [421, 1]},
+  {"cluster": 61184, "zcl": "19010200010101000102", "property": "state_l1", "expected": null},
+  {"cluster": 61184, "zcl": "190102000101010001", "property": "state_l1", "expected": null},
+  {"cluster": 61184, "zcl": "19010200010101000101", "property": "unsupported", "expected": null}
+]

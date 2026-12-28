@@ -1,0 +1,5 @@
+ZB_DEVICE("Custom devices (DiY)", "TLSR-DIY-ZR01-LIGHT-CCT")
+ZB_MODEL("LIGHT-CCT-TRK")
+ZB_MODEL("LIGHT-CCT-STR")
+ZB_MODEL("LIGHT-CCT-CUST")
+ZB_RULES(level, mired, switch)

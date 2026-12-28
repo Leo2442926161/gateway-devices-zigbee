@@ -1,0 +1,3 @@
+ZB_DEVICE("LEDVANCE", "4058075729001")
+ZB_MODEL("A60 TW T")
+ZB_RULES(level, mired, switch)

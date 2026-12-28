@@ -1,0 +1,8 @@
+ZB_DEVICE("Gluon", "ST001")
+ZB_MATCH("_TZE200_d2nady2a", "TS0601")
+ZB_MATCH("_TZE204_d2nady2a", "TS0601")
+ZB_POINT(16, "current_heating_setpoint", 1)
+ZB_POINT(19, "max_temperature", 1)
+ZB_POINT(24, "local_temperature", 10)
+ZB_POINT(26, "min_temperature", 1)
+ZB_POINT(102, "deadzone_temperature", 1)

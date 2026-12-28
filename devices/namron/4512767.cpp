@@ -1,0 +1,3 @@
+ZB_DEVICE("Namron", "4512767")
+ZB_MODEL("4512767")
+ZB_RULES(switch)

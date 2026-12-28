@@ -1,0 +1,5 @@
+ZB_DEVICE("Moes", "ZS-SF-EUC-WH-MS")
+ZB_MATCH("_TZE284_upt8lzi0", "TS0601")
+ZB_MATCH("_TZE28C1000000_i8sdouy0", "TS0601")
+ZB_POINT(7, "backlight_switch", 0)
+ZB_POINT(10, "motor_working_time", 1)

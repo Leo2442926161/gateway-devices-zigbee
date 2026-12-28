@@ -1,0 +1,7 @@
+ZB_DEVICE("Tuya", "LYAI-14")
+ZB_MATCH("_TZ3290_ixd9mvv4", "TS0049")
+ZB_RULES(battery, switch, voltage)
+ZB_POINT(1, "state", 0)
+ZB_POINT(4, "error_status", 1)
+ZB_POINT(11, "countdown", 1)
+ZB_POINT(102, "rain_sensor_switch", 0)

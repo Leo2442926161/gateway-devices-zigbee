@@ -1,0 +1,3 @@
+ZB_DEVICE("SONOFF", "SNZB-03PR2")
+ZB_MODEL("SNZB-03PR2")
+ZB_RULES(battery, occupancy)

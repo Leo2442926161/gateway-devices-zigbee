@@ -1,0 +1,3 @@
+ZB_DEVICE("Paulmann", "371050043")
+ZB_MODEL("371050043")
+ZB_RULES(switch)

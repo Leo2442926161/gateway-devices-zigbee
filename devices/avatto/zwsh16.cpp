@@ -1,0 +1,5 @@
+ZB_DEVICE("AVATTO", "ZWSH16")
+ZB_MATCH("_TZE204_s139roas", "TS0601")
+ZB_POINT(1, "temperature", 10)
+ZB_POINT(2, "humidity", 1)
+ZB_POINT(4, "battery", 1)

@@ -1,0 +1,8 @@
+ZB_DEVICE("Heiman", "HS1CA-M")
+ZB_MODEL("CO_V15")
+ZB_MODEL("CO_YDLV10")
+ZB_MODEL("CO_V16")
+ZB_MODEL("1ccaa94c49a84abaa9e38687913947ba")
+ZB_MODEL("CO_CTPG")
+ZB_MATCH("_TYZB01_wpmo3ja3", "TS0212")
+ZB_RULES(battery, low_battery, tamper, voltage)

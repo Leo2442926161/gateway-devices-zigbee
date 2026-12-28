@@ -1,0 +1,5 @@
+ZB_DEVICE("Tuya", "TS0601_dimmer_5")
+ZB_MATCH("_TZE204_dcnsggvz", "TS0601")
+ZB_MATCH("_TZE200_dcnsggv", "TS0601")
+ZB_MATCH("_TZE200_dcnsggvz", "TS0601")
+ZB_POINT(6, "countdown", 1)

@@ -1,3 +1,0 @@
-{"schema":1,"protocol":"zigbee","entries":[
-{"kind":"product","manufacturer":"ELECRAM","product":"Ramses_esp32c6","matches":[{"modelID":"Ramses_esp32c6"}],"aliases":[],"conditional":false,"capabilities":[],"decoders":[],"points":[],"messages":[],"id":"elecram.ramses_esp32c6"}
-]}

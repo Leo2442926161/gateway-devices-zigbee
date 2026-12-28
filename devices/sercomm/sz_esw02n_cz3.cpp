@@ -1,0 +1,3 @@
+ZB_DEVICE("Sercomm", "SZ-ESW02N-CZ3")
+ZB_MODEL("SZ-ESW02N-CZ3")
+ZB_RULES(switch)

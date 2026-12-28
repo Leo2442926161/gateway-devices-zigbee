@@ -1,0 +1,7 @@
+ZB_DEVICE("Tuya", "MG-DIM02Z")
+ZB_MATCH("_TZE284_da26abzz", "TS0601")
+ZB_POINT(143, "min_brightness", 1)
+ZB_POINT(144, "max_brightness", 1)
+ZB_POINT(21, "current", 1000)
+ZB_POINT(22, "power", 10)
+ZB_POINT(23, "voltage", 10)

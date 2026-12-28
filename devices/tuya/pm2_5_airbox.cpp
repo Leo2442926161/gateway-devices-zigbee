@@ -1,0 +1,8 @@
+ZB_DEVICE("Tuya", "PM2.5_airbox")
+ZB_MATCH("_TZE284_it9utkro", "TS0601")
+ZB_POINT(2, "co2", 1)
+ZB_POINT(18, "temperature", 10)
+ZB_POINT(19, "humidity", 10)
+ZB_POINT(20, "co2", 1)
+ZB_POINT(21, "voc", 100)
+ZB_POINT(22, "formaldehyd", 100)

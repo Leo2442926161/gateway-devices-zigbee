@@ -1,4 +1,0 @@
-{"schema":1,"protocol":"zigbee","entries":[
-{"kind":"product","manufacturer":"BYUN","product":"M415-5C","matches":[{"modelID":"GAS  SENSOR     "}],"aliases":[],"conditional":false,"capabilities":[{"type":"binary","name":"gas","property":"gas","access":1,"value_on":true,"value_off":false}],"decoders":[],"points":[],"messages":["1034.raw","ss_ias_zone.command_status_change_notification"],"id":"byun.m415_5c"},
-{"kind":"product","manufacturer":"BYUN","product":"M415-6C","matches":[{"modelID":"Windows switch  "}],"aliases":[],"conditional":false,"capabilities":[{"type":"binary","name":"smoke","property":"smoke","access":1,"value_on":true,"value_off":false}],"decoders":[],"points":[],"messages":["p_hmeasurement.attribute_report","ss_ias_zone.command_status_change_notification"],"id":"byun.m415_6c"}
-]}

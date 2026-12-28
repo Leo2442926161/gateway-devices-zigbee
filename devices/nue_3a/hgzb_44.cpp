@@ -1,0 +1,3 @@
+ZB_DEVICE("Nue / 3A", "HGZB-44")
+ZB_MODEL("FB56+ZSW1JKJ2.7")
+ZB_RULES(switch)

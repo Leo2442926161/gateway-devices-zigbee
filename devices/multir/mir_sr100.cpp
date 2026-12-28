@@ -1,0 +1,3 @@
+ZB_DEVICE("MultIR", "MIR-SR100")
+ZB_MODEL("MIR-SR100")
+ZB_RULES(switch, tamper)

@@ -1,0 +1,3 @@
+ZB_DEVICE("LG Electronics", "B1027EB0Z02")
+ZB_MODEL("B1027EB0Z02")
+ZB_RULES(level, switch)

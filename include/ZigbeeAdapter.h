@@ -22,6 +22,11 @@ const Profile * FindProfile(std::string_view id);
 bool AcceptsMessage(const Profile & profile, std::string_view message);
 bool HasDecoder(const Profile & profile);
 
+// Input starts at the ZCL frame control byte. The caller selects the property.
+using FrameDecoder = std::optional<Reading>(const Profile &, uint16_t, std::string_view, std::string_view);
+FrameDecoder DecodeFrame;
+FrameDecoder DecodeStandardFrame;
+
 // A single attribute value, little endian, with a separate ZCL data type.
 std::optional<Reading> DecodeAttribute(const Profile & profile, uint16_t cluster, uint16_t attribute, uint8_t type,
                                        std::string_view bytes);

@@ -1,0 +1,4 @@
+ZB_DEVICE("Matcall", "ZG430700")
+ZB_MODEL("ZG 430700")
+ZB_MODEL("ZG  430700")
+ZB_RULES(level, switch)

@@ -1,0 +1,5 @@
+ZB_DEVICE("Imhotep Creation", "E-Ctrl")
+ZB_MODEL("E-Ctrl")
+ZB_MODEL("RPH E-Ctrl")
+ZB_MODEL("RSS E-Ctrl")
+ZB_RULES(heating, local_temperature, occupancy)

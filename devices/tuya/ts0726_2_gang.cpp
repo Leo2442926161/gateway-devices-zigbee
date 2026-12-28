@@ -1,0 +1,6 @@
+ZB_DEVICE("Tuya", "TS0726_2_gang")
+ZB_MATCH("_TZ3002_1s0vfmtv", "TS0726")
+ZB_MATCH("_TZ3002_gdwja9a7", "TS0726")
+ZB_MATCH("_TZ3002_u7d3nes3", "TS0726")
+ZB_MATCH("_TZ3000_icoxotza", "TS0726")
+ZB_RULES(switch)

@@ -1,0 +1,3 @@
+ZB_DEVICE("STREDA", "BN0-T-03/PW")
+ZB_MODEL("BN0-T-03/PW")
+ZB_RULES(battery, voltage)

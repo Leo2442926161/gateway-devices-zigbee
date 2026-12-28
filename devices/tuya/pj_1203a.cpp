@@ -1,0 +1,7 @@
+ZB_DEVICE("Tuya", "PJ-1203A")
+ZB_MATCH("_TZE204_81yrt3lo", "TS0601")
+ZB_MATCH("_TZE284_81yrt3lo", "TS0601")
+ZB_MATCH("_TZE28C1000000_81yrt3lo", "TS0601")
+ZB_POINT(111, "ac_frequency", 100)
+ZB_POINT(112, "voltage", 10)
+ZB_POINT(129, "update_frequency", 1)

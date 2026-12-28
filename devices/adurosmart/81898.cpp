@@ -1,0 +1,5 @@
+ZB_DEVICE("AduroSmart", "81898")
+ZB_MATCH("AduroSmart ERIA", "ONOFFRELAY")
+ZB_MATCH("ERIA", "ONOFFRELAY")
+ZB_MATCH("AduroSmart Eria", "ONOFFRELAY")
+ZB_RULES(switch)

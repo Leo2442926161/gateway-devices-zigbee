@@ -1,0 +1,3 @@
+ZB_DEVICE("LED-Trading", "9135")
+ZB_MODEL("HK-ZCC-ZLL-A")
+ZB_RULES(lift)

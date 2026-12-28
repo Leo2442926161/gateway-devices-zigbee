@@ -1,0 +1,3 @@
+ZB_DEVICE("Chacon", "ZB-ERSM-01")
+ZB_MODEL("ZB-ERSM-01")
+ZB_RULES(lift)

@@ -1,0 +1,3 @@
+ZB_DEVICE("Shenzhen Homa", "HLC614-ZLL")
+ZB_MODEL("HOMA1005")
+ZB_RULES(switch)

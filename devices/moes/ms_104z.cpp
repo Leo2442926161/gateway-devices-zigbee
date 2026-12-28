@@ -1,0 +1,5 @@
+ZB_DEVICE("Moes", "MS-104Z")
+ZB_MATCH("_TYZB01_iuepbmpv", "TS0121")
+ZB_MATCH("_TZ3000_zmy1waw6", "TS011F")
+ZB_MATCH("_TZ3000_bkfe0bab", "TS011F")
+ZB_RULES(switch)

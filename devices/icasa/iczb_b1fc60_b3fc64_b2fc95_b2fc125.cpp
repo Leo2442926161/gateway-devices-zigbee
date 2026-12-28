@@ -1,0 +1,3 @@
+ZB_DEVICE("iCasa", "ICZB-B1FC60/B3FC64/B2FC95/B2FC125")
+ZB_MODEL("ICZB-FC")
+ZB_RULES(level, mired, switch)

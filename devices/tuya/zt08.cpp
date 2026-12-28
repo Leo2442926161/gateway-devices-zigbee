@@ -1,0 +1,5 @@
+ZB_DEVICE("Tuya", "ZT08")
+ZB_MATCH("_TZE284_hodyryli", "TS0601")
+ZB_MATCH("_TZE2841000000_hodyryli", "TS0601")
+ZB_POINT(2, "humidity", 1)
+ZB_POINT(17, "time_format", 0)

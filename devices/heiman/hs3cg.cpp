@@ -1,0 +1,5 @@
+ZB_DEVICE("Heiman", "HS3CG")
+ZB_MODEL("GASSensor-N")
+ZB_MODEL("GASSensor-N-3.0")
+ZB_MODEL("d90d7c61c44d468a8e906ca0841e0a0c")
+ZB_RULES(low_battery, tamper)

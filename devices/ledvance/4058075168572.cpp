@@ -1,0 +1,3 @@
+ZB_DEVICE("LEDVANCE", "4058075168572")
+ZB_MODEL("Tibea TW Z3")
+ZB_RULES(level, mired, switch)

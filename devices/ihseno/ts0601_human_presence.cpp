@@ -1,0 +1,5 @@
+ZB_DEVICE("iHseno", "TS0601_human_presence")
+ZB_MATCH("_TZE284_debczeci", "TS0601")
+ZB_MATCH("_TZE284_1lvln0x6", "TS0601")
+ZB_MATCH("_TZE204_debczeci", "TS0601")
+ZB_POINT(4, "battery", 1)

@@ -1,0 +1,7 @@
+ZB_DEVICE("Lincukoo", "G08A-Z20T")
+ZB_MATCH("_TZE204_euszleja", "TS0601")
+ZB_MATCH("_TZE200_euszleja", "TS0601")
+ZB_MATCH("_TZE28C1000000_euszleja", "TS0601")
+ZB_POINT(7, "alarm_time", 1)
+ZB_POINT(16, "mute", 0)
+ZB_POINT(103, "presence_hold_time", 1)

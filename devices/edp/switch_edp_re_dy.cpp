@@ -1,0 +1,3 @@
+ZB_DEVICE("EDP", "SWITCH EDP RE:DY")
+ZB_MODEL("ZB-RelayControl-1.0.0")
+ZB_RULES(switch)

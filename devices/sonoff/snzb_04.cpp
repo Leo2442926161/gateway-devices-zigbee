@@ -1,0 +1,6 @@
+ZB_DEVICE("SONOFF", "SNZB-04")
+ZB_MODEL("DS01")
+ZB_MODEL("SNZB-04")
+ZB_MODEL("CK-TLSR8656-SS5-01(7003)")
+ZB_FINGERPRINT(R"fp({"type":"EndDevice","manufacturerName":"eWeLink","modelID":"TH01","endpoints":[{"ID":1,"profileID":260,"deviceID":1026,"inputClusters":[0,3,1280,1],"outputClusters":[3]}]})fp")
+ZB_RULES(battery, contact, contact_attribute, low_battery, voltage)

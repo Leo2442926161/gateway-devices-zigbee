@@ -12,6 +12,7 @@ struct Profile
     uint16_t firstPoint;
     uint8_t pointCount;
     uint16_t group;
+    FrameDecoder * decoder;
 };
 
 namespace {
@@ -22,7 +23,32 @@ struct Point
     uint16_t divisor;
 };
 
+} // namespace
+
+#define ZB_DEVICE(...)
+#define ZB_MODEL(...)
+#define ZB_MATCH(...)
+#define ZB_RULES(...)
+#define ZB_FINGERPRINT(...)
+#define ZB_POINT(...)
+#define ZB_TEST(...)
+#define ZB_REJECT(...)
+#define ZB_MESSAGE(...)
+#define ZB_DECODE std::optional<Reading> Decode([[maybe_unused]] const Profile & profile, uint16_t cluster, \
+                                                std::string_view zcl, [[maybe_unused]] std::string_view property)
 #include "Profiles.inc"
+#undef ZB_DEVICE
+#undef ZB_MODEL
+#undef ZB_MATCH
+#undef ZB_RULES
+#undef ZB_FINGERPRINT
+#undef ZB_POINT
+#undef ZB_TEST
+#undef ZB_REJECT
+#undef ZB_MESSAGE
+#undef ZB_DECODE
+
+namespace {
 
 struct Attribute
 {
@@ -71,7 +97,7 @@ const Profile * FindProfile(std::string_view id)
 
 bool HasDecoder(const Profile & profile)
 {
-    return profile.rules || profile.pointCount;
+    return profile.rules || profile.pointCount || profile.decoder;
 }
 
 bool AcceptsMessage(const Profile & profile, std::string_view message)
@@ -92,6 +118,35 @@ bool AcceptsMessage(const Profile & profile, std::string_view message)
         list.remove_prefix(end);
     }
     return false;
+}
+
+std::optional<Reading> DecodeFrame(const Profile & profile, uint16_t cluster, std::string_view zcl,
+                                   std::string_view property)
+{
+    const auto decoder = profile.decoder ? profile.decoder : DecodeStandardFrame;
+    const auto result = decoder(profile, cluster, zcl, property);
+    if (!result || !result->divisor || result->property != property)
+    {
+        return std::nullopt;
+    }
+    return result;
+}
+
+std::optional<Reading> DecodeStandardFrame(const Profile & profile, uint16_t cluster, std::string_view zcl,
+                                           std::string_view property)
+{
+    // One standard server-to-client Report Attributes record. Reject manufacturer extensions.
+    if (zcl.size() < 7 || (zcl[0] != 0x08 && zcl[0] != 0x18) || zcl[2] != 0x0a)
+    {
+        return std::nullopt;
+    }
+    const uint16_t attribute = static_cast<uint8_t>(zcl[3]) | (static_cast<uint8_t>(zcl[4]) << 8);
+    const auto result = DecodeAttribute(profile, cluster, attribute, static_cast<uint8_t>(zcl[5]), zcl.substr(6));
+    if (result && result->property == property)
+    {
+        return result;
+    }
+    return std::nullopt;
 }
 
 std::optional<Reading> DecodeAttribute(const Profile & profile, uint16_t cluster, uint16_t attribute, uint8_t type,

@@ -1,0 +1,6 @@
+ZB_DEVICE("Tuya", "XZ-AKT101")
+ZB_MATCH("_TZE200_1drr8tab", "TS0601")
+ZB_POINT(1, "air_switch", 1)
+ZB_POINT(16, "current_heating_setpoint", 10)
+ZB_POINT(24, "local_temperature", 10)
+ZB_POINT(101, "boost_time", 10)

@@ -1,0 +1,5 @@
+ZB_DEVICE("Feibit", "SBM01ZB")
+ZB_MODEL("FNB56-BOT06FB2.3")
+ZB_MODEL("FNB56-BOT06FB2.8")
+ZB_MODEL("FB56-BOT02HM1.2")
+ZB_RULES(battery, low_battery, motion, tamper, voltage)

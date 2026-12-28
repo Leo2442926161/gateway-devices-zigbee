@@ -1,0 +1,5 @@
+ZB_DEVICE("Heiman", "HS1HT")
+ZB_MODEL("HT-EM")
+ZB_MODEL("TH-EM")
+ZB_MODEL("TH-T_V14")
+ZB_RULES(humidity, temperature, voltage)

@@ -1,0 +1,8 @@
+ZB_DEVICE("Tuya", "TS0601_switch_5_gang")
+ZB_MATCH("_TZE200_jwsjbxjs", "TS0601")
+ZB_MATCH("_TZE200_leaqthqq", "TS0601")
+ZB_POINT(1, "state_l1", 0)
+ZB_POINT(2, "state_l2", 0)
+ZB_POINT(3, "state_l3", 0)
+ZB_POINT(4, "state_l4", 0)
+ZB_POINT(5, "state_l5", 0)

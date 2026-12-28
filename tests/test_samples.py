@@ -17,7 +17,7 @@ class Validation(unittest.TestCase):
         """Bad expectations, duplicate keys and unknown fields must fail."""
         with tempfile.TemporaryDirectory() as work:
             folder = Path(work) / "example/temperature"
-            copytree(samples.ROOT / "devices/example/temperature", folder)
+            copytree(samples.ROOT / "samples/example/temperature", folder)
             samples._validate(folder)
             path = folder / "tests.json"
             cases = json.loads(path.read_text())

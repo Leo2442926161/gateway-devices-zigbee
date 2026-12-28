@@ -1,0 +1,8 @@
+ZB_DEVICE("SUTON", "STB3L-125-ZJ")
+ZB_MATCH("_TZE204_wbhaespm", "TS0601")
+ZB_MATCH("_TZE200_wbhaespm", "TS0601")
+ZB_MATCH("_TZE284_wbhaespm", "TS0601")
+ZB_POINT(1, "energy", 100)
+ZB_POINT(16, "state", 0)
+ZB_POINT(21, "leakage_test", 0)
+ZB_POINT(102, "temperature", 10)

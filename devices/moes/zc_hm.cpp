@@ -1,0 +1,8 @@
+ZB_DEVICE("Moes", "ZC-HM")
+ZB_MATCH("_TZE200_hr0tdd47", "TS0601")
+ZB_MATCH("_TZE200_rjxqso4a", "TS0601")
+ZB_MATCH("_TZE284_rjxqso4a", "TS0601")
+ZB_MATCH("JM720ES-EF-3.0", "TS0601")
+ZB_POINT(2, "co", 1)
+ZB_POINT(15, "battery", 1)
+ZB_POINT(16, "silence", 1)

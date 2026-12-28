@@ -1,0 +1,5 @@
+ZB_DEVICE("Candeo", "C202")
+ZB_MODEL("C202")
+ZB_FINGERPRINT(R"fp({"modelID":"Candeo Zigbee Dimmer","softwareBuildID":"1.04","dateCode":"20230828"})fp")
+ZB_FINGERPRINT(R"fp({"modelID":"Candeo Zigbee Dimmer","softwareBuildID":"1.20","dateCode":"20240813"})fp")
+ZB_RULES(level, switch)

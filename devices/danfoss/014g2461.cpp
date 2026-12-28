@@ -1,0 +1,7 @@
+ZB_DEVICE("Danfoss", "014G2461")
+ZB_MODEL("eTRV0100")
+ZB_MODEL("eTRV0101")
+ZB_MODEL("eTRV0103")
+ZB_MODEL("eT093WRO")
+ZB_MODEL("eT093WRG")
+ZB_RULES(battery, heating, local_temperature)

@@ -1,0 +1,5 @@
+ZB_DEVICE("Tuya", "DCR-RQJ")
+ZB_MATCH("_TZE200_iuk8kupi", "TS0601")
+ZB_MATCH("_TZE204_iuk8kupi", "TS0601")
+ZB_POINT(2, "gas_value", 1000)
+ZB_POINT(19, "co", 100)

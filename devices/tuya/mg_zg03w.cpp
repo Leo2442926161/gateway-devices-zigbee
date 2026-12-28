@@ -1,0 +1,7 @@
+ZB_DEVICE("Tuya", "MG-ZG03W")
+ZB_MATCH("_TZE204_2imwyigp", "TS0601")
+ZB_MATCH("_TZE200_2imwyigp", "TS0601")
+ZB_MATCH("_TZE200_go3tvswy", "TS0601")
+ZB_POINT(1, "state_l1", 0)
+ZB_POINT(2, "state_l2", 0)
+ZB_POINT(3, "state_l3", 0)

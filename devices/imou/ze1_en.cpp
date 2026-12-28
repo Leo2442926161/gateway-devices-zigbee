@@ -1,0 +1,3 @@
+ZB_DEVICE("IMOU", "ZE1-EN")
+ZB_MODEL("ZE1-EN")
+ZB_RULES(battery)

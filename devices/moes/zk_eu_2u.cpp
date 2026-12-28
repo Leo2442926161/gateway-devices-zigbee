@@ -1,0 +1,3 @@
+ZB_DEVICE("Moes", "ZK-EU-2U")
+ZB_MODEL("TS0112")
+ZB_RULES(switch)

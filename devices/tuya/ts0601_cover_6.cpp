@@ -1,0 +1,7 @@
+ZB_DEVICE("Tuya", "TS0601_cover_6")
+ZB_MATCH("_TZE200_cpbo62rn", "TS0601")
+ZB_MATCH("_TZE200_libht6ua", "TS0601")
+ZB_MATCH("_TZE284_libht6ua", "TS0601")
+ZB_POINT(13, "battery", 1)
+ZB_POINT(104, "illuminance", 1)
+ZB_POINT(107, "factory_reset", 1)

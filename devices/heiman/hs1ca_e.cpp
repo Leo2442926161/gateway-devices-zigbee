@@ -1,0 +1,5 @@
+ZB_DEVICE("Heiman", "HS1CA-E")
+ZB_MODEL("COSensor-EM")
+ZB_MODEL("COSensor-N")
+ZB_MODEL("COSensor-EF-3.0")
+ZB_RULES(battery, low_battery, tamper, voltage)

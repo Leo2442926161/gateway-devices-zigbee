@@ -1,0 +1,7 @@
+ZB_DEVICE("Ronco", "RM28-LE")
+ZB_MATCH("_TZE200_fodv6bkr", "TS0601")
+ZB_POINT(6, "auto_power", 0)
+ZB_POINT(9, "countdown_left", 1)
+ZB_POINT(10, "time_total", 1)
+ZB_POINT(13, "battery", 1)
+ZB_POINT(19, "favorite_position", 1)

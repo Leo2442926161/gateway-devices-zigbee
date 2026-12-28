@@ -1,0 +1,4 @@
+ZB_DEVICE("Konke", "TW-S1")
+ZB_MODEL("3AFE010104020028")
+ZB_MODEL("LH05121")
+ZB_RULES(low_battery, tamper)

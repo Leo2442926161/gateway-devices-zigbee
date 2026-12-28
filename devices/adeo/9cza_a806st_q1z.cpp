@@ -1,0 +1,3 @@
+ZB_DEVICE("ADEO", "9CZA-A806ST-Q1Z")
+ZB_MODEL("LXEK-7")
+ZB_RULES(level, mired, switch)

@@ -1,0 +1,8 @@
+ZB_DEVICE("Tuya", "TS0601_heat_meter")
+ZB_MATCH("_TZE200_jt50ea5d", "TS0601")
+ZB_POINT(1, "water_consumed", 1000)
+ZB_POINT(7, "prepayment_switch", 0)
+ZB_POINT(8, "cumulative_heat", 100)
+ZB_POINT(16, "meter_id", 1)
+ZB_POINT(21, "inlet_water_temperature", 100)
+ZB_POINT(22, "outlet_water_temperature", 100)

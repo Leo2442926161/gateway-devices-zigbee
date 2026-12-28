@@ -1,0 +1,3 @@
+ZB_DEVICE("VBLED", "43023")
+ZB_MODEL("43023")
+ZB_RULES(level, switch)

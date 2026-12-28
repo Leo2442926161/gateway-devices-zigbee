@@ -1,0 +1,7 @@
+ZB_DEVICE("NEO", "NAS-PS09B2")
+ZB_MATCH("_TZE204_kyhbrfyl", "TS0601")
+ZB_POINT(12, "departure_delay", 1)
+ZB_POINT(13, "radar_range", 1)
+ZB_POINT(15, "radar_sensitivity", 1)
+ZB_POINT(16, "presence_sensitivity", 1)
+ZB_POINT(19, "dis_current", 1)

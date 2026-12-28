@@ -1,0 +1,3 @@
+ZB_DEVICE("Immax", "07001L/07005B")
+ZB_MODEL("IM-Z3.0-DIM")
+ZB_RULES(level, switch)

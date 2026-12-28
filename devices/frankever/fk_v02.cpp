@@ -1,0 +1,7 @@
+ZB_DEVICE("FrankEver", "FK_V02")
+ZB_MATCH("_TZE200_wt9agwf3", "TS0601")
+ZB_MATCH("_TZE200_5uodvhgc", "TS0601")
+ZB_MATCH("_TZE200_1n2zev06", "TS0601")
+ZB_POINT(1, "state", 0)
+ZB_POINT(9, "countdown", 1)
+ZB_POINT(101, "set_valve_position", 1)

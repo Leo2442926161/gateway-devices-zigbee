@@ -14,7 +14,7 @@ if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
     find_package(Python3 3.11 REQUIRED COMPONENTS Interpreter)
     set(DEVICE_SAMPLE "" CACHE STRING "Build one sample by ID, or all if empty")
     set(generated "${CMAKE_CURRENT_BINARY_DIR}/samples")
-    file(GLOB_RECURSE sample_inputs CONFIGURE_DEPENDS devices/*)
+    file(GLOB_RECURSE sample_inputs CONFIGURE_DEPENDS samples/*)
     set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${sample_inputs}
                  "${CMAKE_CURRENT_SOURCE_DIR}/tools/samples.py")
     execute_process(COMMAND "${Python3_EXECUTABLE}" -B tools/samples.py "${generated}" "--only=${DEVICE_SAMPLE}"
@@ -35,14 +35,26 @@ if(BUILD_ZIGBEE_ADAPTERS)
     find_package(Python3 3.11 REQUIRED COMPONENTS Interpreter)
     set(ZIGBEE_PROFILE "" CACHE STRING "Compile one product ID, or all if empty")
     set(registry "${CMAKE_CURRENT_BINARY_DIR}/Profiles.inc")
-    file(GLOB profiles CONFIGURE_DEPENDS devices/profiles/*.json)
+    # Invalidate Makefile builds when switching the selected adapter or removing a file.
+
+    file(GLOB profiles CONFIGURE_DEPENDS devices/*/*.cpp)
+    file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/profile-inputs.txt" CONTENT "${ZIGBEE_PROFILE}\n${profiles}\n")
+    add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/ProductKeys.inc"
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tools/index.py"
+                "${CMAKE_CURRENT_BINARY_DIR}/ProductKeys.inc"
+        DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/profile-inputs.txt" ${profiles} tools/find.py tools/index.py catalog/details.json catalog/candidates.json
+        VERBATIM)
+    add_custom_target(zigbee_index DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/ProductKeys.inc")
+    add_dependencies(devices_zigbee zigbee_index)
+    target_compile_definitions(devices_zigbee INTERFACE ZIGBEE_GENERATED_KEYS)
+    target_include_directories(devices_zigbee INTERFACE "${CMAKE_CURRENT_BINARY_DIR}")
     add_custom_command(OUTPUT "${registry}"
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tools/profiles.py"
                 "${registry}" "--only=${ZIGBEE_PROFILE}"
-        DEPENDS ${profiles} tools/find.py tools/profiles.py
+        DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/profile-inputs.txt" ${profiles} tools/find.py tools/profiles.py catalog/details.json
         VERBATIM)
     add_library(zigbee_adapters STATIC src/ZigbeeAdapter.cpp "${registry}")
-    target_include_directories(zigbee_adapters PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
+    target_include_directories(zigbee_adapters PRIVATE "${CMAKE_CURRENT_BINARY_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}")
     target_link_libraries(zigbee_adapters PUBLIC devices_zigbee)
     if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
         add_executable(test_profiles tests/profiles.cpp)

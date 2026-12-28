@@ -1,0 +1,8 @@
+ZB_DEVICE("Nova Digital", "ZVL-PRO")
+ZB_MATCH("_TZE200_fphxkxue", "TS0601")
+ZB_POINT(1, "state", 0)
+ZB_POINT(7, "battery", 1)
+ZB_POINT(11, "countdown", 1)
+ZB_POINT(12, "work_state", 1)
+ZB_POINT(5, "water_once", 1)
+ZB_POINT(4, "fault", 1)

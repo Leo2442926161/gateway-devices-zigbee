@@ -1,0 +1,4 @@
+ZB_DEVICE("Heiman", "HS2ESK-E")
+ZB_MODEL("E_Socket")
+ZB_MODEL("E8331510SSZB_C1")
+ZB_RULES(switch)

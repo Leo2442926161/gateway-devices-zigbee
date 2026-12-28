@@ -1,0 +1,7 @@
+ZB_DEVICE("Tuya", "TS0603")
+ZB_MATCH("_TZE608_c75zqghm", "TS0603")
+ZB_MATCH("_TZE608_fmemczv1", "TS0603")
+ZB_MATCH("_TZE608_xkr8gep3", "TS0603")
+ZB_MATCH("_TZE608_lapuuoke", "TS0603")
+ZB_MATCH("_TZE608_pnthwqsg", "TS0603")
+ZB_POINT(1, "state", 1)

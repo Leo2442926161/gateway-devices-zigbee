@@ -1,0 +1,6 @@
+ZB_DEVICE("Tuya", "TS0601_fan_switch")
+ZB_MATCH("_TZE200_r32ctezx", "TS0601")
+ZB_MATCH("_TZE204_r32ctezx", "TS0601")
+ZB_MATCH("_TZE28C1000000_z5jz7wpo", "TS0601")
+ZB_POINT(1, "state", 0)
+ZB_POINT(2, "countdown", 1)

@@ -1,0 +1,3 @@
+ZB_DEVICE("Radium", "LMZA4376")
+ZB_MODEL("LMZA4376")
+ZB_RULES(level, switch)

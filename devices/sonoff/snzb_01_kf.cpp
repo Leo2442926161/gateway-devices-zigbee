@@ -1,0 +1,4 @@
+ZB_DEVICE("SONOFF", "SNZB-01-KF")
+ZB_MODEL("KF01")
+ZB_MODEL("KF-01")
+ZB_RULES(battery, voltage)

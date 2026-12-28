@@ -1,0 +1,5 @@
+ZB_DEVICE("Paulmann", "291.48")
+ZB_FINGERPRINT(R"fp({"modelID":"RGBWW","manufacturerName":"Paulmann Licht GmbH","softwareBuildID":"PIIC5401"})fp")
+ZB_FINGERPRINT(R"fp({"modelID":"RGBWW","manufacturerName":"Paulmann Licht GmbH","softwareBuildID":"PIIC5405"})fp")
+ZB_FINGERPRINT(R"fp({"modelID":"RGBWW","manufacturerName":"Paulmann Licht GmbH","softwareBuildID":"PIIC540B"})fp")
+ZB_RULES(level, mired, switch)

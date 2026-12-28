@@ -1,0 +1,4 @@
+ZB_DEVICE("Zemismart", "KES-606US-L4")
+ZB_MATCH("_TZ3000_nsa76jai", "TS0004")
+ZB_MATCH("_TZ3000_a37eix1s", "TS0004")
+ZB_RULES(switch)

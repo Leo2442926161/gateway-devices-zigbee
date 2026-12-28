@@ -1,0 +1,3 @@
+ZB_DEVICE("Dawon DNS", "PM-S140R-ZB")
+ZB_MODEL("PM-S140R-ZB")
+ZB_RULES(switch)

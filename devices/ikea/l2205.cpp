@@ -1,0 +1,4 @@
+ZB_DEVICE("IKEA", "L2205")
+ZB_MODEL("JETSTROM 3030 wall")
+ZB_MODEL("JETSTROM 3030 NA wall")
+ZB_RULES(level, mired, switch)

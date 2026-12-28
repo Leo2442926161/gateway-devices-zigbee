@@ -1,0 +1,8 @@
+ZB_DEVICE("Lincukoo", "R12LM-Z10T")
+ZB_MATCH("_TZE284_hqys6frs", "TS0601")
+ZB_MATCH("_TZE2841000000_hqys6frs", "TS0601")
+ZB_POINT(101, "illuminance", 1)
+ZB_POINT(103, "radar_switch", 0)
+ZB_POINT(104, "fading_time", 1)
+ZB_POINT(106, "detection_distance", 100)
+ZB_POINT(107, "radar_sensitivity", 1)

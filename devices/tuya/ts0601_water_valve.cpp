@@ -1,0 +1,7 @@
+ZB_DEVICE("Tuya", "TS0601_water_valve")
+ZB_MATCH("_TZE284_vuwtqx0t", "TS0601")
+ZB_MATCH("_TZE200_vuwtqx0t", "TS0601")
+ZB_POINT(1, "water_consumed", 1)
+ZB_POINT(14, "auto_clean", 0)
+ZB_POINT(16, "meter_id", 1)
+ZB_POINT(22, "temperature", 100)

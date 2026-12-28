@@ -1,0 +1,3 @@
+ZB_DEVICE("Sylvania", "73807")
+ZB_MODEL("LIGHTIFY BR ON/OFF/DIM")
+ZB_RULES(level, switch)

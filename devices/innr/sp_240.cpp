@@ -1,0 +1,5 @@
+ZB_DEVICE("Innr", "SP 240")
+ZB_MODEL("SP 240")
+ZB_MODEL("SP 242")
+ZB_MODEL("SP 244")
+ZB_RULES(switch)

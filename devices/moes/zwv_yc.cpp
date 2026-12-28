@@ -1,0 +1,6 @@
+ZB_DEVICE("Moes", "ZWV-YC")
+ZB_MATCH("_TZ3000_cjfmu5he", "TS0049")
+ZB_MATCH("_TZ3000_mq4wujmp", "TS0049")
+ZB_MATCH("_TZ3000_5af5r192", "TS0049")
+ZB_MATCH("_TZ3000_ogjpfoyn", "TS0049")
+ZB_RULES(battery, switch)

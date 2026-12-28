@@ -1,0 +1,7 @@
+ZB_DEVICE("Tuya", "TS0601_cover_10")
+ZB_MATCH("_TZE200_clm4gdw4", "TS0601")
+ZB_MATCH("_TZE200_2vfxweng", "TS0601")
+ZB_MATCH("_TZE200_gnw1rril", "TS0601")
+ZB_MATCH("_TZE204_ycke4deo", "TS0601")
+ZB_MATCH("_TZE284_clm4gdw4", "TS0601")
+ZB_POINT(3, "position", 1)

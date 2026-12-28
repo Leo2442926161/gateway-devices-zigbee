@@ -1,0 +1,3 @@
+ZB_DEVICE("Climax", "PSM-29ZBS")
+ZB_MODEL("PSMP5_00.00.03.12TC")
+ZB_RULES(switch)

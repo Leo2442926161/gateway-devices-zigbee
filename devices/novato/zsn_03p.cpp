@@ -1,0 +1,6 @@
+ZB_DEVICE("Novato", "ZSN-03P")
+ZB_MATCH("_TZE284_rjjsib2d", "TS0601")
+ZB_POINT(1, "temperature", 10)
+ZB_POINT(2, "humidity", 1)
+ZB_POINT(23, "temperature_calibration", 10)
+ZB_POINT(24, "humidity_calibration", 1)

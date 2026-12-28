@@ -1,0 +1,3 @@
+ZB_DEVICE("smarli.", "S-ZB-1RE1-R251")
+ZB_MODEL("S-ZB-1RE1-R251")
+ZB_RULES(switch)

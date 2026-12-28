@@ -1,0 +1,3 @@
+ZB_DEVICE("ORVIBO", "DS20Z07B")
+ZB_MODEL("4a33f5ea766a4c96a962b371ffde9943")
+ZB_RULES(level, mired, switch)

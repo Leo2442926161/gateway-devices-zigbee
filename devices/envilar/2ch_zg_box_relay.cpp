@@ -1,0 +1,3 @@
+ZB_DEVICE("Envilar", "2CH-ZG-BOX-RELAY")
+ZB_MODEL("2CH-ZG-BOX-RELAY")
+ZB_RULES(switch)

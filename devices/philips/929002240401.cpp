@@ -1,0 +1,3 @@
+ZB_DEVICE("Philips", "929002240401")
+ZB_MODEL("LOM001")
+ZB_RULES(switch)

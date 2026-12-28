@@ -1,0 +1,6 @@
+ZB_DEVICE("Tuya", "TS0601_knob_dimmer_switch")
+ZB_MATCH("_TZE284_tgeqdjgk", "TS0601")
+ZB_MATCH("_TZE200_tgeqdjgk", "TS0601")
+ZB_POINT(102, "state", 0)
+ZB_POINT(121, "state_l1", 0)
+ZB_POINT(122, "state_l2", 0)

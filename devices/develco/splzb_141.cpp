@@ -1,0 +1,3 @@
+ZB_DEVICE("Develco", "SPLZB-141")
+ZB_MODEL("SPLZB-141")
+ZB_RULES(switch)

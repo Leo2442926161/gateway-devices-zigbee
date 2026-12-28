@@ -1,0 +1,5 @@
+ZB_DEVICE("Schneider Electric", "W599001")
+ZB_MODEL("W599001")
+ZB_MODEL("W599501")
+ZB_MODEL("755WSA")
+ZB_RULES(battery, low_battery, tamper, temperature, voltage)

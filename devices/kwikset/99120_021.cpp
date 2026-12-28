@@ -1,0 +1,3 @@
+ZB_DEVICE("Kwikset", "99120-021")
+ZB_MODEL("SMARTCODE_LEVER_5")
+ZB_RULES(battery, voltage)

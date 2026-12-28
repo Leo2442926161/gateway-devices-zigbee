@@ -1,0 +1,6 @@
+ZB_DEVICE("Lonsonho", "VM-Zigbee-S02-0-10V")
+ZB_MATCH("_TZE600_wxq8dpha\u0000", "TS0603")
+ZB_POINT(1, "state_l1", 0)
+ZB_POINT(6, "countdown_l1", 1)
+ZB_POINT(7, "state_l2", 0)
+ZB_POINT(12, "countdown_l2", 1)

@@ -1,0 +1,6 @@
+ZB_DEVICE("SMTONOFF", "ZXB3-125")
+ZB_FINGERPRINT(R"fp({"modelID":"TS0601","manufacturerName":"_TZE204_wbhaespm","applicationVersion":74,"hardwareVersion":1,"endpoints":[{"ID":1,"profileID":260,"deviceID":81,"inputClusters":[0,4,5,61184],"outputClusters":[10,25]},{"ID":242,"profileID":41440,"deviceID":97,"inputClusters":[],"outputClusters":[33]}],"priority":1})fp")
+ZB_POINT(1, "energy", 100)
+ZB_POINT(16, "state", 0)
+ZB_POINT(21, "leakage_test", 0)
+ZB_POINT(102, "temperature", 10)

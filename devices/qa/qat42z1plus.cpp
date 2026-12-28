@@ -1,0 +1,5 @@
+ZB_DEVICE("QA", "QAT42Z1PLUS")
+ZB_MATCH("_TZE284_zuabtihj", "TS0601")
+ZB_POINT(101, "backlight_brightness", 1)
+ZB_POINT(24, "state", 0)
+ZB_POINT(30, "countdown", 1)

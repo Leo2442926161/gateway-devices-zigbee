@@ -1,0 +1,7 @@
+ZB_DEVICE("Lincukoo", "EZC04")
+ZB_MATCH("_TZE204_isvlaage", "TS0601")
+ZB_MATCH("_TZE28C1000000_isvlaage", "TS0601")
+ZB_POINT(2, "co2", 1)
+ZB_POINT(18, "temperature", 10)
+ZB_POINT(19, "humidity", 1)
+ZB_POINT(26, "co2_alarm_value", 1)

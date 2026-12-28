@@ -1,0 +1,3 @@
+ZB_DEVICE("YOKIS", "TLC8-UP")
+ZB_MODEL("TLC8-UP")
+ZB_RULES(action_stop)

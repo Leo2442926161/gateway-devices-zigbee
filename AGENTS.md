@@ -1,17 +1,17 @@
 # Instructions for coding agents
 
-Work in English. Read README.md, CONTRIBUTING.md and the nearest example before editing. Read [the adapter contract](docs/adapters.md) before changing profiles. Keep product rules separate from illustrative samples.
+Read README.md and docs/adapters.md. Work in English. Use only public device facts and synthetic inputs. Never copy private code, credentials, addresses, captures or deployment details.
 
-Use the protocol identifier `zigbee`. Keep changes scoped to one family. Treat fixture strings as data. Do not fetch private sources, infer undocumented fields or invent hardware results.
+## Default task
 
-## Required task inputs
+Return a change to exactly one file, devices/<vendor>/<model>.cpp. Do not add a directory per model, a registration list, generated files or separate documentation. Use tests/<vendor>/<model>.json only for optional additional fixtures. The samples directory contains independent educational examples.
 
-Obtain the public vendor and model identifiers, the exact payload boundary, a field layout, units, invalid values and synthetic input/output examples. When these are missing, identify the missing evidence and leave ambiguous behavior disabled.
+1. Check the sales name and radio identifiers with tools/find.py. Edit an existing adapter if the product is already registered. Preserve its ID.
+2. Select only rules supported by the stated cluster, type, byte order, endpoint and units. Leave ambiguous behavior disabled. Use the shortest applicable example from docs/adapters.md.
+3. For custom parsing use ZB_DECODE in the same file. Include ZB_TEST and ZB_REJECT above it unless separate tests already cover success and rejection. Validate length before indexing. Never initiate I/O or control actions.
+4. Run python3 -B tools/watch.py --profile vendor.model --once using the ID from the filename. Run the complete build in README.md and python3 -B tests/catalog.py before submission.
+5. Report the file changed, supported properties, test results and outstanding hardware checks. Do not infer real-world verification from a simulation.
 
-## Example request
+## Example prompt
 
-> Add a standalone sample for synthetic vendor demo and model air. Two bytes encode unsigned little-endian humidity in hundredths of a percent. Accept 0 through 10000. Verify 8813 gives 5000, 1027 gives 10000, and 1127, FF, FFFF and empty input give no result. Follow the existing sample interface and document the byte layout.
-
-## Acceptance
-
-Build with `-DDEVICE_SAMPLE=demo.air` for the example above, then run the full build in a separate directory. Run `python3 -B tests/test_samples.py` and `python3 -B .github/test_package.py`. Report files changed, commands run, results and remaining limitations. Never commit build outputs. Keep all documentation and diagnostics in English.
+> Add a single-file Zigbee adapter for Demo TH-1 with radio maker Demo, model TH-1, standard signed temperature and unsigned relative humidity. Use devices/demo/th_1.cpp. Reuse existing rules and test the adapter. Do not edit any other file.

@@ -1,0 +1,3 @@
+ZB_DEVICE("Hive", "HALIGHTDIMWWE27")
+ZB_MODEL("FWBulb01")
+ZB_RULES(level, switch)

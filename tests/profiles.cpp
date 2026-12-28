@@ -31,7 +31,15 @@ bool Check(const zigbee::Profile & profile, const std::string & operation)
         bytes.push_back(static_cast<char>(std::stoul(hex.substr(i, 2), nullptr, 16)));
     }
     std::optional<Reading> result;
-    if (operation == "attr")
+    if (operation == "frame")
+    {
+        result = DecodeFrame(profile, cluster, bytes, field);
+        if (divisor == 0)
+        {
+            return !result;
+        }
+    }
+    else if (operation == "attr")
     {
         result = DecodeAttribute(profile, cluster, attr, type, bytes);
         if (DecodeAttribute(profile, cluster, attr, type, {}) ||

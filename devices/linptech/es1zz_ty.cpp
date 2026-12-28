@@ -1,0 +1,6 @@
+ZB_DEVICE("Linptech", "ES1ZZ(TY)")
+ZB_MATCH("_TZ3218_awarhusb", "TS0225")
+ZB_MATCH("_TZ3218_t9ynfz4x", "TS0225")
+ZB_MATCH("_TZ3218_ewrxirng", "TS0225")
+ZB_RULES(low_battery, motion, tamper)
+ZB_POINT(101, "fading_time", 1)

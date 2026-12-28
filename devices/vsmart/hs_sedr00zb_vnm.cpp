@@ -1,0 +1,3 @@
+ZB_DEVICE("VSmart", "HS-SEDR00ZB-VNM")
+ZB_MODEL("HS-SEDR00ZB-VNM")
+ZB_RULES(low_battery, tamper)

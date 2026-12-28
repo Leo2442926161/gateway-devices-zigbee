@@ -1,0 +1,5 @@
+ZB_DEVICE("Tuya", "TS0049")
+ZB_MODEL("TS0049")
+ZB_POINT(26, "error_status", 1)
+ZB_POINT(101, "state", 0)
+ZB_POINT(111, "countdown", 1)

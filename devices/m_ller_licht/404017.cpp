@@ -1,0 +1,3 @@
+ZB_DEVICE("M\u00fcller Licht", "404017")
+ZB_MODEL("Smart Socket")
+ZB_RULES(switch)

@@ -1,0 +1,6 @@
+ZB_DEVICE("HOBEIAN", "ZG-228Z")
+ZB_MODEL("ZG-228Z")
+ZB_POINT(102, "muffling", 0)
+ZB_POINT(4, "battery", 1)
+ZB_POINT(106, "alarm_time", 1)
+ZB_POINT(6, "sensitivity", 1)

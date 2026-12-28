@@ -1,0 +1,5 @@
+ZB_DEVICE("Shenzhen Homa", "HLD503-Z-CT")
+ZB_MODEL("HOMA1009")
+ZB_MODEL("050")
+ZB_MODEL("HOMA1022")
+ZB_RULES(level, mired, switch)

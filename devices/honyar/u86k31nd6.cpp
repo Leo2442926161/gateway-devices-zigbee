@@ -1,0 +1,3 @@
+ZB_DEVICE("Honyar", "U86K31ND6")
+ZB_MODEL("00500c35")
+ZB_RULES(switch)

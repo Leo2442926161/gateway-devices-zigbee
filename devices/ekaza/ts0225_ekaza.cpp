@@ -1,0 +1,6 @@
+ZB_DEVICE("Ekaza", "TS0225_EKAZA")
+ZB_MATCH("_TZ3210_eep3fewj", "TS0225")
+ZB_MATCH("_TZ3210_ekjc2rzh", "TS0225")
+ZB_RULES(motion, motion_attribute)
+ZB_POINT(101, "presence_delay", 1)
+ZB_POINT(104, "illuminance", 1)

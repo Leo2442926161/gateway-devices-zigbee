@@ -1,0 +1,5 @@
+ZB_DEVICE("Nova Digital", "EPJ-ZB")
+ZB_MODEL("5rta89nj")
+ZB_MATCH("_TZ3210_emqmwtym", "TS0601")
+ZB_POINT(4, "battery", 1)
+ZB_POINT(108, "countdown", 1)

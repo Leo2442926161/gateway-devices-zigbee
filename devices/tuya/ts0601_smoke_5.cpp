@@ -1,0 +1,5 @@
+ZB_DEVICE("Tuya", "TS0601_smoke_5")
+ZB_MATCH("_TZE200_ytibqbra", "TS0601")
+ZB_POINT(4, "tamper", 1)
+ZB_POINT(15, "battery", 1)
+ZB_POINT(16, "silence", 1)

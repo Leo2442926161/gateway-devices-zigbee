@@ -1,0 +1,7 @@
+ZB_DEVICE("Candeo", "C202.1")
+ZB_MODEL("HK-DIM-A")
+ZB_MODEL("Candeo Zigbee Dimmer")
+ZB_MODEL("HK_DIM_A")
+ZB_MATCH("Candeo", "Dimmer-Switch-ZB3.0")
+ZB_MATCH("Shyugj", "HK_DIM_A")
+ZB_RULES(level, switch)

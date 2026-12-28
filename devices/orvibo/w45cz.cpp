@@ -1,0 +1,3 @@
+ZB_DEVICE("ORVIBO", "W45CZ")
+ZB_MODEL("428f8caf93574815be1a98fa6732c3ea")
+ZB_RULES(lift_inverse)

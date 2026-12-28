@@ -1,0 +1,8 @@
+ZB_DEVICE("Lidl", "HG06337")
+ZB_FINGERPRINT(R"fp({"manufacturerName":"_TZ3000_kdi2o9m6"})fp")
+ZB_MATCH("_TZ3000_plyvnuf5", "TS011F")
+ZB_MATCH("_TZ3000_wamqdr3f", "TS011F")
+ZB_MATCH("_TZ3000_00mk2xzy", "TS011F")
+ZB_MATCH("_TZ3000_upjrsxh1", "TS011F")
+ZB_FINGERPRINT(R"fp({"manufacturerName":"_TZ3000_00mk2xzy"})fp")
+ZB_RULES(switch)

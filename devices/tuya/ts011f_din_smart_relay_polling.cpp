@@ -1,0 +1,7 @@
+ZB_DEVICE("Tuya", "TS011F_din_smart_relay_polling")
+ZB_MATCH("_TZ3000_qeuvnohg", "TS011F")
+ZB_MATCH("_TZ3000_6l1pjfqe", "TS011F")
+ZB_MATCH("_TZ3000_2iiimqs9", "TS011F")
+ZB_MATCH("_TZ3000_viqwamhn", "TS011F")
+ZB_MATCH("_TZ3000_ky0fq4ho", "TS011F")
+ZB_RULES(switch)

@@ -1,0 +1,6 @@
+ZB_DEVICE("Tuya", "SPM02")
+ZB_MATCH("_TZE204_ves1ycwx", "TS0601")
+ZB_MATCH("_TZE284_ves1ycwx", "TS0601")
+ZB_MATCH("_TZE200_ves1ycwx", "TS0601")
+ZB_POINT(1, "energy", 100)
+ZB_POINT(2, "produced_energy", 100)

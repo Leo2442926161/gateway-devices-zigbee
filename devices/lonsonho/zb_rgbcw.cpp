@@ -1,0 +1,8 @@
+ZB_DEVICE("Lonsonho", "ZB-RGBCW")
+ZB_MODEL("ZB-RGBCW")
+ZB_MATCH("eWeLight", "ZB-CL01")
+ZB_MATCH("eWeLink", "ZB-CL01")
+ZB_MATCH("eWeLight", "ZB-CL02")
+ZB_MATCH("eWeLi\u0001\u0000\u0010", "ZB-CL01")
+ZB_MATCH("eWeLink", "Z102LG03-1")
+ZB_RULES(level, mired, switch)

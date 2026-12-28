@@ -1,0 +1,6 @@
+ZB_DEVICE("Sunricher", "SR-ZG9092A")
+ZB_MODEL("ZG9092")
+ZB_MODEL("HK-LN-HEATER-A")
+ZB_MODEL("ROB_200-040-0")
+ZB_MODEL("HT-THERMZ3W-1")
+ZB_RULES(heating, local_temperature)

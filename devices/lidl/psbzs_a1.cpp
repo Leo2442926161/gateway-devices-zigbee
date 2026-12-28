@@ -1,0 +1,6 @@
+ZB_DEVICE("Lidl", "PSBZS A1")
+ZB_MATCH("_TZE200_htnnfasr", "TS0601")
+ZB_POINT(5, "timer", 1)
+ZB_POINT(6, "time_left", 1)
+ZB_POINT(11, "battery", 1)
+ZB_POINT(108, "frost_lock", 0)

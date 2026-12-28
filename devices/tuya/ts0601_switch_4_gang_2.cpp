@@ -1,0 +1,7 @@
+ZB_DEVICE("Tuya", "TS0601_switch_4_gang_2")
+ZB_MATCH("_TZE200_hewlydpz", "TS0601")
+ZB_POINT(1, "state_l1", 0)
+ZB_POINT(2, "state_l2", 0)
+ZB_POINT(3, "state_l3", 0)
+ZB_POINT(4, "state_l4", 0)
+ZB_POINT(7, "backlight_mode", 0)

@@ -1,0 +1,5 @@
+ZB_DEVICE("AOYAN", "AY-204Z")
+ZB_MATCH("AOYAN", "AY-204Z")
+ZB_MATCH("AOYAN ", "AY-204Z")
+ZB_MATCH("AOYAN  ", "AY-204Z")
+ZB_RULES(battery, low_battery, motion, motion_attribute, tamper)

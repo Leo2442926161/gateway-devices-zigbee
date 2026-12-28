@@ -1,0 +1,4 @@
+ZB_DEVICE("SONOFF", "ZBM5-1C-120")
+ZB_MODEL("ZBM5-1C-120")
+ZB_MODEL("ZBM5-1C-80/86")
+ZB_RULES(action_toggle, switch)

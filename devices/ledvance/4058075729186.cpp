@@ -1,0 +1,3 @@
+ZB_DEVICE("LEDVANCE", "4058075729186")
+ZB_MODEL("PAR16 RGBW T")
+ZB_RULES(level, mired, switch)

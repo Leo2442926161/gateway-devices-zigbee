@@ -1,0 +1,8 @@
+ZB_DEVICE("HOBEIAN", "ZG-102ZM")
+ZB_MODEL("ZG-102ZM")
+ZB_MODEL("AY02SZ")
+ZB_MATCH("_TZE200_wzk0x7fq", "TS0601")
+ZB_MATCH("_TZE200_jfw0a4aa", "TS0601")
+ZB_MATCH("_TZE200_yjryxpot", "TS0601")
+ZB_POINT(4, "battery", 1)
+ZB_POINT(6, "sensitivity", 1)

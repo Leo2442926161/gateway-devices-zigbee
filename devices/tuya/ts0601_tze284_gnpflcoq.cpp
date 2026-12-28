@@ -1,0 +1,7 @@
+ZB_DEVICE("Tuya", "TS0601_TZE284_gnpflcoq")
+ZB_MATCH("_TZE284_gnpflcoq", "TS0601")
+ZB_POINT(4, "battery", 1)
+ZB_POINT(7, "temperature", 10)
+ZB_POINT(8, "humidity", 1)
+ZB_POINT(11, "illuminance", 1)
+ZB_POINT(12, "fading_time", 1)

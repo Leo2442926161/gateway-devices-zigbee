@@ -1,0 +1,5 @@
+ZB_DEVICE("Tuya", "TS0222_light")
+ZB_MATCH("_TZ3000_8uxxzz4b", "TS0222")
+ZB_MATCH("_TZ3000_9kbbfeho", "TS0222")
+ZB_MATCH("_TZ3000_l6rsaipj", "TS0222")
+ZB_RULES(battery, voltage)

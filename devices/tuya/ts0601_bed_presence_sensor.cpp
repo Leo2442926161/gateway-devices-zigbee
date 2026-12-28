@@ -1,0 +1,7 @@
+ZB_DEVICE("Tuya", "TS0601_bed_presence_sensor")
+ZB_MATCH("_TZE200_seq9cm6u", "TS0601")
+ZB_POINT(4, "battery", 1)
+ZB_POINT(12, "illuminance", 1)
+ZB_POINT(101, "interval_time", 1)
+ZB_POINT(102, "presence_delay", 1)
+ZB_POINT(103, "presence_time", 1)

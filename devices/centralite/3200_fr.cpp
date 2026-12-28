@@ -1,0 +1,5 @@
+ZB_DEVICE("Centralite", "3200-fr")
+ZB_MODEL("3200-fr")
+ZB_MODEL("3200-de")
+ZB_MODEL("3200-gb")
+ZB_RULES(switch)

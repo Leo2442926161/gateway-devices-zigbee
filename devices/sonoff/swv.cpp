@@ -1,0 +1,3 @@
+ZB_DEVICE("SONOFF", "SWV")
+ZB_MODEL("SWV")
+ZB_RULES(battery)

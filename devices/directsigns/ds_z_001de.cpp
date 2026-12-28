@@ -1,0 +1,3 @@
+ZB_DEVICE("DIRECTSIGNS", "DS-Z-001DE")
+ZB_MODEL("DS-Z-001DE")
+ZB_RULES(level, mired, switch)

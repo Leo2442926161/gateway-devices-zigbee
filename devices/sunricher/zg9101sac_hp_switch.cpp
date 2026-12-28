@@ -1,0 +1,4 @@
+ZB_DEVICE("Sunricher", "ZG9101SAC-HP-Switch")
+ZB_MODEL("ON/OFF")
+ZB_MODEL("ZIGBEE-SWITCH")
+ZB_RULES(switch)

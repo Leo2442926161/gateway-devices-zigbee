@@ -1,0 +1,3 @@
+ZB_DEVICE("Heiman", "HS2FD-EF1-3.0")
+ZB_MODEL("HS2FD-EF1-3.0")
+ZB_RULES(occupancy)

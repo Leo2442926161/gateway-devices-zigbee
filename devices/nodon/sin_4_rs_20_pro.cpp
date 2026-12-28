@@ -1,0 +1,3 @@
+ZB_DEVICE("NodOn", "SIN-4-RS-20_PRO")
+ZB_MODEL("SIN-4-RS-20_PRO")
+ZB_RULES(lift_inverse)

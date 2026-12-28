@@ -1,0 +1,5 @@
+ZB_DEVICE("JAVIS", "JS-SLK2-ZB")
+ZB_MODEL("JAVISLOCK")
+ZB_MATCH("Lmiot", "doorlock_5001")
+ZB_MATCH("Vensi", "E321V000A03")
+ZB_RULES(battery, voltage)

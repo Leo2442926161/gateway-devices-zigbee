@@ -1,0 +1,3 @@
+ZB_DEVICE("Schneider Electric", "MEG5116-0300_MEG5162-0000")
+ZB_MODEL("1GANG/SWITCH/2")
+ZB_RULES(switch)

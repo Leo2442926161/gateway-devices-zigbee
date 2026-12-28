@@ -1,0 +1,3 @@
+ZB_DEVICE("OSRAM", "AB35996")
+ZB_MODEL("PAR 16 50 RGBW - LIGHTIFY")
+ZB_RULES(level, mired, switch)

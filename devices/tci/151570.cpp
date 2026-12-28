@@ -1,0 +1,3 @@
+ZB_DEVICE("TCI", "151570")
+ZB_MODEL("MAXI JOLLY ZB3")
+ZB_RULES(level, switch)

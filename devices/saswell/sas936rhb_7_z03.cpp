@@ -1,0 +1,5 @@
+ZB_DEVICE("Saswell", "SAS936RHB-7-Z03")
+ZB_MATCH("_TZE284_madl8ejv", "TS0601")
+ZB_POINT(102, "local_temperature", 10)
+ZB_POINT(103, "current_heating_setpoint", 10)
+ZB_POINT(106, "temporary_leaving", 0)

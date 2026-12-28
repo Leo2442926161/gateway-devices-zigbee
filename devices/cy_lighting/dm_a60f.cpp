@@ -1,0 +1,3 @@
+ZB_DEVICE("CY-LIGHTING", "DM A60F")
+ZB_MODEL("DM A60F")
+ZB_RULES(level, switch)

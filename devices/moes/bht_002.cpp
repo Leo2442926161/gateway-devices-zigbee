@@ -1,0 +1,11 @@
+ZB_DEVICE("Moes", "BHT-002")
+ZB_MATCH("_TZE200_aoclfnxz", "TS0601")
+ZB_MATCH("_TZE200_ztvwu4nk", "TS0601")
+ZB_MATCH("_TZE204_5toc8efa", "TS0601")
+ZB_MATCH("_TZE200_5toc8efa", "TS0601")
+ZB_MATCH("_TZE200_ye5jkfsb", "TS0601")
+ZB_MATCH("_TZE284_ye5jkfsb", "TS0601")
+ZB_MATCH("_TZE204_aoclfnxz", "TS0601")
+ZB_MATCH("_TZE200_u9bfwha0", "TS0601")
+ZB_MATCH("_TZE204_u9bfwha0", "TS0601")
+// Identification only. No verified value decoder.

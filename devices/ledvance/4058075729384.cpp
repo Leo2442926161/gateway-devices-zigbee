@@ -1,0 +1,3 @@
+ZB_DEVICE("LEDVANCE", "4058075729384")
+ZB_MODEL("FLEX RGBW T")
+ZB_RULES(level, mired, switch)

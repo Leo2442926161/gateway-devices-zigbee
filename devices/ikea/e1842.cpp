@@ -1,0 +1,3 @@
+ZB_DEVICE("IKEA", "E1842")
+ZB_MODEL("KNYCKLAN receiver")
+ZB_RULES(switch)

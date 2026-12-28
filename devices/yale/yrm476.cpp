@@ -1,0 +1,3 @@
+ZB_DEVICE("Yale", "YRM476")
+ZB_MODEL("YRM476 TS BLE")
+ZB_RULES(battery)

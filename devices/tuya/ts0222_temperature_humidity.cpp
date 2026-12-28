@@ -1,0 +1,5 @@
+ZB_DEVICE("Tuya", "TS0222_temperature_humidity")
+ZB_MATCH("_TZ3000_kky16aay", "TS0222")
+ZB_MATCH("_TZE204_myd45weu", "TS0222")
+ZB_MATCH("_TZ3000_ceplrhnu", "TS0222")
+ZB_RULES(battery, temperature, voltage)

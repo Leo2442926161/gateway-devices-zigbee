@@ -1,0 +1,3 @@
+ZB_DEVICE("Feibit", "FB56-DOS06HM1.1")
+ZB_MODEL("FB56-DOS06HM1.1")
+ZB_RULES(low_battery, tamper)

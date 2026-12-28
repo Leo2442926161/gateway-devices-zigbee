@@ -1,0 +1,3 @@
+ZB_DEVICE("Control4", "VB-RGBTW-A19")
+ZB_MODEL("C4-VB-RGBTW-A19")
+ZB_RULES(mired, switch)

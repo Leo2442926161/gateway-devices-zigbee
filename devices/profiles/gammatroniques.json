@@ -1,3 +1,0 @@
-{"schema":1,"protocol":"zigbee","entries":[
-{"kind":"product","manufacturer":"GammaTroniques","product":"TICMeter","matches":[{"modelID":"TICMeter"}],"aliases":[],"conditional":true,"capabilities":[],"decoders":[],"points":[],"messages":["ha_electrical_measurement.attribute_report","ha_electrical_measurement.read_response","manu_specific_gmmts.attribute_report","manu_specific_gmmts.read_response","se_meter_identification.read_response","se_metering.attribute_report","se_metering.read_response"],"id":"gammatroniques.ticmeter"}
-]}

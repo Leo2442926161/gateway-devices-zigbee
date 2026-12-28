@@ -1,0 +1,4 @@
+ZB_DEVICE("EFEKTA", "EFEKTA_TH_POW")
+ZB_MODEL("EFEKTA_TH_POW_E")
+ZB_MODEL("EFEKTA_TH_POW_R")
+ZB_RULES(battery, humidity, temperature)

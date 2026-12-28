@@ -1,0 +1,4 @@
+ZB_DEVICE("IKEA", "LED1622G12")
+ZB_MODEL("TRADFRI bulb E26 opal 1000lm")
+ZB_MODEL("TRADFRI bulb E26 W opal 1000lm")
+ZB_RULES(level, switch)

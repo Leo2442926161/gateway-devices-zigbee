@@ -1,0 +1,7 @@
+ZB_DEVICE("Tuya", "SZR07U")
+ZB_MATCH("_TZE204_muvkrjr5", "TS0601")
+ZB_POINT(13, "detection_range", 100)
+ZB_POINT(16, "radar_sensitivity", 1)
+ZB_POINT(19, "target_distance", 1)
+ZB_POINT(101, "indicator", 0)
+ZB_POINT(103, "fading_time", 1)

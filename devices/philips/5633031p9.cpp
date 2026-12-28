@@ -1,0 +1,4 @@
+ZB_DEVICE("Philips", "5633031P9")
+ZB_MODEL("5633030P9")
+ZB_MODEL("5633031P9")
+ZB_RULES(level, mired, switch)

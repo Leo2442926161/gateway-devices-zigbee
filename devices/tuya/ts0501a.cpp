@@ -1,0 +1,3 @@
+ZB_DEVICE("Tuya", "TS0501A")
+ZB_MODEL("TS0501A")
+ZB_RULES(level, switch)

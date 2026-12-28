@@ -1,0 +1,4 @@
+ZB_DEVICE("EDP", "PLUG EDP RE:DY")
+ZB_MODEL("ZB-SmartPlug-1.0.0")
+ZB_MODEL("ZB-SmartPlugIR-1.0.0")
+ZB_RULES(switch)

@@ -1,0 +1,3 @@
+ZB_DEVICE("Netvox", "Z809A")
+ZB_MODEL("Z809AE3R")
+ZB_RULES(switch)

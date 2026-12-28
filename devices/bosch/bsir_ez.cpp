@@ -1,0 +1,3 @@
+ZB_DEVICE("Bosch", "BSIR-EZ")
+ZB_MODEL("RBSH-OS-ZB-EU")
+ZB_RULES(battery)

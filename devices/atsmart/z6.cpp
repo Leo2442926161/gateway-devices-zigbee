@@ -1,0 +1,6 @@
+ZB_DEVICE("Atsmart", "Z6")
+ZB_MODEL("Z601")
+ZB_MODEL("Z602")
+ZB_MODEL("Z603")
+ZB_MODEL("Z604")
+ZB_RULES(switch)

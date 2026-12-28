@@ -1,0 +1,3 @@
+ZB_DEVICE("ONOKOM", "HT-1-ZB-S")
+ZB_MODEL("HT-1-ZB-S")
+ZB_RULES(switch)

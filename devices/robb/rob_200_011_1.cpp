@@ -1,0 +1,3 @@
+ZB_DEVICE("ROBB", "ROB_200-011-1")
+ZB_MODEL("ROB_200-011-1")
+ZB_RULES(level, switch)

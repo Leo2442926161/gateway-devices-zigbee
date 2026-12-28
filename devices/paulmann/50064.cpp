@@ -1,0 +1,6 @@
+ZB_DEVICE("Paulmann", "50064")
+ZB_MODEL("CCT light")
+ZB_MODEL("CCT_light")
+ZB_MODEL("CCT light ")
+ZB_MATCH("Paulmann Licht GmbH", "CCT")
+ZB_RULES(level, mired, switch)

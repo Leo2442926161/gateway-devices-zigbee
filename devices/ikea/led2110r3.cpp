@@ -1,0 +1,3 @@
+ZB_DEVICE("IKEA", "LED2110R3")
+ZB_MODEL("TRADFRI bulb GU10 CWS 345lm")
+ZB_RULES(level, mired, switch)

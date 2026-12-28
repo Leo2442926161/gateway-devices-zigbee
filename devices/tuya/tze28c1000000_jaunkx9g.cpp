@@ -1,0 +1,8 @@
+ZB_DEVICE("Tuya", "_TZE28C1000000_jaunkx9g")
+ZB_MATCH("_TZE28C1000000_jaunkx9g", "TS0601")
+ZB_POINT(1, "state_l1", 0)
+ZB_POINT(2, "state_l2", 0)
+ZB_POINT(7, "countdown_1", 1)
+ZB_POINT(8, "countdown_2", 1)
+ZB_POINT(102, "delays_time", 1)
+ZB_POINT(104, "sensitivity", 1)

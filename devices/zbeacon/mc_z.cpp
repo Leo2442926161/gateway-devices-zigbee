@@ -1,0 +1,5 @@
+ZB_DEVICE("Zbeacon", "MC-z")
+ZB_MODEL("MC-z")
+ZB_MODEL("TH01-z")
+ZB_MODEL("TH01-2-z")
+ZB_RULES(battery, humidity, temperature, voltage)

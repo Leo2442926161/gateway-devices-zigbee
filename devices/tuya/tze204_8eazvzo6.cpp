@@ -1,0 +1,8 @@
+ZB_DEVICE("Tuya", "_TZE204_8eazvzo6")
+ZB_MATCH("_TZE204_8eazvzo6", "TS0601")
+ZB_POINT(1, "state_s1", 0)
+ZB_POINT(2, "state_s2", 0)
+ZB_POINT(3, "state_s3", 0)
+ZB_POINT(4, "state_s4", 0)
+ZB_POINT(5, "state_s5", 0)
+ZB_POINT(6, "state_s6", 0)

@@ -1,0 +1,3 @@
+ZB_DEVICE("ShinaSystem", "SQM300Z3")
+ZB_MODEL("SQM300Z3")
+ZB_RULES(switch)

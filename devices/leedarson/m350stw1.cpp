@@ -1,0 +1,4 @@
+ZB_DEVICE("Leedarson", "M350STW1")
+ZB_MODEL("M350ST-W1R-01")
+ZB_MODEL("A470S-A7R-04")
+ZB_RULES(level, switch)

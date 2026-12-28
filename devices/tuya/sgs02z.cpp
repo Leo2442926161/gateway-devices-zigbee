@@ -1,0 +1,6 @@
+ZB_DEVICE("Tuya", "SGS02Z")
+ZB_MATCH("_TZE284_nt4pquef", "TS0601")
+ZB_MATCH("_TZE2841000000_nt4pquef", "TS0601")
+ZB_POINT(3, "soil_moisture", 1)
+ZB_POINT(5, "temperature", 10)
+ZB_POINT(15, "battery", 1)

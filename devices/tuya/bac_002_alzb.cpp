@@ -1,0 +1,7 @@
+ZB_DEVICE("Tuya", "BAC-002-ALZB")
+ZB_MATCH("_TZE200_dzuqwsyg", "TS0601")
+ZB_MATCH("_TZE204_dzuqwsyg", "TS0601")
+ZB_POINT(16, "current_heating_setpoint", 1)
+ZB_POINT(19, "max_temperature", 1)
+ZB_POINT(24, "local_temperature", 10)
+ZB_POINT(26, "deadzone_temperature", 1)

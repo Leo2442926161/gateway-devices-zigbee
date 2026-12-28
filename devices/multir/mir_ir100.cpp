@@ -1,0 +1,5 @@
+ZB_DEVICE("MultIR", "MIR-IR100")
+ZB_MODEL("MIR-IL100")
+ZB_MODEL("MIR-IR100")
+ZB_MODEL("MIR-IR100-E")
+ZB_RULES(battery, low_battery, motion, motion_attribute, tamper)

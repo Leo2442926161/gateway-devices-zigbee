@@ -1,0 +1,6 @@
+ZB_DEVICE("Tuya", "ZG-103Z")
+ZB_MODEL("ZG-103Z")
+ZB_MATCH("_TZE200_iba1ckek", "TS0601")
+ZB_MATCH("_TZE200_hggxgsjj", "TS0601")
+ZB_MATCH("_TZE200_afycb3cg", "TS0601")
+ZB_POINT(105, "battery", 1)

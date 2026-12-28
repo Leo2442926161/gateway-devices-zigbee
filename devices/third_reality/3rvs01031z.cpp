@@ -1,0 +1,3 @@
+ZB_DEVICE("Third Reality", "3RVS01031Z")
+ZB_MODEL("3RVS01031Z")
+ZB_RULES(battery)

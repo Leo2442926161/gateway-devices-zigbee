@@ -1,0 +1,8 @@
+ZB_DEVICE("Zorro Alert", "ZR360CDB")
+ZB_MATCH("_TZE200_pl31aqf5", "TS0601")
+ZB_MATCH("_TZE200_xpvamyfz", "TS0601")
+ZB_MATCH("_TZE284_xpvamyfz", "TS0601")
+ZB_POINT(2, "co2", 1)
+ZB_POINT(17, "backlight_mode", 1)
+ZB_POINT(18, "temperature", 1)
+ZB_POINT(19, "humidity", 1)

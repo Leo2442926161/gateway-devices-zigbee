@@ -1,0 +1,5 @@
+ZB_DEVICE("Shelly", "SBBT-104CUS")
+ZB_MODEL("BLU RC Button 4 ZB")
+ZB_MODEL("BLU Wall Switch 4 ZB")
+ZB_MODEL("BLU Wall Switch 4 ZB DK")
+ZB_RULES(battery)

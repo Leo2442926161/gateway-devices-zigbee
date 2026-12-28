@@ -1,0 +1,27 @@
+"""Verify a contributor can add the documented custom adapter to a clean archive."""
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from zipfile import ZipFile
+
+
+def _run(root: Path, *args: str) -> None:
+    subprocess.run(args, cwd=root, check=True, timeout=120)
+
+
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory() as work:
+        root = Path(work)
+        with ZipFile("devices-zigbee.zip") as archive:
+            archive.extractall(root)
+        guide = (root / "docs/adapters.md").read_text()
+        body = guide.split("### Custom frames in the same file")[1].split("```cpp\n")[1].split("```")[0]
+        source = root / "devices/demo/air.cpp"
+        source.parent.mkdir(exist_ok=True)
+        if source.exists():
+            raise ValueError("Reserve demo.air for the documentation test")
+        source.write_text(body)
+        _run(root, sys.executable, "-B", "tools/watch.py", "--profile", "demo.air", "--once")
+        assert '"AIR-01"' in (root / "build/watch/ProductKeys.inc").read_text()
+        _run(root, sys.executable, "-B", "tools/find.py", "Demo", "AIR-01")

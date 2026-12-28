@@ -1,0 +1,8 @@
+ZB_DEVICE("Tuya", "TS011F_plug_1")
+ZB_MODEL("TS011F")
+ZB_MATCH("_TZ3008_tary5dvv", "TS011F")
+ZB_MATCH("_TZ3210_iooniers", "TS011F")
+ZB_MATCH("_TZ3008_iooniers", "TS011F")
+ZB_MATCH("_TZ3008_xvfd3nkp", "TS011F")
+ZB_MATCH("_TZ3008_qziabvzj", "TS011F")
+ZB_RULES(switch)

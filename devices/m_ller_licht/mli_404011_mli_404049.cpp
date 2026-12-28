@@ -1,0 +1,5 @@
+ZB_DEVICE("M\u00fcller Licht", "MLI-404011/MLI-404049")
+ZB_MODEL("ZBT-Remote-ALL-RGBW")
+ZB_MODEL("TS1001")
+ZB_FINGERPRINT(R"fp({"manufacturerName":"_TZ3000_bdbb0fon"})fp")
+ZB_RULES(action_off, action_on, action_stop, action_toggle)

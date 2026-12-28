@@ -1,0 +1,3 @@
+ZB_DEVICE("LEDVANCE", "GPDRPLOP401100CE")
+ZB_MODEL("Panel TW 620 UGR19")
+ZB_RULES(level, mired, switch)

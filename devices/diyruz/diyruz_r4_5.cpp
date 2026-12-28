@@ -1,0 +1,3 @@
+ZB_DEVICE("DIYRuZ", "DIYRuZ_R4_5")
+ZB_MODEL("DIYRuZ_R4_5")
+ZB_RULES(switch)

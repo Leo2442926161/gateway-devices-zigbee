@@ -1,0 +1,3 @@
+ZB_DEVICE("OSRAM", "AA68199")
+ZB_MODEL("PAR16 50 TW")
+ZB_RULES(level, mired, switch)

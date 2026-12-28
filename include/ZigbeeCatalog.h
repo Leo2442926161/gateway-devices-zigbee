@@ -14,7 +14,11 @@ typedef struct
 } ZigbeeCatalogKey;
 
 static const ZigbeeCatalogKey zigbeeCatalogKeys[] = {
+#ifdef ZIGBEE_GENERATED_KEYS
+#include "ProductKeys.inc"
+#else
 #include "ZigbeeKeys.inc"
+#endif
 };
 
 static inline uint8_t zigbeeFindKey(const char * manufacturer, const char * model)

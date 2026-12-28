@@ -1,0 +1,3 @@
+ZB_DEVICE("Gewiss", "GWA1521")
+ZB_MODEL("GWA1521_Actuator_1_CH_PF")
+ZB_RULES(switch)

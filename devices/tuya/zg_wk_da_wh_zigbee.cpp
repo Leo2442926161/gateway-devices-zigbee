@@ -1,0 +1,5 @@
+ZB_DEVICE("Tuya", "ZG-WK-DA-Wh-Zigbee")
+ZB_MATCH("_TZE204_atdqo4nj", "TS0601")
+ZB_POINT(2, "current_heating_setpoint", 10)
+ZB_POINT(3, "local_temperature", 10)
+ZB_POINT(19, "local_temperature_calibration", 1)

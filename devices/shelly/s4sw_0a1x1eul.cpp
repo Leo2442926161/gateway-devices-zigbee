@@ -1,0 +1,3 @@
+ZB_DEVICE("Shelly", "S4SW-0A1X1EUL")
+ZB_MODEL("1L")
+ZB_RULES(switch)

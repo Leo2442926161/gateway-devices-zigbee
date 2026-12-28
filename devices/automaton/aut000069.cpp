@@ -1,0 +1,3 @@
+ZB_DEVICE("AutomatOn", "AUT000069")
+ZB_MATCH("_TZ3000_j0ktmul1", "TS011F")
+ZB_RULES(switch)

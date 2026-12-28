@@ -1,0 +1,6 @@
+ZB_DEVICE("eWeLink", "CK-MG22-JLDJ-01(7015)")
+ZB_MODEL("CK-MG22-JLDJ-01(7015)")
+ZB_MODEL("CK-MG22-Z310EE07DOOYA-01(7015)")
+ZB_MODEL("MYDY25Z-1")
+ZB_MODEL("Grandekor Smart Curtain Grandekor")
+ZB_RULES(battery, lift, voltage)

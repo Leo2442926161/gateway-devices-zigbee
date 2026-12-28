@@ -1,0 +1,7 @@
+ZB_DEVICE("Nova Digital", "TS0601_ND_4Gang")
+ZB_MATCH("_TZE204_tayx2ud6", "TS0601")
+ZB_POINT(1, "state_l1", 0)
+ZB_POINT(2, "state_l2", 0)
+ZB_POINT(3, "state_l3", 0)
+ZB_POINT(4, "state_l4", 0)
+ZB_POINT(16, "backlight", 0)

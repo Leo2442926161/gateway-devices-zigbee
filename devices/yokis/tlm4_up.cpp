@@ -1,0 +1,6 @@
+ZB_DEVICE("YOKIS", "TLM4-UP")
+ZB_MODEL("TLM4-UP")
+ZB_MODEL("TLM4T503-UP")
+ZB_MODEL("TLM4TNO-UP")
+ZB_MODEL("TLM4TDK-UP")
+ZB_RULES(action_stop, battery, temperature)

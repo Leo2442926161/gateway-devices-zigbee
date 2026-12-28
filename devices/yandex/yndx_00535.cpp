@@ -1,0 +1,3 @@
+ZB_DEVICE("Yandex", "YNDX_00535")
+ZB_MODEL("YNDX-00535")
+ZB_RULES(battery)

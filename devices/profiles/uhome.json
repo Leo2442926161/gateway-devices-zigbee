@@ -1,3 +1,0 @@
-{"schema":1,"protocol":"zigbee","entries":[
-{"kind":"product","manufacturer":"UHome","product":"TWV","matches":[{"modelID":"TWV","manufacturerName":"UHome"}],"aliases":[],"conditional":false,"capabilities":[{"type":"numeric","name":"battery","property":"battery","access":1,"unit":"%","value_min":0,"value_max":100},{"type":"switch","features":[{"type":"binary","name":"state","property":"state","access":7,"value_on":"ON","value_off":"OFF"}]}],"decoders":["battery","switch","voltage"],"points":[],"messages":["gen_on_off.attribute_report","gen_on_off.read_response","gen_power_cfg.attribute_report","gen_power_cfg.read_response"],"id":"uhome.twv"}
-]}

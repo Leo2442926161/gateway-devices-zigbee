@@ -1,0 +1,3 @@
+ZB_DEVICE("Centralite", "4256050-ZHAC")
+ZB_MODEL("4256050-ZHAC")
+ZB_RULES(switch)

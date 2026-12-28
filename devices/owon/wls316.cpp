@@ -1,0 +1,3 @@
+ZB_DEVICE("OWON", "WLS316")
+ZB_MODEL("WLS316")
+ZB_RULES(low_battery)

@@ -1,0 +1,3 @@
+ZB_DEVICE("EVN", "ZBPD23400")
+ZB_MODEL("ZBPD23400")
+ZB_RULES(level, switch)

@@ -1,0 +1,7 @@
+ZB_DEVICE("Oz Smart Things", "MG-AU04ZLPV01-NoMeter")
+ZB_MATCH("_TZE284_kap2fwgs", "TS0601")
+ZB_POINT(1, "state_l1", 0)
+ZB_POINT(2, "state_l2", 0)
+ZB_POINT(3, "state_l3", 0)
+ZB_POINT(4, "state_l4", 0)
+ZB_POINT(16, "backlight_switch", 0)

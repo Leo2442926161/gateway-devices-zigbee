@@ -1,0 +1,7 @@
+ZB_DEVICE("Tuya", "RD24G01")
+ZB_MATCH("_TZE204_no6qtgtl", "TS0601")
+ZB_POINT(3, "near_detection", 100)
+ZB_POINT(4, "far_detection", 100)
+ZB_POINT(9, "target_distance_closest", 100)
+ZB_POINT(101, "static_sensitivity", 1)
+ZB_POINT(102, "motion_sensitivity", 1)

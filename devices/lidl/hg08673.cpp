@@ -1,0 +1,5 @@
+ZB_DEVICE("Lidl", "HG08673")
+ZB_MATCH("_TZ3000_j1v25l17", "TS011F")
+ZB_MATCH("_TZ3000_ynmowqk2", "TS011F")
+ZB_MATCH("_TZ3000_3uimvkn6", "TS011F")
+ZB_RULES(switch)

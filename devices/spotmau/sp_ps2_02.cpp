@@ -1,0 +1,3 @@
+ZB_DEVICE("Spotmau", "SP-PS2-02")
+ZB_MODEL("1719SP-PS2-02")
+ZB_RULES(switch)

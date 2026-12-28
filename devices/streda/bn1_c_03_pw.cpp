@@ -1,0 +1,4 @@
+ZB_DEVICE("STREDA", "BN1-C-03/PW")
+ZB_MODEL("BN1-C-03/PW")
+ZB_MODEL("HN1-CW-4-03/PW")
+ZB_RULES(level, mired, switch)

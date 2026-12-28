@@ -1,0 +1,3 @@
+ZB_DEVICE("Frient", "SMRZB-342")
+ZB_MODEL("SMRZB-342")
+ZB_RULES(switch)

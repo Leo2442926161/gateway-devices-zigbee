@@ -1,0 +1,3 @@
+ZB_DEVICE("IKEA", "90504044")
+ZB_MODEL("NYMANE PENDANT")
+ZB_RULES(level, mired, switch)

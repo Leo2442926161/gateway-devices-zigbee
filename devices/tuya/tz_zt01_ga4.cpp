@@ -1,0 +1,6 @@
+ZB_DEVICE("Tuya", "TZ-ZT01_GA4")
+ZB_MATCH("_TZE284_8se38w3c", "TS0601")
+ZB_MATCH("_TZE2841000000_8se38w3c", "TS0601")
+ZB_POINT(1, "temperature", 10)
+ZB_POINT(2, "humidity", 1)
+ZB_POINT(38, "temperature_probe", 10)

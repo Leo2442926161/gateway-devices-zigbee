@@ -1,0 +1,6 @@
+ZB_DEVICE("Nordtronic", "98426061")
+ZB_MATCH("Nordtronic A/S", "WSZ 98426061")
+ZB_MATCH("Nordtronic", "WSZ 98426061")
+ZB_MATCH("Nordtronic A/S", "98426061")
+ZB_MATCH("Nordtronic", "98426061")
+ZB_RULES(action_stop, battery)

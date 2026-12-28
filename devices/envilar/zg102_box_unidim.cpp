@@ -1,0 +1,3 @@
+ZB_DEVICE("Envilar", "ZG102-BOX-UNIDIM")
+ZB_MODEL("ZG102-BOX-UNIDIM")
+ZB_RULES(level, switch)

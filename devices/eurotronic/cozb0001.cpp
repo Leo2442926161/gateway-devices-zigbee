@@ -1,0 +1,8 @@
+ZB_DEVICE("Eurotronic", "COZB0001")
+ZB_FINGERPRINT(R"fp({"modelID":"SPZB0001","manufacturerName":"Eurotronic","dateCode":"20221110"})fp")
+ZB_FINGERPRINT(R"fp({"modelID":"SPZB0001","manufacturerName":"Eurotronic","dateCode":"20240821"})fp")
+ZB_FINGERPRINT(R"fp({"modelID":"SPZB0001","manufacturerName":"Eurotronic","dateCode":"20241105"})fp")
+ZB_FINGERPRINT(R"fp({"modelID":"SPZB0001","manufacturerName":"Eurotronic","dateCode":"20240315"})fp")
+ZB_FINGERPRINT(R"fp({"modelID":"SPZB0001","manufacturerName":"Eurotronic","dateCode":"20240510"})fp")
+ZB_FINGERPRINT(R"fp({"modelID":"SPZB0001","manufacturerName":"Eurotronic","dateCode":"20231019"})fp")
+ZB_RULES(battery, heating, local_temperature, voltage)

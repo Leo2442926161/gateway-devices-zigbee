@@ -1,0 +1,6 @@
+ZB_DEVICE("Zemismart", "ZIGBEE-B09-UK")
+ZB_MATCH("_TZ3000_zigisuyh", "TS011F")
+ZB_MATCH("_TZ3000_v4mevirn", "TS011F")
+ZB_MATCH("_TZ3000_mlswgkc3", "TS011F")
+ZB_MATCH("_TZ3000_gazjngjl", "TS011F")
+ZB_RULES(switch)

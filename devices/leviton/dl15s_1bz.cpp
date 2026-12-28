@@ -1,0 +1,3 @@
+ZB_DEVICE("Leviton", "DL15S-1BZ")
+ZB_MODEL("DL15S")
+ZB_RULES(switch)

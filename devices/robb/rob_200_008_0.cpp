@@ -1,0 +1,5 @@
+ZB_DEVICE("ROBB", "ROB_200-008-0")
+ZB_MODEL("ZG2833K4_EU06")
+ZB_MODEL("ROB_200-008")
+ZB_MODEL("ROB_200-008-0")
+ZB_RULES(action_off, action_on, action_stop, battery, voltage)

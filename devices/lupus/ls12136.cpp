@@ -1,0 +1,3 @@
+ZB_DEVICE("Lupus", "LS12136")
+ZB_MATCH("_TZ3000_9dm33lp8", "TS011F")
+ZB_RULES(switch)

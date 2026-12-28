@@ -1,0 +1,7 @@
+ZB_DEVICE("Tuya", "TS0601_din_2")
+ZB_MATCH("_TZE200_lsanae15", "TS0601")
+ZB_MATCH("_TZE204_lsanae15", "TS0601")
+ZB_POINT(1, "energy", 100)
+ZB_POINT(16, "state", 0)
+ZB_POINT(18, "meter_id", 1)
+ZB_POINT(20, "clear_fault", 0)

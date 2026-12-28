@@ -1,0 +1,5 @@
+ZB_DEVICE("Philips", "929003017102")
+ZB_MODEL("RDM001")
+ZB_MODEL("9290030171")
+ZB_MODEL("RDM004")
+ZB_RULES(action_stop, action_toggle, battery, voltage)

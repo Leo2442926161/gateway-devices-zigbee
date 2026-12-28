@@ -1,0 +1,9 @@
+[
+  {"cluster": 1, "zcl": "18010a2100204a", "property": "battery", "expected": [74, 2]},
+  {"cluster": 1280, "zcl": "190100010000010000", "property": "contact", "expected": [0, 1]},
+  {"cluster": 1280, "zcl": "190100080000010000", "property": "battery_low", "expected": [1, 1]},
+  {"cluster": 1280, "zcl": "190100040000010000", "property": "tamper", "expected": [1, 1]},
+  {"cluster": 1, "zcl": "18010a2000201e", "property": "voltage", "expected": [3000, 1]},
+  {"cluster": 1, "zcl": "18010a210020", "property": "battery", "expected": null},
+  {"cluster": 1, "zcl": "18010a2100204a", "property": "unsupported", "expected": null}
+]

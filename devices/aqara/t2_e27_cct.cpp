@@ -1,0 +1,6 @@
+ZB_DEVICE("Aqara", "T2_E27_CCT")
+ZB_MODEL("lumi.light.agl002")
+ZB_MODEL("lumi.light.agl004")
+ZB_MODEL("lumi.light.agl006")
+ZB_MODEL("lumi.light.agl008")
+ZB_RULES(level, mired, switch)

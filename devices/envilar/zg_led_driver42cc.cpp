@@ -1,0 +1,3 @@
+ZB_DEVICE("Envilar", "ZG_LED_DRIVER42CC")
+ZB_MODEL("ZG_LED_DRIVER42CC")
+ZB_RULES(level, switch)

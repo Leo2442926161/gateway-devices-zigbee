@@ -1,0 +1,5 @@
+ZB_DEVICE("Sinop\u00e9", "HP6000ZB")
+ZB_MODEL("HP6000ZB-GE")
+ZB_MODEL("HP6000ZB-HS")
+ZB_MODEL("HP6000ZB-MA")
+ZB_RULES(heating, local_temperature)

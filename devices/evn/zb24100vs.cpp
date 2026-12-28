@@ -1,0 +1,3 @@
+ZB_DEVICE("EVN", "ZB24100VS")
+ZB_MODEL("ZB24100VS")
+ZB_RULES(level, mired, switch)

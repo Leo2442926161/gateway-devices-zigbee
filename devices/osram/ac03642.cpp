@@ -1,0 +1,3 @@
+ZB_DEVICE("OSRAM", "AC03642")
+ZB_MODEL("CLA60 TW OSRAM")
+ZB_RULES(level, mired, switch)

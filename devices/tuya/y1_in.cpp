@@ -1,0 +1,7 @@
+ZB_DEVICE("Tuya", "Y1_IN")
+ZB_MATCH("_TZE204_bmdsp6bs", "TS0601")
+ZB_POINT(102, "fading_time", 1)
+ZB_POINT(103, "illuminance", 1)
+ZB_POINT(110, "keep_sensitivity", 1)
+ZB_POINT(114, "trigger_sensitivity", 1)
+ZB_POINT(182, "target_distance", 10)

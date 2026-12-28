@@ -1,0 +1,3 @@
+ZB_DEVICE("CASAIA", "CTHS-317-ET")
+ZB_MODEL("CTHS317ET")
+ZB_RULES(temperature, voltage)

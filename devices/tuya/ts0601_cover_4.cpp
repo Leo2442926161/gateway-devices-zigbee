@@ -1,0 +1,7 @@
+ZB_DEVICE("Tuya", "TS0601_cover_4")
+ZB_MATCH("_TZE200_zah67ekd", "TS0601")
+ZB_MATCH("_TZE200_icka1clh", "TS0601")
+ZB_POINT(102, "factory_reset", 1)
+ZB_POINT(103, "set_upper_limit", 1)
+ZB_POINT(104, "set_bottom_limit", 1)
+ZB_POINT(105, "motor_speed", 1)

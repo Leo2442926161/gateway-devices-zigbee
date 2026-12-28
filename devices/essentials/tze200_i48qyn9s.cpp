@@ -1,0 +1,8 @@
+ZB_DEVICE("Essentials", "_TZE200_i48qyn9s")
+ZB_MATCH("_TZE200_i48qyn9s", "TS0601")
+ZB_POINT(24, "local_temperature", 10)
+ZB_POINT(101, "comfort_temperature", 10)
+ZB_POINT(102, "eco_temperature", 10)
+ZB_POINT(104, "local_temperature_calibration", 10)
+ZB_POINT(105, "schedule_override_setpoint", 10)
+ZB_POINT(117, "detect_window_time_minute", 1)

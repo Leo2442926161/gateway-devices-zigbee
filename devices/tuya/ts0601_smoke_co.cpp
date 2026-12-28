@@ -1,0 +1,7 @@
+ZB_DEVICE("Tuya", "TS0601_smoke_co")
+ZB_MATCH("_TZE284_6ycgarab", "TS0601")
+ZB_MATCH("_TZE284_aoah6bv8", "TS0601")
+ZB_MATCH("_TZE2841000000_6ycgarab", "TS0601")
+ZB_POINT(15, "battery", 1)
+ZB_POINT(16, "silence", 1)
+ZB_POINT(17, "alarm_switch", 1)

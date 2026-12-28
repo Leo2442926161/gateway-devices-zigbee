@@ -1,0 +1,3 @@
+ZB_DEVICE("ADEO", "WSD005")
+ZB_MODEL("WSD005")
+ZB_RULES(lift_inverse)

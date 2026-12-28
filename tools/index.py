@@ -1,5 +1,6 @@
 """Build a compact candidate index from two public catalogs."""
 
+import argparse
 from find import candidates, fingerprints
 from collections import defaultdict
 from pathlib import Path
@@ -12,7 +13,7 @@ def _quote(text: str) -> str:
                          else f"\\{c:03o}" for c in text.encode()) + '"'
 
 
-def _generate() -> None:
+def _generate(output_path: Path) -> None:
     keys = defaultdict(int)
 
     def add(model: str | None, vendor: str | None, source: int) -> None:
@@ -28,7 +29,8 @@ def _generate() -> None:
         source = PRODUCT if entry["kind"] == "product" else SIGNATURE
         for rule in fingerprints(entry):
             add(rule.get("modelID"), rule.get("manufacturerName"), source)
-    with Path("include/ZigbeeKeys.inc").open("w", encoding="ascii") as output:
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open("w", encoding="ascii") as output:
         for (model, vendor), sources in sorted(keys.items()):
             output.write(f"{{ {_quote(model)}, {_quote(vendor)}, {sources} }},\n")
     print(len(keys), "candidate keys", sum(len(m.encode()) <= 32 and len(v.encode()) <= 32 for m, v in keys),
@@ -36,4 +38,6 @@ def _generate() -> None:
 
 
 if __name__ == "__main__":
-    _generate()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path, nargs="?", default=Path("build/ProductKeys.inc"))
+    _generate(parser.parse_args().output)

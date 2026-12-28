@@ -1,0 +1,3 @@
+ZB_DEVICE("Third Reality", "3RSPE01044BZ")
+ZB_MODEL("3RSPE01044BZ")
+ZB_RULES(switch)

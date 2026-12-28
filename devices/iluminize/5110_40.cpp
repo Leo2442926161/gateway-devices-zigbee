@@ -1,0 +1,5 @@
+ZB_DEVICE("Iluminize", "5110.40")
+ZB_MODEL("HK-ZD-RGB-A")
+ZB_MODEL("5110.40")
+ZB_MODEL("5110.80")
+ZB_RULES(level, mired, switch)

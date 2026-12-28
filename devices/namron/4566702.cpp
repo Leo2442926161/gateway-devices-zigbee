@@ -1,0 +1,6 @@
+ZB_DEVICE("Namron", "4566702")
+ZB_MODEL("4566702")
+ZB_MODEL("4566703")
+ZB_MODEL("4512783")
+ZB_MODEL("4512784")
+ZB_RULES(heating, humidity, local_temperature, switch)

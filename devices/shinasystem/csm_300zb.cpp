@@ -1,0 +1,6 @@
+ZB_DEVICE("ShinaSystem", "CSM-300ZB")
+ZB_FINGERPRINT(R"fp({"modelID":"CSM-300Z","applicationVersion":1})fp")
+ZB_FINGERPRINT(R"fp({"modelID":"CSM-300Z","applicationVersion":2})fp")
+ZB_FINGERPRINT(R"fp({"modelID":"CSM-300Z","applicationVersion":3})fp")
+ZB_FINGERPRINT(R"fp({"modelID":"CSM-300Z","applicationVersion":4})fp")
+ZB_RULES(voltage)

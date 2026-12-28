@@ -1,0 +1,6 @@
+ZB_DEVICE("Paulmann", "Paulmann_CCT_Light_2200-6500K")
+ZB_FINGERPRINT(R"fp({"modelID":"CCT Light","manufacturerName":"Paulmann lamp","dateCode":"20190916","hardwareVersion":21,"softwareBuildID":"00.00.01","priority":3})fp")
+ZB_FINGERPRINT(R"fp({"modelID":"CCT Light","manufacturerName":"Paulmann lamp","dateCode":"20200710","hardwareVersion":21,"softwareBuildID":"00.00.01","priority":3})fp")
+ZB_FINGERPRINT(R"fp({"modelID":"CCT light bulb","priority":0})fp")
+ZB_FINGERPRINT(R"fp({"modelID":"CCT_light_bulb","priority":0})fp")
+ZB_RULES(level, mired, switch)

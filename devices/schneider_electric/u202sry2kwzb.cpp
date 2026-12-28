@@ -1,0 +1,3 @@
+ZB_DEVICE("Schneider Electric", "U202SRY2KWZB")
+ZB_MODEL("U202SRY2KWZB")
+ZB_RULES(switch)

@@ -35,11 +35,12 @@ def _validate(row: dict) -> None:
 
 def generate(path: Path, selected: str) -> None:
     """Emit one table for all products or a selected product."""
-    rows = sorted(profiles(), key=lambda x: x["id"])
+    rows = sorted(profiles(selected), key=lambda x: x["id"])
     names = set()
     products = set()
     points = ['    {"", 0, 0},']
     records = []
+    declarations = []
     messages = {}
     active = 0
     for row in rows:
@@ -57,15 +58,21 @@ def generate(path: Path, selected: str) -> None:
         for number, field, divisor in row["points"]:
             points.append(f'    {{"{field}", {number}, {divisor}}},')
         group = messages.setdefault("|" + "|".join(row["messages"]) + "|", len(messages))
-        records.append(f'    {{"{name}", {mask}u, {start}, {len(points)-start}, {group}}},')
-        active += bool(mask or row["points"])
+        decoder = "nullptr"
+        if row["custom"]:
+            vendor, model = name.split(".")
+            namespace = f"vendor_{vendor}::model_{model}"
+            declarations.extend([f"namespace {namespace} {{", f'#include "devices/{vendor}/{model}.cpp"', "}"])
+            decoder = namespace + "::Decode"
+        records.append(f'    {{"{name}", {mask}u, {start}, {len(points)-start}, {group}, {decoder}}},')
+        active += bool(mask or row["points"] or decoder != "nullptr")
     if not records:
         raise ValueError("No matching profile")
     flags = [f"constexpr uint32_t k{r.title().replace('_', '')} = 1u << {i};" for i, r in enumerate(RULES)]
     groups = [f'    "{s}",' for s in messages]
-    path.write_text("\n".join([*flags, "constexpr Point kPoints[] = {", *points, "};",
+    path.write_text("\n".join([*declarations, "namespace {", *flags, "constexpr Point kPoints[] = {", *points, "};",
                               "constexpr const char * kMessages[] = {", *groups, "};",
-                              "constexpr Profile kProfiles[] = {", *records, "};", ""]))
+                              "constexpr Profile kProfiles[] = {", *records, "};", "} // namespace", ""]))
     print(f"{len(records)} products, {active} with decoder rules, {len(points)-1} data points")
 
 

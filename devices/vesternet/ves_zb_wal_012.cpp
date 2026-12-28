@@ -1,0 +1,5 @@
+ZB_DEVICE("Vesternet", "VES-ZB-WAL-012")
+ZB_FINGERPRINT(R"fp({"modelID":"ZG2833K8_EU05","softwareBuildID":"2.5.3_r20"})fp")
+ZB_FINGERPRINT(R"fp({"modelID":"ZG2833K8_EU05","softwareBuildID":"2.7.6_r25"})fp")
+ZB_FINGERPRINT(R"fp({"modelID":"ZG2833K8_EU05","softwareBuildID":"2.7.6_r27"})fp")
+ZB_RULES(action_off, action_on, action_stop, battery)

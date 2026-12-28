@@ -1,0 +1,4 @@
+ZB_DEVICE("Envilar", "ZG50CC-CCT-DRIVER")
+ZB_MODEL("ZG50CC-CCT-DRIVER")
+ZB_MODEL("HK-CCT")
+ZB_RULES(level, mired, switch)

@@ -1,0 +1,3 @@
+ZB_DEVICE("Repenic Ltd.", "RST-2GCCZG")
+ZB_MODEL("RST-2GCCZG")
+ZB_RULES(switch)

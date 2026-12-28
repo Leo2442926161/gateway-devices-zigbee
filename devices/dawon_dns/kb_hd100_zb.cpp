@@ -1,0 +1,3 @@
+ZB_DEVICE("Dawon DNS", "KB-HD100-ZB")
+ZB_MODEL("KB-HD100-ZB")
+ZB_RULES(low_battery)

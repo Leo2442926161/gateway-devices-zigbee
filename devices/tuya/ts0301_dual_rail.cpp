@@ -1,0 +1,5 @@
+ZB_DEVICE("Tuya", "TS0301_dual_rail")
+ZB_MATCH("_TZE210_inpjmc0h", "TS0301")
+ZB_MATCH("_TZE210_yqwse3h5", "TS0301")
+ZB_MATCH("Yooksmart", "YKV24SAED")
+ZB_POINT(13, "battery", 1)

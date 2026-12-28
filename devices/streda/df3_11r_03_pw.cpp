@@ -1,0 +1,3 @@
+ZB_DEVICE("STREDA", "DF3-11R-03/PW")
+ZB_MODEL("DF3-11R-03/PW")
+ZB_RULES(level, mired, switch)

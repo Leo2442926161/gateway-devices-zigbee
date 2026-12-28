@@ -1,0 +1,3 @@
+ZB_DEVICE("EFEKTA", "EFEKTA_T2_v3_LR")
+ZB_MODEL("EFEKTA_T2_v3_LR")
+ZB_RULES(battery, temperature)

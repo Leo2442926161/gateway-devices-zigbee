@@ -1,0 +1,8 @@
+ZB_DEVICE("MakeGood", "MG-AU01ZLMV01-XX")
+ZB_MATCH("_TZE200_xnwxmj8z", "TS0601")
+ZB_POINT(1, "state_l1", 0)
+ZB_POINT(16, "backlight_mode", 0)
+ZB_POINT(21, "current", 1000)
+ZB_POINT(22, "power", 10)
+ZB_POINT(23, "voltage", 10)
+ZB_POINT(136, "all_on_off", 0)

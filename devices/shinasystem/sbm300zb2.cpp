@@ -1,0 +1,3 @@
+ZB_DEVICE("ShinaSystem", "SBM300ZB2")
+ZB_MODEL("SBM300ZB2")
+ZB_RULES(voltage)

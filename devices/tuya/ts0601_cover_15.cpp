@@ -1,0 +1,7 @@
+ZB_DEVICE("Tuya", "TS0601_cover_15")
+ZB_MATCH("_TZE200_bjzrowv2", "TS0601")
+ZB_MATCH("_TZE204_bjzrowv2", "TS0601")
+ZB_MATCH("_TZE284_bjzrowv2", "TS0601")
+ZB_POINT(6, "auto_power", 1)
+ZB_POINT(10, "total_time", 1)
+ZB_POINT(12, "fault", 1)

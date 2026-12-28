@@ -1,0 +1,4 @@
+ZB_DEVICE("Yale", "YRD450-BLE")
+ZB_MODEL("YRD450 TS")
+ZB_MODEL("YRD450-F TS")
+ZB_RULES(battery, voltage)

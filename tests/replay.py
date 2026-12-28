@@ -1,4 +1,6 @@
 """Replay synthetic value and rejection cases through every compiled product ID."""
+import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -36,7 +38,25 @@ CASES = {
 
 
 def _cases(row: dict):
-    yield "profile " + str(int(bool(row["decoders"] or row["points"])))
+    fixture = Path(__file__).parent.joinpath(*row["id"].split(".")).with_suffix(".json")
+    custom = row["custom"]
+    yield "profile " + str(int(bool(row["decoders"] or row["points"] or custom)))
+    outcomes = set()
+    cases = row["cases"] + (json.loads(fixture.read_text()) if fixture.is_file() else [])
+    for case in cases:
+        cluster, raw, prop, value = (case[k] for k in ("cluster", "zcl", "property", "expected"))
+        if (type(cluster) is not int or not 0 <= cluster <= 65535 or
+                not re.fullmatch(r"(?:[0-9A-Fa-f]{2}){1,255}", raw) or
+                not re.fullmatch(r"[A-Za-z0-9_]{1,96}", prop)):
+            raise ValueError(f"Invalid frame case in {fixture}")
+        if value is not None and (not isinstance(value, list) or len(value) != 2 or
+                                  any(type(v) is not int for v in value) or not 1 <= value[1] <= 65535):
+            raise ValueError(f"Invalid expected reading in {fixture}")
+        outcomes.add(value is not None)
+        numerator, divisor = value or [0, 0]
+        yield f"frame {cluster} 0 0 {raw} {prop} {numerator} {divisor}"
+    if custom and outcomes != {False, True}:
+        raise ValueError(f"Missing frame cases in {fixture}")
     for name in row["messages"]:
         yield "message " + name
     for rule in row["decoders"]:
@@ -57,7 +77,7 @@ def _cases(row: dict):
 
 if __name__ == "__main__":
     executable, selected = sys.argv[1:]
-    rows = [row for row in profiles() if not selected or selected == row["id"]]
+    rows = list(profiles(selected))
     cases = [row["id"] + " " + case for row in rows for case in _cases(row)]
     subprocess.run([executable], text=True, input=str(len(rows)) + "\n" + "\n".join(cases) + "\n",
                    check=True, timeout=45)

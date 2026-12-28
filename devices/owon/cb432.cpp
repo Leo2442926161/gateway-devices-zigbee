@@ -1,0 +1,3 @@
+ZB_DEVICE("OWON", "CB432")
+ZB_MODEL("CB432")
+ZB_RULES(switch)

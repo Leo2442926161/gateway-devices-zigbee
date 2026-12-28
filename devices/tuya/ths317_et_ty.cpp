@@ -1,0 +1,5 @@
+ZB_DEVICE("Tuya", "THS317-ET-TY")
+ZB_MATCH("_TZE200_iq4ygaai", "TS0201")
+ZB_MATCH("_TZE200_01fvxamo", "TS0201")
+ZB_POINT(1, "temperature", 10)
+ZB_POINT(4, "battery", 1)

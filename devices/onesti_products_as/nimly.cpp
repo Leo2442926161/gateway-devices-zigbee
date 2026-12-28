@@ -1,0 +1,8 @@
+ZB_DEVICE("Onesti Products AS", "Nimly")
+ZB_MODEL("NimlyPRO")
+ZB_MODEL("NimlyCode")
+ZB_MODEL("NimlyTouch")
+ZB_MODEL("NimlyIn")
+ZB_MODEL("NimlyPRO24")
+ZB_MODEL("NimlyShared")
+ZB_RULES(battery_full, voltage)

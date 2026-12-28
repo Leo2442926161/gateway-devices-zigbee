@@ -1,3 +1,0 @@
-{"schema":1,"protocol":"zigbee","entries":[
-{"kind":"product","manufacturer":"KAMI","product":"N20","matches":[{"modelID":"Z3ContactSensor"}],"aliases":[],"conditional":false,"capabilities":[{"type":"binary","name":"contact","property":"contact","access":1,"value_on":false,"value_off":true},{"type":"enum","name":"action","property":"action","access":1,"values":["motion"]}],"decoders":[],"points":[],"messages":["ms_occupancy_sensing.raw","ss_ias_zone.raw"],"id":"kami.n20"}
-]}

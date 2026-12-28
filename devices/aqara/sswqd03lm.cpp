@@ -1,0 +1,6 @@
+ZB_DEVICE("Aqara", "SSWQD03LM")
+ZB_MODEL("lumi.light.acn026")
+ZB_MODEL("lumi.light.acn024")
+ZB_MODEL("lumi.light.acn025")
+ZB_MODEL("lumi.light.acn023")
+ZB_RULES(level, mired, switch)

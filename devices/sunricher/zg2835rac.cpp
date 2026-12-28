@@ -1,0 +1,6 @@
+ZB_DEVICE("Sunricher", "ZG2835RAC")
+ZB_MODEL("Micro Smart Dimmer")
+ZB_MODEL("SM311")
+ZB_MODEL("HK-SL-RDIM-A")
+ZB_MODEL("HK-SL-DIM-EU-A")
+ZB_RULES(level, switch)

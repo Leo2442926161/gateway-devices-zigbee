@@ -1,0 +1,5 @@
+ZB_DEVICE("Paulmann", "50049/500.63")
+ZB_MODEL("RGBW light")
+ZB_MODEL("500.49")
+ZB_MODEL("RGBW_light")
+ZB_RULES(level, mired, switch)

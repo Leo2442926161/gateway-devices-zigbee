@@ -1,0 +1,7 @@
+ZB_DEVICE("TOMZN", "DDS238-1-Z1")
+ZB_MATCH("_TZE204_byzdayie", "TS0601")
+ZB_POINT(1, "state", 0)
+ZB_POINT(17, "energy", 100)
+ZB_POINT(18, "current", 1000)
+ZB_POINT(19, "power", 10)
+ZB_POINT(20, "voltage", 10)

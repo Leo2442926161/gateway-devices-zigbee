@@ -1,6 +1,7 @@
 """Inspect candidates without executing device-specific conditions."""
 import argparse
 import json
+import re
 from pathlib import Path
 
 
@@ -18,16 +19,73 @@ def _unique(pairs):
     return values
 
 
-def profiles():
-    """Read one definition per product, including white-label matches."""
-    for path in sorted((Path(__file__).resolve().parents[1] / "devices/profiles").glob("*.json")):
-        data = json.loads(path.read_text(), object_pairs_hook=_unique)
-        if data["schema"] != 1 or data["protocol"] != "zigbee" or not data["entries"]:
-            raise ValueError(f"Invalid profile file {path.name}")
-        for row in data["entries"]:
-            if row["kind"] != "product" or not row["id"].startswith(path.stem + "."):
-                raise ValueError(f"Invalid product in {path.name}")
-            yield row
+DEVICES = Path(__file__).resolve().parents[1] / "devices"
+
+
+def _device(source: Path, details: dict) -> dict:
+    name = source.parent.name + "." + source.stem
+    if not re.fullmatch(r"[a-z0-9_]{1,64}\.[a-z0-9_]{1,64}", name):
+        raise ValueError(f"Invalid device name {name}")
+    row = dict(id=name, kind="product", matches=[], decoders=[], points=[], cases=[], custom=False,
+               aliases=[], capabilities=[], conditional=False, messages=[])
+    row.update(details.get(name, {}))
+    for number, line in enumerate(source.read_text(encoding="ascii").splitlines(), 1):
+        line = line.strip()
+        if not line or line.startswith("//"):
+            continue
+        if line == "ZB_DECODE":
+            row["custom"] = True
+            break
+        token = re.fullmatch(r"ZB_([A-Z]+)\((.*)\)", line)
+        if not token:
+            raise ValueError(f"{source}:{number}: expected a device declaration")
+        kind, args = token.groups()
+        if kind == "RULES":
+            row["decoders"].extend(s.strip() for s in args.split(","))
+        elif kind == "FINGERPRINT" and args.startswith('R"fp(') and args.endswith(')fp"'):
+            row["matches"].append(json.loads(args[5:-4], object_pairs_hook=_unique))
+        else:
+            values = json.loads("[" + args + "]")
+            if kind == "DEVICE" and "manufacturer" not in row:
+                row["manufacturer"], row["product"] = values
+            elif kind == "MATCH":
+                vendor, model = values
+                row["matches"].append(dict(manufacturerName=vendor, modelID=model))
+            elif kind == "MODEL":
+                model, = values
+                row["matches"].append(dict(modelID=model))
+            elif kind == "POINT":
+                row["points"].append(values)
+            elif kind == "MESSAGE":
+                message, = values
+                row["messages"].append(message)
+            elif kind in ("TEST", "REJECT"):
+                if kind == "TEST":
+                    cluster, zcl, prop, value, divisor = values
+                    expected = [value, divisor]
+                else:
+                    cluster, zcl, prop = values
+                    expected = None
+                row["cases"].append(dict(cluster=cluster, zcl=zcl, property=prop, expected=expected))
+            else:
+                raise ValueError(f"{source}:{number}: unknown or repeated declaration")
+    if not row.get("manufacturer") or not row.get("product") or not row["matches"]:
+        raise ValueError(f"{name}: missing product or fingerprint")
+    row["decoders"].sort()
+    return row
+
+
+def profiles(selected: str = ""):
+    """Read one C++ adapter per product. Extra discovery metadata is optional."""
+    details = json.loads((DEVICES.parent / "catalog/details.json").read_text(), object_pairs_hook=_unique)
+    if selected:
+        if not re.fullmatch(r"[a-z0-9_]{1,64}\.[a-z0-9_]{1,64}", selected):
+            raise ValueError("Invalid profile ID")
+        paths = [DEVICES.joinpath(*selected.split(".")).with_suffix(".cpp")]
+    else:
+        paths = sorted(DEVICES.glob("*/*.cpp"))
+    for path in paths:
+        yield _device(path, details)
 
 
 def candidates():

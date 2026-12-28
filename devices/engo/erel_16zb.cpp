@@ -1,0 +1,3 @@
+ZB_DEVICE("ENGO", "EREL-16ZB")
+ZB_MATCH("_TZ3218_sfjr4fnz", "TS0002")
+ZB_RULES(switch)

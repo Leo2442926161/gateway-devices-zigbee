@@ -1,0 +1,7 @@
+ZB_DEVICE("Ourtop", "ATMS10013Z3")
+ZB_MATCH("_TZE284_a14rjslz", "TS0601")
+ZB_MATCH("_TZE284_73llxjvf", "TS0601")
+ZB_POINT(1, "energy", 100)
+ZB_POINT(23, "produced_energy", 100)
+ZB_POINT(24, "total_energy", 100)
+ZB_POINT(50, "power_factor", 1)

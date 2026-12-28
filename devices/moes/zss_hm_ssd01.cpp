@@ -1,0 +1,6 @@
+ZB_DEVICE("Moes", "ZSS-HM-SSD01")
+ZB_MATCH("_TZE200_vawy74yh", "TS0601")
+ZB_MATCH("_TZE204_vawy74yh", "TS0601")
+ZB_MATCH("_TZE284_vawy74yh", "TS0601")
+ZB_POINT(15, "battery", 1)
+ZB_POINT(16, "silence", 0)

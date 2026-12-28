@@ -1,0 +1,3 @@
+ZB_DEVICE("eWeLink", "MG3-5RZ")
+ZB_MODEL("CK-BL702-MWS-01(7016)")
+ZB_RULES(occupancy)

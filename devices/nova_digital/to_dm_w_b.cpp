@@ -1,0 +1,5 @@
+ZB_DEVICE("Nova Digital", "TO-DM-W/B")
+ZB_MATCH("_TZE284_5yah8qx4", "TS0601")
+ZB_POINT(1, "state", 0)
+ZB_POINT(6, "countdown", 1)
+ZB_POINT(26, "backlight_switch", 0)

@@ -1,0 +1,7 @@
+ZB_DEVICE("SODA", "S8")
+ZB_MATCH("_TZE200_j7sgd8po", "TS0601")
+ZB_POINT(3, "battery", 1)
+ZB_POINT(8, "temperature", 10)
+ZB_POINT(101, "humidity", 1)
+ZB_POINT(110, "update_frequency", 1)
+ZB_POINT(113, "duration", 1)

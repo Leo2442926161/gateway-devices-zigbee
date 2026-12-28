@@ -1,0 +1,3 @@
+ZB_DEVICE("GIDERWEL", "GD-ZCRGB012")
+ZB_MODEL("A10")
+ZB_RULES(level, mired, switch)

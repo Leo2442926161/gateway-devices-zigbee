@@ -1,0 +1,5 @@
+ZB_DEVICE("Slacky-DIY", "TS0042-z-SlD")
+ZB_MATCH("Slacky-DIY", "TS0042-z-SlD")
+ZB_MATCH("Slacky-DIY", "TS0042-M003-SlD")
+ZB_MATCH("Slacky-DIY", "TS0042-M006-SlD")
+ZB_RULES(action_stop, battery)

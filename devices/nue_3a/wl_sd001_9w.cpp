@@ -1,0 +1,4 @@
+ZB_DEVICE("Nue / 3A", "WL-SD001-9W")
+ZB_MODEL("LXN60-LS27-Z30")
+ZB_MODEL("FEB56-ZCW2CLX1.0")
+ZB_RULES(level, mired, switch)

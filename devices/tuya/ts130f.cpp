@@ -1,0 +1,3 @@
+ZB_DEVICE("Tuya", "TS130F")
+ZB_MODEL("TS130F")
+ZB_RULES(lift)

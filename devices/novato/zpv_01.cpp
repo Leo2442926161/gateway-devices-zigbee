@@ -1,0 +1,7 @@
+ZB_DEVICE("Novato", "ZPV-01")
+ZB_MATCH("_TZE204_dsagrkvg", "TS0601")
+ZB_MATCH("_TZE284_zm8zpwas", "TS0601")
+ZB_MATCH("_TZE284_sdvbnmj5", "TS0601")
+ZB_MATCH("_TZE2841000000_zm8zpwas", "TS0601")
+ZB_POINT(1, "state", 0)
+ZB_POINT(101, "battery", 1)

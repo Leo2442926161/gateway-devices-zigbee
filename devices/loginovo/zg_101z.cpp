@@ -1,0 +1,5 @@
+ZB_DEVICE("Loginovo", "ZG-101Z")
+ZB_MODEL("ZG-101Z")
+ZB_MATCH("_TZE200_nojsjtj2", "TS0601")
+ZB_MATCH("_TZE200_vrcfo4i0", "TS0601")
+ZB_RULES(low_battery)

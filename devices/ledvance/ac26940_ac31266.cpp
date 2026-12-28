@@ -1,0 +1,3 @@
+ZB_DEVICE("LEDVANCE", "AC26940/AC31266")
+ZB_MODEL("Outdoor Plug")
+ZB_RULES(switch)

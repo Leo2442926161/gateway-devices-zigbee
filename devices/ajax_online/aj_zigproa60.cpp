@@ -1,0 +1,4 @@
+ZB_DEVICE("Ajax Online", "AJ_ZIGPROA60")
+ZB_MODEL("AJ_ZBPROA60")
+ZB_MODEL("AJ_ZBPROA6")
+ZB_RULES(level, mired, switch)

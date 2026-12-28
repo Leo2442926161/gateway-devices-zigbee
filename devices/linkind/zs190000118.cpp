@@ -1,0 +1,4 @@
+ZB_DEVICE("Linkind", "ZS190000118")
+ZB_MODEL("ZBT-OnOffPlug-D0011")
+ZB_MODEL("ZBT-OnOffPlug-D0001")
+ZB_RULES(switch)

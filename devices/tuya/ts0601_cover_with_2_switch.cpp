@@ -1,0 +1,6 @@
+ZB_DEVICE("Tuya", "TS0601_cover_with_2_switch")
+ZB_MATCH("_TZE200_5nldle7w", "TS0601")
+ZB_POINT(7, "backlight_mode", 0)
+ZB_POINT(101, "state_l2", 0)
+ZB_POINT(102, "state_l1", 0)
+ZB_POINT(103, "child_lock", 0)

@@ -1,0 +1,3 @@
+ZB_DEVICE("IKEA", "E2435-NA")
+ZB_MODEL("TOFSMYGGA plug outdoor")
+ZB_RULES(switch)

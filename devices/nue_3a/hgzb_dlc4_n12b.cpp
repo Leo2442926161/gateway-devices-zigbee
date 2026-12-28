@@ -1,0 +1,3 @@
+ZB_DEVICE("Nue / 3A", "HGZB-DLC4-N12B")
+ZB_MODEL("NUET56-DL27LX1.2")
+ZB_RULES(level, mired, switch)

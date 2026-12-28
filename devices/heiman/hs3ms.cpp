@@ -1,0 +1,7 @@
+ZB_DEVICE("Heiman", "HS3MS")
+ZB_MODEL("PIRSensor-N")
+ZB_MODEL("PIRSensor-N-3.0")
+ZB_MODEL("PIRSensor-EM")
+ZB_MODEL("PIRSensor-EF-3.0")
+ZB_MODEL("PIR_TPV13")
+ZB_RULES(low_battery, motion, tamper)

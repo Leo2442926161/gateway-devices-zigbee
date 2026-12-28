@@ -1,0 +1,3 @@
+ZB_DEVICE("ROBB smarrt", "ROB_200-026-1")
+ZB_MODEL("ROB_200-026-1")
+ZB_RULES(switch)

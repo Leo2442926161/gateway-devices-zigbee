@@ -1,0 +1,7 @@
+ZB_DEVICE("HYSYIOT", "HS209Z")
+ZB_MODEL("HS209Z")
+ZB_MATCH("_TZD200_bgjlfsuy", "TS0601")
+ZB_MATCH("_TZE200_bgjlfsuy", "TS0601")
+ZB_MATCH("_TZD200_bgjlfsuy", "TS0202")
+ZB_MATCH("_TZE200_bgjlfsuy", "TS0202")
+ZB_RULES(battery, low_battery, motion, motion_attribute)

@@ -1,0 +1,3 @@
+ZB_DEVICE("ECODO", "ECD-ZB-REPEATER")
+ZB_MATCH("_TZ3210_cmnwaylf", "TS0501B")
+ZB_RULES(level, switch)

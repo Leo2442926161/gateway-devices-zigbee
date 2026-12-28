@@ -1,0 +1,6 @@
+ZB_DEVICE("Manhot", "BL82-TYZ1")
+ZB_MATCH("_TZE284_7qc2wlqr", "TS0601")
+ZB_MATCH("_TZE2841000000_7qc2wlqr", "TS0601")
+ZB_POINT(3, "position", 1)
+ZB_POINT(13, "battery", 1)
+ZB_POINT(6, "auto_power", 0)

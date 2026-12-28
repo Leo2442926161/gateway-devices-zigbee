@@ -1,0 +1,3 @@
+ZB_DEVICE("Linkind", "ZL1000400-CCT-EU-2-V1A02")
+ZB_MODEL("ZBT-CCTLight-C4700107")
+ZB_RULES(level, mired, switch)

@@ -1,0 +1,5 @@
+ZB_DEVICE("Onesti Products AS", "easyCodeTouch_v1")
+ZB_MODEL("easyCodeTouch_v1")
+ZB_MODEL("EasyCodeTouch")
+ZB_MODEL("EasyFingerTouch")
+ZB_RULES(battery_full, voltage)

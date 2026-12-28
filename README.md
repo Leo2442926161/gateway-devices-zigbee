@@ -1,34 +1,43 @@
-# Zigbee device adapters
+# Zigbee adapters
 
-## Product adapters
+[Browse manufacturers](devices/) | [Heiman](devices/heiman/) | [SONOFF](devices/sonoff/) | [Aqara](devices/aqara/) | [Tuya](devices/tuya/) | [Philips](devices/philips/)
 
-Start with the [integration contract](docs/adapters.md) and the [product coverage report](docs/coverage.md). The [product profiles](devices/profiles) group 4,816 products by 500 manufacturers. Each entry has a stable ID. The registry also tracks 1,325 aliases through their parent products. The additional 1,191 signatures are discovery hints.
+## One device, one file
 
-```sh
-python3 tools/find.py HEIMAN DoorSensor-N
-python3 tools/find.py _TZ3000_3zofvcaa TS011F
-python3 -B tests/catalog.py
+Add a single file such as `devices/demo/th_1.cpp` for a standard temperature and humidity sensor. This example uses synthetic identifiers.
+
+```cpp
+ZB_DEVICE("Demo", "TH-1")
+ZB_MATCH("Demo", "TH-1")
+ZB_RULES(temperature, humidity)
 ```
 
-Find all matching candidates, check the fingerprint and endpoint, then select a profile explicitly. Some products have message routing information only. Check the list of decoders before relying on any reading. See NOTICE for attribution.
+Use CMake 3.16+, Python 3.11+ and a C++17 compiler. From the repository root, test your file after saving it.
 
-## Build and replay
+```sh
+python3 -B tools/watch.py --profile demo.th_1 --once
+```
 
-Use CMake 3.16 or later, a C++17 compiler and Python 3.11 or later. Run these commands at the repository root.
+Omit `--once` to rerun on save. The file path supplies the ID. The build discovers the file, generates the registry and lookup index, and runs shared tests. You can submit just the .cpp file.
+
+See [a standard sensor](devices/sonoff/snzb_02.cpp), [a custom door contact](devices/heiman/hs3ds.cpp) and [a manufacturer data point decoder](devices/automaton/ch8z.cpp). Put optional extra frames in [tests](tests/) or use inline test declarations.
+
+## Find an existing product
+
+```sh
+python3 -B tools/find.py HEIMAN DoorSensor-N
+python3 -B tools/find.py --product Heiman HS3DS
+python3 -B tools/watch.py --profile heiman.hs3ds --once
+```
+
+The first command uses the radio identifiers. The second uses a sales name or alias. Check the endpoint, firmware and fingerprint before selecting a result. The [coverage report](docs/coverage.md) lists known gaps. Registration does not imply full device compatibility.
+
+## Build all adapters
 
 ```sh
 cmake -S . -B build/all
 cmake --build build/all
 (cd build/all && ctest --output-on-failure)
-python3 -B tests/test_samples.py
 ```
 
-Run `python3 -B tools/watch.py example.temperature` to rebuild and replay synthetic cases after each edit. Stop with Ctrl+C. Omit the ID to exercise every sample. To compile a single sample once, configure a separate build with `-DDEVICE_SAMPLE=example.temperature`.
-
-## Temperature example
-
-Include `DeviceSamples.h` and call `zigbee_samples::Decode("example.temperature", frame)`. The result is an optional integer in hundredths of a degree Celsius. An empty result means no reading.
-
-For this synthetic sample, first extract the temperature value from cluster 0x0402, attribute 0, type 0x29. Pass exactly two little-endian bytes. The bytes 83 FF give -125. Reject 00 80 and incomplete input. The product adapter API is documented separately in docs/adapters.md.
-
-The `devices_zigbee` interface target provides the headers. The standalone build also produces `samples_zigbee` and the replay executable. See the [sample files](devices/example/temperature), [contribution guide](CONTRIBUTING.md), [AI instructions](AGENTS.md) and [release checks](docs/github.md).
+Link `zigbee_adapters` for C++ decoding or `devices_zigbee` for discovery. See the [API and frame examples](docs/adapters.md), [contribution guide](CONTRIBUTING.md), [AI instructions](AGENTS.md), [release checks](docs/github.md) and [attribution](NOTICE).

@@ -1,0 +1,3 @@
+ZB_DEVICE("Develco", "IOMZB-110")
+ZB_MODEL("IOMZB-110")
+ZB_RULES(switch)

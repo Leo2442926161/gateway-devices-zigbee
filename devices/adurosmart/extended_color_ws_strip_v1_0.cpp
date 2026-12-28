@@ -1,0 +1,5 @@
+ZB_DEVICE("AduroSmart", "Extended Color WS Strip V1.0")
+ZB_MATCH("AduroSmart ERIA", "Extended Color WS Strip V1.0")
+ZB_MATCH("ERIA", "Extended Color WS Strip V1.0")
+ZB_MATCH("AduroSmart Eria", "Extended Color WS Strip V1.0")
+ZB_RULES(level, mired, switch)

@@ -1,0 +1,8 @@
+ZB_DEVICE("Fantem", "ZB003-X")
+ZB_MATCH("_TZ3210_0aqbrnts", "TS0202")
+ZB_MATCH("_TZ3210_rxqls8v0", "TS0202")
+ZB_MATCH("_TZ3210_zmy9hjay", "TS0202")
+ZB_MATCH("_TZ3210_wuhzzfqg", "TS0202")
+ZB_MATCH("_TZ3210_ohvnwamm", "TS0202")
+ZB_MATCH("_TZ3210_oekbi7o4", "TS0202")
+ZB_RULES(battery, motion, tamper, voltage)

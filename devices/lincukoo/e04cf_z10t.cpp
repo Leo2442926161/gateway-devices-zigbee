@@ -1,0 +1,8 @@
+ZB_DEVICE("Lincukoo", "E04CF-Z10T")
+ZB_MATCH("_TZE204_ra9zfiwr", "TS0601")
+ZB_MATCH("_TZE28C1000000_ra9zfiwr", "TS0601")
+ZB_POINT(2, "gas", 1000)
+ZB_POINT(8, "self_checking", 0)
+ZB_POINT(19, "co", 1)
+ZB_POINT(101, "set_max_gas_alarm", 1000)
+ZB_POINT(102, "set_max_co_alarm", 1)

@@ -1,0 +1,3 @@
+ZB_DEVICE("LEDVANCE", "AC33901")
+ZB_MODEL("B40S TW")
+ZB_RULES(level, mired, switch)

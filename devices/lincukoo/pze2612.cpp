@@ -1,0 +1,3 @@
+ZB_DEVICE("Lincukoo", "PZE2612")
+ZB_MODEL("CK-BL702-MSW-01(7011)")
+ZB_RULES(switch)

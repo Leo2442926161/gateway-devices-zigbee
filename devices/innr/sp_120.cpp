@@ -1,0 +1,3 @@
+ZB_DEVICE("Innr", "SP 120")
+ZB_MODEL("SP 120")
+ZB_RULES(switch)

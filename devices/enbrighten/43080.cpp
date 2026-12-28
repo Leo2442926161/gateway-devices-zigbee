@@ -1,0 +1,6 @@
+ZB_DEVICE("Enbrighten", "43080")
+ZB_MODEL("43080")
+ZB_MODEL("43113")
+ZB_MODEL("43090")
+ZB_MODEL("43096")
+ZB_RULES(action_stop, level, switch)

@@ -1,0 +1,3 @@
+ZB_DEVICE("OSRAM", "AC08560-DIM")
+ZB_MODEL("PAR16 DIM Z3")
+ZB_RULES(level, switch)

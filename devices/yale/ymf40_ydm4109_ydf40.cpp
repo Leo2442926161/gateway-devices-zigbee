@@ -1,0 +1,4 @@
+ZB_DEVICE("Yale", "YMF40/YDM4109+/YDF40")
+ZB_MODEL("iZBModule01")
+ZB_MODEL("0700000001")
+ZB_RULES(battery_full, voltage)

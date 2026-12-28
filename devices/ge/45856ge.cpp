@@ -1,0 +1,3 @@
+ZB_DEVICE("GE", "45856GE")
+ZB_MODEL("45856")
+ZB_RULES(switch)

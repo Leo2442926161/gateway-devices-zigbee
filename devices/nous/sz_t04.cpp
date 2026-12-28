@@ -1,0 +1,10 @@
+ZB_DEVICE("Nous", "SZ-T04")
+ZB_MATCH("_TZE200_lve3dvpy", "TS0601")
+ZB_MATCH("_TZE200_c7emyjom", "TS0601")
+ZB_MATCH("_TZE200_locansqn", "TS0601")
+ZB_MATCH("_TZE200_qrztc3ev", "TS0601")
+ZB_MATCH("_TZE200_snloy4rw", "TS0601")
+ZB_MATCH("_TZE200_eanjj2pa", "TS0601")
+ZB_MATCH("_TZE200_ydrdfkim", "TS0601")
+ZB_MATCH("_TZE284_locansqn", "TS0601")
+// Identification only. No verified value decoder.

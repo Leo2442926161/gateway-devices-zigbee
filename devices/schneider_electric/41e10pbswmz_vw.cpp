@@ -1,0 +1,3 @@
+ZB_DEVICE("Schneider Electric", "41E10PBSWMZ-VW")
+ZB_MODEL("CH10AX/SWITCH/1")
+ZB_RULES(switch)

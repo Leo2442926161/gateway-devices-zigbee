@@ -1,0 +1,7 @@
+ZB_DEVICE("Danfoss", "Icon2")
+ZB_MATCH("Danfoss", "0x0210")
+ZB_MATCH("Danfoss", "0x0211")
+ZB_MATCH("Danfoss", "0x8040")
+ZB_MATCH("Danfoss", "0x8041")
+ZB_MATCH("Danfoss", "0x0042")
+ZB_RULES(battery, heating, humidity, local_temperature, temperature)

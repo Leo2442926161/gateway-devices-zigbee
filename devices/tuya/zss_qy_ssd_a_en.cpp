@@ -1,0 +1,8 @@
+ZB_DEVICE("Tuya", "ZSS-QY-SSD-A-EN")
+ZB_MATCH("_TZE200_e2bedvo9", "TS0601")
+ZB_MATCH("_TZE200_dnz6yvl2", "TS0601")
+ZB_MATCH("_TZE284_e2bedvo9", "TS0601")
+ZB_POINT(2, "smoke_concentration", 10)
+ZB_POINT(15, "battery", 1)
+ZB_POINT(16, "silence", 1)
+ZB_POINT(17, "self_test", 1)

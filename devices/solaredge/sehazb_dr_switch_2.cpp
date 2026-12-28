@@ -1,0 +1,3 @@
+ZB_DEVICE("SolarEdge", "SEHAZB-DR-SWITCH-2")
+ZB_MODEL("SE-SW")
+ZB_RULES(switch)

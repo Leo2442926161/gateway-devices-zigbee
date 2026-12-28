@@ -1,0 +1,6 @@
+ZB_DEVICE("HYSYIOT", "HS206Z")
+ZB_MODEL("HS206Z")
+ZB_MATCH("_TZD200_rdbronta", "TS0202")
+ZB_RULES(battery, low_battery, motion, motion_attribute, tamper, voltage)
+ZB_POINT(4, "battery", 1)
+ZB_POINT(12, "pir_delay", 1)

@@ -1,0 +1,7 @@
+ZB_DEVICE("HomyCloud", "EPT-A30Z/GY-PL")
+ZB_MATCH("_TZE200_urvgsb2x", "TS0601")
+ZB_POINT(2, "current_heating_setpoint_ac", 10)
+ZB_POINT(101, "master_power", 0)
+ZB_POINT(102, "frost_protection", 0)
+ZB_POINT(105, "state_fresh_air", 0)
+ZB_POINT(109, "current_heating_setpoint_floor", 10)

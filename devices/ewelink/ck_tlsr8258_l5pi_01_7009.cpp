@@ -1,0 +1,3 @@
+ZB_DEVICE("eWeLink", "CK-TLSR8258-L5PI-01(7009)")
+ZB_MODEL("CK-TLSR8258-L5PI-01(7009)")
+ZB_RULES(level, mired, switch)

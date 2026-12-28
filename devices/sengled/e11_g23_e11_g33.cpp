@@ -1,0 +1,4 @@
+ZB_DEVICE("Sengled", "E11-G23/E11-G33")
+ZB_MODEL("E11-G23")
+ZB_MODEL("E11-G33")
+ZB_RULES(level, switch)

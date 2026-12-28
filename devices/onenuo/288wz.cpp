@@ -1,0 +1,6 @@
+ZB_DEVICE("ONENUO", "288WZ")
+ZB_MATCH("_TZE204_kgaxpvxr", "TS0601")
+ZB_MATCH("_TZE284_n4ttsck2", "TS0601")
+ZB_MATCH("_TZE2841000000_n4ttsck2", "TS0601")
+ZB_POINT(15, "battery", 1)
+ZB_POINT(16, "silence", 1)

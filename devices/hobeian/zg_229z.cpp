@@ -1,0 +1,6 @@
+ZB_DEVICE("HOBEIAN", "ZG-229Z")
+ZB_MODEL("ZG-229Z")
+ZB_POINT(102, "doorbell", 0)
+ZB_POINT(16, "muffling", 0)
+ZB_POINT(15, "battery", 1)
+ZB_POINT(7, "alarm_time", 1)

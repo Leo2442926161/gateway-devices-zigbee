@@ -1,0 +1,6 @@
+ZB_DEVICE("Tuya", "TS0207_water_leak_detector")
+ZB_MODEL("TS0207")
+ZB_MODEL("FNB54-WTS08ML1.0")
+ZB_MODEL("AY222Z")
+ZB_MODEL("HS222Z")
+ZB_RULES(battery, low_battery, tamper, voltage)

@@ -1,0 +1,3 @@
+ZB_DEVICE("Gewiss", "GWA1221")
+ZB_MODEL("GWA1221_DIMMER")
+ZB_RULES(level, switch)

@@ -1,0 +1,3 @@
+ZB_DEVICE("DOMRAEM", "DOM-Z-105P_RGBW")
+ZB_MATCH("DOMRAEM", "RGBW")
+ZB_RULES(level, mired, switch)

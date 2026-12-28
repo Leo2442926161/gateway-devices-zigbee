@@ -1,0 +1,5 @@
+ZB_DEVICE("IKEA", "LED1949C5")
+ZB_MODEL("TRADFRIbulbE14WScandleopal470lm")
+ZB_MODEL("TRADFRIbulbE12WScandleopal450lm")
+ZB_MODEL("TRADFRIbulbE17WScandleopal440lm")
+ZB_RULES(level, mired, switch)

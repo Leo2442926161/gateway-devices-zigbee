@@ -1,0 +1,7 @@
+ZB_DEVICE("Tuya", "TS0011_switch_module")
+ZB_MATCH("_TZ3000_qmi1cfuq", "TS0011")
+ZB_MATCH("_TZ3000_txpirhfq", "TS0011")
+ZB_MATCH("_TZ3000_ji4araar", "TS0011")
+ZB_MATCH("_TZ3000_tw4ztbp4", "TS0011")
+ZB_MATCH("_TZ3000_iwtpbrvn", "TS0011")
+ZB_RULES(switch)

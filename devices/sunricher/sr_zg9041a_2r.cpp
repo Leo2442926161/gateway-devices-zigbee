@@ -1,0 +1,3 @@
+ZB_DEVICE("Sunricher", "SR-ZG9041A-2R")
+ZB_MODEL("ZG9041A-2R")
+ZB_RULES(switch)

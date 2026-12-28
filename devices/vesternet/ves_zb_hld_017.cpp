@@ -1,0 +1,5 @@
+ZB_DEVICE("Vesternet", "VES-ZB-HLD-017")
+ZB_FINGERPRINT(R"fp({"modelID":"ON/OFF -M","softwareBuildID":"2.9.2_r54"})fp")
+ZB_FINGERPRINT(R"fp({"modelID":"ON/OFF -M","softwareBuildID":"2.9.2_r55"})fp")
+ZB_FINGERPRINT(R"fp({"modelID":"ON/OFF -M","softwareBuildID":"2.9.2_r56"})fp")
+ZB_RULES(switch)

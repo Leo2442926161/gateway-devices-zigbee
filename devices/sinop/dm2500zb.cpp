@@ -1,0 +1,3 @@
+ZB_DEVICE("Sinop\u00e9", "DM2500ZB")
+ZB_MODEL("DM2500ZB")
+ZB_RULES(level, switch)

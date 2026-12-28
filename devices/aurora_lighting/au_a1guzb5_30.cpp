@@ -1,0 +1,4 @@
+ZB_DEVICE("Aurora Lighting", "AU-A1GUZB5/30")
+ZB_MODEL("FWGU10Bulb50AU")
+ZB_MODEL("FWGU10Bulb01UK")
+ZB_RULES(level, switch)

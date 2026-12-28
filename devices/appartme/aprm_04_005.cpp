@@ -1,0 +1,8 @@
+ZB_DEVICE("Appartme", "APRM-04-005")
+ZB_MATCH("_TZE284_fziifcxj", "TS0601")
+ZB_POINT(4, "current_heating_setpoint", 10)
+ZB_POINT(5, "local_temperature", 10)
+ZB_POINT(6, "battery", 1)
+ZB_POINT(14, "window_detection", 1)
+ZB_POINT(47, "local_temperature_calibration", 10)
+ZB_POINT(48, "valve_testing", 1)

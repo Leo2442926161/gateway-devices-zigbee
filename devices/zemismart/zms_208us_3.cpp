@@ -1,0 +1,7 @@
+ZB_DEVICE("Zemismart", "ZMS-208US-3")
+ZB_MATCH("_TZE284_xvywzhmi", "TS0601")
+ZB_MATCH("_TZE28C1000000_xvywzhmi", "TS0601")
+ZB_POINT(7, "countdown_l1", 1)
+ZB_POINT(8, "countdown_l2", 1)
+ZB_POINT(9, "countdown_l3", 1)
+ZB_POINT(24, "test_bit", 1)

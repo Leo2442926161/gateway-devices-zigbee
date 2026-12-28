@@ -1,0 +1,8 @@
+ZB_DEVICE("Gledopto", "GL-SPI-206P")
+ZB_MATCH("_TZE204_8fffc3kb", "TS0601")
+ZB_MATCH("_TZE284_gt5al3bl", "TS0601")
+ZB_MATCH("_TZE28C1000000_gt5al3bl", "TS0601")
+ZB_POINT(1, "state", 0)
+ZB_POINT(7, "countdown", 1)
+ZB_POINT(53, "lightpixel_number_set", 1)
+ZB_POINT(103, "do_not_disturb", 0)

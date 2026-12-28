@@ -1,0 +1,8 @@
+ZB_DEVICE("IKEA", "KAJPLATS_CWS")
+ZB_MODEL("KAJPLATS E27 CWS globe 1055lm")
+ZB_MODEL("KAJPLATS E14 CWS globe 806lm")
+ZB_MODEL("KAJPLATS GU10 CWS 575lm")
+ZB_MODEL("KAJPLATS E26 CWS globe 1100lm")
+ZB_MODEL("KAJPLATS E12 CWS globe 800lm")
+ZB_FINGERPRINT(R"fp({"modelID":"","manufacturerName":"","hardwareVersion":1,"dateCode":"","softwareBuildID":"","zclVersion":8,"applicationVersion":0,"endpoints":[{"ID":1,"profileID":260,"deviceID":269,"inputClusters":[0,3,4,5,6,8,768,4096],"outputClusters":[]},{"ID":242,"profileID":41440,"deviceID":97,"inputClusters":[],"outputClusters":[33]}]})fp")
+ZB_RULES(level, mired, switch)

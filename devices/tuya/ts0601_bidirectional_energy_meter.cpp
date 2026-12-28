@@ -1,0 +1,6 @@
+ZB_DEVICE("Tuya", "TS0601_bidirectional_energy meter")
+ZB_MATCH("_TZE204_ac0fhfiq", "TS0601")
+ZB_MATCH("_TZE284_ac0fhfiq", "TS0601")
+ZB_MATCH("_TZE28C1000000_ac0fhfiq", "TS0601")
+ZB_POINT(1, "energy", 100)
+ZB_POINT(2, "produced_energy", 100)

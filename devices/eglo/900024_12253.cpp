@@ -1,0 +1,3 @@
+ZB_DEVICE("EGLO", "900024/12253")
+ZB_MODEL("EGLO_ZM_RGB_TW")
+ZB_RULES(level, mired, switch)

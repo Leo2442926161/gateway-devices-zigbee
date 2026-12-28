@@ -1,0 +1,6 @@
+ZB_DEVICE("Tuya", "TS110E_1gang_2")
+ZB_MATCH("_TZ3210_ngqk6jia", "TS110E")
+ZB_MATCH("_TZ3210_weaqkhab", "TS110E")
+ZB_MATCH("_TZ3210_k1msuvg6", "TS110E")
+ZB_MATCH("_TZ3210_o235agwx", "TS110E")
+ZB_RULES(switch)

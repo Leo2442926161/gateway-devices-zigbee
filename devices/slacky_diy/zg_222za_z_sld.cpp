@@ -1,0 +1,5 @@
+ZB_DEVICE("Slacky-DIY", "ZG-222ZA-z-SlD")
+ZB_MODEL("ZG-222ZA-z-SlD")
+ZB_MODEL("ZG-222Z-z-SlD")
+ZB_MODEL("SNZB-05-z-SlD")
+ZB_RULES(battery, low_battery, voltage)

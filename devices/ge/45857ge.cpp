@@ -1,0 +1,3 @@
+ZB_DEVICE("GE", "45857GE")
+ZB_MODEL("45857")
+ZB_RULES(level, switch)

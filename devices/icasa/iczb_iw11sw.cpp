@@ -1,0 +1,3 @@
+ZB_DEVICE("iCasa", "ICZB-IW11SW")
+ZB_MODEL("ICZB-IW11SW")
+ZB_RULES(switch)

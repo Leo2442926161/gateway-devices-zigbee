@@ -1,0 +1,3 @@
+ZB_DEVICE("Prolight", "5412748727401")
+ZB_MODEL("PROLIGHT GU10 WHITE AND COLOUR")
+ZB_RULES(level, mired, switch)

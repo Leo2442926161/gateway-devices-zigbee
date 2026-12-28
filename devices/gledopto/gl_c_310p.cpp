@@ -1,0 +1,3 @@
+ZB_DEVICE("Gledopto", "GL-C-310P")
+ZB_MODEL("GL-C-310P")
+ZB_RULES(switch)

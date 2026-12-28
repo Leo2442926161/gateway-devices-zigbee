@@ -1,0 +1,3 @@
+ZB_DEVICE("Ynoa", "8718801528273")
+ZB_MODEL("ZBT-CCTLight-GU100001")
+ZB_RULES(level, mired, switch)

@@ -1,0 +1,3 @@
+ZB_DEVICE("Ynoa", "LA-PLUG-10Amp")
+ZB_MODEL("ZBT-ONOFFPlug-D0009")
+ZB_RULES(switch)

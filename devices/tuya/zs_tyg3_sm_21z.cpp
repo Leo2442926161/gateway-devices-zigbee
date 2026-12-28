@@ -1,0 +1,8 @@
+ZB_DEVICE("Tuya", "ZS-TYG3-SM-21Z")
+ZB_MATCH("_TZE200_wunufsil", "TS0601")
+ZB_POINT(1, "state_l1", 0)
+ZB_POINT(2, "state_l2", 0)
+ZB_POINT(7, "countdown_l1", 1)
+ZB_POINT(8, "countdown_l2", 1)
+ZB_POINT(13, "state", 0)
+ZB_POINT(16, "backlight_mode", 0)

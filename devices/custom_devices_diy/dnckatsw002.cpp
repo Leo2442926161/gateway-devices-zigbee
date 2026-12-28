@@ -1,0 +1,3 @@
+ZB_DEVICE("Custom devices (DiY)", "DNCKATSW002")
+ZB_MODEL("DNCKAT_S002")
+ZB_RULES(switch)

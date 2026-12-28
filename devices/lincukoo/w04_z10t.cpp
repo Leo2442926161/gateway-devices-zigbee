@@ -1,0 +1,6 @@
+ZB_DEVICE("Lincukoo", "W04-Z10T")
+ZB_MATCH("_TZE284_vbgmewta", "TS0601")
+ZB_MATCH("_TZE284_iunyuzwe", "TS0601")
+ZB_MATCH("_TZE2841000000_vbgmewta", "TS0601")
+ZB_MATCH("_TZE2841000000_iunyuzwe", "TS0601")
+ZB_POINT(4, "battery", 1)

@@ -1,0 +1,3 @@
+ZB_DEVICE("Frient", "EMIZB-141")
+ZB_MODEL("EMIZB-141")
+ZB_RULES(battery)

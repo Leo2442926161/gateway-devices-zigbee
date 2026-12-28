@@ -1,0 +1,5 @@
+ZB_DEVICE("Trust", "ZCTS-808")
+ZB_MATCH("Trust International B.V.\u0000", "CSW_ADUROLIGHT")
+ZB_MATCH("Trust International B.V.", "CSW_ADUROLIGHT")
+ZB_MATCH("ADUROLIGHT", "CSW_ADUROLIGHT")
+ZB_RULES(battery, contact, low_battery, tamper, voltage)

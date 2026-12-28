@@ -1,0 +1,3 @@
+ZB_DEVICE("Schneider Electric", "E8331DST300ZB")
+ZB_MODEL("E8331DST300ZB")
+ZB_RULES(level, switch)

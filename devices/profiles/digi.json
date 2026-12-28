@@ -1,3 +1,0 @@
-{"schema":1,"protocol":"zigbee","entries":[
-{"kind":"product","manufacturer":"Digi","product":"XBee","matches":[{"type":"Router","manufacturerID":4126,"endpoints":[{"ID":230,"profileID":49413,"deviceID":1,"inputClusters":[],"outputClusters":[]},{"ID":232,"profileID":49413,"deviceID":1,"inputClusters":[],"outputClusters":[]}]}],"aliases":[],"conditional":false,"capabilities":[],"decoders":[],"points":[],"messages":[],"id":"digi.xbee"}
-]}

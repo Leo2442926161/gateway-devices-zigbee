@@ -1,0 +1,3 @@
+ZB_DEVICE("Schneider Electric", "MEG5126-0300/MEG5172-0000")
+ZB_MODEL("2GANG/DIMMER/2")
+ZB_RULES(level, switch)

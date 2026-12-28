@@ -1,0 +1,5 @@
+ZB_DEVICE("Tuya", "TS0601_fan_5_levels_and_light_switch")
+ZB_MATCH("_TZE200_lawxy9e2", "TS0601")
+ZB_MATCH("_TZE204_lawxy9e2", "TS0601")
+ZB_POINT(1, "state", 0)
+ZB_POINT(5, "status_indication", 0)

@@ -1,0 +1,4 @@
+ZB_DEVICE("Heiman", "HS1EB/HS1EB-E")
+ZB_MATCH("HEIMAN", "SOS-EM")
+ZB_MATCH("HEIMAN", "SOS-EF-3.0")
+ZB_RULES(battery, voltage)

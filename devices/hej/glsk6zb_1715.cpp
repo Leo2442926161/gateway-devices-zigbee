@@ -1,0 +1,3 @@
+ZB_DEVICE("Hej", "GLSK6ZB-1715")
+ZB_MODEL("HejSW05")
+ZB_RULES(switch)

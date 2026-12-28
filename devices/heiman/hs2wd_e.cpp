@@ -1,0 +1,6 @@
+ZB_DEVICE("Heiman", "HS2WD-E")
+ZB_MODEL("WarningDevice")
+ZB_MODEL("WarningDevice-EF-3.0")
+ZB_MATCH("_TYZB01_8scntis1", "TS0216")
+ZB_MATCH("_TYZB01_4obovpbi", "TS0216")
+ZB_RULES(battery)

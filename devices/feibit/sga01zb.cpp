@@ -1,0 +1,4 @@
+ZB_DEVICE("Feibit", "SGA01ZB")
+ZB_MODEL("FNB56-GAS05FB1.4")
+ZB_MODEL("FNB56-GAS05FB1.8")
+ZB_RULES(low_battery, tamper)

@@ -1,0 +1,5 @@
+ZB_DEVICE("eWeLink", "AM25B-1-25-ES-E-Z")
+ZB_MODEL("AM25B-1-25-ES-E-Z")
+ZB_MODEL("ZM25-EAZ")
+ZB_MODEL("AM25C-1-25-ES-E-Z")
+ZB_RULES(battery, lift, voltage)

@@ -1,0 +1,3 @@
+ZB_DEVICE("Perenio", "PEHPL0X")
+ZB_MODEL("PEHPL0X")
+ZB_RULES(switch)

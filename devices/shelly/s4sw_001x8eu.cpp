@@ -1,0 +1,5 @@
+ZB_DEVICE("Shelly", "S4SW-001X8EU")
+ZB_MODEL("Mini1")
+ZB_MODEL("1 Mini")
+ZB_MATCH("Shelly", "1")
+ZB_RULES(switch)

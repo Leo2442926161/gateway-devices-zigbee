@@ -1,0 +1,3 @@
+ZB_DEVICE("NodOn", "SIN-4-2-20_PRO")
+ZB_MODEL("SIN-4-2-20_PRO")
+ZB_RULES(switch)

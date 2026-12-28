@@ -1,0 +1,3 @@
+ZB_DEVICE("Tuya", "TS0014")
+ZB_MODEL("TS0014")
+ZB_RULES(switch)

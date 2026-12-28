@@ -1,0 +1,6 @@
+ZB_DEVICE("Tuya", "TS020C")
+ZB_MODEL("TS020C")
+ZB_RULES(battery, low_battery, motion, tamper, voltage)
+ZB_POINT(4, "battery", 1)
+ZB_POINT(12, "illuminance", 1)
+ZB_POINT(103, "light_interval", 1)

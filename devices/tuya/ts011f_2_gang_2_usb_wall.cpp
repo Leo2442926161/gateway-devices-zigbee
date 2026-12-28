@@ -1,0 +1,8 @@
+ZB_DEVICE("Tuya", "TS011F_2_gang_2_usb_wall")
+ZB_MATCH("_TZ3000_3zofvcaa", "TS011F")
+ZB_MATCH("_TZ3000_pvlvoxvt", "TS011F")
+ZB_MATCH("_TZ3000_lqb7lcq9", "TS011F")
+ZB_MATCH("_TZ3210_lqb7lcq9", "TS011F")
+ZB_MATCH("_TZ3210_urjf5u18", "TS011F")
+ZB_MATCH("_TZ3210_8n4dn1ne", "TS011F")
+ZB_RULES(switch)

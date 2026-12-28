@@ -1,0 +1,5 @@
+ZB_DEVICE("Moes", "GM25TEQ-TYZ-2/25")
+ZB_MATCH("_TZE204_xtrnjaoz", "TS0601")
+ZB_MATCH("_TZE200_xtrnjaoz", "TS0601")
+ZB_MATCH("_TZE284_8whfphjv", "TS0601")
+ZB_POINT(101, "calibration", 0)

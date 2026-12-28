@@ -1,0 +1,8 @@
+ZB_DEVICE("Tuya", "TS0601_multifunction_switch")
+ZB_MATCH("_TZE284_7e6v8u9f", "TS0601")
+ZB_MATCH("_TZE28C1000000_rzdkn5rx", "TS0601")
+ZB_POINT(1, "state", 0)
+ZB_POINT(7, "countdown", 1)
+ZB_POINT(16, "backlight_mode", 0)
+ZB_POINT(101, "child_lock", 0)
+ZB_POINT(102, "backlight_brightness", 1)

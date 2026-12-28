@@ -1,3 +1,0 @@
-{"schema":1,"protocol":"zigbee","entries":[
-{"kind":"product","manufacturer":"CEL","product":"CGW-Z-0010","matches":[{"modelID":"Z10"}],"aliases":[],"conditional":false,"capabilities":[],"decoders":[],"points":[],"messages":["gen_basic.attribute_report","gen_basic.read_response"],"id":"cel.cgw_z_0010"}
-]}

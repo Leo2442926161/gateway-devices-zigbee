@@ -1,0 +1,3 @@
+ZB_DEVICE("GS", "SRHMP-I1")
+ZB_MODEL("SRHMP-I1")
+ZB_RULES(battery)

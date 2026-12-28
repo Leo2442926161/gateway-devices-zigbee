@@ -1,0 +1,3 @@
+ZB_DEVICE("Yandex", "YNDX_00537")
+ZB_MODEL("YNDX-00537")
+ZB_RULES(switch)

@@ -1,0 +1,5 @@
+ZB_DEVICE("Heiman", "HS2SA-1")
+ZB_MATCH("_TZE204_ai4rqhky", "TS0601")
+ZB_MATCH("_TZE284_ai4rqhky", "TS0601")
+ZB_POINT(15, "battery", 1)
+ZB_POINT(16, "silence", 0)

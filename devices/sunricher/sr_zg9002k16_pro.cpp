@@ -1,0 +1,3 @@
+ZB_DEVICE("Sunricher", "SR-ZG9002K16-Pro")
+ZB_MODEL("HK-ZRC-K16N-E")
+ZB_RULES(battery)

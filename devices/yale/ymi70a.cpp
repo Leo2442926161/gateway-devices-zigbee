@@ -1,0 +1,3 @@
+ZB_DEVICE("Yale", "YMI70A")
+ZB_MODEL("06e0152204")
+ZB_RULES(battery)

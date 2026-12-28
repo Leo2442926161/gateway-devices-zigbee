@@ -1,0 +1,3 @@
+ZB_DEVICE("Prolight", "5412748727371")
+ZB_MODEL("PROLIGHT E27 WHITE AND COLOUR")
+ZB_RULES(level, mired, switch)

@@ -1,0 +1,7 @@
+ZB_DEVICE("Tuya", "TS0601_gas_sensor_1")
+ZB_MATCH("_TZE200_ggev5fsl", "TS0601")
+ZB_MATCH("_TZE200_u319yc66", "TS0601")
+ZB_MATCH("_TZE200_kvpwq8z7", "TS0601")
+ZB_MATCH("_TZE204_kvpwq8z7", "TS0601")
+ZB_POINT(8, "self_test", 1)
+ZB_POINT(16, "silence", 1)

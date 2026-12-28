@@ -1,0 +1,5 @@
+ZB_DEVICE("Tuya", "TS0201")
+ZB_MODEL("TS0201")
+ZB_MODEL("SNTZ003")
+ZB_MODEL("TY0201")
+ZB_RULES(battery, humidity, temperature, voltage)

@@ -1,0 +1,3 @@
+ZB_DEVICE("Climax", "PRL-1ZBS-12/24V")
+ZB_MODEL("PRL_00.00.03.04TC")
+ZB_RULES(switch)

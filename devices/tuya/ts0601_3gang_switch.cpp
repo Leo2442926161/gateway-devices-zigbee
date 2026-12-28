@@ -1,0 +1,7 @@
+ZB_DEVICE("Tuya", "TS0601_3gang_switch")
+ZB_MATCH("_TZE204_ccgyhbvd", "TS0601")
+ZB_POINT(1, "state_l1", 0)
+ZB_POINT(2, "state_l2", 0)
+ZB_POINT(3, "state_l3", 0)
+ZB_POINT(16, "backlight_mode", 0)
+ZB_POINT(101, "child_lock", 0)

@@ -1,0 +1,6 @@
+ZB_DEVICE("Orztech", "_TZE200_b0ihkhxh")
+ZB_MATCH("_TZE200_b0ihkhxh", "TS0601")
+ZB_POINT(1, "state_t1", 0)
+ZB_POINT(13, "state_c1", 0)
+ZB_POINT(16, "state_c2", 0)
+ZB_POINT(101, "state_c3", 0)

@@ -1,0 +1,3 @@
+ZB_DEVICE("LELLKI", "WK34-EU")
+ZB_MATCH("_TZ3000_0yxeawjt", "TS011F")
+ZB_RULES(switch)

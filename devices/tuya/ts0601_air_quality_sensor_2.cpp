@@ -1,0 +1,7 @@
+ZB_DEVICE("Tuya", "TS0601_air_quality_sensor_2")
+ZB_MATCH("_TZE204_dak2k10o", "TS0601")
+ZB_POINT(2, "co2", 1)
+ZB_POINT(18, "temperature", 10)
+ZB_POINT(19, "humidity", 10)
+ZB_POINT(21, "voc", 1)
+ZB_POINT(22, "formaldehyd", 1)

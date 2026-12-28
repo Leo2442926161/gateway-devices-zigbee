@@ -1,0 +1,6 @@
+ZB_DEVICE("Lupus", "LS12128")
+ZB_MODEL("SCM-3-OTA_00.00.03.16TC")
+ZB_MODEL("SCM-6-OTA_00.00.03.17TC")
+ZB_MODEL("SCM-6-OTA_00.00.03.18TC")
+ZB_MODEL("SCM-6-OTA_00.00.03.20TC")
+// Identification only. No verified value decoder.

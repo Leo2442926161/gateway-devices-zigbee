@@ -1,0 +1,6 @@
+ZB_DEVICE("Tuya", "TS0601_illuminance_temperature_humidity_sensor_2")
+ZB_MATCH("_TZE200_rbbx5mfq", "TS0601")
+ZB_MATCH("_TZE204_rbbx5mfq", "TS0601")
+ZB_POINT(2, "illuminance", 1)
+ZB_POINT(6, "temperature", 10)
+ZB_POINT(7, "humidity", 10)

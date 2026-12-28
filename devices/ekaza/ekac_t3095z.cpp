@@ -1,0 +1,3 @@
+ZB_DEVICE("Ekaza", "EKAC-T3095Z")
+ZB_MATCH("_TZ3210_ysfo0wla", "TS110E")
+ZB_RULES(switch)

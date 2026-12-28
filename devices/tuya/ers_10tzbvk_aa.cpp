@@ -1,0 +1,8 @@
+ZB_DEVICE("Tuya", "ERS-10TZBVK-AA")
+ZB_MATCH("_TZ3000_4fjiwweb", "TS004F")
+ZB_MATCH("_TZ3000_uri7ongn", "TS004F")
+ZB_MATCH("_TZ3000_ixla93vd", "TS004F")
+ZB_MATCH("_TZ3000_qja6nq5z", "TS004F")
+ZB_MATCH("_TZ3000_ugi8ky6u", "TS004F")
+ZB_MATCH("_TZ3000_1fqpj6qz", "TS004F")
+ZB_RULES(action_toggle, battery, voltage)

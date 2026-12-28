@@ -1,0 +1,3 @@
+ZB_DEVICE("Mumubiz", "TYZGTH4CH-D1RF")
+ZB_MATCH("_TZ3218_ya5d6wth", "TS000F")
+ZB_RULES(switch)

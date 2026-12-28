@@ -1,0 +1,3 @@
+ZB_DEVICE("Feibit", "NZSN421W-Q")
+ZB_MODEL("FNB56-ZSN21YM1.0")
+ZB_RULES(battery)

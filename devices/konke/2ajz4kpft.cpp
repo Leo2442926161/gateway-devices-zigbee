@@ -1,0 +1,4 @@
+ZB_DEVICE("Konke", "2AJZ4KPFT")
+ZB_MODEL("3AFE140103020000")
+ZB_MODEL("3AFE220103020000")
+ZB_RULES(humidity, temperature, voltage)

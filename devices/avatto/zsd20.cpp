@@ -1,0 +1,6 @@
+ZB_DEVICE("AVATTO", "ZSD20")
+ZB_MATCH("_TZE284_uqzwwjas", "TS0601")
+ZB_MATCH("_TZE284_zeeqkb0p", "TS0601")
+ZB_POINT(8, "self_checking", 0)
+ZB_POINT(15, "battery", 1)
+ZB_POINT(16, "muffling", 0)

@@ -1,0 +1,3 @@
+ZB_DEVICE("Innr", "RB 175 W")
+ZB_MODEL("RB 175 W")
+ZB_RULES(level, switch)

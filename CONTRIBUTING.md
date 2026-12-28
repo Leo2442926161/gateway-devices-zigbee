@@ -1,15 +1,11 @@
-# Contributing
+# Contribute one adapter
 
-Read [the adapter contract](docs/adapters.md) before changing profiles. Keep product rules separate from illustrative samples.
+Use English and ASCII in source, documentation and diagnostics. Escape exact non-ASCII protocol identifiers. Submit original work or authorized public information with attribution. Keep test inputs synthetic. Exclude local paths, private sources, credentials, addresses and captures.
 
-Use English for all prose, comments, diagnostics and pull requests. Keep the source tree ASCII. Use escaped bytes for exact protocol identifiers. Submit only original work or authorized public material with attribution. Use synthetic inputs. Exclude personal data, credentials, real addresses, captures, local paths, private dependencies and deployment details.
+1. Search by manufacturer and model with tools/find.py. Reuse an existing file where possible.
+2. Add or edit `devices/<vendor>/<model>.cpp`. Use lowercase letters, digits and underscores, at most 64 characters per component. One file defines a product and its radio variants.
+3. Follow the [single-file contract](docs/adapters.md#write-a-model-decoder). Use the shared rules for standard fields. Place custom C++ logic and inline tests in the same file. Separate [test fixtures](tests/) are optional.
+4. Run `python3 -B tools/watch.py --profile vendor.model --once` with your actual ID and run the full build in README.md.
+5. Stage only intended files. Run `python3 -I .github/package.py --staged` and review the staged diff, author and commit message. Describe the public evidence, affected firmware, tests and limitations in the pull request.
 
-## Add a standalone sample
-
-1. Copy devices/example/temperature to devices/<vendor>/<model>. Use lowercase C++ identifiers of at most 40 characters starting with a letter. Use only letters, digits and underscores. Avoid keywords and reserved names.
-2. In device.json set schema to 1, id to vendor.model, protocol to zigbee, and mode to sample. Set capability and unit to temperature and centi_celsius (-27315 through 32767), or humidity and centi_percent (0 through 10000). No extra fields are accepted.
-3. In decoder.cpp define `std::optional<int32_t> Decode(std::string_view frame)` in namespace `zigbee_samples::<vendor>::<model>`. Treat input as bytes, including embedded zeros. Validate length, type, range and any integrity fields. Return std::nullopt for rejected input. Keep the function deterministic and free of I/O.
-4. In tests.json use a list of objects with hex and expected. Hex is an even-length string of at most 2048 hex digits without separators. Include a valid reading, an empty frame and a nonempty rejection. Use null for rejected data. Add distinct boundary, truncation and wrong-type cases.
-5. In README.md specify framing, field offsets, signedness, byte order, units, invalid values, public sources and test scope. Distinguish simulation from hardware verification.
-
-Run the full build in README.md. Stage only intended files and run `python3 -I .github/package.py --staged` before uploading. Review the staged diff, author identity and commit messages manually. Explain the compatibility impact and test evidence in the pull request.
+Registration and index generation happen during the build. No CMake, catalog, counter or documentation edits are required for an ordinary device contribution.

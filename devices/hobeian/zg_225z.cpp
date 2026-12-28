@@ -1,0 +1,6 @@
+ZB_DEVICE("HOBEIAN", "ZG-225Z")
+ZB_MODEL("ZG-225Z")
+ZB_MATCH("_TZE200_8isdky6j", "TS0601")
+ZB_MATCH("_TZE200_p6fuhvez", "TS0225")
+ZB_MATCH("_TZE200_aj0oxo1i", "TS0225")
+ZB_POINT(2, "gas_value", 1)

@@ -1,0 +1,7 @@
+ZB_DEVICE("Nova Digital", "NFZB-03")
+ZB_MATCH("_TZ3000_fawk5xjv", "TS0003")
+ZB_MATCH("_TZ3000_bvij6kod", "TS0003")
+ZB_MATCH("_TZ3000_aracgljk", "TS0003")
+ZB_MATCH("_TZ3210_fawk5xjv", "TS0003")
+ZB_MATCH("_TZ3210_aracgljk", "TS0003")
+ZB_RULES(switch)

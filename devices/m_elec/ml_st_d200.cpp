@@ -1,0 +1,3 @@
+ZB_DEVICE("M-ELEC", "ML-ST-D200")
+ZB_MODEL("ML-ST-D200")
+ZB_RULES(level, switch)

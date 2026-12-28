@@ -1,0 +1,3 @@
+ZB_DEVICE("OSRAM", "AB3257001NJ")
+ZB_MODEL("Plug 01")
+ZB_RULES(switch)

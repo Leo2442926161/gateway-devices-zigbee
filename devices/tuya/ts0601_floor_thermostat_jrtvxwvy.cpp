@@ -1,0 +1,5 @@
+ZB_DEVICE("Tuya", "TS0601_floor_thermostat_jrtvxwvy")
+ZB_MATCH("_TZE204_jrtvxwvy", "TS0601")
+ZB_POINT(16, "current_heating_setpoint", 10)
+ZB_POINT(24, "local_temperature", 10)
+ZB_POINT(27, "local_temperature_calibration", 1)

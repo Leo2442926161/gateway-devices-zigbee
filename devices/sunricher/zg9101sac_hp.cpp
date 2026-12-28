@@ -1,0 +1,3 @@
+ZB_DEVICE("Sunricher", "ZG9101SAC-HP")
+ZB_MODEL("ZG9101SAC-HP")
+ZB_RULES(level, switch)

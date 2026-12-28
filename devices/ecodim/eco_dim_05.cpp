@@ -1,0 +1,6 @@
+ZB_DEVICE("EcoDim", "Eco-Dim.05")
+ZB_MODEL("Eco-Dim.05 Zigbee")
+ZB_MODEL("eco-dim05-zigbee")
+ZB_FINGERPRINT(R"fp({"type":"Router","manufacturerName":"EcoDim BV","modelID":"EcoDim-Zigbee 3.0","endpoints":[{"ID":1,"profileID":260,"inputClusters":[0,3,4,5,6,8,2821,4096],"outputClusters":[25]},{"ID":2,"profileID":260,"inputClusters":[0,3,4,5,6,8],"outputClusters":[]},{"ID":242,"profileID":41440,"inputClusters":[],"outputClusters":[33]}]})fp")
+ZB_FINGERPRINT(R"fp({"type":"Router","manufacturerName":"EcoDim BV","modelID":"EcoDim-Zigbee 3.0","endpoints":[{"ID":1,"profileID":260,"inputClusters":[0,3,4,5,6,8,4096],"outputClusters":[25]},{"ID":2,"profileID":260,"inputClusters":[0,3,4,5,6,8,4096],"outputClusters":[25]},{"ID":242,"profileID":41440,"inputClusters":[],"outputClusters":[33]}]})fp")
+ZB_RULES(level, switch)

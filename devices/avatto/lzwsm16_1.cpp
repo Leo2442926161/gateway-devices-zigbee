@@ -1,0 +1,3 @@
+ZB_DEVICE("AVATTO", "LZWSM16-1")
+ZB_MATCH("_TZ3000_hbxsdd6k", "TS0011")
+ZB_RULES(switch)
