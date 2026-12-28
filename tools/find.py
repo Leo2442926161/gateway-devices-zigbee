@@ -4,6 +4,8 @@ import json
 import re
 from pathlib import Path
 
+from zcl import Operations
+
 
 def fingerprints(entry: dict):
     """Include white-label matches with the primary product."""
@@ -29,6 +31,7 @@ def _device(source: Path, details: dict) -> dict:
     row = dict(id=name, kind="product", matches=[], decoders=[], points=[], cases=[], custom=False, setup=[], controls=[],
                aliases=[], capabilities=[], conditional=False, messages=[])
     row.update(details.get(name, {}))
+    operations = Operations()
     for number, line in enumerate(source.read_text(encoding="ascii").splitlines(), 1):
         line = line.strip()
         if not line or line.startswith("//"):
@@ -40,12 +43,13 @@ def _device(source: Path, details: dict) -> dict:
         if not token:
             raise ValueError(f"{source}:{number}: expected a device declaration")
         kind, args = token.groups()
-        if kind in ("BIND", "REPORT", "READ", "WRITE", "COMMAND"):
-            values = []
-            for item in args.split(","):
-                word = item.strip()
-                values.append(json.loads(word) if word.startswith('"') else int(word, 0))
-            row["controls" if kind in ("WRITE", "COMMAND") else "setup"].append([kind, values])
+        if kind in ("CLUSTER", "FIELD", "BIND", "REPORT", "READ", "WRITE", "COMMAND"):
+            try:
+                values = operations.parse(kind, args)
+            except (IndexError, ValueError, OverflowError) as exc:
+                raise ValueError(f"{source}:{number}: {exc}") from exc
+            if values:
+                row["controls" if kind in ("WRITE", "COMMAND") else "setup"].append([kind, values])
         elif kind == "RULES":
             row["decoders"].extend(s.strip() for s in args.split(","))
         elif kind == "FINGERPRINT" and args.startswith('R"fp(') and args.endswith(')fp"'):

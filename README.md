@@ -2,6 +2,8 @@
 
 [Browse manufacturers](devices/) | [Heiman](devices/heiman/) | [SONOFF](devices/sonoff/) | [Aqara](devices/aqara/) | [Tuya](devices/tuya/) | [Philips](devices/philips/)
 
+[Zigbee cluster and attribute reference](include/ZigbeeZcl.h) | [Radio matching](docs/adapters.md#choose-the-correct-profile) | [Named setup examples](docs/adapters.md#bind-configure-reporting-and-read-initial-values)
+
 ## One device, one file
 
 Add a single file such as `devices/demo/th_1.cpp` for a standard temperature and humidity sensor. This example uses synthetic identifiers.

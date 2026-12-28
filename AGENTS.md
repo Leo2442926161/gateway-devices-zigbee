@@ -12,6 +12,8 @@ Return a change to exactly one file, devices/<vendor>/<model>.cpp. Do not add a 
 4. Run python3 -B tools/watch.py --profile vendor.model --once using the ID from the filename. Run the complete build in README.md and python3 -B tests/catalog.py before submission.
 5. Report the file changed, supported properties, test results and outstanding hardware checks. Do not infer real-world verification from a simulation.
 
+Use ZB_MATCH with verified Basic ManufacturerName and ModelIdentifier values. Never substitute a sales name for a radio identifier. Look up standard names and types in include/ZigbeeZcl.h. Keep manufacturer extensions local with ZB_CLUSTER and ZB_FIELD.
+
 For devices requiring setup, add ZB_BIND, ZB_REPORT and ZB_READ in the model file. Use verified intervals and native units. Declare controls separately with ZB_COMMAND or ZB_WRITE. Never send commands from decoding or setup. Test configuration failure, rejected values and command bytes. See docs/adapters.md.
 
 ## Example prompt

@@ -7,11 +7,44 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from find import profiles
+from zcl import Operations as Declarations, dictionary
 from operations import control_rules, setup_steps
 
 
 class Operations(unittest.TestCase):
     """Verify the declared directions independently of frame encoding."""
+
+    def test_named_fields(self) -> None:
+        """Build named operations without repeating numeric types in a product."""
+        types, clusters, fields = dictionary()
+        self.assertEqual(len(types), 56)
+        self.assertGreaterEqual(len(clusters), 138)
+        self.assertGreaterEqual(len(fields), 3437)
+        declared = json.loads((ROOT / "catalog/identifiers.json").read_text())["entries"]
+        self.assertFalse({x["id"] for x in declared if x["kind"] == "cluster" and x["id"] < 0xfc00}
+                         - set(clusters.values()))
+        ops = Declarations()
+        self.assertEqual(ops.parse("READ", "Endpoint(1), Basic, ManufacturerName, ModelIdentifier"), [1, 0, 0, 4, 5])
+        self.assertEqual(ops.parse("REPORT", "Endpoint(2), TemperatureMeasurement, MeasuredValue, "
+                                   "MinSeconds(10), MaxSeconds(3600), CentiCelsius(50)"),
+                         [2, 0x0402, 0, 0, 0x29, 10, 3600, 50])
+        self.assertEqual(ops.parse("READ", "Endpoint(1), OnOff, ClusterRevision"), [1, 6, 0, 0xfffd])
+        self.assertEqual(ops.parse("BIND", "1, 0x0402"), [1, 0x0402])
+        ops.parse("CLUSTER", "Alarm, 0xfc90, 0x120b")
+        ops.parse("FIELD", "Alarm, SmokeLevel, 0x16, Uint8")
+        self.assertEqual(ops.parse("READ", "Endpoint(1), Alarm, SmokeLevel"), [1, 0xfc90, 0x120b, 0x16])
+        for kind, args in [
+            ("READ", "Endpoint(1), OtaUpgrade, CurrentFileVersion"),
+            ("READ", "Endpoint(1), TemperatureMeasurement, BatteryVoltage"),
+            ("REPORT", "Endpoint(1), TemperatureMeasurement, MeasuredValue, MinSeconds(1), MaxSeconds(2), HalfPercent(1)"),
+            ("CLUSTER", "Basic, 0xfc01, 123"),
+            ("FIELD", "Alarm, AnotherName, 0x16, Uint8"),
+            ("FIELD", "Alarm, FakeType, 0x17, UnknownType"),
+        ]:
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                ops.parse(kind, args)
+        with self.assertRaises(ValueError):
+            Declarations().parse("READ", "Endpoint(1), Alarm, SmokeLevel")
 
     def test_smoke_capabilities(self) -> None:
         """Every advertised state needs a positive replay and every control an encoder."""

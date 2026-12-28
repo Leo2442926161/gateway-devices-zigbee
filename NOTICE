@@ -12,3 +12,10 @@ Additional changes: reorganized public metadata into a versioned, protocol-speci
 Product profiles also include normalized message identifiers and independently
 tested conversion parameters derived from the pinned MIT-licensed metadata
 and synthetic observations. The decoder implementation uses no upstream runtime.
+
+ZigbeeZcl.h normalizes protocol identifiers and data types from the public
+Zigbee Cluster Library, document 07-5123 revision 8, and the metadata sources
+listed above. Supplementary attribute identifiers and types were normalized
+from Silicon Labs public ZCL metadata (ami.xml, ha.xml and green-power.xml),
+Copyright (c) 2008,2020 Silicon Labs, Apache-2.0 (LICENSE).
+https://github.com/SiliconLabs/gecko_sdk/tree/gsdk_4.4/app/zcl

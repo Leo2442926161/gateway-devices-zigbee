@@ -1,10 +1,22 @@
 #include "ZigbeeAdapter.h"
+#include "ZigbeeMatch.h"
+#include "ZigbeeZcl.h"
 
 #include <algorithm>
 #include <initializer_list>
 
 namespace {
 using namespace zigbee;
+
+static_assert(zcl::Basic::ManufacturerName.Matches(0, 4, 0x42));
+static_assert(zcl::Basic::ModelIdentifier.Matches(0, 5, 0x42));
+static_assert(zcl::PowerConfiguration::BatteryPercentageRemaining.Matches(1, 33, 0x20));
+static_assert(zcl::TemperatureMeasurement::MeasuredValue.Matches(0x0402, 0, 0x29));
+static_assert(zcl::RelativeHumidityMeasurement::MeasuredValue.Matches(0x0405, 0, 0x21));
+static_assert(zcl::IasZone::ZoneStatus.Matches(0x0500, 2, 0x19));
+static_assert(zcl::ElectricalMeasurement::ActivePower.Matches(0x0B04, 0x050B, 0x29));
+static_assert(zcl::Metering::CurrentSummDelivered.Matches(0x0702, 0, 0x25));
+static_assert(zcl::OtaUpgrade::Client::CurrentFileVersion.Matches(0x0019, 2, 0x23));
 
 bool Matches(std::optional<Request> request, Operation op, uint16_t cluster, std::initializer_list<uint8_t> bytes)
 {
@@ -70,6 +82,14 @@ int main()
     const auto * door = zigbee::FindProfile("heiman.hs3ds");
     const auto * sensor = zigbee::FindProfile("sonoff.snzb_02");
     if (zigbee::ProfileCount() > 1 && (!alarm || !door || !sensor))
+    {
+        return 1;
+    }
+    if (FindExactProfile("HEIMAN", "HS1SA-E-PLUS") != alarm ||
+        FindExactProfile("HEIMAN", std::string_view("HS1SA-EF-3.0\0", 13)) != alarm ||
+        FindExactProfile("Heiman", "HS1SA-E-PLUS") || FindExactProfile("", "HS1SA-E-PLUS") ||
+        FindExactProfile("Other", "HS1SA-EF-3.0") || FindExactProfile("HEIMAN", "unknown") ||
+        FindExactProfile("HEIMAN", "DoorSensor-N") || FindExactProfile("_TZ3000_3zofvcaa", "TS011F"))
     {
         return 1;
     }

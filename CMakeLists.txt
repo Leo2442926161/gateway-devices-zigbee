@@ -39,19 +39,20 @@ if(BUILD_ZIGBEE_ADAPTERS)
 
     file(GLOB profiles CONFIGURE_DEPENDS devices/*/*.cpp)
     file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/profile-inputs.txt" CONTENT "${ZIGBEE_PROFILE}\n${profiles}\n")
-    add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/ProductKeys.inc"
+    set(matches "${CMAKE_CURRENT_BINARY_DIR}/RadioMatches.inc")
+    add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/ProductKeys.inc" "${matches}"
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tools/index.py"
-                "${CMAKE_CURRENT_BINARY_DIR}/ProductKeys.inc"
-        DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/profile-inputs.txt" ${profiles} tools/find.py tools/index.py catalog/details.json catalog/candidates.json
+                "${CMAKE_CURRENT_BINARY_DIR}/ProductKeys.inc" --matches "${matches}" "--only=${ZIGBEE_PROFILE}"
+        DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/profile-inputs.txt" ${profiles} tools/find.py tools/zcl.py include/ZigbeeZcl.h tools/index.py catalog/details.json catalog/candidates.json
         VERBATIM)
-    add_custom_target(zigbee_index DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/ProductKeys.inc")
+    add_custom_target(zigbee_index DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/ProductKeys.inc" "${matches}")
     add_dependencies(devices_zigbee zigbee_index)
     target_compile_definitions(devices_zigbee INTERFACE ZIGBEE_GENERATED_KEYS)
     target_include_directories(devices_zigbee INTERFACE "${CMAKE_CURRENT_BINARY_DIR}")
     add_custom_command(OUTPUT "${registry}"
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tools/profiles.py"
                 "${registry}" "--only=${ZIGBEE_PROFILE}"
-        DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/profile-inputs.txt" ${profiles} tools/find.py tools/profiles.py tools/operations.py catalog/details.json
+        DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/profile-inputs.txt" ${profiles} tools/find.py tools/zcl.py include/ZigbeeZcl.h tools/profiles.py tools/operations.py catalog/details.json
         VERBATIM)
     add_library(zigbee_adapters STATIC src/ZigbeeAdapter.cpp "${registry}")
     target_include_directories(zigbee_adapters PRIVATE "${CMAKE_CURRENT_BINARY_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}")

@@ -15,6 +15,22 @@ Check the manufacturer's Basic attributes, endpoint, profile, input clusters, fi
 
 The optional C discovery function zigbeeCandidates(manufacturer, model) in ZigbeeCatalog.h expects NUL-terminated strings. Its bit mask contains 1 for a product candidate and 2 for a signature candidate. It cannot select a particular adapter.
 
+In a CMake build, include `ZigbeeMatch.h` and link `zigbee_adapters` to find a unique exact product. Use the two string values read from the Basic cluster. Remove the ZCL length prefix before calling.
+
+```cpp
+const auto * alarm = zigbee::FindExactProfile("HEIMAN", "HS1SA-EF-3.0");
+```
+
+The same product also matches HEIMAN and HS1SA-E-PLUS. The sales spelling Heiman fails the exact radio comparison. The optional index ignores trailing NUL padding. Missing, ambiguous, conditional, wildcard-only and excluded products return nullptr. The index checks ambiguity against the full product list even for single-product builds. An exact product still requires separate endpoint, firmware and capability checks. Use the candidate search for more complex fingerprints.
+
+## Standard ZCL definitions
+
+[ZigbeeZcl.h](../include/ZigbeeZcl.h) is the shared C++17 dictionary. It uses [ZCL revision 8](https://csa-iot.org/wp-content/uploads/2022/01/07-5123-08-Zigbee-Cluster-Library-1.pdf) as the baseline and includes supplementary public identifiers. It records 138 clusters, 3,632 cluster-specific attribute declarations, two global attributes, 56 type codes including NoData and Unknown, and the foundation command IDs. These counts describe the dictionary. They do not imply that every revision, optional feature, command or device is implemented.
+
+* Look up the namespace, then use its Id and named attributes. Each attribute has cluster, id and type. For example, `zigbee::zcl::Basic::ManufacturerName` and `zigbee::zcl::Basic::ModelIdentifier` are character strings.
+* Server fields are directly in each cluster namespace. Client-only fields such as `OtaUpgrade::Client::CurrentFileVersion` cannot be used in a server read. ClusterRevision and ReportingStatus are global.
+* The build reads the same header for named setup declarations. Keep each definition on one line in the existing form. Run `python3 -B tests/test_operations.py` and the CMake tests after editing definitions. Check access, reporting capability and units against the device independently.
+
 ## Build and link
 
 ```sh
@@ -30,6 +46,7 @@ Stop the watcher with Ctrl+C. Leave ZIGBEE_PROFILE empty for all products. DEVIC
 
 ```cpp
 #include <ZigbeeAdapter.h>
+#include <ZigbeeZcl.h>
 
 int main()
 {
@@ -38,7 +55,10 @@ int main()
     {
         return 1;
     }
-    const auto result = zigbee::DecodeAttribute(*profile, 0x0402, 0, 0x29,
+    constexpr auto temperature = zigbee::zcl::TemperatureMeasurement::MeasuredValue;
+    // The synthetic value below has the expected type. Validate the actual type on received frames.
+    const auto result = zigbee::DecodeAttribute(*profile, temperature.cluster, temperature.id,
+                                                static_cast<uint8_t>(temperature.type),
                                                 std::string_view("\x83\xff", 2));
     return result && result->property == "temperature" &&
            result->value == -125 && result->divisor == 100 ? 0 : 1;
@@ -147,10 +167,29 @@ Synthetic replay does not cover installation, configuration, firmware difference
 Keep the declarations in the product file above ZB_DECODE. The build validates and encodes them in order. Use only verified endpoints. Do not infer a binding, a reporting interval or write access from a decoder name.
 
 ```cpp
-ZB_BIND(1, 0x0402)
-ZB_REPORT(1, 0x0402, 0, 0x0000, 0x29, 10, 3600, 100)
-ZB_READ(1, 0x0402, 0, 0x0000)
+ZB_BIND(Endpoint(1), TemperatureMeasurement)
+ZB_REPORT(Endpoint(1), TemperatureMeasurement, MeasuredValue, MinSeconds(10), MaxSeconds(3600), CentiCelsius(100))
+ZB_READ(Endpoint(1), TemperatureMeasurement, MeasuredValue)
 ```
+
+This requests a one-degree change threshold with a ten-second minimum and a one-hour maximum. Use CentiCelsius for temperature, CentiPercent for humidity, HalfPercent for battery percentage and Decivolts for battery voltage. HalfPercent(10) means five percentage points. Other supported analog fields take RawChange in native units. Omit the change for discrete values. All attributes in one read must belong to the named cluster.
+
+For manufacturer extensions, declare the cluster ID and manufacturer code once, then declare each local attribute with its ID and type. These definitions apply only to the current model. Use a verified identifier for each value.
+
+```cpp
+ZB_CLUSTER(Alarm, 0xFC90, 0x120B)
+ZB_FIELD(Alarm, SmokeLevel, 0x0016, Uint8)
+ZB_FIELD(Alarm, SirenMode, 0x0012, Enum8)
+ZB_READ(Endpoint(1), Alarm, SmokeLevel, SirenMode)
+ZB_WRITE("siren", Endpoint(1), Alarm, SirenMode, Min(0), Max(2), Step(1))
+ZB_COMMAND("identify", Endpoint(1), Identify, Identify, Seconds(3))
+```
+
+The [smoke alarm](../devices/heiman/hs1sa_e_plus.cpp) shows the complete example. In its C++ body each ReportField links an attribute to a property, maximum raw value and optional divisor (default 1). Signed offsets use symmetric limits. DecodeSensorReports handles IAS notifications, power, temperature and one manufacturer cluster. It accepts only the fixed-width types used by that sensor. Extend the decoder and its rejection tests before handling other frame formats.
+
+### Numeric compatibility syntax
+
+Existing numeric declarations remain valid. Prefer the named forms above for new work.
 
 * ZB_BIND(endpoint, cluster) describes a ZDO bind operation. The calling transport supplies the verified source identity, destination identity and destination endpoint. A bind request has size zero. Never send it as an empty ZCL frame.
 * ZB_REPORT(endpoint, cluster, manufacturer, attribute, type, minSeconds, maxSeconds, change) configures server reports. Zero manufacturer selects standard ZCL. The change is in native attribute units. For the temperature example above, 100 means one degree Celsius. Omit change for discrete attributes such as type 0x10. Supported analog types are 0x20, 0x21, 0x28 and 0x29. Discrete types are 0x10, 0x18, 0x19 and 0x30.

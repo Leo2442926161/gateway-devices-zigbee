@@ -20,7 +20,7 @@ assert sum(x["conditional"] for x in original) == 281
 assert sum("green_power" in x for x in rows) == 3
 assert sum(bool(x.get("filters")) for x in rows) == 443
 assert len(json.loads((root / "catalog/identifiers.json").read_text())["entries"]) == 132
-assert len((root / "include/ZigbeeKeys.inc").read_text().splitlines()) == 8421
+assert len((root / "include/ZigbeeKeys.inc").read_text().splitlines()) == 8419
 for vendor, model, count in [("HEIMAN", "DoorSensor-N", 1), ("AEOTEC", "ZGA002", 1),
                              ("_TZ3000_3zofvcaa", "TS011F", 53)]:
     matches = json.loads(subprocess.check_output([sys.executable, root / "tools/find.py", vendor, model]))

@@ -1,4 +1,5 @@
 #include "ZigbeeAdapter.h"
+#include "ZigbeeZcl.h"
 
 #include <algorithm>
 #include <iterator>
@@ -51,8 +52,172 @@ struct Point
     uint16_t divisor;
 };
 
+enum class Conversion : uint8_t
+{
+    Numeric,
+    NonZero,
+};
+
+struct ReportField
+{
+    zcl::Attribute attribute;
+    const char * name;
+    int32_t maximum;
+    uint16_t divisor = 1;
+    Conversion conversion = Conversion::Numeric;
+};
+
+[[maybe_unused]] std::optional<Reading> DecodeZoneNotification(const Profile & profile, std::string_view frame,
+                                                             std::string_view property)
+{
+    if (frame.size() != 9 || (frame[0] != 0x09 && frame[0] != 0x19) || frame[2] != 0 || frame[5] != 0)
+    {
+        return std::nullopt;
+    }
+    const uint16_t status = static_cast<uint8_t>(frame[3]) | (static_cast<uint8_t>(frame[4]) << 8);
+    return DecodeZone(profile, property, status);
+}
+
+template <size_t N>
+std::optional<Reading> DecodeSensorReports(const Profile & profile, uint16_t cluster, std::string_view zcl,
+                                           std::string_view property, uint16_t vendorCluster, uint16_t manufacturer,
+                                           const ReportField (&fields)[N])
+{
+    const auto byte = [](char c) { return static_cast<uint8_t>(c); };
+    const auto word = [byte](std::string_view data) -> uint16_t { return byte(data[0]) | (byte(data[1]) << 8); };
+    if (zcl.size() < 3)
+    {
+        return std::nullopt;
+    }
+    const uint8_t control = byte(zcl[0]) & 0xef; // Ignore only the disable-default-response bit.
+    if (cluster == zcl::IasZone::Id && control == 0x09)
+    {
+        return DecodeZoneNotification(profile, zcl, property);
+    }
+
+    // Manufacturer-specific reports must carry the expected manufacturer code.
+    if (cluster == vendorCluster)
+    {
+        if (control != 0x0c || zcl.size() < 5 || word(zcl.substr(1)) != manufacturer)
+        {
+            return std::nullopt;
+        }
+        zcl.remove_prefix(2);
+    }
+    else if (control != 0x08 || (cluster != zcl::PowerConfiguration::Id && cluster != zcl::TemperatureMeasurement::Id && cluster != zcl::IasZone::Id))
+    {
+        return std::nullopt;
+    }
+    const auto command = static_cast<zcl::Command>(zcl[2]);
+    const bool read = command == zcl::Command::ReadAttributesRsp;
+    if (!read && command != zcl::Command::ReportAttributes)
+    {
+        return std::nullopt;
+    }
+    zcl.remove_prefix(3);
+
+    std::optional<Reading> result;
+    while (!zcl.empty())
+    {
+        if (zcl.size() < 3)
+        {
+            return std::nullopt;
+        }
+        const uint16_t id = word(zcl);
+        zcl.remove_prefix(2);
+        if (read)
+        {
+            const uint8_t status = byte(zcl.front());
+            zcl.remove_prefix(1);
+            if (status != 0)
+            {
+                continue;
+            }
+            if (zcl.empty())
+            {
+                return std::nullopt;
+            }
+        }
+        const uint8_t type = byte(zcl.front());
+        zcl.remove_prefix(1);
+        size_t width = 0;
+        switch (static_cast<zcl::Type>(type))
+        {
+        case zcl::Type::Uint8:
+        case zcl::Type::Enum8:
+            width = 1;
+            break;
+        case zcl::Type::Bitmap16:
+        case zcl::Type::Uint16:
+        case zcl::Type::Int16:
+        case zcl::Type::Enum16:
+            width = 2;
+            break;
+        case zcl::Type::IeeeAddress:
+            width = 8;
+            break;
+        default:
+            return std::nullopt;
+        }
+        if (zcl.size() < width)
+        {
+            return std::nullopt;
+        }
+        const auto data = zcl.substr(0, width);
+        zcl.remove_prefix(width);
+        std::optional<Reading> current;
+        if (cluster == zcl::IasZone::Id)
+        {
+            if (zcl::IasZone::ZoneStatus.Matches(cluster, id, type))
+            {
+                current = DecodeZone(profile, property, word(data));
+            }
+        }
+        else if (cluster == vendorCluster)
+        {
+            for (const auto & field : fields)
+            {
+                if (!field.attribute.Matches(cluster, id, type))
+                {
+                    continue;
+                }
+                int32_t raw = width == 1 ? byte(data[0]) : word(data);
+                if (field.attribute.type == zcl::Type::Int16 && raw >= 32768)
+                {
+                    raw -= 65536;
+                }
+                if (raw < -field.maximum || raw > field.maximum)
+                {
+                    return std::nullopt;
+                }
+                if (property == field.name)
+                {
+                    const auto value = field.conversion == Conversion::NonZero ? raw != 0 : raw;
+                    current = Reading{ field.name, value, field.divisor };
+                    break;
+                }
+            }
+        }
+        else
+        {
+            current = DecodeAttribute(profile, cluster, id, type, data);
+        }
+        if (current && current->property == property)
+        {
+            if (result)
+            {
+                return std::nullopt;
+            }
+            result = current;
+        }
+    }
+    return result;
+}
+
 } // namespace
 
+#define ZB_CLUSTER(name, number, code) namespace name { inline constexpr uint16_t Id = number, Manufacturer = code; }
+#define ZB_FIELD(group, name, number, type) namespace group { inline constexpr zcl::Attribute name{ Id, number, zcl::Type::type }; }
 #define ZB_BIND(...)
 #define ZB_REPORT(...)
 #define ZB_READ(...)
@@ -70,6 +235,8 @@ struct Point
 #define ZB_DECODE std::optional<Reading> Decode([[maybe_unused]] const Profile & profile, uint16_t cluster, \
                                                 std::string_view zcl, [[maybe_unused]] std::string_view property)
 #include "Profiles.inc"
+#undef ZB_CLUSTER
+#undef ZB_FIELD
 #undef ZB_BIND
 #undef ZB_REPORT
 #undef ZB_READ
@@ -91,9 +258,7 @@ namespace {
 struct Attribute
 {
     uint32_t rule;
-    uint16_t cluster;
-    uint16_t attribute;
-    uint8_t type;
+    zcl::Attribute field;
     const char * property;
     int32_t min;
     int32_t max;
@@ -101,22 +266,22 @@ struct Attribute
 };
 
 constexpr Attribute kAttributes[] = {
-    { kSwitch, 6, 0, 0x10, "state", 0, 1, 1 },
-    { kLevel, 8, 0, 0x20, "brightness", 0, 254, 1 },
-    { kMired, 0x0300, 7, 0x21, "color_temp", 1, 65534, 1 },
-    { kTemperature, 0x0402, 0, 0x29, "temperature", -27315, 32767, 100 },
-    { kHumidity, 0x0405, 0, 0x21, "humidity", 0, 10000, 100 },
-    { kOccupancy, 0x0406, 0, 0x18, "occupancy", 0, 1, 1 },
-    { kBattery, 1, 0x21, 0x20, "battery", 0, 200, 2 },
-    { kBatteryFull, 1, 0x21, 0x20, "battery", 0, 100, 1 },
-    { kVoltage, 1, 0x20, 0x20, "voltage", 0, 254, 1 },
-    { kLocalTemperature, 0x0201, 0, 0x29, "local_temperature", -27315, 32767, 100 },
-    { kHeating, 0x0201, 0x12, 0x29, "occupied_heating_setpoint", -27315, 32767, 100 },
-    { kPressure, 0x0403, 0, 0x29, "pressure", 0, 32767, 1 },
-    { kLift, 0x0102, 8, 0x20, "position", 0, 100, 1 },
-    { kLiftInverse, 0x0102, 8, 0x20, "position", 0, 100, 1 },
-    { kContactAttribute, 0x0500, 2, 0x19, "contact", 0, 65534, 1 },
-    { kMotionAttribute, 0x0500, 2, 0x19, "occupancy", 0, 65534, 1 },
+    { kSwitch, zcl::OnOff::OnOff, "state", 0, 1, 1 },
+    { kLevel, zcl::LevelControl::CurrentLevel, "brightness", 0, 254, 1 },
+    { kMired, zcl::ColorControl::ColorTemperature, "color_temp", 1, 65534, 1 },
+    { kTemperature, zcl::TemperatureMeasurement::MeasuredValue, "temperature", -27315, 32767, 100 },
+    { kHumidity, zcl::RelativeHumidityMeasurement::MeasuredValue, "humidity", 0, 10000, 100 },
+    { kOccupancy, zcl::OccupancySensing::Occupancy, "occupancy", 0, 1, 1 },
+    { kBattery, zcl::PowerConfiguration::BatteryPercentageRemaining, "battery", 0, 200, 2 },
+    { kBatteryFull, zcl::PowerConfiguration::BatteryPercentageRemaining, "battery", 0, 100, 1 },
+    { kVoltage, zcl::PowerConfiguration::BatteryVoltage, "voltage", 0, 254, 1 },
+    { kLocalTemperature, zcl::Thermostat::LocalTemperature, "local_temperature", -27315, 32767, 100 },
+    { kHeating, zcl::Thermostat::OccupiedHeatingSetpoint, "occupied_heating_setpoint", -27315, 32767, 100 },
+    { kPressure, zcl::PressureMeasurement::MeasuredValue, "pressure", 0, 32767, 1 },
+    { kLift, zcl::WindowCovering::CurrentPositionLiftPercentage, "position", 0, 100, 1 },
+    { kLiftInverse, zcl::WindowCovering::CurrentPositionLiftPercentage, "position", 0, 100, 1 },
+    { kContactAttribute, zcl::IasZone::ZoneStatus, "contact", 0, 65534, 1 },
+    { kMotionAttribute, zcl::IasZone::ZoneStatus, "occupancy", 0, 65534, 1 },
 };
 } // namespace
 
@@ -251,7 +416,7 @@ std::optional<Reading> DecodeAttribute(const Profile & profile, uint16_t cluster
 {
     for (const auto & row : kAttributes)
     {
-        if (!(profile.rules & row.rule) || cluster != row.cluster || attribute != row.attribute || type != row.type)
+        if (!(profile.rules & row.rule) || !row.field.Matches(cluster, attribute, type))
         {
             continue;
         }
