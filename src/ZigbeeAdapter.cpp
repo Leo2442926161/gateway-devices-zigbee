@@ -18,12 +18,28 @@ struct Profile
 };
 
 namespace {
+struct Endpoint
+{
+    const Profile * product;
+    uint8_t number;
+    Profile profile;
+};
+
+struct TextField
+{
+    const char * key;
+    uint16_t cluster;
+    uint16_t attribute;
+};
+
 struct Plan
 {
     uint16_t firstStep;
     uint16_t steps;
     uint16_t firstControl;
     uint16_t controls;
+    uint16_t firstText;
+    uint16_t texts;
 };
 
 struct Control
@@ -223,6 +239,9 @@ std::optional<Reading> DecodeSensorReports(const Profile & profile, uint16_t clu
 #define ZB_READ(...)
 #define ZB_COMMAND(...)
 #define ZB_WRITE(...)
+#define ZB_ENDPOINT(...)
+#define ZB_RELAY(...)
+#define ZB_TEXT(...)
 #define ZB_EXPOSE(...)
 #define ZB_VALUE(...)
 #define ZB_UNITFROM(...)
@@ -252,6 +271,9 @@ std::optional<Reading> DecodeSensorReports(const Profile & profile, uint16_t clu
 #undef ZB_READ
 #undef ZB_COMMAND
 #undef ZB_WRITE
+#undef ZB_ENDPOINT
+#undef ZB_RELAY
+#undef ZB_TEXT
 #undef ZB_EXPOSE
 #undef ZB_VALUE
 #undef ZB_UNITFROM
@@ -371,9 +393,32 @@ const Profile * FindProfile(std::string_view id)
     return it != end && id == it->id ? it : nullptr;
 }
 
+const Profile * FindEndpoint(const Profile & product, uint8_t endpoint)
+{
+    for (const auto & entry : kEndpoints)
+    {
+        if (entry.product == &product && entry.number == endpoint)
+        {
+            return &entry.profile;
+        }
+    }
+    return nullptr;
+}
+
 bool HasDecoder(const Profile & profile)
 {
-    return profile.rules || profile.pointCount || profile.decoder;
+    if (profile.rules || profile.pointCount || profile.decoder || kPlans[profile.plan].texts)
+    {
+        return true;
+    }
+    for (const auto & entry : kEndpoints)
+    {
+        if (entry.product == &profile && HasDecoder(entry.profile))
+        {
+            return true;
+        }
+    }
+    return false;
 }
 
 bool AcceptsMessage(const Profile & profile, std::string_view message)
@@ -408,8 +453,15 @@ std::optional<Reading> DecodeFrame(const Profile & profile, uint16_t cluster, st
     return result;
 }
 
-std::optional<Reading> DecodeStandardFrame(const Profile & profile, uint16_t cluster, std::string_view zcl,
-                                           std::string_view property)
+namespace {
+struct Record
+{
+    uint16_t attribute;
+    uint8_t type;
+    std::string_view data;
+};
+
+std::optional<Record> SingleRecord(std::string_view zcl)
 {
     // One standard server-to-client report or successful read record.
     if (zcl.size() < 7 || (zcl[0] != 0x08 && zcl[0] != 0x18))
@@ -423,7 +475,46 @@ std::optional<Reading> DecodeStandardFrame(const Profile & profile, uint16_t clu
         return std::nullopt;
     }
     const size_t offset = read ? 6 : 5;
-    const auto result = DecodeAttribute(profile, cluster, attribute, static_cast<uint8_t>(zcl[offset]), zcl.substr(offset + 1));
+    return Record{ attribute, static_cast<uint8_t>(zcl[offset]), zcl.substr(offset + 1) };
+}
+} // namespace
+
+std::optional<std::string_view> DecodeTextFrame(const Profile & profile, uint16_t cluster,
+                                                std::string_view frame, std::string_view property)
+{
+    const auto record = SingleRecord(frame);
+    if (!record || record->type != static_cast<uint8_t>(zcl::Type::CharString) || record->data.empty())
+    {
+        return std::nullopt;
+    }
+    const auto length = static_cast<uint8_t>(record->data.front());
+    const auto text = record->data.substr(1);
+    if (length == 0xff || length != text.size() ||
+        !std::all_of(text.begin(), text.end(), [](unsigned char c) { return c >= 32 && c <= 126; }))
+    {
+        return std::nullopt;
+    }
+    const auto & plan = kPlans[profile.plan];
+    for (size_t i = 0; i < plan.texts; ++i)
+    {
+        const auto & field = kTextFields[plan.firstText + i];
+        if (cluster == field.cluster && record->attribute == field.attribute && property == field.key)
+        {
+            return text;
+        }
+    }
+    return std::nullopt;
+}
+
+std::optional<Reading> DecodeStandardFrame(const Profile & profile, uint16_t cluster, std::string_view zcl,
+                                           std::string_view property)
+{
+    const auto record = SingleRecord(zcl);
+    if (!record)
+    {
+        return std::nullopt;
+    }
+    const auto result = DecodeAttribute(profile, cluster, record->attribute, record->type, record->data);
     if (result && result->property == property)
     {
         return result;

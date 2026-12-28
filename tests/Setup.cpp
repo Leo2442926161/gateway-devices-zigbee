@@ -74,10 +74,58 @@ bool CheckSmokeAlarm(const Profile & profile)
         !EncodeCommand(profile, "temperature_offset", 1501, 1) && !EncodeCommand(profile, "temperature_offset", 11, 1) &&
         !EncodeCommand(profile, "temporary_mute", 2, 1) && !EncodeCommand(profile, "smoke", 1, 1);
 }
+bool CheckChannels(const Profile & product, uint8_t count)
+{
+    constexpr std::string_view on("\x18\x01\x0a\x00\x00\x10\x01", 7);
+    if (FindEndpoint(product, 0) || FindEndpoint(product, count + 1) ||
+        DecodeFrame(product, 6, on, "state") || EncodeCommand(product, "state", 1, 7))
+    {
+        return false;
+    }
+    for (uint8_t number = 1; number <= count; ++number)
+    {
+        const auto * channel = FindEndpoint(product, number);
+        if (!channel || !HasDecoder(*channel) || EncodeCommand(*channel, "state", 2, 7))
+        {
+            return false;
+        }
+        const auto reading = DecodeFrame(*channel, 6, on, "state");
+        if (!reading || reading->value != 1)
+        {
+            return false;
+        }
+        for (uint8_t value : { 0, 1 })
+        {
+            const auto command = EncodeCommand(*channel, "state", value, 7);
+            if (!command || command->endpoint != number || command->cluster != 6 ||
+                command->operation != Operation::Command || command->size != 3 ||
+                command->zcl[0] != 1 || command->zcl[1] != 7 || command->zcl[2] != value)
+            {
+                return false;
+            }
+        }
+        for (size_t i = 0; i < 3; ++i)
+        {
+            const auto setup = SetupStep(*channel, i, 7);
+            if (!setup || setup->endpoint != number || setup->cluster != 6)
+            {
+                return false;
+            }
+        }
+    }
+    return true;
+}
 } // namespace
 
 int main()
 {
+    const auto * dual = FindProfile("sonoff.zbm5_2c_120");
+    const auto * triple = FindProfile("sonoff.zbm5_3c_120");
+    if ((dual && !CheckChannels(*dual, 2)) || (triple && !CheckChannels(*triple, 3)) ||
+        FindExactProfile("SONOFF", "ZBM5-2C-80/86") || FindExactProfile("Other", "ZBM5-3C-120"))
+    {
+        return 1;
+    }
     const auto * alarm = zigbee::FindProfile("heiman.hs1sa_e_plus");
     const auto * door = zigbee::FindProfile("heiman.hs3ds");
     const auto * sensor = zigbee::FindProfile("sonoff.snzb_02");

@@ -57,10 +57,12 @@ def _field(kind: str, key: str, label: str, *args, controls: dict) -> dict:
             field.update(widget="value", unitFrom=unit)
         else:
             field["unit"] = unit
-    elif kind not in ("button", "switch") or args:
+    elif kind not in ("button", "switch", "text") or args:
         raise ValueError(f"Invalid widget {kind}")
     if kind in ("button", "switch", "select", "input"):
         command, values = controls.get(key, (None, []))
+        if command == "RELAY" and kind == "switch":
+            return dict(field, access="readWrite", confirm=True, endpoint=values[1], rawMin=0, rawMax=1, rawStep=1)
         if command != ("COMMAND" if kind == "button" else "WRITE"):
             raise ValueError(f"Missing compatible encoder for {key}")
         field.update(access="invoke" if kind == "button" else "readWrite", confirm=True, endpoint=values[1])
@@ -90,6 +92,9 @@ def _unit(features: list, key: str) -> str:
 
 def describe(row: dict) -> list[dict]:
     """Resolve model overrides, standard defaults and read-only point fallbacks."""
+    if row.get("endpoints"):
+        return [dict(field, endpoint=child["endpoint"], sourceEndpoint=child["endpoint"], endpointLabel=child["endpointLabel"])
+                for child in row["endpoints"] for field in describe(child)]
     control_rules(row)
     controls = {values[0]: (kind, values) for kind, values in row["controls"]}
     fields, aliases, actions = {}, {}, []

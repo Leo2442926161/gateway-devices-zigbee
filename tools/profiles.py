@@ -43,22 +43,18 @@ def generate(path: Path, selected: str) -> None:
     products = set()
     points = ['    {"", 0, 0},']
     records = []
-    plans = ["    {0, 0, 0, 0},"]
+    endpoints = ["    {},"]
+    texts = ["    {},"]
+    plans = ["    {},"]
     requests = ["    {},"]
     controls = ["    {},"]
     declarations = []
     messages = {}
     active = 0
-    for row in rows:
+
+    def record(row: dict) -> str:
         _validate(row)
         name = row["id"]
-        key = (row["manufacturer"], row["product"])
-        if name in names or key in products:
-            raise ValueError(f"Duplicate product {name}")
-        names.add(name)
-        products.add(key)
-        if selected and name != selected:
-            continue
         mask = sum(1 << RULES.index(rule) for rule in row["decoders"])
         start = len(points)
         for number, field, divisor in row["points"]:
@@ -68,6 +64,8 @@ def generate(path: Path, selected: str) -> None:
         if row["custom"]:
             vendor, model = name.split(".")
             namespace = f"vendor_{vendor}::model_{model}"
+            if "endpoint" in row:
+                namespace += f"::ep_{row['endpoint']}"
             declarations.extend([f"namespace {namespace} {{", f'#include "devices/{vendor}/{model}.cpp"'])
             if row["converters"]:
                 vendor_group = row["converters"][0]["group"]
@@ -81,13 +79,29 @@ def generate(path: Path, selected: str) -> None:
             decoder = namespace + "::Decode"
         plan = 0
         steps, writes = setup_steps(row), control_rules(row)
-        if steps or writes:
+        if steps or writes or row["texts"]:
             plan = len(plans)
-            plans.append(f"    {{{len(requests)}, {len(steps)}, {len(controls)}, {len(writes)}}},")
+            plans.append(f"    {{{len(requests)}, {len(steps)}, {len(controls)}, {len(writes)}, "
+                         f"{len(texts)}, {len(row['texts'])}}},")
+            texts.extend(f'    {{"{key}", {cluster}, {attr}}},' for key, cluster, attr in row["texts"])
             requests.extend(f"    {step}," for step in steps)
             controls.extend(f"    {write}," for write in writes)
-        records.append(f'    {{"{name}", {mask}u, {start}, {len(points)-start}, {group}, {plan}, {decoder}}},')
-        active += bool(mask or row["points"] or decoder != "nullptr")
+        return f'{{"{name}", {mask}u, {start}, {len(points)-start}, {group}, {plan}, {decoder}}}'
+
+    for row in rows:
+        name = row["id"]
+        key = (row["manufacturer"], row["product"])
+        if name in names or key in products:
+            raise ValueError(f"Duplicate product {name}")
+        names.add(name)
+        products.add(key)
+        if selected and name != selected:
+            continue
+        index = len(records)
+        records.append(f"    {record(row)},")
+        for child in row["endpoints"]:
+            endpoints.append(f"    {{&kProfiles[{index}], {child['endpoint']}, {record(child)}}},")
+        active += any(r["decoders"] or r["points"] or r["custom"] or r["texts"] for r in row["endpoints"] or [row])
     if not records:
         raise ValueError("No matching profile")
     flags = [f"constexpr uint32_t k{r.title().replace('_', '')} = 1u << {i};" for i, r in enumerate(RULES)]
@@ -98,7 +112,9 @@ def generate(path: Path, selected: str) -> None:
                               "constexpr Control kControls[] = {", *controls, "};",
                               "constexpr Point kPoints[] = {", *points, "};",
                               "constexpr const char * kMessages[] = {", *groups, "};",
-                              "constexpr Profile kProfiles[] = {", *records, "};", "} // namespace", ""]))
+                              "constexpr TextField kTextFields[] = {", *texts, "};",
+                              "constexpr Profile kProfiles[] = {", *records, "};",
+                              "constexpr Endpoint kEndpoints[] = {", *endpoints, "};", "} // namespace", ""]))
     print(f"{len(records)} products, {active} with decoder rules, {len(points)-1} data points")
 
 

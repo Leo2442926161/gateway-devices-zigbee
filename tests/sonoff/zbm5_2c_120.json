@@ -1,0 +1,11 @@
+[
+  {"endpoint": 1, "cluster": 6, "zcl": "18010a00001001", "property": "state", "expected": [1, 1]},
+  {"endpoint": 1, "cluster": 6, "zcl": "18010a00001002", "property": "state", "expected": null},
+  {"endpoint": 2, "cluster": 6, "zcl": "18010a00001000", "property": "state", "expected": [0, 1]},
+  {"endpoint": 2, "cluster": 6, "zcl": "18010a00001002", "property": "state", "expected": null},
+  {"endpoint": 1, "cluster": 0, "type": "text", "zcl": "18010a0500420b5a424d352d32432d313230", "property": "model", "expected": "ZBM5-2C-120"},
+  {"endpoint": 1, "cluster": 0, "type": "text", "zcl": "18010a050042ff", "property": "model", "expected": null},
+  {"endpoint": 1, "cluster": 0, "type": "text", "zcl": "18010a0500420241", "property": "model", "expected": null},
+  {"endpoint": 1, "cluster": 0, "type": "text", "zcl": "18010a0500410141", "property": "model", "expected": null},
+  {"endpoint": 2, "cluster": 0, "type": "text", "zcl": "18010a0500420141", "property": "model", "expected": null}
+]

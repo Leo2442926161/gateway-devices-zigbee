@@ -8,8 +8,8 @@ from find import profiles
 def _report(rows: list) -> str:
     active, pending = [], []
     for row in rows:
-        custom = row["custom"]
-        group = active if custom or row["decoders"] or row["points"] else pending
+        group = active if any(r["custom"] or r["decoders"] or r["points"] or r["texts"]
+                              for r in row["endpoints"] or [row]) else pending
         group.append(row)
     lines = ["# Product coverage", "",
              f"{len(rows)} registered products. {len(active)} have one or more synthetic decoder cases. "
@@ -20,9 +20,11 @@ def _report(rows: list) -> str:
                   "Counts describe compiled requests. Device acceptance requires a matching response.", "",
                   "| Product | Bind | Report | Read groups | Controls |", "| --- | ---: | ---: | ---: | --- |"])
     for row in rows:
-        if row["setup"] or row["controls"]:
-            ops = [kind for kind, _ in row["setup"]]
-            controls = ", ".join(fields[0] for _, fields in row["controls"]) or "-"
+        sections = row["endpoints"] or [row]
+        if any(r["setup"] or r["controls"] for r in sections):
+            ops = [kind for r in sections for kind, _ in r["setup"]]
+            controls = ", ".join((f"EP{r['endpoint']} " if "endpoint" in r else "") + fields[0]
+                                 for r in sections for _, fields in r["controls"]) or "-"
             lines.append(f"| {row['id']} | {ops.count('BIND')} | {ops.count('REPORT')} | "
                          f"{ops.count('READ')} | {controls} |")
     for heading, group in [("Pending value decoders", pending), ("Partial decoders", active)]:
@@ -31,8 +33,10 @@ def _report(rows: list) -> str:
         for row in group:
             name = row["id"]
             vendor, model = name.split(".")
+            sections = row["endpoints"] or [row]
+            rules = sorted({rule for r in sections for rule in r["decoders"]})
             lines.append(f"| [{name}](../devices/{vendor}/{model}.cpp) | "
-                         f"{', '.join(row['decoders']) or '-'} | {len(row['points'])} | {len(row['messages'])} |")
+                         f"{', '.join(rules) or '-'} | {sum(len(r['points']) for r in sections)} | {len(row['messages'])} |")
     return "\n".join(lines) + "\n"
 
 

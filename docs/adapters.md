@@ -150,6 +150,58 @@ Specify Max in raw units for Value, UnitFrom, NonZero and Input. Signed offsets 
 
 For hand-written decoders use ZB_VALUE(key, label, unit), ZB_UNITFROM(key, label, unitKey), ZB_STATUS(key, label, labels...), or ZB_FLAGS(key, label, labels...). ZB_INPUT(key, label, unit, scale), ZB_SWITCH(key, label) and ZB_SELECT(key, label, labels...) need a matching ZB_WRITE. Quote all keys, units and labels. Include a positive replay for each custom reading and a rejection case for the decoder.
 
+## Route multiple endpoints
+
+A widget comes from the field declaration or its shared rule. A UI reads `widget` and `access` from Display.json. Never infer a control from a localized label, a numeric value or a candidate capability.
+
+| Declaration | Widget | Behavior |
+| --- | --- | --- |
+| ZB_VALUE or a measurement rule | value | Read-only number with optional unit |
+| ZB_STATUS or a switch rule | status | Read-only state label |
+| ZB_TEXT | text | Read-only device string |
+| Action rule | event | Observed action, no control |
+| ZB_RELAY or an encoded ZB_SWITCH | switch | Off or on, confirmed independently |
+| ZB_SELECT or ZB_INPUT | select or input | Only allow values accepted by the encoder |
+| ZB_BUTTON with ZB_COMMAND | button | Request a one-shot action without asserting state |
+
+Declare identity once. Each ZB_ENDPOINT starts a separate section extending to the next endpoint or end of file. This synthetic adapter gives two relays independent power states. The first endpoint also reports a model string.
+
+```cpp
+ZB_DEVICE("Demo", "Dual")
+ZB_MATCH("Demo", "Dual")
+
+ZB_ENDPOINT(1, "Channel 1")
+ZB_RELAY("Power")
+ZB_TEXT(Basic::ModelIdentifier, "model", "Model identifier")
+ZB_TEST(0, "18010a050042044475616c", "model", "Dual")
+ZB_TEST(6, "18010a00001001", "state", 1, 1)
+
+ZB_ENDPOINT(2, "Channel 2")
+ZB_RELAY("Power")
+ZB_TEST(6, "18010a00001000", "state", 0, 1)
+```
+
+Use ZB_RELAY only for an OnOff server with verified Off and On commands. For a read-only report declare ZB_RULES(switch) instead. A relay adds the state decoder and command encoder. Declare binds, reports and reads separately. Endpoint sections support shared rules, points, text and generated manufacturer converters. Declare shared ZB_CLUSTER and ZB_FIELD definitions before the sections. Custom ZB_DECODE bodies remain single-profile. Do not mix scoped and unscoped properties or target a different endpoint inside a section. Inline tests inherit their section. Separate JSON cases for scoped products require a numeric endpoint.
+
+After product and firmware verification, resolve the physical source endpoint before selecting the decoder. A scoped product has no default channel. FindEndpoint returns nullptr for undeclared endpoints. For example, after confirming a source endpoint with a numeric state report, use the following sequence.
+
+```cpp
+const auto * channel = zigbee::FindEndpoint(*product, sourceEndpoint);
+if (channel)
+{
+    const auto state = zigbee::DecodeFrame(*channel, cluster, frame, "state");
+    // Keep the confirmed reading under the device identity, sourceEndpoint and property.
+}
+```
+
+Use the same lookup with the selected destination for SetupStep, Configure and EncodeCommand. Maintain separate progress and command confirmation per device and endpoint. The request already contains the target endpoint. Never substitute the first endpoint. Physical device identity belongs to the caller. A manufacturer point named state_l2 is not evidence that the frame uses endpoint 2.
+
+For ZB_TEXT call DecodeTextFrame with the selected profile, cluster, frame and key. The returned string view borrows the original frame. Copy it before retaining it. This decoder supports one standard printable ASCII CharString report or successful read response. Unknown length, malformed payloads, other wire types and non-ASCII strings are rejected. Render text with textContent. Use status labels for enumerations.
+
+Scoped descriptors include sourceEndpoint, endpointLabel and endpoint. The reference DeviceReadings class accepts one device's resolved fields. Use update(sourceEndpoint, key, reading) and format(field). Aliases and dynamic units stay within the same source endpoint. Unknown routes are rejected. Unscoped profiles require a separate instance per externally verified physical endpoint and use null as the local route. The endpoint on legacy controls indicates the write destination only.
+
+The two and three channel switch examples require additional firmware verification. Their product lookup remains conditional. Setup covers standard OnOff only. Verify the actual endpoints on the device before enabling commands.
+
 ### Inspect the result
 
 ```sh

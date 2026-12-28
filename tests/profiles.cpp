@@ -1,5 +1,6 @@
 #include "ZigbeeAdapter.h"
 
+#include <iomanip>
 #include <iostream>
 #include <string>
 
@@ -31,6 +32,34 @@ bool Check(const zigbee::Profile & profile, const std::string & operation)
         bytes.push_back(static_cast<char>(std::stoul(hex.substr(i, 2), nullptr, 16)));
     }
     std::optional<Reading> result;
+    if (operation == "text" || operation == "inspectText")
+    {
+        const auto text = DecodeTextFrame(profile, cluster, bytes, field);
+        if (operation == "inspectText")
+        {
+            if (text)
+            {
+                std::cout << std::quoted(std::string(*text)) << "\n";
+            }
+            else
+            {
+                std::cout << "null\n";
+            }
+            return true;
+        }
+        std::string wanted;
+        std::cin >> wanted;
+        if (wanted == "reject")
+        {
+            return !text;
+        }
+        std::string value;
+        for (size_t i = 1; i < wanted.size(); i += 2)
+        {
+            value.push_back(static_cast<char>(std::stoul(wanted.substr(i, 2), nullptr, 16)));
+        }
+        return text && *text == value;
+    }
     if (operation == "inspect")
     {
         result = DecodeFrame(profile, cluster, bytes, field);
@@ -108,7 +137,12 @@ int main()
     std::string id, operation;
     while (std::cin >> id >> operation)
     {
-        const auto * profile = zigbee::FindProfile(id);
+        const auto split = id.find('@');
+        const auto * profile = zigbee::FindProfile(id.substr(0, split));
+        if (profile && split != id.npos)
+        {
+            profile = zigbee::FindEndpoint(*profile, static_cast<uint8_t>(std::stoul(id.substr(split + 1))));
+        }
         if (!profile || !Check(*profile, operation) || !std::cin)
         {
             std::cerr << "Failed " << id << " " << operation << "\n";

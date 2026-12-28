@@ -26,6 +26,14 @@ See [a standard sensor](devices/sonoff/snzb_02.cpp), [a custom door contact](dev
 
 See the [HS1SA-E-PLUS adapter](devices/heiman/hs1sa_e_plus.cpp) for binding, reporting configuration, initial reads, smoke measurements and explicit command encoding. Read the [transport contract](docs/adapters.md#bind-configure-reporting-and-read-initial-values) before using these operations.
 
+## Multiple endpoints
+
+See the [two-channel switch](devices/sonoff/zbm5_2c_120.cpp) and [three-channel switch](devices/sonoff/zbm5_3c_120.cpp). Their channels share the same property key. Each endpoint has its own decoder, setup and controls. Read the [endpoint and widget contract](docs/adapters.md#route-multiple-endpoints) before binding a product.
+
+```sh
+python3 -B tools/watch.py --profile sonoff.zbm5_2c_120 --once
+```
+
 ## Inspect exposed properties
 
 Run the following commands to see the effective fields, build one adapter and preview its decoded reports and controls. Open `build/watch/preview.html` locally. The preview never sends commands.

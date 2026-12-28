@@ -26,3 +26,28 @@ assert.equal(commandInput(get("siren"), "3"), null);
 assert.equal(commandInput(get("temporary_mute"), "1"), 1);
 assert.equal(commandInput(get("trigger_selftest")), 1);
 assert.equal(commandInput(get("smoke"), "1"), null);
+
+const {DeviceReadings} = require("../tools/display.js");
+const channels = [1, 2].flatMap(endpoint => [
+    {key:"state", widget:"switch", endpoint, sourceEndpoint:endpoint, endpointLabel:"Channel " + endpoint},
+    {key:"unit", widget:"status", labels:["A","B"], endpoint, sourceEndpoint:endpoint, endpointLabel:"Channel " + endpoint},
+    {key:"level", widget:"value", unitFrom:"unit", endpoint, sourceEndpoint:endpoint, endpointLabel:"Channel " + endpoint},
+    {key:"model", widget:"text", endpoint, sourceEndpoint:endpoint, endpointLabel:"Channel " + endpoint}
+]);
+const first = new DeviceReadings(channels);
+const second = new DeviceReadings(channels);
+assert.equal(first.update(3, "state", [1,1]), false);
+assert.equal(first.update(null, "state", [1,1]), false);
+first.update(1, "state", [1,1]);
+first.update(2, "state", [0,1]);
+assert.equal(first.format(channels[0]), "On");
+assert.equal(first.format(channels[4]), "Off");
+assert.equal(second.format(channels[0]), "Unavailable");
+first.update(1, "unit", [1,1]);
+first.update(2, "level", [15,10]);
+assert.equal(first.format(channels[6]), "Unavailable");
+first.update(2, "unit", [0,1]);
+assert.equal(first.format(channels[6]), "1.5 A");
+first.update(1, "model", "Device 1");
+assert.equal(first.format(channels[3]), "Device 1");
+assert.equal(first.format(channels[7]), "Unavailable");

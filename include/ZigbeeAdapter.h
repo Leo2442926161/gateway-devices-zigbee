@@ -43,6 +43,11 @@ struct Reading
 // Select an explicitly verified product and endpoint before decoding.
 size_t ProfileCount();
 const Profile * FindProfile(std::string_view id);
+// A product with explicit endpoint sections has no implicit default route.
+const Profile * FindEndpoint(const Profile & product, uint8_t endpoint);
+// A successful text result borrows the frame bytes. Copy before retaining it.
+std::optional<std::string_view> DecodeTextFrame(const Profile & profile, uint16_t cluster,
+                                                std::string_view frame, std::string_view property);
 bool AcceptsMessage(const Profile & profile, std::string_view message);
 bool HasDecoder(const Profile & profile);
 

@@ -6,11 +6,12 @@ import shutil
 import subprocess
 import sys
 import unittest
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from display import catalog, describe
-from find import profiles
+from find import _device, profiles
 from expose import expose
 from zcl import Operations
 from preview import preview
@@ -24,13 +25,36 @@ class Display(unittest.TestCase):
         self.assertLess(len(data["fields"]), sum(map(len, data["profiles"].values())))
         for row in rows:
             refs = data["profiles"][row["id"]]
-            fields = {data["fields"][i]["key"]: data["fields"][i] for i in refs}
+            fields = {(f.get("endpoint"), f["key"]): f for f in (data["fields"][i] for i in refs)}
             self.assertEqual(len(fields), len(refs), row["id"])
             if row["decoders"] or row["points"]:
                 self.assertTrue(fields, row["id"])
-            if not row["controls"]:
+            if not any(r["controls"] for r in row["endpoints"] or [row]):
                 self.assertTrue(all(f["access"] == "read" for f in fields.values()), row["id"])
-            self.assertTrue({p[1] for p in row["points"]} <= fields.keys(), row["id"])
+            self.assertTrue({p[1] for p in row["points"]} <= {key for _, key in fields}, row["id"])
+
+    def test_endpoint_fields(self) -> None:
+        """Repeated property keys are valid only across different endpoints."""
+        for count in (2, 3):
+            row = next(profiles(f"sonoff.zbm5_{count}c_120"))
+            fields = describe(row)
+            switches = [f for f in fields if f["key"] == "state"]
+            self.assertEqual([f["sourceEndpoint"] for f in switches], list(range(1, count + 1)))
+            self.assertTrue(all(f["widget"] == "switch" and f["endpoint"] == f["sourceEndpoint"] for f in switches))
+            self.assertEqual([f["sourceEndpoint"] for f in fields if f["widget"] == "text"], [1])
+
+    def test_endpoint_errors(self) -> None:
+        """Reject ambiguous inputs and operations that escape the declared endpoint."""
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "demo" / "dual.cpp"
+            path.parent.mkdir()
+            header = 'ZB_DEVICE("Demo", "Dual")\nZB_MATCH("Demo", "Dual")\nZB_ENDPOINT(1, "A")\nZB_RELAY("Power")\n'
+            for bad in ['ZB_ENDPOINT(1, "B")\nZB_RELAY("Power")', 'ZB_ENDPOINT(0, "B")\nZB_RELAY("Power")',
+                        'ZB_BIND(Endpoint(2), OnOff)', 'ZB_COMMAND("identify", Endpoint(2), Identify, Identify, Seconds(1))',
+                        'ZB_TEXT(OnOff::OnOff, "state", "Power")', 'ZB_RELAY("Other power")']:
+                path.write_text(header + bad)
+                with self.subTest(bad=bad), self.assertRaises(ValueError):
+                    describe(_device(path, {}))
 
     def test_point(self) -> None:
         """Point units follow the decoded property. Catalog permissions alone never add controls."""

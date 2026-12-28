@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 from expose import add_alias, expose
-from zcl import Operations
+from zcl import Operations, dictionary
 
 
 def fingerprints(entry: dict):
@@ -33,12 +33,16 @@ def _device(source: Path, details: dict) -> dict:
     row = dict(id=name, kind="product", matches=[], decoders=[], points=[], cases=[], custom=False, setup=[], controls=[],
                views=[], converters=[], aliases=[], capabilities=[], conditional=False, messages=[])
     row.update(details.get(name, {}))
+    row.update(endpoints=[], texts=[])
+    product = row
     operations = Operations()
     for number, line in enumerate(source.read_text(encoding="ascii").splitlines(), 1):
         line = line.strip()
         if not line or line.startswith("//"):
             continue
         if line == "ZB_DECODE":
+            if product["endpoints"]:
+                raise ValueError("Use shared rules or ZB_EXPOSE in endpoint sections")
             if row["converters"]:
                 raise ValueError(f"{source}:{number}: choose a custom or generated report decoder")
             row["custom"] = True
@@ -47,7 +51,38 @@ def _device(source: Path, details: dict) -> dict:
         if not token:
             raise ValueError(f"{source}:{number}: expected a device declaration")
         kind, args = token.groups()
-        if kind == "EXPOSE":
+        if "endpoint" in row and kind in ("MATCH", "MODEL", "DEVICE", "FINGERPRINT"):
+            raise ValueError(f"{source}:{number}: declare product identity before endpoints")
+        if kind == "ENDPOINT":
+            endpoint, label = json.loads("[" + args + "]")
+            if (type(endpoint) is not int or not 1 <= endpoint <= 240 or not isinstance(label, str)
+                    or not label.isascii() or not label.isprintable() or not label.strip()
+                    or any(child["endpoint"] == endpoint for child in product["endpoints"])):
+                raise ValueError(f"{source}:{number}: invalid or duplicate endpoint")
+            if any(product[k] for k in ("decoders", "points", "cases", "setup", "controls", "views", "texts")):
+                raise ValueError(f"{source}:{number}: put all properties inside endpoint sections")
+            row = dict(id=name, endpoint=endpoint, endpointLabel=label, decoders=[], points=[], cases=[], custom=False,
+                       setup=[], controls=[], views=[], converters=[], texts=[], capabilities=[], messages=[])
+            product["endpoints"].append(row)
+        elif kind == "RELAY":
+            label, = json.loads("[" + args + "]")
+            if "endpoint" not in row:
+                raise ValueError("A relay requires an explicit endpoint")
+            row["decoders"].append("switch")
+            row["controls"].append(["RELAY", ["state", row["endpoint"], dictionary()[1]["OnOff"]]])
+            row["views"].append(["switch", "state", label])
+        elif kind == "TEXT":
+            attribute, args = args.split(",", 1)
+            cluster, field = attribute.strip().split("::")
+            key, label = json.loads("[" + args + "]")
+            types, clusters, attrs = dictionary()
+            if (cluster, field) not in attrs or attrs[cluster, field][1] != types["CharString"]:
+                raise ValueError("Expected a standard character string attribute")
+            if not re.fullmatch("[a-z][a-z0-9_]{0,63}", key):
+                raise ValueError("Invalid text key")
+            row["texts"].append([key, clusters[cluster], attrs[cluster, field][0]])
+            row["views"].append(["text", key, label])
+        elif kind == "EXPOSE":
             try:
                 expose(row, operations, args)
                 row["custom"] = True
@@ -85,18 +120,45 @@ def _device(source: Path, details: dict) -> dict:
                 row["messages"].append(message)
             elif kind in ("TEST", "REJECT"):
                 if kind == "TEST":
-                    cluster, zcl, prop, value, divisor = values
-                    expected = [value, divisor]
+                    if len(values) == 4:
+                        cluster, zcl, prop, expected = values
+                        if not isinstance(expected, str):
+                            raise ValueError("Expected a text reading")
+                    else:
+                        cluster, zcl, prop, value, divisor = values
+                        expected = [value, divisor]
                 else:
                     cluster, zcl, prop = values
                     expected = None
                 row["cases"].append(dict(cluster=cluster, zcl=zcl, property=prop, expected=expected))
             else:
                 raise ValueError(f"{source}:{number}: unknown or repeated declaration")
+    row = product
+    for child in row["endpoints"]:
+        child["decoders"].sort()
+        if (any(args[0] != child["endpoint"] for _, args in child["setup"])
+                or any(args[1] != child["endpoint"] for _, args in child["controls"])):
+            raise ValueError(f"{name}: operation targets a different endpoint")
+        if not any(child[k] for k in ("decoders", "custom", "points", "texts", "controls", "setup")):
+            raise ValueError(f"{name}: empty endpoint")
     if not row.get("manufacturer") or not row.get("product") or not row["matches"]:
         raise ValueError(f"{name}: missing product or fingerprint")
     row["decoders"].sort()
     return row
+
+
+def frame_cases(product: dict):
+    """Collect frame fixtures with a required source endpoint for scoped devices."""
+    sections = product.get("endpoints") or [product]
+    fixture = DEVICES.parent.joinpath("tests", *product["id"].split(".")).with_suffix(".json")
+    by_number = {section.get("endpoint"): list(section["cases"]) for section in sections}
+    for case in json.loads(fixture.read_text()) if fixture.is_file() else []:
+        endpoint = case.get("endpoint")
+        if endpoint not in by_number or (endpoint is not None and type(endpoint) is not int):
+            raise ValueError(f"{fixture}: missing or unknown source endpoint")
+        by_number[endpoint].append(case)
+    for section in sections:
+        yield section, by_number[section.get("endpoint")]
 
 
 def profiles(selected: str = ""):

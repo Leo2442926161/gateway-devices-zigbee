@@ -77,7 +77,12 @@ def control_rules(row: dict) -> list[str]:
         if not re.fullmatch("[a-z][a-z0-9_]{0,63}", key) or key in seen:
             raise ValueError("Invalid or duplicate control")
         seen.add(key)
-        if kind == "COMMAND":
+        if kind == "RELAY":
+            # The last byte is the Off or On command ID, not an attribute write.
+            data = bytes([1, 0, 0])
+            low, high, step, width = 0, 1, 1, 1
+            kind = "COMMAND"
+        elif kind == "COMMAND":
             command, *payload = args
             data = bytes([1, 0, command, *payload])
             low, high, step, width = 1, 1, 1, 0

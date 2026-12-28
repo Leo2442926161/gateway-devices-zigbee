@@ -25,7 +25,8 @@ small{display:block;margin-top:3px}
 code{overflow-wrap:anywhere}
 select,input,button{font:inherit;color:inherit;border:1px solid #cad7dc;border-radius:8px;padding:8px;background:white;max-width:100%}
 button{cursor:pointer;border:0;background:#116657;color:white;font-weight:600;padding:9px 14px}
-button:hover{background:#084d41}
+button:disabled{background:#71828c;cursor:default}
+button:enabled:hover{background:#084d41}
 input[type=number]{width:94px}
 input[type=checkbox]{appearance:none;width:42px;height:24px;border-radius:14px;background:#71828c;cursor:pointer;padding:3px;border:none}
 input[type=checkbox]:before{content:"";display:block;width:18px;height:18px;border-radius:50%;background:white}
@@ -70,16 +71,19 @@ const source = el("source");
 source.add(new Option("No reports", "empty"));
 if (frames.length) {
     source.add(new Option("Example readings", "examples"));
-    frames.forEach((frame, i) => source.add(new Option("Frame " + (i+1) + " / " + Object.keys(frame.readings).join(", "), i)));
+    frames.forEach((frame, i) => {
+        const prefix = frame.endpoint ? "EP " + frame.endpoint + " / " : "";
+        source.add(new Option(prefix + "Frame " + (i+1) + " / " + Object.keys(frame.readings).join(", "), i));
+    });
     source.value = "examples";
 }
 function render() {
-    const readings = new Map();
+    const readings = new DeviceReadings(fields);
     const selected = frames[Number(source.value)];
     const examples = source.value === "examples";
     for (const frame of examples ? frames : selected ? [selected] : []) {
         for (const [key, pair] of Object.entries(frame.readings)) {
-            if (!readings.has(key)) readings.set(key, pair);
+            readings.update(frame.endpoint, key, pair, true);
         }
     }
     el("frame").textContent = selected ? "Cluster 0x" + selected.cluster.toString(16).padStart(4,"0") + " / " + selected.hex :
@@ -91,8 +95,13 @@ function render() {
         const readOnly = f.access === "read";
         const row = add(el(readOnly ? "values" : "controls"), "div", "", "row");
         row.dataset.key = f.key;
-        const label = add(row, "div", f.label);
-        const current = formatReading(f, readings, fields);
+        const name = f.endpointLabel ? f.endpointLabel + " / " + f.label : f.label;
+        const label = add(row, "div", name);
+        if (f.endpointLabel) {
+            row.dataset.endpoint = f.endpoint;
+            add(label, "small", "Endpoint " + f.endpoint);
+        }
+        const current = readings.format(f);
         if (readOnly) {
             add(row, "strong", current);
             continue;
@@ -121,10 +130,11 @@ function render() {
                 add(label, "small", input.min + " to " + input.max + " " + f.unit + " / step " + input.step);
                 if (current !== "Unavailable") input.value = parseFloat(current);
             }
-            input.setAttribute("aria-label", f.label);
+            input.setAttribute("aria-label", name);
         }
         const button = add(edit, "button", "Preview");
-        button.setAttribute("aria-label", "Preview " + f.label);
+        button.setAttribute("aria-label", "Preview " + name);
+        button.disabled = Boolean(input?.disabled);
         button.onclick = () => {
             const value = input?.type === "checkbox" ? Number(input.checked) : input?.value;
             const raw = input?.disabled ? null : commandInput(f, value);

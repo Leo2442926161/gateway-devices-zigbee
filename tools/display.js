@@ -2,6 +2,9 @@
 function formatReading(field, readings, fields) {
     const reading = readings.get(field.key) ?? field.aliases?.map(key => readings.get(key)).find(Boolean);
     const unknown = "Unavailable";
+    if (field.widget === "text") {
+        return typeof reading === "string" ? reading : unknown;
+    }
     if (field.widget === "event") {
         return field.labels.includes(reading) ? reading : unknown;
     }
@@ -50,4 +53,29 @@ function commandInput(field, text) {
     return raw;
 }
 
-if (typeof module !== "undefined") module.exports = {formatReading, commandInput};
+// Create one instance per physical device. Source endpoint and property form the local key.
+class DeviceReadings {
+    constructor(fields) {
+        this.routes = new Map();
+        for (const f of fields) {
+            const id = f.sourceEndpoint ?? null;
+            if (!this.routes.has(id)) this.routes.set(id, {fields: [], values: new Map()});
+            this.routes.get(id).fields.push(f);
+        }
+    }
+
+    update(endpoint, key, value, firstOnly = false) {
+        const route = this.routes.get(endpoint);
+        const field = route?.fields.find(f => f.key === key || f.aliases?.includes(key));
+        if (!field || field.access === "invoke") return false;
+        if (!firstOnly || !route.values.has(field.key)) route.values.set(field.key, value);
+        return true;
+    }
+
+    format(field) {
+        const route = this.routes.get(field.sourceEndpoint ?? null);
+        return route && route.fields.includes(field) ? formatReading(field, route.values, route.fields) : "Unavailable";
+    }
+}
+
+if (typeof module !== "undefined") module.exports = {formatReading, commandInput, DeviceReadings};

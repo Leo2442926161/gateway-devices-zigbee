@@ -13,6 +13,8 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | heiman.hs1sa_e_plus | 3 | 2 | 6 | identify, trigger_selftest, temporary_mute, heartbeat_indicator, siren, siren_for_automation_only, temperature_offset |
 | heiman.hs3ds | 1 | 1 | 1 | - |
 | sonoff.snzb_02 | 3 | 4 | 2 | - |
+| sonoff.zbm5_2c_120 | 2 | 2 | 2 | EP1 state, EP2 state |
+| sonoff.zbm5_3c_120 | 3 | 3 | 3 | EP1 state, EP2 state, EP3 state |
 
 ## Pending value decoders
 

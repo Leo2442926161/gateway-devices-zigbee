@@ -20,7 +20,7 @@ assert sum(x["conditional"] for x in original) == 281
 assert sum("green_power" in x for x in rows) == 3
 assert sum(bool(x.get("filters")) for x in rows) == 443
 assert len(json.loads((root / "catalog/identifiers.json").read_text())["entries"]) == 132
-assert len((root / "include/ZigbeeKeys.inc").read_text().splitlines()) == 8419
+assert len((root / "include/ZigbeeKeys.inc").read_text().splitlines()) == 8415
 for vendor, model, count in [("HEIMAN", "DoorSensor-N", 1), ("AEOTEC", "ZGA002", 1),
                              ("_TZ3000_3zofvcaa", "TS011F", 53)]:
     matches = json.loads(subprocess.check_output([sys.executable, root / "tools/find.py", vendor, model]))
@@ -28,7 +28,7 @@ for vendor, model, count in [("HEIMAN", "DoorSensor-N", 1), ("AEOTEC", "ZGA002",
 
 assert len({x["id"] for x in products}) == len(products)
 assert len({x["manufacturer"] for x in original}) == 500
-assert sum(bool(x["decoders"] or x["points"]) for x in products) >= 4466
+assert sum(any(r["decoders"] or r["points"] for r in x["endpoints"] or [x]) for x in products) >= 4466
 assert sum(len(x["points"]) for x in products) >= 3772
 for name in ("heiman.hs3ds", "sonoff.snzb_02", "automaton.ch8z"):
     product = next(x for x in products if x["id"] == name)
