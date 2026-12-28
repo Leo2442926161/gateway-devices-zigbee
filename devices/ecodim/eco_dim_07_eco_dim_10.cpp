@@ -8,3 +8,5 @@ ZB_FINGERPRINT(R"fp({"type":"Router","manufacturerName":"EcoDim BV","modelID":"E
 ZB_FINGERPRINT(R"fp({"type":"Router","manufacturerName":"EcoDim BV","modelID":"EcoDim-Zigbee 3.0","endpoints":[{"ID":1,"profileID":260,"deviceID":257,"inputClusters":[0,3,4,5,6,8,2821,4096],"outputClusters":[25]},{"ID":67,"inputClusters":[],"outputClusters":[]},{"ID":242,"profileID":41440,"deviceID":97,"inputClusters":[],"outputClusters":[33]}]})fp")
 ZB_SLIDER(level, GetSet, 1, 254)
 ZB_PROPERTY(switch, GetSet)
+ZB_SETTING(effect)
+ZB_SETTING(power_on_behavior)

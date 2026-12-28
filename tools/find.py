@@ -34,7 +34,7 @@ def _device(source: Path, details: dict) -> dict:
     row = dict(id=name, kind="product", matches=[], decoders=[], points=[], cases=[], custom=False, setup=[], controls=[],
                views=[], converters=[], aliases=[], capabilities=[], conditional=False, messages=[])
     row.update(details.get(name, {}))
-    row.update(endpoints=[], texts=[], gets=[], secrets=[], standard={}, identify=False, reserved=[], dp={}, services=0)
+    row.update(endpoints=[], texts=[], gets=[], secrets=[], standard={}, settings={}, identify=False, reserved=[], dp={}, services=0)
     product = row
     operations = Operations()
     for number, line in enumerate(source.read_text(encoding="ascii").splitlines(), 1):
@@ -60,10 +60,10 @@ def _device(source: Path, details: dict) -> dict:
                     or not label.isascii() or not label.isprintable() or not label.strip()
                     or any(child["endpoint"] == endpoint for child in product["endpoints"])):
                 raise ValueError(f"{source}:{number}: invalid or duplicate endpoint")
-            if product["identify"] or product["services"] or any(product[k] for k in ("decoders", "points", "cases", "setup", "controls", "views", "texts", "gets", "secrets", "reserved")):
+            if product["settings"] or product["identify"] or product["services"] or any(product[k] for k in ("decoders", "points", "cases", "setup", "controls", "views", "texts", "gets", "secrets", "reserved")):
                 raise ValueError(f"{source}:{number}: put all properties inside endpoint sections")
             row = dict(id=name, endpoint=endpoint, endpointLabel=label, decoders=[], points=[], cases=[], custom=False,
-                       setup=[], controls=[], views=[], converters=[], texts=[], gets=[], secrets=[], standard={}, identify=False, reserved=[], dp={}, services=0, capabilities=[], messages=[])
+                       setup=[], controls=[], views=[], converters=[], texts=[], gets=[], secrets=[], standard={}, settings={}, identify=False, reserved=[], dp={}, services=0, capabilities=[], messages=[])
             product["endpoints"].append(row)
         elif kind == "DP":
             point(row, args)
@@ -111,6 +111,19 @@ def _device(source: Path, details: dict) -> dict:
                 raise ValueError(f"{source}:{number}: {exc}") from exc
             if values:
                 row["controls" if kind in ("WRITE", "COMMAND") else "setup"].append([kind, values])
+        elif kind == "SETTING":
+            key, *bounds = [part.strip() for part in args.split(",")]
+            if key in row["settings"] or "endpoint" in row:
+                raise ValueError("Use a single discovered route per setting")
+            if key == "color_temp_startup":
+                low, high = map(int, bounds)
+                if not 1 <= low < high < 65535:
+                    raise ValueError("Expected a positive startup range in mireds")
+                row["settings"][key] = [low, high]
+            elif key in ("power_on_behavior", "effect") and not bounds:
+                row["settings"][key] = []
+            else:
+                raise ValueError("Unknown setting or unexpected bounds")
         elif kind == "IDENTIFY":
             if args or row["identify"] or "endpoint" in row:
                 raise ValueError("Use one discovered identify command per product")
@@ -179,6 +192,8 @@ def _device(source: Path, details: dict) -> dict:
             else:
                 raise ValueError(f"{source}:{number}: unknown or repeated declaration")
     row = product
+    if row["settings"] and (row["custom"] or row["converters"] or row["points"]):
+        raise ValueError("Use settings with standard attribute decoding only")
     for child in row["endpoints"]:
         child["decoders"].sort()
         if (any(args[0] != child["endpoint"] for _, args in child["setup"])
@@ -247,6 +262,12 @@ def frame_cases(product: dict):
         if any(case["property"] in sensitive for case in cases):
             raise ValueError("Do not include passwords in report fixtures")
         yield section, cases
+
+
+def has_decoder(row: dict) -> bool:
+    """Return whether a single section accepts a value report."""
+    return bool(row["decoders"] or row["points"] or row["texts"] or row["custom"] or
+                row["settings"].keys() - {"effect"})
 
 
 def profiles(selected: str = ""):

@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from find import frame_cases, profiles
+from find import has_decoder, frame_cases, profiles
 from display import DEFAULTS, describe
 
 # Operation, cluster, attribute/command/status, type, bytes, property, numerator, divisor.
@@ -47,7 +47,7 @@ CASES = {
 def _cases(row: dict, cases: list):
     fixture = Path(__file__).parent.joinpath(*row["id"].split(".")).with_suffix(".json")
     custom = row["custom"]
-    yield "profile " + str(int(bool(row["decoders"] or row["points"] or row["texts"] or custom)))
+    yield "profile " + str(int(has_decoder(row)))
     outcomes = set()
     text_keys = {key for key, _, _ in row["texts"]}
     for case in cases:
@@ -80,6 +80,37 @@ def _cases(row: dict, cases: list):
     yield f"invokeAt 3 17 0 012a000300 identify 0 {int(row['identify'])}"
     for rule in set(row["decoders"]) & {"water_leak", "gas", "carbon_monoxide", "alarm", "vibration", "smoke"}:
         yield f"zone 0 4 0 00 {rule} 0 1"
+    for key in ("power_on_behavior", "color_temp_startup", "effect"):
+        if key not in row["settings"]:
+            yield f"setAt 0 17 0 00 {key} {250 if key == 'color_temp_startup' else 1} 0"
+            yield f"readAt 0 17 0 00 {key} 0 0"
+            continue
+        yield f"setAt 0 0 0 00 {key} 1 0"
+        yield f"setAt 0 17 0 00 {key} -1 0"
+        if key == "effect":
+            yield f"readAt 3 17 0 00 {key} 0 0"
+            for index, raw in enumerate([0, 1, 2, 11, 254, 255]):
+                yield f"setAt 3 17 0 012a40{raw:02x}00 {key} {index} 1"
+            yield f"setAt 3 17 0 00 {key} 6 0"
+        elif key == "power_on_behavior":
+            yield f"readAt 6 17 0 002a000340 {key} 0 1"
+            for index, raw in enumerate([0, 1, 2, 255]):
+                yield f"writeAt 6 17 0 002a02034030{raw:02x} {key} {index} 1"
+                yield f"attr 6 16387 48 {raw:02x} {key} {index} 1"
+            yield f"frame 6 0 0 182a0103400030ff {key} 3 1"
+            yield "attr 6 16387 48 03 reject 0 1"
+            yield f"writeAt 6 17 0 00 {key} 4 0"
+        else:
+            low, high = row["settings"][key]
+            yield f"readAt 768 17 0 002a001040 {key} 0 1"
+            for value in (low, high, 65535):
+                raw = value.to_bytes(2, "little").hex()
+                yield f"writeAt 768 17 0 002a02104021{raw} {key} {value} 1"
+                yield f"attr 768 16400 33 {raw} {key} {value} 1"
+            yield f"frame 768 0 0 182a0a104021ffff {key} 65535 1"
+            yield "attr 768 16400 33 0000 reject 0 1"
+            for value in (low - 1, high + 1 if high < 65534 else 65536):
+                yield f"writeAt 768 17 0 00 {key} {value} 0"
     for rule, (mode, low, high) in row["standard"].items():
         if rule not in DEFAULTS or not CASES[rule].startswith("attr "):
             continue

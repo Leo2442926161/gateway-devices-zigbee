@@ -196,6 +196,23 @@ def describe(row: dict) -> list[dict]:
             fields[key] = dict(dp, dpIds=[number])
             if "endpoint" in row:
                 fields[key].pop("discoverEndpoint")
+    for key, bounds in row.get("settings", {}).items():
+        if key in fields or key in controls or key in aliases:
+            raise ValueError("Conflicting standard setting")
+        effect = key == "effect"
+        cluster = "Identify" if effect else "ColorControl" if bounds else "OnOff"
+        field = dict(key=key, hasState=not effect, canGet=not effect, canSet=True, canInvoke=False,
+                     access="write" if effect else "readWrite", discoverEndpoint=True, confirm=True,
+                     serverCluster=dictionary()[1][cluster], rawStep=1, scale=1)
+        if bounds:
+            field.update(label="Startup color temperature", widget="slider", unit="mired",
+                         rawMin=bounds[0], rawMax=bounds[1], previousValue=65535)
+        else:
+            labels = (["Blink", "Breathe", "Okay", "Channel change", "Finish effect", "Stop effect"]
+                      if effect else ["Off", "On", "Toggle", "Previous"])
+            field.update(label="Effect" if effect else "Power-on behavior", widget="select",
+                         rawMin=0, rawMax=len(labels) - 1, labels=labels)
+        fields[key] = field
     if row.get("identify"):
         if "identify" in fields or "identify" in controls:
             raise ValueError("Duplicate identify command")

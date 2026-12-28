@@ -1,23 +1,23 @@
 # Product coverage
 
-4816 registered products. 4468 have one or more synthetic decoder cases. 348 have no value decoder. No hardware verification is implied.
+4816 registered products. 4472 have one or more synthetic decoder cases. 344 have no value decoder. No hardware verification is implied.
 
 The columns list implemented rules and the number of manufacturer data points. Each ID corresponds to one adapter file.
 
 ## Display and access
 
-336 products have no exposed fields. Counts below include partial implementations.
+332 products have no exposed fields. Counts below include partial implementations.
 
 | Capability | Products | Fields |
 | --- | ---: | ---: |
-| hasState | 4422 | 14219 |
-| canGet | 2122 | 4695 |
-| canSet | 2842 | 7914 |
+| hasState | 4426 | 16713 |
+| canGet | 2713 | 7189 |
+| canSet | 2860 | 10992 |
 | canInvoke | 882 | 892 |
 
 ## Catalog comparison
 
-345 products match every listed property name and access mask. 4439 need review. 32 have no catalog properties.
+700 products match every listed property name and access mask. 4084 need review. 32 have no catalog properties.
 This comparison does not verify hardware, units, composite children or optional firmware behavior.
 Run `python3 -B tools/coverage_report.py --compare build/properties.csv` for details.
 
@@ -40,89 +40,89 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | acmelec.ae_669k | 0 | 0 | 0 | state, current_heating_setpoint, system_mode, fan_mode |
 | acmelec.ae_720k | 0 | 0 | 0 | state, current_heating_setpoint, system_mode, fan_mode |
 | acmelec.ae_940k | 0 | 0 | 0 | state, current_heating_setpoint, system_mode, fan_mode |
-| acuity_brands_lighting_abl.cpxc_2x4_tuwh | 0 | 0 | 0 | brightness, color_temp, state |
-| acuity_brands_lighting_abl.rb56ac | 0 | 0 | 0 | brightness, color_temp, state |
-| acuity_brands_lighting_abl.rb56sc | 0 | 0 | 0 | brightness, color_temp, state |
-| acuity_brands_lighting_abl.wf4c_wf6c | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.84845506 | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.84845509 | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.84870054 | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.84870058 | 0 | 0 | 0 | brightness, color_temp, state |
+| acuity_brands_lighting_abl.cpxc_2x4_tuwh | 0 | 0 | 0 | brightness, color_temp, state, power_on_behavior |
+| acuity_brands_lighting_abl.rb56ac | 0 | 0 | 0 | brightness, color_temp, state, power_on_behavior |
+| acuity_brands_lighting_abl.rb56sc | 0 | 0 | 0 | brightness, color_temp, state, power_on_behavior |
+| acuity_brands_lighting_abl.wf4c_wf6c | 0 | 0 | 0 | brightness, color_temp, state, effect, power_on_behavior |
+| adeo.84845506 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| adeo.84845509 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| adeo.84870054 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| adeo.84870058 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | adeo.96820343 | 0 | 0 | 0 | identify |
-| adeo.9cza_a806st_q1a | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.9cza_a806st_q1z | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.9cza_g1521_q1a | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.9cza_m350st_q1a | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.9cza_p470t_a1a | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.bd05c_fl_21_g_enk | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.ia_cdzfb2aa007na_mzn_01 | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.ia_cdzfb2aa007na_mzn_02 | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.ia_cdzotaaa007ma_man | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.ic_cdzfb2ac004ha_mzn | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.ic_cdzfb2ac005ha_mzn | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.ig_cdzb2ag009ra_mzn_01 | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.ig_cdzfb2ag010ra_mnz | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.ig_cdzfb2g009ra_mzn_02 | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.ig_cdzotaag014ra_man | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.im_cdzdgaaa0005ka_man | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.im_cdzdgaag005ka_mzn | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.ip_cdzotaap005ja_man | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.ist_cdzfb2as007na_mzn_01 | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.ist_cdzfb2as007na_mzn_02 | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.ldsenk01f | 0 | 0 | 0 | state |
-| adeo.ldsenk01s | 0 | 0 | 0 | state |
-| adeo.ldsenk02f | 0 | 0 | 0 | state |
-| adeo.ldsenk02s | 0 | 0 | 0 | state |
-| adeo.pez1_042_1020_c1d1 | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.sin_4_1_20_equ | 0 | 0 | 0 | state |
-| adeo.sin_4_1_20_lex | 0 | 0 | 0 | state |
-| adeo.sin_4_1_21_equ | 0 | 0 | 0 | state |
-| adeo.sin_4_1_22_lex | 0 | 0 | 0 | state |
+| adeo.9cza_a806st_q1a | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| adeo.9cza_a806st_q1z | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| adeo.9cza_g1521_q1a | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| adeo.9cza_m350st_q1a | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| adeo.9cza_p470t_a1a | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| adeo.bd05c_fl_21_g_enk | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| adeo.ia_cdzfb2aa007na_mzn_01 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| adeo.ia_cdzfb2aa007na_mzn_02 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| adeo.ia_cdzotaaa007ma_man | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| adeo.ic_cdzfb2ac004ha_mzn | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| adeo.ic_cdzfb2ac005ha_mzn | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| adeo.ig_cdzb2ag009ra_mzn_01 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| adeo.ig_cdzfb2ag010ra_mnz | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| adeo.ig_cdzfb2g009ra_mzn_02 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| adeo.ig_cdzotaag014ra_man | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| adeo.im_cdzdgaaa0005ka_man | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| adeo.im_cdzdgaag005ka_mzn | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| adeo.ip_cdzotaap005ja_man | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| adeo.ist_cdzfb2as007na_mzn_01 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| adeo.ist_cdzfb2as007na_mzn_02 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| adeo.ldsenk01f | 0 | 0 | 0 | state, power_on_behavior |
+| adeo.ldsenk01s | 0 | 0 | 0 | state, power_on_behavior |
+| adeo.ldsenk02f | 0 | 0 | 0 | state, power_on_behavior |
+| adeo.ldsenk02s | 0 | 0 | 0 | state, power_on_behavior |
+| adeo.pez1_042_1020_c1d1 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| adeo.sin_4_1_20_equ | 0 | 0 | 0 | state, power_on_behavior |
+| adeo.sin_4_1_20_lex | 0 | 0 | 0 | state, power_on_behavior |
+| adeo.sin_4_1_21_equ | 0 | 0 | 0 | state, power_on_behavior |
+| adeo.sin_4_1_22_lex | 0 | 0 | 0 | state, power_on_behavior |
 | adeo.sin_4_fp_21_equ | 0 | 0 | 0 | state |
 | adeo.sin_4_rs_20_lex | 0 | 0 | 0 | position |
 | adeo.wsd005 | 0 | 0 | 0 | position |
-| adeo.zbek_30 | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.zbek_32 | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.zbek_33 | 0 | 0 | 0 | brightness, color_temp, state |
-| adeo.zbek_37 | 0 | 0 | 0 | brightness, color_temp, state |
-| adurosmart.81809_81813 | 0 | 0 | 0 | brightness, color_temp, state |
-| adurosmart.81810 | 0 | 0 | 0 | brightness, state |
-| adurosmart.81812_81814 | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.zbek_30 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| adeo.zbek_32 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| adeo.zbek_33 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| adeo.zbek_37 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| adurosmart.81809_81813 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| adurosmart.81810 | 0 | 0 | 0 | brightness, state, effect |
+| adurosmart.81812_81814 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect |
 | adurosmart.81848 | 0 | 0 | 0 | state |
-| adurosmart.81849 | 0 | 0 | 0 | brightness, state |
+| adurosmart.81849 | 0 | 0 | 0 | brightness, state, effect |
 | adurosmart.81853 | 0 | 0 | 0 | state |
-| adurosmart.81855 | 0 | 0 | 0 | brightness, state |
+| adurosmart.81855 | 0 | 0 | 0 | brightness, state, effect |
 | adurosmart.81856 | 0 | 0 | 0 | state |
-| adurosmart.81860 | 0 | 0 | 0 | brightness, state |
-| adurosmart.81863 | 0 | 0 | 0 | brightness, color_temp, state |
+| adurosmart.81860 | 0 | 0 | 0 | brightness, state, effect |
+| adurosmart.81863 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
 | adurosmart.81869 | 0 | 0 | 0 | state |
-| adurosmart.81883 | 0 | 0 | 0 | brightness, state |
-| adurosmart.81895 | 0 | 0 | 0 | brightness, color_temp, state |
+| adurosmart.81883 | 0 | 0 | 0 | brightness, state, effect |
+| adurosmart.81895 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
 | adurosmart.81898 | 0 | 0 | 0 | state |
 | adurosmart.83839 | 0 | 0 | 0 | state |
-| adurosmart.ad_dl4ct3001 | 0 | 0 | 0 | brightness, color_temp, state |
-| adurosmart.ad_dl4rgbw3001 | 0 | 0 | 0 | brightness, color_temp, state |
-| adurosmart.ad_dl6ct3001 | 0 | 0 | 0 | brightness, color_temp, state |
-| adurosmart.ad_dl6rgbw3001 | 0 | 0 | 0 | brightness, color_temp, state |
-| adurosmart.ad_flmct3001 | 0 | 0 | 0 | brightness, color_temp, state |
-| adurosmart.ad_gu10rgb3001 | 0 | 0 | 0 | brightness, color_temp, state |
-| adurosmart.e1xctw3001 | 0 | 0 | 0 | brightness, color_temp, state |
-| adurosmart.extended_color_ws_strip_v1_0 | 0 | 0 | 0 | brightness, color_temp, state |
-| airam.4713406 | 0 | 0 | 0 | brightness, state |
-| airam.4713407 | 0 | 0 | 0 | brightness, state |
+| adurosmart.ad_dl4ct3001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect |
+| adurosmart.ad_dl4rgbw3001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| adurosmart.ad_dl6ct3001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect |
+| adurosmart.ad_dl6rgbw3001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| adurosmart.ad_flmct3001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect |
+| adurosmart.ad_gu10rgb3001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| adurosmart.e1xctw3001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect |
+| adurosmart.extended_color_ws_strip_v1_0 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| airam.4713406 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| airam.4713407 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | airzone.azai6zbemhi | 0 | 0 | 0 | state |
 | ajax_online.aj_rgbcct_ctrl | 0 | 0 | 0 | brightness, color_temp, state |
-| ajax_online.aj_zb_gu10 | 0 | 0 | 0 | brightness, color_temp, state |
-| ajax_online.aj_zigbee_led_strip | 0 | 0 | 0 | brightness, color_temp, state |
-| ajax_online.aj_zigproa60 | 0 | 0 | 0 | brightness, color_temp, state |
-| ajax_online.zb_a60_rgbcw | 0 | 0 | 0 | brightness, color_temp, state |
-| ajax_online.zb_cct_filament | 0 | 0 | 0 | brightness, color_temp, state |
+| ajax_online.aj_zb_gu10 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| ajax_online.aj_zigbee_led_strip | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| ajax_online.aj_zigproa60 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| ajax_online.zb_a60_rgbcw | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| ajax_online.zb_cct_filament | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
 | alab.alab_switch | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
-| alchemy.al8rgb13w_ap | 0 | 0 | 0 | brightness, color_temp, state |
-| alchemy.al8tc13w_ap | 0 | 0 | 0 | brightness, color_temp, state |
+| alchemy.al8rgb13w_ap | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| alchemy.al8tc13w_ap | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
 | allesin.allesin_cover | 0 | 0 | 0 | position, identify |
 | amina_distribution_as.amina_s | 0 | 0 | 0 | state |
-| anchor.67200bl | 0 | 0 | 0 | state |
+| anchor.67200bl | 0 | 0 | 0 | state, power_on_behavior |
 | aoyan.ay301z_2ch | 0 | 0 | 0 | EP1 state, EP2 state |
 | aoyan.ay_601zl | 0 | 0 | 0 | state |
 | aoyan.ay_602zl | 0 | 0 | 0 | EP1 state, EP2 state |
@@ -134,21 +134,21 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | aqara.dlkzmk12lm | 0 | 0 | 0 | state |
 | aqara.dwztcgq11lm | 0 | 0 | 0 | identify |
 | aqara.fp1e | 0 | 0 | 0 | identify |
-| aqara.gdsd12lm | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| aqara.h1_eu | 0 | 0 | 0 | brightness, color_temp, state |
+| aqara.gdsd12lm | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| aqara.h1_eu | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
 | aqara.hcxdd13lm | 0 | 0 | 0 | brightness, color_temp, state |
-| aqara.hlqdq01lm | 0 | 0 | 0 | brightness, state |
+| aqara.hlqdq01lm | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | aqara.jwdl001a | 0 | 0 | 0 | brightness, color_temp, state |
 | aqara.jwsp001a | 0 | 0 | 0 | brightness, color_temp, state |
-| aqara.kd_r01d | 0 | 0 | 0 | brightness, state |
-| aqara.lb_l13d | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| aqara.lb_l15d | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| aqara.lb_l18d | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| aqara.kd_r01d | 0 | 0 | 0 | brightness, state, effect |
+| aqara.lb_l13d | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| aqara.lb_l15d | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| aqara.lb_l18d | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
 | aqara.lgycdd01lm | 0 | 0 | 0 | brightness, color_temp, state, identify |
 | aqara.llkzmk11lm | 0 | 0 | 0 | EP1 state, EP2 state |
 | aqara.llkzmk12lm | 0 | 0 | 0 | EP1 state, EP2 state |
-| aqara.ls_l05e | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| aqara.ls_l08d | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| aqara.ls_l05e | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| aqara.ls_l08d | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
 | aqara.mccgq11lm | 0 | 0 | 0 | identify |
 | aqara.qbcz11lm | 0 | 0 | 0 | state |
 | aqara.qbcz14lm | 0 | 0 | 0 | state |
@@ -239,11 +239,11 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | aqara.znqbkg43lm | 0 | 0 | 0 | EP1 state, EP2 state |
 | aqara.znqbkg44lm | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
 | aqara.znqbkg45lm | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
-| aqara.zntgmk11lm | 0 | 0 | 0 | brightness, color_temp, state |
+| aqara.zntgmk11lm | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | aqara.zntgmk12lm | 0 | 0 | 0 | brightness, color_temp, state |
 | aqara.znxdd01lm | 0 | 0 | 0 | brightness, color_temp, state |
 | aqara.znxnkg01lm | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
-| aqara.znyb01lm | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| aqara.znyb01lm | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, identify |
 | ariston.rem4_heater | 0 | 0 | 0 | state |
 | arteco.zp_301z | 0 | 0 | 0 | brightness_value, illuminance_trigger, presence_time, presence_delay, detection_cycle |
 | arteco.zs_300z | 0 | 0 | 0 | soil_sampling |
@@ -252,22 +252,22 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | atlantic_group.100040070400 | 0 | 0 | 0 | identify |
 | atlantic_group.100050072300 | 0 | 0 | 0 | identify |
 | atsmart.z6 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
-| aurora_lighting.au_a1ce14zcx6 | 0 | 0 | 0 | brightness, color_temp, state |
-| aurora_lighting.au_a1gsz9b_27 | 0 | 0 | 0 | brightness, state |
-| aurora_lighting.au_a1gsz9cx | 0 | 0 | 0 | brightness, color_temp, state |
-| aurora_lighting.au_a1gsz9rgbw_hv_gscxzb269k | 0 | 0 | 0 | brightness, color_temp, state |
-| aurora_lighting.au_a1guzb5_30 | 0 | 0 | 0 | brightness, state |
-| aurora_lighting.au_a1guzbcx5 | 0 | 0 | 0 | brightness, color_temp, state |
-| aurora_lighting.au_a1guzbrgbw | 0 | 0 | 0 | brightness, color_temp, state |
-| aurora_lighting.au_a1vg125z5e_19 | 0 | 0 | 0 | brightness, state |
-| aurora_lighting.au_a1vgsz5e_19 | 0 | 0 | 0 | brightness, state |
-| aurora_lighting.au_a1zb110 | 0 | 0 | 0 | brightness, state, identify |
-| aurora_lighting.au_a1zb2wdm | 0 | 0 | 0 | brightness, state |
-| aurora_lighting.au_a1zbmpro1zx | 0 | 0 | 0 | brightness, color_temp, state |
+| aurora_lighting.au_a1ce14zcx6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| aurora_lighting.au_a1gsz9b_27 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| aurora_lighting.au_a1gsz9cx | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| aurora_lighting.au_a1gsz9rgbw_hv_gscxzb269k | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| aurora_lighting.au_a1guzb5_30 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| aurora_lighting.au_a1guzbcx5 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| aurora_lighting.au_a1guzbrgbw | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| aurora_lighting.au_a1vg125z5e_19 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| aurora_lighting.au_a1vgsz5e_19 | 0 | 0 | 0 | brightness, state, power_on_behavior |
+| aurora_lighting.au_a1zb110 | 0 | 0 | 0 | brightness, state, effect, identify |
+| aurora_lighting.au_a1zb2wdm | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| aurora_lighting.au_a1zbmpro1zx | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect |
 | aurora_lighting.au_a1zbpia | 0 | 0 | 0 | state |
 | aurora_lighting.au_a1zbpiab | 0 | 0 | 0 | state |
 | aurora_lighting.au_a1zbr16a | 0 | 0 | 0 | state |
-| aurora_lighting.au_a1zbscrgbcx | 0 | 0 | 0 | brightness, color_temp, state |
+| aurora_lighting.au_a1zbscrgbcx | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | automaton.aut000069 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state |
 | automaton.ch8z | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, state_l7, state_l8, countdown_l1, countdown_l2, countdown_l3, countdown_l4, countdown_l5, countdown_l6, countdown_l7, countdown_l8 |
 | avatto.lzwsm16_1 | 0 | 0 | 0 | state |
@@ -282,25 +282,25 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | avatto.zot60 | 0 | 0 | 0 | state, countdown, energy, backlight_mode |
 | avatto.zsd20 | 0 | 0 | 0 | self_checking, muffling |
 | avatto.zwt100 | 0 | 0 | 0 | state, current_heating_setpoint, sound, temperature_variation, direction_mode, mode, sensor_selection, backlight |
-| awox.110308 | 0 | 0 | 0 | brightness, color_temp, state |
-| awox.110385 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| awox.12226 | 0 | 0 | 0 | brightness, state |
-| awox.33943_33944_33946 | 0 | 0 | 0 | brightness, color_temp, state |
-| awox.33955 | 0 | 0 | 0 | brightness, color_temp, state |
-| awox.33957 | 0 | 0 | 0 | brightness, color_temp, state |
-| awox.awox_light | 0 | 0 | 0 | brightness, state |
-| awox.ebf_rgb_zm | 0 | 0 | 0 | brightness, color_temp, state |
-| awox.eglo_zm_rgb_w | 0 | 0 | 0 | brightness, state |
-| awox.ezmb_rgb_tw_i2c | 0 | 0 | 0 | brightness, color_temp, state |
+| awox.110308 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| awox.110385 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| awox.12226 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| awox.33943_33944_33946 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| awox.33955 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| awox.33957 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| awox.awox_light | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| awox.ebf_rgb_zm | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| awox.eglo_zm_rgb_w | 0 | 0 | 0 | brightness, state, power_on_behavior |
+| awox.ezmb_rgb_tw_i2c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | axis.gr_zb01_w | 0 | 0 | 0 | position |
-| bankamp.2189_1_xx | 0 | 0 | 0 | brightness, state |
+| bankamp.2189_1_xx | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | beca.bht_209_gczb | 0 | 0 | 0 | state, current_heating_setpoint, deadzone_temperature, heating_mode |
 | beca.bht_209wm_gczb | 0 | 0 | 0 | current_heating_setpoint, min_temperature, max_temperature, deadzone_temperature, heating_mode |
 | beca.bvrf_l001 | 0 | 0 | 0 | state, system_mode, fan_mode |
-| bega.13557 | 0 | 0 | 0 | brightness, color_temp, state |
-| bega.70049 | 0 | 0 | 0 | brightness, state |
-| bega.85000 | 0 | 0 | 0 | brightness, color_temp, state |
-| belkin.f7c033 | 0 | 0 | 0 | brightness, state |
+| bega.13557 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| bega.70049 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| bega.85000 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| belkin.f7c033 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | beok.bot_r9v_zb | 0 | 0 | 0 | frost, current_heating_setpoint, deadzone_temperature, eco_temperature |
 | besisglas.ms01 | 0 | 0 | 0 | identify |
 | bituo_technik.sdm01b_u01 | 0 | 0 | 0 | state, identify |
@@ -311,42 +311,42 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | bituo_technik.spm01_u01 | 0 | 0 | 0 | state |
 | bituo_technik.spm02_u00 | 0 | 0 | 0 | state, identify |
 | bituo_technik.spm02_u01 | 0 | 0 | 0 | state |
-| blitzwolf.bw_ss7_1gang | 0 | 0 | 0 | state |
+| blitzwolf.bw_ss7_1gang | 0 | 0 | 0 | state, power_on_behavior |
 | blitzwolf.bw_ss7_2gang | 0 | 0 | 0 | EP1 state, EP2 state |
-| bouffalolab.rmc002 | 0 | 0 | 0 | state |
-| bticino.4411c_l4411c_n4411c_nt4411c | 0 | 0 | 0 | brightness, state |
+| bouffalolab.rmc002 | 0 | 0 | 0 | state, power_on_behavior |
+| bticino.4411c_l4411c_n4411c_nt4411c | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | bticino.k4003c_l4003c_n4003c_nt4003c | 0 | 0 | 0 | state |
 | bticino.l4531c | 0 | 0 | 0 | state |
 | bubendorff.mono_id4 | 0 | 0 | 0 | position |
-| busch_jaeger.6717_84 | 0 | 0 | 0 | state |
-| calex.421786 | 0 | 0 | 0 | brightness, state |
-| calex.421792 | 0 | 0 | 0 | brightness, color_temp, state |
-| candeo.c201 | 0 | 0 | 0 | brightness, state |
-| candeo.c202 | 0 | 0 | 0 | brightness, state |
-| candeo.c202_1 | 0 | 0 | 0 | brightness, state |
-| candeo.c203 | 0 | 0 | 0 | brightness, state |
-| candeo.c204 | 0 | 0 | 0 | brightness, state |
-| candeo.c205 | 0 | 0 | 0 | state |
-| candeo.c210 | 0 | 0 | 0 | brightness, state |
-| candeo.c_rfzb_sm1 | 0 | 0 | 0 | state |
-| candeo.c_zb_dm204 | 0 | 0 | 0 | brightness, state |
-| candeo.c_zb_dm204v2 | 0 | 0 | 0 | brightness, state |
-| candeo.c_zb_lc20_cct | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| candeo.c_zb_lc20_dim | 0 | 0 | 0 | brightness, state, identify |
-| candeo.c_zb_lc20_rgb | 0 | 0 | 0 | brightness, state, identify |
-| candeo.c_zb_lc20_rgbcct | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| candeo.c_zb_lc20_rgbw | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| candeo.c_zb_rd1 | 0 | 0 | 0 | brightness, state |
-| candeo.c_zb_rd1p_dim | 0 | 0 | 0 | brightness, state |
-| candeo.c_zb_rd1p_dpm | 0 | 0 | 0 | brightness, state |
-| candeo.c_zb_rd1pv2_dim | 0 | 0 | 0 | brightness, state |
+| busch_jaeger.6717_84 | 0 | 0 | 0 | state, power_on_behavior |
+| calex.421786 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| calex.421792 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| candeo.c201 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| candeo.c202 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| candeo.c202_1 | 0 | 0 | 0 | brightness, state, effect |
+| candeo.c203 | 0 | 0 | 0 | brightness, state, power_on_behavior |
+| candeo.c204 | 0 | 0 | 0 | brightness, state, power_on_behavior |
+| candeo.c205 | 0 | 0 | 0 | state, power_on_behavior |
+| candeo.c210 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| candeo.c_rfzb_sm1 | 0 | 0 | 0 | state, power_on_behavior |
+| candeo.c_zb_dm204 | 0 | 0 | 0 | brightness, state, power_on_behavior |
+| candeo.c_zb_dm204v2 | 0 | 0 | 0 | brightness, state, power_on_behavior |
+| candeo.c_zb_lc20_cct | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| candeo.c_zb_lc20_dim | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| candeo.c_zb_lc20_rgb | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| candeo.c_zb_lc20_rgbcct | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| candeo.c_zb_lc20_rgbw | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| candeo.c_zb_rd1 | 0 | 0 | 0 | brightness, state, power_on_behavior |
+| candeo.c_zb_rd1p_dim | 0 | 0 | 0 | brightness, state, power_on_behavior |
+| candeo.c_zb_rd1p_dpm | 0 | 0 | 0 | brightness, state, power_on_behavior |
+| candeo.c_zb_rd1pv2_dim | 0 | 0 | 0 | brightness, state, power_on_behavior |
 | candeo.c_zb_sm205_2g | 0 | 0 | 0 | EP1 state, EP2 state |
 | candeo.c_zb_sm30_2g | 0 | 0 | 0 | EP1 state, EP2 state |
 | casaia.ccb432 | 0 | 0 | 0 | state |
-| casaia.csac451_wtc_e | 0 | 0 | 0 | state |
-| casaia.cslc601_d_e | 0 | 0 | 0 | state |
+| casaia.csac451_wtc_e | 0 | 0 | 0 | state, power_on_behavior |
+| casaia.cslc601_d_e | 0 | 0 | 0 | state, power_on_behavior |
 | centralite.3200_fr | 0 | 0 | 0 | state |
-| centralite.3420_g | 0 | 0 | 0 | brightness, state |
+| centralite.3420_g | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | centralite.4200_c | 0 | 0 | 0 | state |
 | centralite.4256050_rzhac | 0 | 0 | 0 | state |
 | centralite.4256251_rzhac | 0 | 0 | 0 | state |
@@ -356,43 +356,43 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | chayo.to_q_sa1 | 0 | 0 | 0 | over_current_threshold, over_voltage_threshold, under_voltage_threshold, over_power_threshold, over_voltage_setting, under_voltage_setting, over_current_setting, over_power_setting, temperature_setting |
 | chayo.to_q_sys_jzt | 0 | 0 | 0 | state, over_current_threshold, over_voltage_threshold, under_voltage_threshold, over_power_threshold, lcd_backlight_off, current_recloser, power_recloser, voltage_recloser, over_voltage_setting, under_voltage_setting, over_current_setting, over_power_setting, temperature_setting, control_mode, lcd_rotation |
 | chayo.toqcb2_80 | 0 | 0 | 0 | state, current_threshold, over_voltage_threshold, under_voltage_threshold, over_power_threshold, over_voltage_setting, under_voltage_setting, over_current_setting, over_power_setting, temperature_setting |
-| cleode.zplug_boost | 0 | 0 | 0 | state |
+| cleode.zplug_boost | 0 | 0 | 0 | state, power_on_behavior |
 | clicksmart.cma30651 | 0 | 0 | 0 | state |
 | clicksmart.csp041 | 0 | 0 | 0 | state |
 | clicksmart.csp042 | 0 | 0 | 0 | EP1 state, EP2 state |
 | clicksmart.csp043 | 0 | 0 | 0 | state |
-| clicksmart.csp051 | 0 | 0 | 0 | brightness, state |
-| climax.prl_1zbs_12_24v | 0 | 0 | 0 | state, identify |
+| clicksmart.csp051 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| climax.prl_1zbs_12_24v | 0 | 0 | 0 | state, power_on_behavior, identify |
 | climax.psm_29zbs | 0 | 0 | 0 | state |
 | climax.psm_29zbsr | 0 | 0 | 0 | state |
-| climax.pss_23zbs | 0 | 0 | 0 | state |
-| commercial_electric.53170161 | 0 | 0 | 0 | brightness, color_temp, state |
-| control4.vb_ftw_a19 | 0 | 0 | 0 | color_temp, identify |
-| control4.vb_rgbtw_a19 | 0 | 0 | 0 | color_temp, identify |
+| climax.pss_23zbs | 0 | 0 | 0 | state, power_on_behavior |
+| commercial_electric.53170161 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| control4.vb_ftw_a19 | 0 | 0 | 0 | color_temp, color_temp_startup, effect, power_on_behavior, identify |
+| control4.vb_rgbtw_a19 | 0 | 0 | 0 | color_temp, color_temp_startup, power_on_behavior, identify |
 | coswall.sm_pw801ez | 0 | 0 | 0 | EP1 state, EP2 state |
-| cree.b00tn589zg | 0 | 0 | 0 | brightness, state |
+| cree.b00tn589zg | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | ctl.ctl_mini_dtp_tyz_ac | 0 | 0 | 0 | illuminance_threshold_high, illuminance_threshold_low, presence_timeout, light_switch, installation_height, detection_radius, detection_range, detection_method, sensitivity, installation_mode, environment_learning, manual_annotation, sensor_power, system_setting |
-| ctm_lyng.4503145 | 0 | 0 | 0 | brightness, state, identify |
+| ctm_lyng.4503145 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
 | ctm_lyng.mkomfy25 | 0 | 0 | 0 | state |
 | ctm_lyng.mstikk_outlet | 0 | 0 | 0 | state |
-| custom_devices_diy.dnckatsd001 | 0 | 0 | 0 | brightness, state |
-| custom_devices_diy.dnckatsw001 | 0 | 0 | 0 | state |
+| custom_devices_diy.dnckatsd001 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| custom_devices_diy.dnckatsw001 | 0 | 0 | 0 | state, power_on_behavior |
 | custom_devices_diy.dnckatsw002 | 0 | 0 | 0 | EP1 state, EP2 state |
 | custom_devices_diy.dnckatsw003 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
 | custom_devices_diy.dnckatsw004 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
-| custom_devices_diy.m5nanoc6 | 0 | 0 | 0 | brightness, state |
-| custom_devices_diy.tlsr_diy_zr01_light_cct | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| custom_devices_diy.m5nanoc6 | 0 | 0 | 0 | brightness, state, power_on_behavior |
+| custom_devices_diy.tlsr_diy_zr01_light_cct | 0 | 0 | 0 | brightness, color_temp, state, effect, power_on_behavior, identify |
 | custom_devices_diy.zbee154 | 0 | 0 | 0 | identify |
 | custom_devices_diy.zbee213 | 0 | 0 | 0 | identify |
 | custom_devices_diy.zbee350 | 0 | 0 | 0 | identify |
 | custom_devices_diy.zbee420 | 0 | 0 | 0 | identify |
 | custom_devices_diy.zbee437 | 0 | 0 | 0 | identify |
 | custom_devices_diy.zigup | 0 | 0 | 0 | state |
-| cwd.hll6948v1 | 0 | 0 | 0 | brightness, color_temp, state |
-| cy_lighting.dm_a60f | 0 | 0 | 0 | brightness, state |
+| cwd.hll6948v1 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| cy_lighting.dm_a60f | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | daewoo.wke502z | 0 | 0 | 0 | arm_delay_time, beep_sound_enabled, quick_home_enabled, quick_arm_enabled, arm_delay_beep_sound |
-| databyte_ch.ed2004_012 | 0 | 0 | 0 | state |
-| datek.hlu2909k | 0 | 0 | 0 | state |
+| databyte_ch.ed2004_012 | 0 | 0 | 0 | state, power_on_behavior |
+| datek.hlu2909k | 0 | 0 | 0 | state, power_on_behavior |
 | dawon_dns.kb_b540r_zb | 0 | 0 | 0 | state |
 | dawon_dns.pm_b430_zb | 0 | 0 | 0 | state |
 | dawon_dns.pm_b530_zb | 0 | 0 | 0 | state |
@@ -411,33 +411,33 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | develco.co019 | 0 | 0 | 0 | state |
 | develco.iomzb_110 | 0 | 0 | 0 | EP116 state, EP117 state |
 | develco.rexzb_111 | 0 | 0 | 0 | identify |
-| develco.smrzb_143 | 0 | 0 | 0 | state |
+| develco.smrzb_143 | 0 | 0 | 0 | state, power_on_behavior |
 | develco.smrzb_332 | 0 | 0 | 0 | state |
 | develco.splzb_131 | 0 | 0 | 0 | state |
 | develco.splzb_132 | 0 | 0 | 0 | state |
-| develco.splzb_134 | 0 | 0 | 0 | state |
+| develco.splzb_134 | 0 | 0 | 0 | state, power_on_behavior |
 | develco.splzb_137 | 0 | 0 | 0 | state |
 | develco.splzb_141 | 0 | 0 | 0 | state |
-| directsigns.ds_z_001de | 0 | 0 | 0 | brightness, color_temp, state |
+| directsigns.ds_z_001de | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | diyruz.diyruz_r4_5 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state |
 | diyruz.diyruz_r8_8 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state, EP6 state, EP7 state, EP8 state |
 | diyruz.diyruz_rspm | 0 | 0 | 0 | state |
 | diyruz.diyruz_rt | 0 | 0 | 0 | state |
-| dnake.cs_z_cz_2402 | 0 | 0 | 0 | state |
-| domraem.dom_z_105p_cct | 0 | 0 | 0 | brightness, color_temp, state |
-| domraem.dom_z_105p_dimmer | 0 | 0 | 0 | brightness, state |
-| domraem.dom_z_105p_rgb | 0 | 0 | 0 | brightness, state |
-| domraem.dom_z_105p_rgbcct | 0 | 0 | 0 | brightness, color_temp, state |
-| domraem.dom_z_105p_rgbw | 0 | 0 | 0 | brightness, color_temp, state |
-| domraem.dom_z_105p_ww_cw | 0 | 0 | 0 | brightness, color_temp, state |
+| dnake.cs_z_cz_2402 | 0 | 0 | 0 | state, power_on_behavior |
+| domraem.dom_z_105p_cct | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| domraem.dom_z_105p_dimmer | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| domraem.dom_z_105p_rgb | 0 | 0 | 0 | brightness, state, power_on_behavior |
+| domraem.dom_z_105p_rgbcct | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| domraem.dom_z_105p_rgbw | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| domraem.dom_z_105p_ww_cw | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
 | dongguan_pinjia_technology_co_ltd.pj3201a | 0 | 0 | 0 | movement_timeout, idle_timeout, far_movement_sensitivity, near_movement_sensitivity, near_presence_sensitivity, far_presence_sensitivity, closest_detection_distance, largest_movement_detection_distance, largest_presence_detection_distance |
-| dowsing_reynolds.dr3000 | 0 | 0 | 0 | brightness, state |
+| dowsing_reynolds.dr3000 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | dqhome.dqhome_re4 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
-| dresden_elektronik.fls_ct | 0 | 0 | 0 | brightness, color_temp, state |
-| dresden_elektronik.fls_h | 0 | 0 | 0 | brightness, color_temp, state |
-| dresden_elektronik.kobold | 0 | 0 | 0 | brightness, state |
+| dresden_elektronik.fls_ct | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| dresden_elektronik.fls_h | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| dresden_elektronik.kobold | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | earu.eaycbm_z_1p | 0 | 0 | 0 | state |
-| easyiot.zb_mpl01 | 0 | 0 | 0 | state |
+| easyiot.zb_mpl01 | 0 | 0 | 0 | state, power_on_behavior |
 | easyiot.zb_pm01 | 0 | 0 | 0 | state |
 | easyiot.zb_psw04 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
 | easyiot.zb_sw02_easyiot | 0 | 0 | 0 | EP1 state, EP2 state |
@@ -446,25 +446,25 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | easyiot.zb_sw08 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state, EP6 state, EP7 state, EP8 state |
 | easyiot.zb_wc01 | 0 | 0 | 0 | position |
 | easyiot.zb_wc02 | 0 | 0 | 0 | position |
-| eaton_halo_led.rl460whzha69 | 0 | 0 | 0 | brightness, color_temp, state |
+| eaton_halo_led.rl460whzha69 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
 | ecobuy_well.me173 | 0 | 0 | 0 | current_heating_setpoint, window_detection, comfort_temperature, boost_time, eco_temperature, display_orientation |
-| ecodim.eco_dim_06_zgb | 0 | 0 | 0 | brightness, state |
-| ecodim.eco_dim_07_eco_dim_10 | 0 | 0 | 0 | brightness, state |
-| ecodim.eco_dim_13 | 0 | 0 | 0 | brightness, state |
-| ecodim.ed_10041 | 0 | 0 | 0 | brightness, color_temp, state |
-| ecodim.ed_10042 | 0 | 0 | 0 | brightness, state |
-| ecodo.ecd_zb_repeater | 0 | 0 | 0 | brightness, state |
-| ecosmart.a9a19a60wesdz02 | 0 | 0 | 0 | brightness, color_temp, state |
-| ecosmart.a9br3065wesdz02 | 0 | 0 | 0 | brightness, color_temp, state |
-| ecosmart.d1523 | 0 | 0 | 0 | brightness, state |
-| ecosmart.d1531 | 0 | 0 | 0 | brightness, state |
-| ecosmart.d1532 | 0 | 0 | 0 | brightness, state |
-| ecosmart.d1533 | 0 | 0 | 0 | brightness, state |
-| ecosmart.d1542 | 0 | 0 | 0 | brightness, color_temp, state |
-| ecosmart.d1821 | 0 | 0 | 0 | brightness, color_temp, state |
+| ecodim.eco_dim_06_zgb | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| ecodim.eco_dim_07_eco_dim_10 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| ecodim.eco_dim_13 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| ecodim.ed_10041 | 0 | 0 | 0 | brightness, color_temp, state, effect |
+| ecodim.ed_10042 | 0 | 0 | 0 | brightness, state, effect |
+| ecodo.ecd_zb_repeater | 0 | 0 | 0 | brightness, state, effect |
+| ecosmart.a9a19a60wesdz02 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| ecosmart.a9br3065wesdz02 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| ecosmart.d1523 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| ecosmart.d1531 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| ecosmart.d1532 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| ecosmart.d1533 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| ecosmart.d1542 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| ecosmart.d1821 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | edflab.zigbee_erl | 0 | 0 | 0 | state, identify |
 | edp.plug_edp_re_dy | 0 | 0 | 0 | state |
-| edp.switch_edp_re_dy | 0 | 0 | 0 | state |
+| edp.switch_edp_re_dy | 0 | 0 | 0 | state, power_on_behavior |
 | efekta.diyruz_airsense_reloaded | 0 | 0 | 0 | identify |
 | efekta.diyruz_airsense_reloaded_2 | 0 | 0 | 0 | identify |
 | efekta.efekta_aq_smart_monitor | 0 | 0 | 0 | identify |
@@ -487,12 +487,12 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | efekta.netuya_co2_smart_box | 0 | 0 | 0 | brightness, state, identify |
 | efekta.open_pm_monitor | 0 | 0 | 0 | brightness, state, identify |
 | efekta.zflora_s | 0 | 0 | 0 | identify |
-| eglo.12242 | 0 | 0 | 0 | brightness, color_temp, state |
-| eglo.300686 | 0 | 0 | 0 | brightness, color_temp, state |
-| eglo.900024_12253 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| eglo.900091 | 0 | 0 | 0 | brightness, color_temp, state |
-| eglo.901471_1 | 0 | 0 | 0 | brightness, color_temp, state |
-| eglo.98847 | 0 | 0 | 0 | brightness, color_temp, state |
+| eglo.12242 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| eglo.300686 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| eglo.900024_12253 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| eglo.900091 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| eglo.901471_1 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| eglo.98847 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
 | ekaza.ekac_t3095z | 0 | 0 | 0 | state |
 | ekaza.ekac_t3096z | 0 | 0 | 0 | state_l1 |
 | ekaza.mercurio_3 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
@@ -507,36 +507,39 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | engo.erel_16zb | 0 | 0 | 0 | state |
 | enkin.zdm150 | 0 | 0 | 0 | brightness, state |
 | ensystec.ensystec_leak_protect_zigbee | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
-| envilar.1ch_hp_relay_7853 | 0 | 0 | 0 | state, identify |
+| envilar.1ch_hp_relay_7853 | 0 | 0 | 0 | state, power_on_behavior, identify |
 | envilar.2ch_zg_box_relay | 0 | 0 | 0 | EP1 state, EP2 state |
-| envilar.5463 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| envilar.5480 | 0 | 0 | 0 | brightness, state |
-| envilar.5491 | 0 | 0 | 0 | brightness, color_temp, state |
-| envilar.7848 | 0 | 0 | 0 | brightness, state |
-| envilar.7859 | 0 | 0 | 0 | brightness, state |
-| envilar.zg102_box_unidim | 0 | 0 | 0 | brightness, state |
-| envilar.zg302_box_relay | 0 | 0 | 0 | state |
-| envilar.zg50cc_cct_driver | 0 | 0 | 0 | brightness, color_temp, state |
-| envilar.zg_led_driver42cc | 0 | 0 | 0 | brightness, state |
+| envilar.5463 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| envilar.5480 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| envilar.5491 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| envilar.7848 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| envilar.7859 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| envilar.zg102_box_unidim | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| envilar.zg302_box_relay | 0 | 0 | 0 | state, power_on_behavior |
+| envilar.zg50cc_cct_driver | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| envilar.zg_led_driver42cc | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | essentials.tze200_i48qyn9s | 0 | 0 | 0 | comfort_temperature, eco_temperature, detect_window_time_minute, system_mode |
-| essentielb.eb_e14_fla_cct | 0 | 0 | 0 | brightness, color_temp, state |
-| essentielb.eb_e14_p45_rgbw | 0 | 0 | 0 | brightness, color_temp, state |
-| essentielb.eb_e27_a60_cct | 0 | 0 | 0 | brightness, color_temp, state |
-| essentielb.eb_e27_a60_cct_fc | 0 | 0 | 0 | brightness, color_temp, state |
-| essentielb.eb_e27_a60_rgbw | 0 | 0 | 0 | brightness, color_temp, state |
-| essentielb.eb_e27_g95_cct_fv | 0 | 0 | 0 | brightness, color_temp, state |
-| essentielb.eb_e27_st64_cct_fv | 0 | 0 | 0 | brightness, color_temp, state |
-| essentielb.eb_gu10_mr16_cct | 0 | 0 | 0 | brightness, color_temp, state |
-| essentielb.eb_gu10_mr16_rgbw | 0 | 0 | 0 | brightness, color_temp, state |
-| eucontrols.lcm_1c09_zb | 0 | 0 | 0 | brightness, state |
-| evn.zb24100vs | 0 | 0 | 0 | brightness, color_temp, state |
-| evn.zbpd23400 | 0 | 0 | 0 | brightness, state |
-| evvr.srb01 | 0 | 0 | 0 | state |
+| essentielb.eb_e14_fla_cct | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| essentielb.eb_e14_p45_rgbw | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| essentielb.eb_e27_a60_cct | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| essentielb.eb_e27_a60_cct_fc | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| essentielb.eb_e27_a60_rgbw | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| essentielb.eb_e27_g95_cct_fv | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| essentielb.eb_e27_st64_cct_fv | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| essentielb.eb_gu10_mr16_cct | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| essentielb.eb_gu10_mr16_rgbw | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| eucontrols.lcm_1c09_zb | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| evn.zb24100vs | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| evn.zbpd23400 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| evvr.srb01 | 0 | 0 | 0 | state, power_on_behavior |
 | ewelink.am25b_1_25_es_e_z | 0 | 0 | 0 | position |
-| ewelink.ck_bl702_al_01_1 | 0 | 0 | 0 | color_temp, state |
+| ewelink.ck_bl702_al_01_1 | 0 | 0 | 0 | color_temp, state, color_temp_startup, power_on_behavior |
+| ewelink.ck_bl702_msw_01_7010 | 0 | 0 | 0 | power_on_behavior |
 | ewelink.ck_mg22_jldj_01_7015 | 0 | 0 | 0 | position |
-| ewelink.ck_tlsr8258_l5pi_01_7009 | 0 | 0 | 0 | brightness, color_temp, state |
+| ewelink.ck_tlsr8258_l5pi_01_7009 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | ewelink.myrx25z_1 | 0 | 0 | 0 | position |
+| ewelink.sa_030_1 | 0 | 0 | 0 | power_on_behavior |
+| ewelink.switch_zr03_1 | 0 | 0 | 0 | power_on_behavior |
 | ewelink.zb_sw02 | 0 | 0 | 0 | EP1 state, EP2 state |
 | ewelink.zb_sw03 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
 | ewelink.zb_sw04 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
@@ -554,12 +557,12 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | excellux.zs_300tf | 0 | 0 | 0 | report_period, soil_warning, soil_fertility_set_v0, soil_fertility_set_v1 |
 | eyzee.tze284_0kihjsys | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, restart_status, indicator_mode, restart_status_1, restart_status_2, restart_status_3, restart_status_4, restart_status_5 |
 | ezex.ecw_100_a03 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
-| fantem.zb006_x | 0 | 0 | 0 | brightness, state |
+| fantem.zb006_x | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | feibit.fmrc209w | 0 | 0 | 0 | identify |
-| feibit.fzcwd2hw_yh | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| feibit.fzcwf2lw_bw | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| feibit.fzcwd2hw_yh | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| feibit.fzcwf2lw_bw | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
 | feibit.sfs01zb | 0 | 0 | 0 | state |
-| feibit.sky01_ts1_101 | 0 | 0 | 0 | state |
+| feibit.sky01_ts1_101 | 0 | 0 | 0 | state, power_on_behavior |
 | feibit.sls301zb_2 | 0 | 0 | 0 | EP16 state, EP17 state |
 | feibit.sls301zb_3 | 0 | 0 | 0 | EP16 state, EP17 state, EP18 state |
 | feibit.sskt11iw_f1 | 0 | 0 | 0 | state |
@@ -567,135 +570,143 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | feibit.szt211_aw_p1 | 0 | 0 | 0 | position |
 | feibit.tskt106w_m1 | 0 | 0 | 0 | EP16 state, EP17 state |
 | feibit.tskt113w_h4 | 0 | 0 | 0 | state |
-| feibit.tskt222w_h4 | 0 | 0 | 0 | state |
-| feibit.tzsc302w_v1 | 0 | 0 | 0 | brightness, state |
+| feibit.tskt222w_h4 | 0 | 0 | 0 | state, power_on_behavior |
+| feibit.tzsc302w_v1 | 0 | 0 | 0 | brightness, state, effect |
 | feibit.tzsw22fw_l4 | 0 | 0 | 0 | EP16 state, EP17 state |
-| fischer_honsel.020b0b | 0 | 0 | 0 | brightness, color_temp, state |
+| fischer_honsel.020b0b | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | fontastic.tyst11_yfmeg60f | 0 | 0 | 0 | window_detection, current_heating_setpoint, anti_scaling |
 | frankever.fk_bv05 | 0 | 0 | 0 | state, threshold, countdown, single_irrigation_switch, single_irrigation_set, day_irrigation_switch, day_irrigation_set, creep_switch, weather_delay, power_off_state |
 | frankever.fk_v02 | 0 | 0 | 0 | state, countdown, power_off_state |
-| freelux.frx104 | 0 | 0 | 0 | state |
-| frient.smrzb_153 | 0 | 0 | 0 | state |
+| freelux.frx104 | 0 | 0 | 0 | state, power_on_behavior |
+| frient.smrzb_153 | 0 | 0 | 0 | state, power_on_behavior |
 | frient.smrzb_342 | 0 | 0 | 0 | state |
-| futurehome.4509243 | 0 | 0 | 0 | brightness, state |
-| futurehome.fh9127 | 0 | 0 | 0 | brightness, state |
+| futurehome.4509243 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| futurehome.fh9127 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | futurehome.ts0601_futurehome_thermostat | 0 | 0 | 0 | current_heating_setpoint, hysteresis, window_detection, sensor |
-| ge.22670 | 0 | 0 | 0 | brightness, state |
-| ge.45852ge | 0 | 0 | 0 | brightness, state |
+| ge.22670 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| ge.45852ge | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | ge.45853ge | 0 | 0 | 0 | state |
 | ge.45856ge | 0 | 0 | 0 | state |
-| ge.45857ge | 0 | 0 | 0 | brightness, state |
-| ge.potlk_wh02 | 0 | 0 | 0 | state |
-| ge.pqc19_dy01 | 0 | 0 | 0 | brightness, state |
-| ge.psb19_sw27 | 0 | 0 | 0 | brightness, state |
-| ge.ptapt_wh02 | 0 | 0 | 0 | state |
-| gewiss.gwa1201 | 0 | 0 | 0 | state, identify |
-| gewiss.gwa1221 | 0 | 0 | 0 | brightness, state, identify |
+| ge.45857ge | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| ge.potlk_wh02 | 0 | 0 | 0 | state, power_on_behavior |
+| ge.pqc19_dy01 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| ge.psb19_sw27 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| ge.ptapt_wh02 | 0 | 0 | 0 | state, power_on_behavior |
+| gewiss.gwa1201 | 0 | 0 | 0 | state, power_on_behavior, identify |
+| gewiss.gwa1221 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
 | gewiss.gwa1231 | 0 | 0 | 0 | position |
-| gewiss.gwa1521 | 0 | 0 | 0 | state |
+| gewiss.gwa1521 | 0 | 0 | 0 | state, power_on_behavior |
 | gewiss.gwa1522 | 0 | 0 | 0 | EP1 state, EP2 state |
-| gidealed.zc05m | 0 | 0 | 0 | brightness, color_temp, state |
-| giderwel.gd_zcrgb012 | 0 | 0 | 0 | brightness, state |
+| gidealed.zc05m | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| giderwel.gd_zcrgb012 | 0 | 0 | 0 | brightness, state, power_on_behavior |
 | girier.jr_zds01 | 0 | 0 | 0 | state |
-| gledopto.gd_cz_006 | 0 | 0 | 0 | brightness, state |
-| gledopto.gl_b_001p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_b_001z | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_b_001zs | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_b_002p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_b_003p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_b_004p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_b_007p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_b_007z | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_b_007zs | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_b_008p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_b_008z | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_b_008zs | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_c_003p | 0 | 0 | 0 | brightness, state, identify |
-| gledopto.gl_c_004p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_c_006 | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_c_006p | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| gledopto.gl_c_006s | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_c_007_2id | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_c_007p | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| gledopto.gl_c_007s | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_c_009 | 0 | 0 | 0 | brightness |
-| gledopto.gl_c_009p | 0 | 0 | 0 | brightness, state, identify |
-| gledopto.gl_c_009s | 0 | 0 | 0 | brightness, state |
-| gledopto.gl_c_103p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_c_310p | 0 | 0 | 0 | state |
-| gledopto.gl_d_001p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_d_002p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_d_003p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_d_003z | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_d_003zs | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_d_004p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_d_004z | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_d_004zs | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_d_005p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_d_005z | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_d_005zs | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_d_006p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_d_007p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_d_008p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_d_009p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_d_010p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_d_013p | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| gledopto.gl_d_015p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_fl_001p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_fl_004p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_fl_004tz | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_fl_004tzs | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_fl_005p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_fl_005tz | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_fl_005tzs | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_fl_006p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_fl_006tz | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_fl_006tzs | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_fl_007p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_g_001p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_g_001z | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_g_001zs | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_g_002p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_g_003p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_g_004p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_g_005p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_g_007z | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_g_101p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_h_001 | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_lb_001p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_mc_001 | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_mc_001p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_mc_002p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_p_101p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gd_cz_006 | 0 | 0 | 0 | brightness, state, effect |
+| gledopto.gl_b_001p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_b_001z | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_b_001zs | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_b_002p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect |
+| gledopto.gl_b_003p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| gledopto.gl_b_004p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect |
+| gledopto.gl_b_007p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| gledopto.gl_b_007z | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_b_007zs | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_b_008p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_b_008z | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_b_008zs | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_c_003p | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| gledopto.gl_c_004p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect |
+| gledopto.gl_c_006 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect |
+| gledopto.gl_c_006p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| gledopto.gl_c_006s | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect |
+| gledopto.gl_c_007_1id | 0 | 0 | 0 | color_temp_startup |
+| gledopto.gl_c_007_2id | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_c_007p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| gledopto.gl_c_007s | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_c_008_1id | 0 | 0 | 0 | color_temp_startup |
+| gledopto.gl_c_008_2id | 0 | 0 | 0 | color_temp_startup |
+| gledopto.gl_c_008p | 0 | 0 | 0 | color_temp_startup, power_on_behavior |
+| gledopto.gl_c_008s | 0 | 0 | 0 | color_temp_startup |
+| gledopto.gl_c_009 | 0 | 0 | 0 | brightness, effect |
+| gledopto.gl_c_009p | 0 | 0 | 0 | brightness, state, effect, power_on_behavior, identify |
+| gledopto.gl_c_009s | 0 | 0 | 0 | brightness, state, effect |
+| gledopto.gl_c_103p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| gledopto.gl_c_310p | 0 | 0 | 0 | state, power_on_behavior |
+| gledopto.gl_d_001p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_d_002p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_d_003p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_d_003z | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_d_003zs | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_d_004p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_d_004z | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_d_004zs | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_d_005p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_d_005z | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_d_005zs | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_d_006p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_d_007p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_d_008p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_d_009p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_d_010p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_d_013p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| gledopto.gl_d_015p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| gledopto.gl_fl_001p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_fl_004p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_fl_004tz | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_fl_004tzs | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_fl_005p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_fl_005tz | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_fl_005tzs | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_fl_006p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_fl_006tz | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_fl_006tzs | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_fl_007p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_g_001p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_g_001z | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_g_001zs | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_g_002p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_g_003p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_g_004p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_g_005p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_g_007z | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_g_101p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_h_001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_lb_001p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| gledopto.gl_mc_001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_mc_001p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_mc_002p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_p_101p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect |
 | gledopto.gl_s_003z | 0 | 0 | 0 | brightness, state |
-| gledopto.gl_s_004p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_s_004z | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_s_004zs | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_s_005z | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_s_006p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_s_007p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_s_007z | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_s_007zs | 0 | 0 | 0 | brightness, color_temp |
-| gledopto.gl_s_008z | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_s_014p | 0 | 0 | 0 | brightness, color_temp, state |
-| gledopto.gl_sd_001p | 0 | 0 | 0 | brightness, state |
+| gledopto.gl_s_004p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_s_004z | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_s_004zs | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_s_005z | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_s_006p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| gledopto.gl_s_007p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_s_007z | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_s_007zs | 0 | 0 | 0 | brightness, color_temp, color_temp_startup |
+| gledopto.gl_s_008z | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_s_014p | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| gledopto.gl_sd_001 | 0 | 0 | 0 | effect |
+| gledopto.gl_sd_001p | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | gledopto.gl_sd_002 | 0 | 0 | 0 | state |
-| gledopto.gl_sd_301p | 0 | 0 | 0 | brightness, state |
+| gledopto.gl_sd_003p | 0 | 0 | 0 | effect, power_on_behavior |
+| gledopto.gl_sd_301p | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | gledopto.gl_spi_206p | 0 | 0 | 0 | state, countdown, lightpixel_number_set, do_not_disturb, light_bead_sequence, chip_type |
 | gledopto.gl_w_001z | 0 | 0 | 0 | state |
-| gmy_smart_bulb.b07kg5kf5r | 0 | 0 | 0 | brightness, color_temp, state |
-| gs.bdhm8e27w70_i1 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| gs.brhm8e27w70_i1 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| gmy_smart_bulb.b07kg5kf5r | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| gs.bdhm8e27w70_i1 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| gs.brhm8e27w70_i1 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
 | gs.skhmp30_i1 | 0 | 0 | 0 | state, identify |
-| gumax.lst103 | 0 | 0 | 0 | brightness, color_temp, state |
-| halemeier.ha_zgmw2_e | 0 | 0 | 0 | brightness, color_temp, state |
-| halemeier.ha_zm12_24_1k | 0 | 0 | 0 | brightness, state |
-| halemeier.ha_zm12_24_mw2 | 0 | 0 | 0 | brightness, color_temp, state |
+| gumax.lst103 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| halemeier.ha_zgmw2_e | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| halemeier.ha_zm12_24_1k | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| halemeier.ha_zm12_24_mw2 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
 | halemeier.ha_zx1 | 0 | 0 | 0 | identify |
-| hampton_bay.54668161 | 0 | 0 | 0 | brightness, color_temp, state |
+| hampton_bay.54668161 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| hampton_bay.99432 | 0 | 0 | 0 | effect, power_on_behavior |
 | haozee.hz_wt02 | 0 | 0 | 0 | state |
 | heat_decor.hd_t1000 | 0 | 0 | 0 | current_heating_setpoint, max_air_temperature, max_floor_temperature, deadzone_temperature, window_detection_time, window_detection_temperature, window_detection_recovery_time, work_mode |
-| heatit.1444420 | 0 | 0 | 0 | brightness, state |
+| heatit.1444420 | 0 | 0 | 0 | brightness, state, effect |
 | heiman.c1_m | 4 | 3 | 7 | EP1 identify, EP1 trigger_selftest, EP1 temporary_mute, EP1 heartbeat_indicator, EP1 siren_for_automation_only, EP1 temperature_offset |
 | heiman.d1_e | 0 | 0 | 0 | identify |
 | heiman.h1_e | 0 | 0 | 0 | identify |
@@ -703,14 +714,14 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | heiman.hm_636thv_ac_m | 5 | 4 | 9 | EP1 identify, EP1 trigger_selftest, EP1 temporary_mute, EP1 heartbeat_indicator, EP1 siren_for_automation_only, EP1 temperature_offset |
 | heiman.hm_722esy_e_plus | 4 | 3 | 7 | EP1 identify, EP1 trigger_selftest, EP1 temporary_mute, EP1 heartbeat_indicator, EP1 siren_for_automation_only, EP1 temperature_offset |
 | heiman.hs1ca_e_plus | 4 | 3 | 7 | EP1 identify, EP1 trigger_selftest, EP1 temporary_mute, EP1 heartbeat_indicator, EP1 siren_for_automation_only, EP1 temperature_offset |
-| heiman.hs1rgb | 0 | 0 | 0 | brightness, color_temp, state |
+| heiman.hs1rgb | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | heiman.hs1rm_e | 0 | 0 | 0 | EP1 state, EP2 state |
 | heiman.hs1sa_e_lover | 0 | 0 | 0 | identify |
 | heiman.hs1sa_e_plus | 3 | 2 | 6 | EP1 identify, EP1 trigger_selftest, EP1 temporary_mute, EP1 heartbeat_indicator, EP1 siren, EP1 temperature_offset |
-| heiman.hs1zt | 0 | 0 | 0 | state |
+| heiman.hs1zt | 0 | 0 | 0 | state, power_on_behavior |
 | heiman.hs2esk_e | 0 | 0 | 0 | state |
 | heiman.hs2ht | 0 | 0 | 0 | identify |
-| heiman.hs2nlv | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| heiman.hs2nlv | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
 | heiman.hs2rnl | 0 | 0 | 0 | state |
 | heiman.hs2sa_1 | 0 | 0 | 0 | silence |
 | heiman.hs2sk | 0 | 0 | 0 | state |
@@ -720,9 +731,9 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | heiman.hs2sw3a_hs2sw3a_n | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
 | heiman.hs2td | 0 | 0 | 0 | identify |
 | heiman.hs2vtd | 0 | 0 | 0 | identify |
-| heiman.hs2wds | 0 | 0 | 0 | brightness, color_temp, state |
+| heiman.hs2wds | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
 | heiman.hs3ds | 1 | 1 | 1 | - |
-| heiman.hs8mls_ef1_3_0 | 0 | 0 | 0 | state |
+| heiman.hs8mls_ef1_3_0 | 0 | 0 | 0 | state, power_on_behavior |
 | heiman.hs_720es_zb | 0 | 0 | 0 | identify |
 | heiman.l1_e | 0 | 0 | 0 | identify |
 | heiman.s1_e | 4 | 3 | 8 | EP1 shielding_sensor_detection, EP1 humidity_offset, EP1 identify, EP1 trigger_selftest, EP1 temporary_mute, EP1 heartbeat_indicator, EP1 siren_for_automation_only, EP1 temperature_offset |
@@ -740,24 +751,24 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | hej.glsk6zb_1715 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state |
 | hej.glsk6zb_1716 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state, EP6 state |
 | hejhome.gkz_lb431rgbcw_e26 | 0 | 0 | 0 | brightness, color_temp, state |
-| hfh_solutions.303_0136 | 0 | 0 | 0 | brightness, color_temp, state |
-| hilux.d160_zg | 0 | 0 | 0 | brightness, state |
-| hilux.dz8 | 0 | 0 | 0 | brightness, color_temp, state |
+| hfh_solutions.303_0136 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| hilux.d160_zg | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| hilux.dz8 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect |
 | hive.1613v | 0 | 0 | 0 | state |
-| hive.fwgu10bulb02uk | 0 | 0 | 0 | brightness, state |
-| hive.fwgu10bulb03uk | 0 | 0 | 0 | brightness, state |
-| hive.halightdimwwb22 | 0 | 0 | 0 | brightness, state |
-| hive.halightdimwwe14 | 0 | 0 | 0 | brightness, state |
-| hive.halightdimwwe27 | 0 | 0 | 0 | brightness, state |
-| hive.hv_ce14cxzb6 | 0 | 0 | 0 | brightness, color_temp, state |
-| hive.hv_gscxzb229b | 0 | 0 | 0 | brightness, color_temp, state |
-| hive.hv_gscxzb269 | 0 | 0 | 0 | brightness, color_temp, state |
-| hive.hv_gscxzb279_hv_gscxzb229_hv_gscxzb229k | 0 | 0 | 0 | brightness, color_temp, state |
-| hive.hv_gucxzb5 | 0 | 0 | 0 | brightness, color_temp, state |
+| hive.fwgu10bulb02uk | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| hive.fwgu10bulb03uk | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| hive.halightdimwwb22 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| hive.halightdimwwe14 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| hive.halightdimwwe27 | 0 | 0 | 0 | brightness, state, effect |
+| hive.hv_ce14cxzb6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| hive.hv_gscxzb229b | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| hive.hv_gscxzb269 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| hive.hv_gscxzb279_hv_gscxzb229_hv_gscxzb229k | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| hive.hv_gucxzb5 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
 | hobeian.zg_102zl | 0 | 0 | 0 | illuminance_interval |
 | hobeian.zg_102zm | 0 | 0 | 0 | sensitivity |
 | hobeian.zg_107z | 0 | 0 | 0 | online_mode, installation_height, fill_depth_max, min_set, max_set, distance_sampling, upload_threshold |
-| hobeian.zg_204z_z | 0 | 0 | 0 | state |
+| hobeian.zg_204z_z | 0 | 0 | 0 | state, power_on_behavior |
 | hobeian.zg_204ze | 0 | 0 | 0 | fading_time, motion_detection_sensitivity, indicator, illuminance_interval |
 | hobeian.zg_204zh | 0 | 0 | 0 | fading_time, static_detection_sensitivity, static_detection_distance, indicator, illuminance_interval, motion_detection_sensitivity, motion_detection_mode |
 | hobeian.zg_204zk | 0 | 0 | 0 | fading_time, detection_distance, static_detection_sensitivity, indicator, motion_detection_sensitivity, anti_interference |
@@ -785,53 +796,53 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | hobeian.zg_307z | 0 | 0 | 0 | switch_prepayment, state, over_current_threshold, over_voltage_threshold, under_voltage_threshold, over_load_threshold, high_temperature_threshold |
 | hobeian.zg_308z | 0 | 0 | 0 | switch, countdown, weather_onoff |
 | hobeian.zg_ir01 | 0 | 0 | 0 | switch1, switch2, switch3, switch4, switch5, switch6, switch1_on, switch1_off, switch2_on, switch2_off, switch3_on, switch3_off, switch4_on, switch4_off, switch5_on, switch5_off, switch6_on, switch6_off |
-| hoftronic.hd300w_zb | 0 | 0 | 0 | brightness, state, identify |
+| hoftronic.hd300w_zb | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
 | homycloud.ept_a30z_gy_pl | 0 | 0 | 0 | current_heating_setpoint_ac, master_power, state_fresh_air, current_heating_setpoint_floor, fan_mode_ac, backlight_state, backlight_timeout, fresh_air_speed, display_page, system_config |
 | honyar.u86k31nd6 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
 | honyar.u86z13a16_zjh_ha | 0 | 0 | 0 | state |
 | honyar.u86z223a10_zju01_gd | 0 | 0 | 0 | EP1 state, EP2 state |
-| hornbach.10011722 | 0 | 0 | 0 | brightness, color_temp, state |
-| hornbach.10011723 | 0 | 0 | 0 | brightness, color_temp, state |
-| hornbach.10011724 | 0 | 0 | 0 | brightness, color_temp, state |
-| hornbach.10011725 | 0 | 0 | 0 | brightness, color_temp, state |
-| hornbach.10297665 | 0 | 0 | 0 | brightness, color_temp, state |
-| hornbach.10297666 | 0 | 0 | 0 | brightness, color_temp, state |
-| hornbach.10297667 | 0 | 0 | 0 | brightness, color_temp, state |
-| hornbach.10447293 | 0 | 0 | 0 | brightness, color_temp, state |
-| hornbach.10454466 | 0 | 0 | 0 | brightness, color_temp, state |
-| hornbach.10454467 | 0 | 0 | 0 | brightness, color_temp, state |
-| hornbach.10454468 | 0 | 0 | 0 | brightness, color_temp, state |
-| hornbach.10454469 | 0 | 0 | 0 | brightness, color_temp, state |
-| hornbach.10454470 | 0 | 0 | 0 | brightness, color_temp, state |
-| hornbach.10454471 | 0 | 0 | 0 | brightness, color_temp, state |
+| hornbach.10011722 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| hornbach.10011723 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| hornbach.10011724 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| hornbach.10011725 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| hornbach.10297665 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| hornbach.10297666 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| hornbach.10297667 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| hornbach.10447293 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| hornbach.10454466 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| hornbach.10454467 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| hornbach.10454468 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| hornbach.10454469 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| hornbach.10454470 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| hornbach.10454471 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | hysyiot.hs206z | 0 | 0 | 0 | pir_delay, pir_sensitivity |
 | hysyiot.hs207z | 0 | 0 | 0 | pir_delay, light_sensor_time, vibration_sensitivity, vibration_delay, pir_sensitivity, temperature_unit |
 | hysyiot.hs208z | 0 | 0 | 0 | pir_delay, light_sensor_time, detection_distance, static_sensitivity, indicator, vibration_sensitivity, vibration_delay, detection_sensitivity, temperature_unit, motion_detection_mode |
 | hysyiot.hs300tf | 0 | 0 | 0 | report_period, soil_warning, soil_fertility_set_v0, soil_fertility_set_v1, temperature_unit |
-| hzc_electric.d077_zg | 0 | 0 | 0 | brightness, state |
+| hzc_electric.d077_zg | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | hzc_electric.d692_zg | 0 | 0 | 0 | brightness, state |
-| icasa.iczb_b1fc60_b3fc64_b2fc95_b2fc125 | 0 | 0 | 0 | brightness, color_temp, state |
-| icasa.iczb_dc11 | 0 | 0 | 0 | brightness, state |
-| icasa.iczb_iw11d | 0 | 0 | 0 | brightness, state |
-| icasa.iczb_iw11sw | 0 | 0 | 0 | state |
-| icasa.iczb_iw21d | 0 | 0 | 0 | brightness, state |
-| icasa.iczb_r11d | 0 | 0 | 0 | brightness, state |
-| icasa.iczb_r12d | 0 | 0 | 0 | brightness, state |
-| idinio.0140302 | 0 | 0 | 0 | brightness, state |
+| icasa.iczb_b1fc60_b3fc64_b2fc95_b2fc125 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| icasa.iczb_dc11 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| icasa.iczb_iw11d | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| icasa.iczb_iw11sw | 0 | 0 | 0 | state, power_on_behavior |
+| icasa.iczb_iw21d | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| icasa.iczb_r11d | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| icasa.iczb_r12d | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| idinio.0140302 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | ihseno.tz3000_pgq7ormg | 0 | 0 | 0 | state |
-| ikea.90504044 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.90504044 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
 | ikea.e1524_e1810 | 0 | 0 | 0 | identify |
 | ikea.e1525_e1745 | 0 | 0 | 0 | identify |
-| ikea.e160x_e170x_e190x | 0 | 0 | 0 | state, identify |
+| ikea.e160x_e170x_e190x | 0 | 0 | 0 | state, power_on_behavior, identify |
 | ikea.e1743 | 0 | 0 | 0 | identify |
 | ikea.e1744 | 0 | 0 | 0 | identify |
 | ikea.e1746 | 0 | 0 | 0 | identify |
 | ikea.e1757 | 0 | 0 | 0 | position, identify |
 | ikea.e1766 | 0 | 0 | 0 | identify |
 | ikea.e1812 | 0 | 0 | 0 | identify |
-| ikea.e1836 | 0 | 0 | 0 | state, identify |
+| ikea.e1836 | 0 | 0 | 0 | state, power_on_behavior, identify |
 | ikea.e1841 | 0 | 0 | 0 | identify |
-| ikea.e1842 | 0 | 0 | 0 | state, identify |
+| ikea.e1842 | 0 | 0 | 0 | state, power_on_behavior, identify |
 | ikea.e1926 | 0 | 0 | 0 | position, identify |
 | ikea.e2001_e2002_e2313 | 0 | 0 | 0 | identify |
 | ikea.e2007 | 0 | 0 | 0 | identify |
@@ -839,356 +850,356 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | ikea.e2103 | 0 | 0 | 0 | position, identify |
 | ikea.e2201 | 0 | 0 | 0 | identify |
 | ikea.e2202 | 0 | 0 | 0 | identify |
-| ikea.e2435_e2491 | 0 | 0 | 0 | state, identify |
+| ikea.e2435_e2491 | 0 | 0 | 0 | state, power_on_behavior, identify |
 | ikea.e2435_na | 0 | 0 | 0 | EP1 state, EP2 state |
 | ikea.e2489 | 0 | 0 | 0 | identify |
 | ikea.e2490 | 0 | 0 | 0 | identify |
-| ikea.e2499 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.g2015 | 0 | 0 | 0 | brightness, state, identify |
-| ikea.icpshc24_10eu_il_1_icpshc24_10eu_il_2 | 0 | 0 | 0 | brightness, state, identify |
-| ikea.icpshc24_30_il44_1 | 0 | 0 | 0 | brightness, state, identify |
-| ikea.icpshc24_30eu_il_1_icpshc24_10eu_il_2 | 0 | 0 | 0 | brightness, state, identify |
+| ikea.e2499 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| ikea.g2015 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior, identify |
+| ikea.icpshc24_10eu_il_1_icpshc24_10eu_il_2 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior, identify |
+| ikea.icpshc24_30_il44_1 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior, identify |
+| ikea.icpshc24_30eu_il_1_icpshc24_10eu_il_2 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior, identify |
 | ikea.ictc_g_1 | 0 | 0 | 0 | identify |
-| ikea.kajplats_cws | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.kajplats_ws | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.kajplats_ws_clear | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.l1527 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.l1528 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.l1529 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.l1530 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.l1531 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.l2112 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.l2205 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.l2206 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.l2207 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.l2208 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.led1536g5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.led1537r6_led1739r5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.led1545g12 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.led1546g12 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.led1622g12 | 0 | 0 | 0 | brightness, state, identify |
-| ikea.led1623g12 | 0 | 0 | 0 | brightness, state, identify |
-| ikea.led1624g9 | 0 | 0 | 0 | brightness, state, identify |
-| ikea.led1649c5 | 0 | 0 | 0 | brightness, state, identify |
-| ikea.led1650r5 | 0 | 0 | 0 | brightness, state, identify |
-| ikea.led1732g11 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.led1733g7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.led1736g9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.led1738g7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.led1835c6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.led1836g9 | 0 | 0 | 0 | brightness, state, identify |
-| ikea.led1837r5 | 0 | 0 | 0 | brightness, state, identify |
-| ikea.led1842g3 | 0 | 0 | 0 | brightness, state, identify |
-| ikea.led1923r5 | 0 | 0 | 0 | brightness, state, identify |
-| ikea.led1924g9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.led1925g6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.led1934g3 | 0 | 0 | 0 | brightness, state, identify |
-| ikea.led1935c3 | 0 | 0 | 0 | brightness, state, identify |
-| ikea.led1936g5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.led1937t5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.led1949c5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.led2002g5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.led2003g10 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.led2004g8 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.led2005r5_led2106r3 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.led2006r9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.led2008g3 | 0 | 0 | 0 | brightness, state, identify |
-| ikea.led2009c3 | 0 | 0 | 0 | brightness, state, identify |
-| ikea.led2035g10 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.led2101g4 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.led2102g3 | 0 | 0 | 0 | brightness, state, identify |
-| ikea.led2103g5 | 0 | 0 | 0 | brightness, state, identify |
-| ikea.led2104r3 | 0 | 0 | 0 | brightness, state, identify |
-| ikea.led2107c4 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.led2109g6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.led2110r3 | 0 | 0 | 0 | brightness, state, identify |
-| ikea.led2111g6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.led2201g8 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.t1820 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.t1828 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.t1829 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.t2011 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| ikea.t2030 | 0 | 0 | 0 | brightness, state, identify |
-| ikea.t2035 | 0 | 0 | 0 | brightness, state, identify |
-| ikea.t2037 | 0 | 0 | 0 | brightness, state, identify |
-| ikea.t2105 | 0 | 0 | 0 | brightness, state, identify |
-| ikea.t2106 | 0 | 0 | 0 | brightness, state, identify |
-| ilightsin.hlc610 | 0 | 0 | 0 | brightness, state |
-| iluminize.5110_40 | 0 | 0 | 0 | brightness, color_temp, state |
-| iluminize.5112_80 | 0 | 0 | 0 | brightness, state |
-| iluminize.511_000 | 0 | 0 | 0 | brightness, color_temp, state |
-| iluminize.511_010 | 0 | 0 | 0 | brightness, state |
-| iluminize.511_012 | 0 | 0 | 0 | brightness, state |
-| iluminize.511_020 | 0 | 0 | 0 | brightness, color_temp, state |
-| iluminize.511_040 | 0 | 0 | 0 | brightness, color_temp, state |
-| iluminize.511_050 | 0 | 0 | 0 | brightness, color_temp, state |
-| iluminize.511_10 | 0 | 0 | 0 | brightness, state |
-| iluminize.511_201 | 0 | 0 | 0 | brightness, state |
-| iluminize.511_202 | 0 | 0 | 0 | state |
-| iluminize.5120_1100 | 0 | 0 | 0 | brightness, state |
-| iluminize.5120_1110 | 0 | 0 | 0 | brightness, state |
-| iluminize.5120_1200 | 0 | 0 | 0 | state |
-| iluminize.5120_1210 | 0 | 0 | 0 | state |
-| iluminize.5120_2110 | 0 | 0 | 0 | brightness, state |
-| iluminize.5120_2210 | 0 | 0 | 0 | state |
-| iluminize.5121_10 | 0 | 0 | 0 | brightness, state |
-| iluminize.5123_1110 | 0 | 0 | 0 | brightness, state |
+| ikea.kajplats_cws | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| ikea.kajplats_ws | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.kajplats_ws_clear | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.l1527 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.l1528 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.l1529 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.l1530 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.l1531 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.l2112 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| ikea.l2205 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| ikea.l2206 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| ikea.l2207 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.l2208 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.led1536g5 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.led1537r6_led1739r5 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.led1545g12 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.led1546g12 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.led1622g12 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior, identify |
+| ikea.led1623g12 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior, identify |
+| ikea.led1624g9 | 0 | 0 | 0 | brightness, state, color_temp_startup, power_on_behavior, identify |
+| ikea.led1649c5 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior, identify |
+| ikea.led1650r5 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior, identify |
+| ikea.led1732g11 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.led1733g7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.led1736g9 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.led1738g7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.led1835c6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.led1836g9 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior, identify |
+| ikea.led1837r5 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior, identify |
+| ikea.led1842g3 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior, identify |
+| ikea.led1923r5 | 0 | 0 | 0 | brightness, state, color_temp_startup, power_on_behavior, identify |
+| ikea.led1924g9 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| ikea.led1925g6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| ikea.led1934g3 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior, identify |
+| ikea.led1935c3 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior, identify |
+| ikea.led1936g5 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.led1937t5 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.led1949c5 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.led2002g5 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.led2003g10 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.led2004g8 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.led2005r5_led2106r3 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.led2006r9 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.led2008g3 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior, identify |
+| ikea.led2009c3 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior, identify |
+| ikea.led2035g10 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.led2101g4 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.led2102g3 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior, identify |
+| ikea.led2103g5 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior, identify |
+| ikea.led2104r3 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior, identify |
+| ikea.led2107c4 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.led2109g6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| ikea.led2110r3 | 0 | 0 | 0 | brightness, state, color_temp_startup, power_on_behavior, identify |
+| ikea.led2111g6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| ikea.led2201g8 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.t1820 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.t1828 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.t1829 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.t2011 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| ikea.t2030 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior, identify |
+| ikea.t2035 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior, identify |
+| ikea.t2037 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior, identify |
+| ikea.t2105 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior, identify |
+| ikea.t2106 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior, identify |
+| ilightsin.hlc610 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| iluminize.5110_40 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| iluminize.5112_80 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| iluminize.511_000 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| iluminize.511_010 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| iluminize.511_012 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| iluminize.511_020 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| iluminize.511_040 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| iluminize.511_050 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| iluminize.511_10 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| iluminize.511_201 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| iluminize.511_202 | 0 | 0 | 0 | state, power_on_behavior |
+| iluminize.5120_1100 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| iluminize.5120_1110 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| iluminize.5120_1200 | 0 | 0 | 0 | state, power_on_behavior |
+| iluminize.5120_1210 | 0 | 0 | 0 | state, power_on_behavior |
+| iluminize.5120_2110 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| iluminize.5120_2210 | 0 | 0 | 0 | state, power_on_behavior |
+| iluminize.5121_10 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| iluminize.5123_1110 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | iluminize.5144_01 | 0 | 0 | 0 | identify |
 | iluminize.5144_11 | 0 | 0 | 0 | identify |
 | iluminize.5144_21 | 0 | 0 | 0 | identify |
-| iluminize.5715 | 0 | 0 | 0 | brightness, state |
-| iluminize.5717 | 0 | 0 | 0 | brightness, state |
-| ilux.900008_ww | 0 | 0 | 0 | brightness, state |
-| immax.07001l_07005b | 0 | 0 | 0 | brightness, state |
-| immax.07004d_07005l | 0 | 0 | 0 | brightness, color_temp, state |
-| immax.07008l | 0 | 0 | 0 | brightness, color_temp, state |
-| immax.07042l | 0 | 0 | 0 | brightness, color_temp, state |
+| iluminize.5715 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| iluminize.5717 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| ilux.900008_ww | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| immax.07001l_07005b | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| immax.07004d_07005l | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| immax.07008l | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| immax.07042l | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
 | immax.07048l | 0 | 0 | 0 | state |
-| immax.07073l | 0 | 0 | 0 | brightness, color_temp, state |
-| immax.07088l | 0 | 0 | 0 | brightness, state |
-| immax.07089l | 0 | 0 | 0 | brightness, color_temp, state |
-| immax.07115l | 0 | 0 | 0 | brightness, color_temp, state |
+| immax.07073l | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| immax.07088l | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| immax.07089l | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| immax.07115l | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | immax.07505l | 0 | 0 | 0 | arm_delay_time, beep_sound_enabled, quick_home_enabled, quick_arm_enabled, arm_delay_beep_sound |
 | immax.07519l | 0 | 0 | 0 | ringtone |
 | immax.07743l | 0 | 0 | 0 | brightness, color_temp, state |
 | immax.07752l | 0 | 0 | 0 | EP1 state, EP2 state |
-| immax.ts0502c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.ae_260 | 0 | 0 | 0 | brightness, state |
-| innr.ae_262 | 0 | 0 | 0 | brightness, state |
-| innr.ae_264 | 0 | 0 | 0 | brightness, state |
-| innr.ae_270_t | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.ae_270_t_2 | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.ae_280_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.ae_282_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.ae_287_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.bb_262 | 0 | 0 | 0 | brightness, state |
-| innr.bb_282_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.bb_287_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.bb_287_c_2 | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.be_220 | 0 | 0 | 0 | brightness, state |
-| innr.bf_263 | 0 | 0 | 0 | brightness, state |
-| innr.bf_265 | 0 | 0 | 0 | brightness, state |
-| innr.by_165 | 0 | 0 | 0 | brightness, state |
-| innr.by_178_t | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.by_185_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.by_266 | 0 | 0 | 0 | brightness, state |
-| innr.by_285_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.by_286_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.dl_110_n | 0 | 0 | 0 | brightness, state |
-| innr.dl_110_w | 0 | 0 | 0 | brightness, state |
-| innr.fl_120_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.fl_122_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.fl_130_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.fl_140_c | 0 | 0 | 0 | brightness, color_temp, state |
+| immax.ts0502c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| innr.ae_260 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.ae_262 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.ae_264 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.ae_270_t | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| innr.ae_270_t_2 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| innr.ae_280_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.ae_282_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.ae_287_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.bb_262 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.bb_282_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.bb_287_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.bb_287_c_2 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.be_220 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.bf_263 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.bf_265 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.by_165 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.by_178_t | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.by_185_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.by_266 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.by_285_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.by_286_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.dl_110_n | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.dl_110_w | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.fl_120_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| innr.fl_122_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.fl_130_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| innr.fl_140_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
 | innr.fl_142_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.fl_230_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.fl_250_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.fl_290_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.ofl_120_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.ofl_122_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.ofl_140_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.ofl_142_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.ofl_250_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.ofl_290_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.ogl_130_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.ols_210 | 0 | 0 | 0 | brightness, state |
+| innr.fl_230_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.fl_250_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.fl_290_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.ofl_120_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.ofl_122_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.ofl_140_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.ofl_142_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| innr.ofl_250_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.ofl_290_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.ogl_130_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| innr.ols_210 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | innr.opl_130_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.osl_130_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.osl_132_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.osl_140_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.osl_232_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.osp_210 | 0 | 0 | 0 | state |
-| innr.osp_240 | 0 | 0 | 0 | state |
-| innr.pl_110 | 0 | 0 | 0 | brightness, state |
-| innr.pl_115 | 0 | 0 | 0 | brightness, state |
-| innr.rb_145 | 0 | 0 | 0 | brightness, state |
-| innr.rb_148_t | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rb_162 | 0 | 0 | 0 | brightness, state |
-| innr.rb_165 | 0 | 0 | 0 | brightness, state |
-| innr.rb_172_w | 0 | 0 | 0 | brightness, state |
-| innr.rb_175_w | 0 | 0 | 0 | brightness, state |
-| innr.rb_178_t | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rb_185_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rb_243 | 0 | 0 | 0 | brightness, state |
-| innr.rb_245 | 0 | 0 | 0 | brightness, state |
-| innr.rb_246_t | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rb_247_t | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rb_248_t | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rb_249_t | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rb_250_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rb_251_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rb_252_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rb_255_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rb_256_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rb_262 | 0 | 0 | 0 | brightness, state |
-| innr.rb_265 | 0 | 0 | 0 | brightness, state |
-| innr.rb_266 | 0 | 0 | 0 | brightness, state |
-| innr.rb_267 | 0 | 0 | 0 | brightness, state |
-| innr.rb_272_t | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rb_278_t | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rb_279_t | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rb_282_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rb_285_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rb_286_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rb_287_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rcl_110 | 0 | 0 | 0 | brightness, state |
-| innr.rcl_231_t | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rcl_232_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rcl_240_t | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rcl_241_t | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rcl_242_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rf_261 | 0 | 0 | 0 | brightness, state |
-| innr.rf_262 | 0 | 0 | 0 | brightness, state |
-| innr.rf_263 | 0 | 0 | 0 | brightness, state |
-| innr.rf_264 | 0 | 0 | 0 | brightness, state |
-| innr.rf_265 | 0 | 0 | 0 | brightness, state |
-| innr.rf_271_t | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rf_273_t | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rf_274_t | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rs_122 | 0 | 0 | 0 | brightness, state |
-| innr.rs_125 | 0 | 0 | 0 | brightness, state |
-| innr.rs_128_t | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rs_225 | 0 | 0 | 0 | brightness, state |
-| innr.rs_226 | 0 | 0 | 0 | brightness, state |
-| innr.rs_227_t | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rs_228_t | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rs_229_t | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rs_230_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rs_232_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rs_240 | 0 | 0 | 0 | brightness, state |
-| innr.rs_241_t | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rs_242_c | 0 | 0 | 0 | brightness, color_temp, state |
-| innr.rsl_110 | 0 | 0 | 0 | brightness, state |
-| innr.rsl_115 | 0 | 0 | 0 | brightness, state |
-| innr.sl_110_m | 0 | 0 | 0 | brightness, state |
-| innr.sl_110_n | 0 | 0 | 0 | brightness, state |
-| innr.sl_110_w | 0 | 0 | 0 | brightness, state |
-| innr.sp_110 | 0 | 0 | 0 | state |
+| innr.osl_130_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.osl_132_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.osl_140_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.osl_232_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.osp_210 | 0 | 0 | 0 | state, power_on_behavior |
+| innr.osp_240 | 0 | 0 | 0 | state, power_on_behavior |
+| innr.pl_110 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.pl_115 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.rb_145 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.rb_148_t | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.rb_162 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.rb_165 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.rb_172_w | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.rb_175_w | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.rb_178_t | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| innr.rb_185_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.rb_243 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.rb_245 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.rb_246_t | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| innr.rb_247_t | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| innr.rb_248_t | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.rb_249_t | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| innr.rb_250_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.rb_251_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.rb_252_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.rb_255_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.rb_256_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.rb_262 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.rb_265 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.rb_266 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.rb_267 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.rb_272_t | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| innr.rb_278_t | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| innr.rb_279_t | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| innr.rb_282_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.rb_285_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.rb_286_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.rb_287_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.rcl_110 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.rcl_231_t | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| innr.rcl_232_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.rcl_240_t | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| innr.rcl_241_t | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| innr.rcl_242_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.rf_261 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.rf_262 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.rf_263 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.rf_264 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.rf_265 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.rf_271_t | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| innr.rf_273_t | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| innr.rf_274_t | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| innr.rs_122 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.rs_125 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.rs_128_t | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| innr.rs_225 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.rs_226 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.rs_227_t | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| innr.rs_228_t | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.rs_229_t | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.rs_230_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.rs_232_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.rs_240 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.rs_241_t | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| innr.rs_242_c | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| innr.rsl_110 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.rsl_115 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.sl_110_m | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.sl_110_n | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.sl_110_w | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.sp_110 | 0 | 0 | 0 | state, power_on_behavior |
 | innr.sp_120 | 0 | 0 | 0 | state |
-| innr.sp_220 | 0 | 0 | 0 | state |
-| innr.sp_222 | 0 | 0 | 0 | state |
-| innr.sp_224 | 0 | 0 | 0 | state |
-| innr.sp_234 | 0 | 0 | 0 | state |
-| innr.sp_240 | 0 | 0 | 0 | state |
-| innr.st_110 | 0 | 0 | 0 | brightness, state |
-| innr.uc_110 | 0 | 0 | 0 | brightness, state |
+| innr.sp_220 | 0 | 0 | 0 | state, power_on_behavior |
+| innr.sp_222 | 0 | 0 | 0 | state, power_on_behavior |
+| innr.sp_224 | 0 | 0 | 0 | state, power_on_behavior |
+| innr.sp_234 | 0 | 0 | 0 | state, power_on_behavior |
+| innr.sp_240 | 0 | 0 | 0 | state, power_on_behavior |
+| innr.st_110 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| innr.uc_110 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | insta.57005000 | 0 | 0 | 0 | state |
 | insta.57008000 | 0 | 0 | 0 | position |
-| iolloi.id_uk21fw09 | 0 | 0 | 0 | brightness, state |
+| iolloi.id_uk21fw09 | 0 | 0 | 0 | brightness, state, power_on_behavior |
 | iotperfect.pf_pm02d_tyz | 0 | 0 | 0 | state |
 | iris.27087_03 | 0 | 0 | 0 | state |
 | iris.3210_l | 0 | 0 | 0 | state |
-| iris.il03_1 | 0 | 0 | 0 | state |
-| istar.sccv2401_1 | 0 | 0 | 0 | brightness, state |
-| istar.sccv2401_4 | 0 | 0 | 0 | brightness, color_temp, state |
-| istar.sccv2403_2 | 0 | 0 | 0 | brightness, color_temp, state |
+| iris.il03_1 | 0 | 0 | 0 | state, power_on_behavior |
+| istar.sccv2401_1 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| istar.sccv2401_4 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| istar.sccv2403_2 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
 | j_xuan.spz01 | 0 | 0 | 0 | state |
-| jasco.43132 | 0 | 0 | 0 | state |
-| jasco_products.43095 | 0 | 0 | 0 | state |
-| jasco_products.zb3102 | 0 | 0 | 0 | brightness, state |
-| jiawen.jw_a04_ct | 0 | 0 | 0 | brightness, state |
-| jiawen.k2rgbw01 | 0 | 0 | 0 | brightness, color_temp, state |
+| jasco.43132 | 0 | 0 | 0 | state, power_on_behavior |
+| jasco_products.43095 | 0 | 0 | 0 | state, power_on_behavior |
+| jasco_products.zb3102 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| jiawen.jw_a04_ct | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| jiawen.k2rgbw01 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | jinvoo.ts011f_2_gang_usb_wall | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
-| jumitech_aps.j2182548 | 0 | 0 | 0 | brightness, state |
-| klikaanklikuit.zcc_250 | 0 | 0 | 0 | brightness, state |
-| klikaanklikuit.zcc_3500 | 0 | 0 | 0 | state |
-| klikaanklikuit.zcm_1800 | 0 | 0 | 0 | state |
+| jumitech_aps.j2182548 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| klikaanklikuit.zcc_250 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| klikaanklikuit.zcc_3500 | 0 | 0 | 0 | state, power_on_behavior |
+| klikaanklikuit.zcm_1800 | 0 | 0 | 0 | state, power_on_behavior |
 | knockautx.pims3028 | 0 | 0 | 0 | favorite_position, angle_horizontal, mode, control_back |
 | knockautx.wtfha025 | 0 | 0 | 0 | deadzone_temperature, auto_heating_setpoint, current_heating_setpoint, system_mode |
-| konke.kk_lp_q01d | 0 | 0 | 0 | state |
+| konke.kk_lp_q01d | 0 | 0 | 0 | state, power_on_behavior |
 | konke.kk_lp_q02d | 0 | 0 | 0 | EP1 state, EP2 state |
 | konke.kk_lp_q03d | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
-| konke.kk_qd_y01w | 0 | 0 | 0 | brightness, color_temp, state |
+| konke.kk_qd_y01w | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
 | ksentry_electronics.ks_sm001 | 0 | 0 | 0 | state |
-| kurvia.zb_cl01 | 0 | 0 | 0 | brightness, color_temp, state |
-| l_s_lighting.756200027 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| lanesto.322054 | 0 | 0 | 0 | brightness, state |
-| lds.fwbulb03uk | 0 | 0 | 0 | brightness, state |
-| lds.zbt_rgbwlight_a0000 | 0 | 0 | 0 | brightness, color_temp, state |
+| kurvia.zb_cl01 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| l_s_lighting.756200027 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| lanesto.322054 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| lds.fwbulb03uk | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| lds.zbt_rgbwlight_a0000 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | led_trading.9134 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state |
 | led_trading.9135 | 0 | 0 | 0 | position |
-| led_trading.hk_ln_dim_a | 0 | 0 | 0 | brightness, state |
+| led_trading.hk_ln_dim_a | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | ledron.qs_zigbee_d04 | 0 | 0 | 0 | state |
-| ledvance.4058075168572 | 0 | 0 | 0 | brightness, color_temp, state |
-| ledvance.4058075173989 | 0 | 0 | 0 | brightness, color_temp, state |
-| ledvance.4058075181472 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.4058075168572 | 0 | 0 | 0 | brightness, color_temp, state, effect |
+| ledvance.4058075173989 | 0 | 0 | 0 | brightness, color_temp, state, effect |
+| ledvance.4058075181472 | 0 | 0 | 0 | brightness, color_temp, state, effect |
 | ledvance.4058075208339 | 0 | 0 | 0 | brightness, color_temp, state |
 | ledvance.4058075208353 | 0 | 0 | 0 | brightness, color_temp, state |
 | ledvance.4058075208360 | 0 | 0 | 0 | brightness, color_temp, state |
-| ledvance.4058075208384 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.4058075208384 | 0 | 0 | 0 | brightness, color_temp, state, effect |
 | ledvance.4058075208391 | 0 | 0 | 0 | brightness, color_temp, state |
-| ledvance.4058075208414 | 0 | 0 | 0 | brightness, color_temp, state |
-| ledvance.4058075208421 | 0 | 0 | 0 | brightness, state |
-| ledvance.4058075364547 | 0 | 0 | 0 | brightness, color_temp, state |
-| ledvance.4058075364561 | 0 | 0 | 0 | brightness, color_temp, state |
-| ledvance.4058075485174 | 0 | 0 | 0 | brightness, color_temp, state |
-| ledvance.4058075724587 | 0 | 0 | 0 | brightness, color_temp, state |
-| ledvance.4058075728981 | 0 | 0 | 0 | brightness, state |
-| ledvance.4058075729001 | 0 | 0 | 0 | brightness, color_temp, state |
-| ledvance.4058075729025 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.4058075208414 | 0 | 0 | 0 | brightness, color_temp, state, effect |
+| ledvance.4058075208421 | 0 | 0 | 0 | brightness, state, effect |
+| ledvance.4058075364547 | 0 | 0 | 0 | brightness, color_temp, state, effect |
+| ledvance.4058075364561 | 0 | 0 | 0 | brightness, color_temp, state, effect |
+| ledvance.4058075485174 | 0 | 0 | 0 | brightness, color_temp, state, effect |
+| ledvance.4058075724587 | 0 | 0 | 0 | brightness, color_temp, state, effect |
+| ledvance.4058075728981 | 0 | 0 | 0 | brightness, state, effect |
+| ledvance.4058075729001 | 0 | 0 | 0 | brightness, color_temp, state, effect |
+| ledvance.4058075729025 | 0 | 0 | 0 | brightness, color_temp, state, power_on_behavior |
 | ledvance.4058075729049 | 0 | 0 | 0 | brightness, color_temp, state |
-| ledvance.4058075729063 | 0 | 0 | 0 | brightness, state |
-| ledvance.4058075729087 | 0 | 0 | 0 | brightness, color_temp, state |
-| ledvance.4058075729100 | 0 | 0 | 0 | brightness, state |
-| ledvance.4058075729124 | 0 | 0 | 0 | brightness, color_temp, state |
-| ledvance.4058075729148 | 0 | 0 | 0 | brightness, state |
-| ledvance.4058075729162 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.4058075729063 | 0 | 0 | 0 | brightness, state, effect |
+| ledvance.4058075729087 | 0 | 0 | 0 | brightness, color_temp, state, effect |
+| ledvance.4058075729100 | 0 | 0 | 0 | brightness, state, effect |
+| ledvance.4058075729124 | 0 | 0 | 0 | brightness, color_temp, state, effect |
+| ledvance.4058075729148 | 0 | 0 | 0 | brightness, state, effect |
+| ledvance.4058075729162 | 0 | 0 | 0 | brightness, color_temp, state, effect |
 | ledvance.4058075729186 | 0 | 0 | 0 | brightness, color_temp, state |
-| ledvance.4058075729209 | 0 | 0 | 0 | brightness, state |
-| ledvance.4058075729223 | 0 | 0 | 0 | brightness, state |
-| ledvance.4058075729247 | 0 | 0 | 0 | brightness, state |
+| ledvance.4058075729209 | 0 | 0 | 0 | brightness, state, effect |
+| ledvance.4058075729223 | 0 | 0 | 0 | brightness, state, effect |
+| ledvance.4058075729247 | 0 | 0 | 0 | brightness, state, effect |
 | ledvance.4058075729285 | 0 | 0 | 0 | state |
 | ledvance.4058075729308 | 0 | 0 | 0 | state |
-| ledvance.4058075729322 | 0 | 0 | 0 | state |
+| ledvance.4058075729322 | 0 | 0 | 0 | state, power_on_behavior |
 | ledvance.4058075729346 | 0 | 0 | 0 | brightness, color_temp, state |
 | ledvance.4058075729360 | 0 | 0 | 0 | brightness, color_temp, state |
 | ledvance.4058075729384 | 0 | 0 | 0 | brightness, color_temp, state |
-| ledvance.4058075823976 | 0 | 0 | 0 | brightness, state, identify |
-| ledvance.4058075824010 | 0 | 0 | 0 | brightness, state |
-| ledvance.4099854293276 | 0 | 0 | 0 | state, identify |
-| ledvance.4099854295232 | 0 | 0 | 0 | state, identify |
-| ledvance.4099854513718 | 0 | 0 | 0 | brightness, state |
+| ledvance.4058075823976 | 0 | 0 | 0 | brightness, state, effect, identify |
+| ledvance.4058075824010 | 0 | 0 | 0 | brightness, state, effect |
+| ledvance.4099854293276 | 0 | 0 | 0 | state, power_on_behavior, identify |
+| ledvance.4099854295232 | 0 | 0 | 0 | state, power_on_behavior, identify |
+| ledvance.4099854513718 | 0 | 0 | 0 | brightness, state, effect |
 | ledvance.74746 | 0 | 0 | 0 | brightness, color_temp, state |
 | ledvance.ac08560 | 0 | 0 | 0 | brightness, color_temp, state |
-| ledvance.ac23684 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.ac23684 | 0 | 0 | 0 | brightness, color_temp, state, effect |
 | ledvance.ac25697 | 0 | 0 | 0 | brightness, color_temp, state |
-| ledvance.ac25702 | 0 | 0 | 0 | brightness, color_temp, state |
-| ledvance.ac25704 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.ac25702 | 0 | 0 | 0 | brightness, color_temp, state, effect |
+| ledvance.ac25704 | 0 | 0 | 0 | brightness, color_temp, state, effect |
 | ledvance.ac26940_ac31266 | 0 | 0 | 0 | state |
-| ledvance.ac33901 | 0 | 0 | 0 | brightness, color_temp, state |
-| ledvance.ac33903 | 0 | 0 | 0 | brightness, color_temp, state |
-| ledvance.ac33905 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.ac33901 | 0 | 0 | 0 | brightness, color_temp, state, effect |
+| ledvance.ac33903 | 0 | 0 | 0 | brightness, color_temp, state, effect |
+| ledvance.ac33905 | 0 | 0 | 0 | brightness, color_temp, state, effect |
 | ledvance.ac33906 | 0 | 0 | 0 | brightness, color_temp, state |
 | ledvance.gpdrplop401100ce | 0 | 0 | 0 | brightness, color_temp, state |
 | ledvance.smartzba60rgbw | 0 | 0 | 0 | brightness, color_temp, state |
-| ledvance.st8em_con | 0 | 0 | 0 | brightness, state |
-| leedarson.6xy_m350st_w1z | 0 | 0 | 0 | brightness, color_temp, state |
-| leedarson.a806s_q1g | 0 | 0 | 0 | brightness, color_temp, state |
-| leedarson.a806s_q1r | 0 | 0 | 0 | brightness, state |
-| leedarson.m350stw1 | 0 | 0 | 0 | brightness, state |
-| leedarson.za806sq1tcf | 0 | 0 | 0 | brightness, color_temp, state |
-| leedarson.zbt_cctlight_candle0904 | 0 | 0 | 0 | brightness, color_temp, state |
-| leedarson.zbt_cctlight_gls0904 | 0 | 0 | 0 | brightness, color_temp, state |
-| leedarson.zbt_dimlight_gls0800 | 0 | 0 | 0 | brightness, state |
-| leedarson.zm350stw1tcf | 0 | 0 | 0 | brightness, color_temp, state |
-| legrand.064888 | 0 | 0 | 0 | state |
+| ledvance.st8em_con | 0 | 0 | 0 | brightness, state, effect |
+| leedarson.6xy_m350st_w1z | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| leedarson.a806s_q1g | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| leedarson.a806s_q1r | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| leedarson.m350stw1 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| leedarson.za806sq1tcf | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| leedarson.zbt_cctlight_candle0904 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| leedarson.zbt_cctlight_gls0904 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| leedarson.zbt_dimlight_gls0800 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| leedarson.zm350stw1tcf | 0 | 0 | 0 | brightness, color_temp, state, effect, power_on_behavior |
+| legrand.064888 | 0 | 0 | 0 | state, power_on_behavior |
 | legrand.067766 | 0 | 0 | 0 | state |
-| legrand.067771 | 0 | 0 | 0 | brightness, state |
+| legrand.067771 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | legrand.067772 | 0 | 0 | 0 | EP1 state, EP2 state |
 | legrand.067775_741811 | 0 | 0 | 0 | state |
 | legrand.067776_inverted | 0 | 0 | 0 | position |
-| legrand.067797 | 0 | 0 | 0 | brightness, state |
-| legrand.199182 | 0 | 0 | 0 | brightness, state |
+| legrand.067797 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| legrand.199182 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | legrand.281506 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
-| legrand.412170 | 0 | 0 | 0 | state |
-| legrand.412171 | 0 | 0 | 0 | state |
-| legrand.412173 | 0 | 0 | 0 | state |
-| legrand.cn1408 | 0 | 0 | 0 | brightness, state, identify |
+| legrand.412170 | 0 | 0 | 0 | state, power_on_behavior |
+| legrand.412171 | 0 | 0 | 0 | state, power_on_behavior |
+| legrand.412173 | 0 | 0 | 0 | state, power_on_behavior |
+| legrand.cn1408 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior, identify |
 | legrand.wnal10_wnrl10 | 0 | 0 | 0 | state |
-| legrand.wnal50_wnrl50 | 0 | 0 | 0 | brightness, state |
+| legrand.wnal50_wnrl50 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | legrand.wnp10 | 0 | 0 | 0 | state, identify |
 | legrand.wnrr15_wnrr20 | 0 | 0 | 0 | state |
-| lellki.cm001 | 0 | 0 | 0 | state |
+| lellki.cm001 | 0 | 0 | 0 | state, power_on_behavior |
 | lellki.jz_zb_001 | 0 | 0 | 0 | state |
 | lellki.jz_zb_002 | 0 | 0 | 0 | EP1 state, EP2 state |
 | lellki.jz_zb_003 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
@@ -1198,15 +1209,16 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | lerlink.zb_sw02_lerlink | 0 | 0 | 0 | EP1 state, EP2 state |
 | lerlink.zb_sw03_lerlink | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
 | lerlink.zb_sw04_lerlink | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
-| letsleds.hlc929_z_rgbw_4c_ia_ota_3_0 | 0 | 0 | 0 | brightness, color_temp, state |
-| leviton.dg15a_1bw | 0 | 0 | 0 | state |
+| letsleds.hlc929_z_rgbw_4c_ia_ota_3_0 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| leviton.dg15a_1bw | 0 | 0 | 0 | state, power_on_behavior |
 | leviton.dg15s_1bw | 0 | 0 | 0 | state |
 | leviton.dg3hl_1bw | 0 | 0 | 0 | brightness, state, identify |
-| leviton.dg6hd_1bw | 0 | 0 | 0 | brightness, state |
-| leviton.dl15s_1bz | 0 | 0 | 0 | state |
-| lg_electronics.b1027eb0z01 | 0 | 0 | 0 | brightness, state |
-| lg_electronics.b1027eb0z02 | 0 | 0 | 0 | brightness, state |
-| lg_electronics.b1027eb4z01 | 0 | 0 | 0 | brightness, state |
+| leviton.dg6hd_1bw | 0 | 0 | 0 | brightness, state, power_on_behavior |
+| leviton.dl15s_1bz | 0 | 0 | 0 | state, power_on_behavior |
+| leviton.zs057_d0z | 0 | 0 | 0 | power_on_behavior |
+| lg_electronics.b1027eb0z01 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| lg_electronics.b1027eb0z02 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| lg_electronics.b1027eb4z01 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | librasoft.visspoint_io4 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
 | lidl.14149505l_14149506l_2 | 0 | 0 | 0 | state |
 | lidl.14153806l | 0 | 0 | 0 | brightness, color_temp, state |
@@ -1218,17 +1230,17 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | lidl.hg08633 | 0 | 0 | 0 | brightness, color_temp, state |
 | lidl.hg08673 | 0 | 0 | 0 | state |
 | lidl.psbzs_a1 | 0 | 0 | 0 | timer |
-| lifecontrol.mclh_02 | 0 | 0 | 0 | brightness, color_temp, state |
+| lifecontrol.mclh_02 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | lifecontrol.mclh_03 | 0 | 0 | 0 | state |
-| light_solutions.200106v3 | 0 | 0 | 0 | state |
-| light_solutions.200403v2_b | 0 | 0 | 0 | brightness, state |
-| light_solutions.3004482_3137308_3137309 | 0 | 0 | 0 | brightness, state |
-| light_solutions.42_032 | 0 | 0 | 0 | brightness, color_temp, state |
-| light_solutions.42_050 | 0 | 0 | 0 | brightness, color_temp, state |
-| light_solutions.91_943 | 0 | 0 | 0 | brightness, color_temp, state |
-| light_solutions.91_943_pro | 0 | 0 | 0 | brightness, state |
-| light_solutions.91_943_pro_rgbcw | 0 | 0 | 0 | brightness, color_temp, state |
-| light_solutions.91_947_micro | 0 | 0 | 0 | brightness, state |
+| light_solutions.200106v3 | 0 | 0 | 0 | state, power_on_behavior |
+| light_solutions.200403v2_b | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| light_solutions.3004482_3137308_3137309 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| light_solutions.42_032 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| light_solutions.42_050 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| light_solutions.91_943 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| light_solutions.91_943_pro | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| light_solutions.91_943_pro_rgbcw | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| light_solutions.91_947_micro | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | lincukoo.a08_z10t | 0 | 0 | 0 | mute |
 | lincukoo.b08lrt_z10t | 0 | 0 | 0 | radar_switch, set_detection_distance, hold_time, temp_unit |
 | lincukoo.czf02 | 0 | 0 | 0 | button_hold_duration, arm_end_position, arm_start_position, mode |
@@ -1250,61 +1262,62 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | lincukoo.szt04 | 0 | 0 | 0 | temperature_sensitivity, max_humidity, min_humidity, humidity_sensitivity, temperature_unit_convert |
 | lincukoo.szt06 | 0 | 0 | 0 | identify |
 | lincukoo.szw08 | 0 | 0 | 0 | mode |
-| linkind.zl00030014 | 0 | 0 | 0 | brightness, color_temp, state |
-| linkind.zl100010008 | 0 | 0 | 0 | brightness, state |
-| linkind.zl1000100_cct_us_v1a02 | 0 | 0 | 0 | brightness, color_temp, state |
-| linkind.zl1000400_cct_eu_2_v1a02 | 0 | 0 | 0 | brightness, color_temp, state |
-| linkind.zl100050004 | 0 | 0 | 0 | brightness, color_temp, state |
-| linkind.zl1000700_22_eu_v1a02 | 0 | 0 | 0 | brightness, state |
-| linkind.zl1000701_27_eu_v1a02 | 0 | 0 | 0 | brightness, state |
-| linkind.zl13100314 | 0 | 0 | 0 | brightness, color_temp, state |
-| linkind.zs190000118 | 0 | 0 | 0 | state |
+| linkind.zl00030014 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| linkind.zl100010008 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| linkind.zl1000100_cct_us_v1a02 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| linkind.zl1000400_cct_eu_2_v1a02 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| linkind.zl100050004 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| linkind.zl1000700_22_eu_v1a02 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| linkind.zl1000701_27_eu_v1a02 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| linkind.zl13100314 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| linkind.zs190000118 | 0 | 0 | 0 | state, power_on_behavior |
 | linptech.es1zz_ty | 0 | 0 | 0 | fading_time |
-| livingwise.lvs_zb15r | 0 | 0 | 0 | state |
-| livingwise.lvs_zb15s | 0 | 0 | 0 | state |
-| livingwise.lvs_zb500d | 0 | 0 | 0 | brightness, state |
+| livingwise.lvs_zb15r | 0 | 0 | 0 | state, power_on_behavior |
+| livingwise.lvs_zb15s | 0 | 0 | 0 | state, power_on_behavior |
+| livingwise.lvs_zb500d | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | lonsonho.11830304 | 0 | 0 | 0 | position |
-| lonsonho.4000116784070 | 0 | 0 | 0 | state |
+| lonsonho.4000116784070 | 0 | 0 | 0 | state, power_on_behavior |
 | lonsonho.qs_zigbee_c01 | 0 | 0 | 0 | position |
-| lonsonho.qs_zigbee_d02_triac_ln | 0 | 0 | 0 | brightness, state |
+| lonsonho.qs_zigbee_d02_triac_ln | 0 | 0 | 0 | brightness, state, effect |
 | lonsonho.qs_zigbee_s04_2c_ln | 0 | 0 | 0 | EP1 state, EP2 state |
 | lonsonho.qs_zigbee_s05_ln | 0 | 0 | 0 | state |
 | lonsonho.vm_zigbee_s02_0_10v | 0 | 0 | 0 | state_l1, countdown_l1, state_l2, countdown_l2 |
 | lonsonho.x701a | 0 | 0 | 0 | state |
 | lonsonho.zb_rgbcw | 0 | 0 | 0 | brightness, color_temp, state |
 | lorenz_brun.fanbee | 0 | 0 | 0 | state |
-| lubeez.12ab | 0 | 0 | 0 | brightness, state |
+| lubeez.12ab | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | lupus.12050 | 0 | 0 | 0 | state |
 | lupus.12126 | 0 | 0 | 0 | state |
 | lupus.12127 | 0 | 0 | 0 | EP1 state, EP2 state |
 | lupus.ls12136 | 0 | 0 | 0 | EP1 state, EP2 state |
-| m_elec.ml_st_bp_dim | 0 | 0 | 0 | brightness, state |
-| m_elec.ml_st_d200 | 0 | 0 | 0 | brightness, state |
-| m_elec.ml_st_d200_nf | 0 | 0 | 0 | brightness, state |
-| m_elec.ml_st_r200 | 0 | 0 | 0 | state |
-| m_ller_licht.404001 | 0 | 0 | 0 | brightness, state |
-| m_ller_licht.404006_404008_404004 | 0 | 0 | 0 | brightness, color_temp, state |
-| m_ller_licht.404017 | 0 | 0 | 0 | state |
-| m_ller_licht.404021 | 0 | 0 | 0 | state |
-| m_ller_licht.404023 | 0 | 0 | 0 | brightness, state |
-| m_ller_licht.404024 | 0 | 0 | 0 | brightness, color_temp, state |
-| m_ller_licht.404028_44435 | 0 | 0 | 0 | brightness, color_temp, state |
-| m_ller_licht.404031 | 0 | 0 | 0 | brightness, color_temp, state |
-| m_ller_licht.404036_45327_45317_45328 | 0 | 0 | 0 | brightness, color_temp, state |
-| m_ller_licht.404037_404038 | 0 | 0 | 0 | brightness, color_temp, state |
-| m_ller_licht.404051 | 0 | 0 | 0 | brightness, color_temp, state |
+| m_elec.ml_st_bp_dim | 0 | 0 | 0 | brightness, state, power_on_behavior |
+| m_elec.ml_st_d200 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| m_elec.ml_st_d200_nf | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| m_elec.ml_st_r200 | 0 | 0 | 0 | state, power_on_behavior |
+| m_ller_licht.404000_404005_404012_404019 | 0 | 0 | 0 | color_temp_startup, power_on_behavior |
+| m_ller_licht.404001 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| m_ller_licht.404006_404008_404004 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| m_ller_licht.404017 | 0 | 0 | 0 | state, power_on_behavior |
+| m_ller_licht.404021 | 0 | 0 | 0 | state, power_on_behavior |
+| m_ller_licht.404023 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| m_ller_licht.404024 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| m_ller_licht.404028_44435 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| m_ller_licht.404031 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| m_ller_licht.404036_45327_45317_45328 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| m_ller_licht.404037_404038 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| m_ller_licht.404051 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | m_ller_licht.404062 | 0 | 0 | 0 | brightness, color_temp, state |
-| m_ller_licht.404065 | 0 | 0 | 0 | brightness, color_temp, state |
-| m_ller_licht.404122_404123 | 0 | 0 | 0 | brightness, color_temp, state |
-| m_ller_licht.404127 | 0 | 0 | 0 | brightness, color_temp, state |
-| m_ller_licht.4041xx | 0 | 0 | 0 | brightness, color_temp, state |
-| m_ller_licht.44435 | 0 | 0 | 0 | brightness, color_temp, state |
-| m_ller_licht.45391 | 0 | 0 | 0 | state |
-| m_ller_licht.45723 | 0 | 0 | 0 | brightness, color_temp, state |
-| m_ller_licht.45727 | 0 | 0 | 0 | brightness, color_temp, state |
-| m_ller_licht.45728 | 0 | 0 | 0 | brightness, color_temp, state |
-| m_ller_licht.45730 | 0 | 0 | 0 | brightness, color_temp, state |
-| m_ller_licht.mdgard401 | 0 | 0 | 0 | brightness, color_temp, state |
+| m_ller_licht.404065 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| m_ller_licht.404122_404123 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| m_ller_licht.404127 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| m_ller_licht.4041xx | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| m_ller_licht.44435 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| m_ller_licht.45391 | 0 | 0 | 0 | state, power_on_behavior |
+| m_ller_licht.45723 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| m_ller_licht.45727 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| m_ller_licht.45728 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| m_ller_licht.45730 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| m_ller_licht.mdgard401 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
 | makegood.mg_au01zlmv01_xx | 0 | 0 | 0 | state_l1, backlight_mode, all_on_off |
 | makegood.mg_au03 | 0 | 0 | 0 | state_l1, state_l2, state_l3, backlight_mode, all_on_off |
 | makegood.mg_auzg01 | 0 | 0 | 0 | EP1 state, EP2 state |
@@ -1318,12 +1331,13 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | manhot.mh03_4z_oled | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, countdown_1, countdown_2, countdown_3, countdown_4, backlight_switch, backlight_lightness, displayoff_delay, relay_status, light_mode, on_color, off_color, press_on_fun, press_off_fun |
 | manhot.mh03_6z_oled | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, countdown_1, countdown_2, countdown_3, countdown_4, countdown_5, countdown_6, backlight_switch, backlight_lightness, displayoff_delay, relay_status, light_mode, on_color, off_color, press_on_fun, press_off_fun |
 | manhot.mh03_8z_oled | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, state_l7, state_l8, countdown_1, countdown_2, countdown_3, countdown_4, countdown_5, countdown_6, countdown_7, countdown_8, backlight_switch, backlight_lightness, displayoff_delay, relay_status, light_mode, on_color, off_color, press_on_fun, press_off_fun |
-| matcall.zg401224 | 0 | 0 | 0 | brightness, state |
-| matcall.zg430700 | 0 | 0 | 0 | brightness, state |
+| manhot.zbc_zb1gsp | 0 | 0 | 0 | power_on_behavior |
+| matcall.zg401224 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| matcall.zg430700 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | mazda.tr_m2z | 0 | 0 | 0 | current_heating_setpoint, window_detection, holiday_temperature, temperature_sensitivity, eco_temperature, comfort_temperature |
 | meazon.meazon_bizy_plug | 0 | 0 | 0 | state |
 | meazon.meazon_dinrail | 0 | 0 | 0 | state |
-| megaman.lc201060 | 0 | 0 | 0 | brightness, state |
+| megaman.lc201060 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | mercator_iku.siswd11_zb | 0 | 0 | 0 | state |
 | mercator_iku.smd4109w_rgb_zb | 0 | 0 | 0 | brightness, color_temp, state |
 | mercator_iku.spp02g | 0 | 0 | 0 | EP1 state, EP2 state |
@@ -1334,12 +1348,12 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | mercator_iku.sswf01g | 0 | 0 | 0 | state |
 | merrytek.msa201z | 0 | 0 | 0 | trigger_distance, indicator, hold_delay_time, enable_sensor, forbidden_area, daylight_threshold, single_mode, find_device, lux_difference_threshold, lux_timed_interval, absence_circling_report, absence_circling_interval, lux_mode, lux_report_mode |
 | miboxer.fut038z | 0 | 0 | 0 | brightness, color_temp, state |
-| micro_matic_norge_as.zb250 | 0 | 0 | 0 | brightness, state |
+| micro_matic_norge_as.zb250 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | mill.mill_gen_4 | 0 | 0 | 0 | identify |
 | mli.404078 | 0 | 0 | 0 | state |
-| mli.404114 | 0 | 0 | 0 | brightness, color_temp, state |
-| modular.lwm005 | 0 | 0 | 0 | brightness, state |
-| modular.mwm002 | 0 | 0 | 0 | brightness, state |
+| mli.404114 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| modular.lwm005 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| modular.mwm002 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | moes.adcbzi01 | 0 | 0 | 0 | open_threshold, close_threshold, curtain_status |
 | moes.mg_bjq002 | 0 | 0 | 0 | duration, night_light, volume, ringtone, light_mode |
 | moes.ms_104bz | 0 | 0 | 0 | EP1 state, EP2 state |
@@ -1369,47 +1383,49 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | mowe.mw836p | 0 | 0 | 0 | auto_monitoring, infrared, induction_switch, relay, micro_motion_detection, motion_sensitivity, static_sensitivity, relay_delay, detection_range, nobody_time |
 | mumubiz.tyzgth1ch_d1rf | 0 | 0 | 0 | state |
 | mumubiz.tyzgth4ch_d1rf | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
-| nabu_casa.zbt_2 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| namron.1402755 | 0 | 0 | 0 | brightness, state |
-| namron.1402768 | 0 | 0 | 0 | brightness, color_temp, state |
-| namron.1402769 | 0 | 0 | 0 | brightness, state |
-| namron.3308431 | 0 | 0 | 0 | brightness, color_temp, state |
-| namron.3802960 | 0 | 0 | 0 | brightness, state |
-| namron.3802961 | 0 | 0 | 0 | brightness, color_temp, state |
-| namron.3802962 | 0 | 0 | 0 | brightness, color_temp, state |
-| namron.3802963 | 0 | 0 | 0 | brightness, state |
-| namron.3802964 | 0 | 0 | 0 | brightness, color_temp, state |
-| namron.3802965 | 0 | 0 | 0 | brightness, state |
-| namron.3802966 | 0 | 0 | 0 | brightness, color_temp, state |
-| namron.3802967 | 0 | 0 | 0 | brightness, color_temp, state |
-| namron.3802968 | 0 | 0 | 0 | brightness, color_temp, state |
-| namron.4512700 | 0 | 0 | 0 | brightness, state |
-| namron.4512704 | 0 | 0 | 0 | state |
-| namron.4512707 | 0 | 0 | 0 | brightness, state |
-| namron.4512708 | 0 | 0 | 0 | brightness, state |
-| namron.4512733 | 0 | 0 | 0 | brightness, state |
+| nabu_casa.zbt_2 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| namron.1402755 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| namron.1402767 | 0 | 0 | 0 | power_on_behavior |
+| namron.1402768 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| namron.1402769 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| namron.3308431 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| namron.3802960 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| namron.3802961 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| namron.3802962 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| namron.3802963 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| namron.3802964 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| namron.3802965 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| namron.3802966 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| namron.3802967 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| namron.3802968 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| namron.4512700 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| namron.4512704 | 0 | 0 | 0 | state, power_on_behavior |
+| namron.4512707 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| namron.4512708 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| namron.4512733 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | namron.4512735 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state |
-| namron.4512739 | 0 | 0 | 0 | brightness, color_temp, state |
+| namron.4512739 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
 | namron.4512747 | 0 | 0 | 0 | position |
 | namron.4512749 | 0 | 0 | 0 | state |
 | namron.4512749_n | 0 | 0 | 0 | state |
-| namron.4512750 | 0 | 0 | 0 | brightness, state |
+| namron.4512750 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | namron.4512752_4512753 | 0 | 0 | 0 | current_heating_setpoint, hysteresis, window_detection, regulator_set_point, sensor, mode, regulator_period |
 | namron.4512758 | 0 | 0 | 0 | state |
-| namron.4512760 | 0 | 0 | 0 | brightness, state |
+| namron.4512760 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | namron.4512761 | 0 | 0 | 0 | state |
-| namron.4512766 | 0 | 0 | 0 | state |
-| namron.4512767 | 0 | 0 | 0 | state |
+| namron.4512766 | 0 | 0 | 0 | state, power_on_behavior |
+| namron.4512767 | 0 | 0 | 0 | state, power_on_behavior |
 | namron.4512768 | 0 | 0 | 0 | EP1 state, EP2 state |
-| namron.4512785 | 0 | 0 | 0 | state |
-| namron.4512789 | 0 | 0 | 0 | state |
+| namron.4512785 | 0 | 0 | 0 | state, power_on_behavior |
+| namron.4512788 | 0 | 0 | 0 | power_on_behavior |
+| namron.4512789 | 0 | 0 | 0 | state, power_on_behavior |
 | namron.4512791 | 0 | 0 | 0 | brightness, state |
-| namron.4512792 | 0 | 0 | 0 | state |
+| namron.4512792 | 0 | 0 | 0 | state, power_on_behavior |
 | namron.4512795 | 0 | 0 | 0 | state, identify |
 | namron.4566700 | 0 | 0 | 0 | brightness, state |
 | namron.4566702 | 0 | 0 | 0 | state |
-| namron.89665 | 0 | 0 | 0 | brightness, color_temp, state |
-| nanoleaf.nl08_0800 | 0 | 0 | 0 | brightness, state |
+| namron.89665 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| nanoleaf.nl08_0800 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | nedis.zbhtr20wt | 0 | 0 | 0 | open_window, current_heating_setpoint, leave_home, schedule_mode |
 | neo.nas_ps09b2 | 0 | 0 | 0 | departure_delay, radar_range, radar_sensitivity, presence_sensitivity |
 | neo.nas_ps10b2 | 0 | 0 | 0 | motion_far_detection, motion_sensitivity, motionless_sensitivity, output_switch, output_time, led_switch, work_mode, lux_value |
@@ -1428,21 +1444,21 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | niko.552_80698 | 0 | 0 | 0 | state |
 | niko.552_80699 | 0 | 0 | 0 | state |
 | ninja_blocks.z809af | 0 | 0 | 0 | state |
-| niviss.ps_zigbee_smart_controler_1ch_dimmable | 0 | 0 | 0 | brightness, state |
+| niviss.ps_zigbee_smart_controler_1ch_dimmable | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | nob.spc_iz | 0 | 0 | 0 | identify |
 | nob.swt_iz | 0 | 0 | 0 | identify |
-| nodon.fps_4_1_00 | 0 | 0 | 0 | state |
+| nodon.fps_4_1_00 | 0 | 0 | 0 | state, power_on_behavior |
 | nodon.irb_4_1_00 | 0 | 0 | 0 | identify |
 | nodon.sem_4_1_00 | 0 | 0 | 0 | identify |
 | nodon.sem_4_3_20 | 0 | 0 | 0 | identify |
-| nodon.sin_4_fp_20 | 0 | 0 | 0 | state |
-| nodon.sin_4_fp_21 | 0 | 0 | 0 | state |
-| nordtronic.98423051 | 0 | 0 | 0 | state |
-| nordtronic.98424072 | 0 | 0 | 0 | brightness, state |
-| nordtronic.98425031 | 0 | 0 | 0 | brightness, state |
-| nordtronic.98425033 | 0 | 0 | 0 | brightness, state |
-| nordtronic.98425034 | 0 | 0 | 0 | brightness, state |
-| nordtronic.98425271 | 0 | 0 | 0 | brightness, state |
+| nodon.sin_4_fp_20 | 0 | 0 | 0 | state, power_on_behavior |
+| nodon.sin_4_fp_21 | 0 | 0 | 0 | state, power_on_behavior |
+| nordtronic.98423051 | 0 | 0 | 0 | state, power_on_behavior |
+| nordtronic.98424072 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| nordtronic.98425031 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| nordtronic.98425033 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| nordtronic.98425034 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| nordtronic.98425271 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | nordtronic.98426061 | 0 | 0 | 0 | identify |
 | nous.a11z | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
 | nous.d1z | 0 | 0 | 0 | prepayment, state, reclosing_count, reclosing, countdown, reclosing_delay, power_on_behavior |
@@ -1472,32 +1488,32 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | novato.zrm02 | 0 | 0 | 0 | EP1 state, EP2 state |
 | novato.zsm_01 | 0 | 0 | 0 | favorite_position, click_control |
 | novato.zsn_03p | 0 | 0 | 0 | temperature_unit |
-| nue_3a.3a12s_15 | 0 | 0 | 0 | brightness, color_temp, state |
+| nue_3a.3a12s_15 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | nue_3a.hgzb_01 | 0 | 0 | 0 | state |
-| nue_3a.hgzb_01a | 0 | 0 | 0 | state |
-| nue_3a.hgzb_02a | 0 | 0 | 0 | brightness, state |
+| nue_3a.hgzb_01a | 0 | 0 | 0 | state, power_on_behavior |
+| nue_3a.hgzb_02a | 0 | 0 | 0 | brightness, state, effect |
 | nue_3a.hgzb_042 | 0 | 0 | 0 | EP16 state, EP17 state |
 | nue_3a.hgzb_043 | 0 | 0 | 0 | EP16 state, EP17 state, EP18 state |
-| nue_3a.hgzb_04d_hgzb_4d_uk | 0 | 0 | 0 | brightness, state |
-| nue_3a.hgzb_06a | 0 | 0 | 0 | brightness, color_temp, state |
-| nue_3a.hgzb_20_uk | 0 | 0 | 0 | state |
-| nue_3a.hgzb_20a | 0 | 0 | 0 | state |
-| nue_3a.hgzb_41 | 0 | 0 | 0 | state |
+| nue_3a.hgzb_04d_hgzb_4d_uk | 0 | 0 | 0 | brightness, state, power_on_behavior |
+| nue_3a.hgzb_06a | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| nue_3a.hgzb_20_uk | 0 | 0 | 0 | state, power_on_behavior |
+| nue_3a.hgzb_20a | 0 | 0 | 0 | state, power_on_behavior |
+| nue_3a.hgzb_41 | 0 | 0 | 0 | state, power_on_behavior |
 | nue_3a.hgzb_42 | 0 | 0 | 0 | EP11 state, EP12 state |
-| nue_3a.hgzb_42_uk_hgzb_41_hgzb_41_uk | 0 | 0 | 0 | state |
+| nue_3a.hgzb_42_uk_hgzb_41_hgzb_41_uk | 0 | 0 | 0 | state, power_on_behavior |
 | nue_3a.hgzb_43 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
 | nue_3a.hgzb_44 | 0 | 0 | 0 | EP16 state, EP17 state, EP18 state, EP19 state |
 | nue_3a.hgzb_4s | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
-| nue_3a.hgzb_dlc4_n12b | 0 | 0 | 0 | brightness, color_temp, state |
+| nue_3a.hgzb_dlc4_n12b | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | nue_3a.lxn56_ts27lx1_2 | 0 | 0 | 0 | EP1 state, EP2 state |
 | nue_3a.lxn59_2s7lx1_0 | 0 | 0 | 0 | EP1 state, EP2 state |
-| nue_3a.lxzb_02a | 0 | 0 | 0 | brightness, state |
+| nue_3a.lxzb_02a | 0 | 0 | 0 | brightness, state, effect |
 | nue_3a.mg_auws01 | 0 | 0 | 0 | EP11 state, EP12 state |
 | nue_3a.nue_auwzo2 | 0 | 0 | 0 | EP1 state, EP2 state |
 | nue_3a.nue_zbflb | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
-| nue_3a.wl_sd001_9w | 0 | 0 | 0 | brightness, color_temp, state |
-| nue_3a.xy12s_15 | 0 | 0 | 0 | brightness, color_temp, state |
-| nue_3a.zw_ec_01 | 0 | 0 | 0 | state |
+| nue_3a.wl_sd001_9w | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| nue_3a.xy12s_15 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| nue_3a.zw_ec_01 | 0 | 0 | 0 | state, power_on_behavior |
 | onenuo.288wz | 0 | 0 | 0 | sensitivity |
 | onesti_products_as.s4rx_110 | 0 | 0 | 0 | state |
 | onokom.aux_1_zb_s | 0 | 0 | 0 | state |
@@ -1524,15 +1540,16 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | onokom.tcl_3_zb_s | 0 | 0 | 0 | state |
 | orvibo.am25 | 0 | 0 | 0 | position |
 | orvibo.cm10zw | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
-| orvibo.dm10zw | 0 | 0 | 0 | brightness, color_temp, state |
-| orvibo.ds20z07b | 0 | 0 | 0 | brightness, color_temp, state |
-| orvibo.dsz12060 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| orvibo.dtz09039 | 0 | 0 | 0 | brightness, state |
-| orvibo.or_zb_s010_3c | 0 | 0 | 0 | state |
+| orvibo.dd10z | 0 | 0 | 0 | effect |
+| orvibo.dm10zw | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| orvibo.ds20z07b | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| orvibo.dsz12060 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| orvibo.dtz09039 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| orvibo.or_zb_s010_3c | 0 | 0 | 0 | state, power_on_behavior |
 | orvibo.r11w2z | 0 | 0 | 0 | EP1 state, EP2 state |
 | orvibo.r20w2z | 0 | 0 | 0 | EP1 state, EP2 state |
 | orvibo.r30w3z | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
-| orvibo.rl804czb | 0 | 0 | 0 | brightness, color_temp, state |
+| orvibo.rl804czb | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | orvibo.rl804qzb | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
 | orvibo.t18w3z | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
 | orvibo.t21w1z | 0 | 0 | 0 | state |
@@ -1553,52 +1570,52 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | orztech.tze200_pcg0rykt | 0 | 0 | 0 | state_t1, state_t2, state_t3, state_c1, state_c2, state_c3, state_c4 |
 | orztech.tze200_xo3vpoah | 0 | 0 | 0 | state_t1, state_t2, state_t3, state_b1, state_b2, state_b3, state_c1, state_c2, state_c3, state_c4 |
 | osram.4052899926110 | 0 | 0 | 0 | brightness, color_temp, state |
-| osram.4052899926127 | 0 | 0 | 0 | brightness, state |
-| osram.4052899926158 | 0 | 0 | 0 | brightness, state |
+| osram.4052899926127 | 0 | 0 | 0 | brightness, state, effect |
+| osram.4052899926158 | 0 | 0 | 0 | brightness, state, effect |
 | osram.4058075036147 | 0 | 0 | 0 | brightness, color_temp, state |
 | osram.4058075036185 | 0 | 0 | 0 | brightness, color_temp, state |
 | osram.4058075047853 | 0 | 0 | 0 | brightness, color_temp, state |
-| osram.4058075148338 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.4058075148338 | 0 | 0 | 0 | brightness, color_temp, state, effect |
 | osram.4058075816718 | 0 | 0 | 0 | brightness, color_temp, state |
 | osram.4058075816732 | 0 | 0 | 0 | brightness, color_temp, state |
-| osram.4058075816794 | 0 | 0 | 0 | brightness, color_temp, state |
-| osram.4062172044776_1 | 0 | 0 | 0 | brightness, color_temp, state |
-| osram.4062172044776_2 | 0 | 0 | 0 | brightness, state |
-| osram.4099854461767_4099854461774 | 0 | 0 | 0 | brightness, color_temp, state |
-| osram.595ugr22 | 0 | 0 | 0 | brightness, color_temp, state |
-| osram.71150 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.4058075816794 | 0 | 0 | 0 | brightness, color_temp, state, effect |
+| osram.4062172044776_1 | 0 | 0 | 0 | brightness, color_temp, state, effect |
+| osram.4062172044776_2 | 0 | 0 | 0 | brightness, state, effect |
+| osram.4099854461767_4099854461774 | 0 | 0 | 0 | brightness, color_temp, state, effect |
+| osram.595ugr22 | 0 | 0 | 0 | brightness, color_temp, state, effect |
+| osram.71150 | 0 | 0 | 0 | brightness, color_temp, state, effect |
 | osram.73699 | 0 | 0 | 0 | brightness, state |
 | osram.73741_lightify | 0 | 0 | 0 | brightness, color_temp, state |
-| osram.73889 | 0 | 0 | 0 | brightness, state |
-| osram.aa68199 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.73889 | 0 | 0 | 0 | brightness, state, effect |
+| osram.aa68199 | 0 | 0 | 0 | brightness, color_temp, state, effect |
 | osram.aa69697 | 0 | 0 | 0 | brightness, color_temp, state |
-| osram.aa70155 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.aa70155 | 0 | 0 | 0 | brightness, color_temp, state, effect |
 | osram.ab3257001nj | 0 | 0 | 0 | state |
-| osram.ab32840 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.ab32840 | 0 | 0 | 0 | brightness, color_temp, state, effect |
 | osram.ab35996 | 0 | 0 | 0 | brightness, color_temp, state |
-| osram.ab390020055 | 0 | 0 | 0 | brightness, color_temp, state |
-| osram.ab401130055 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.ab390020055 | 0 | 0 | 0 | brightness, color_temp, state, effect |
+| osram.ab401130055 | 0 | 0 | 0 | brightness, color_temp, state, effect |
 | osram.ac0363900nj | 0 | 0 | 0 | brightness, color_temp, state |
-| osram.ac03641 | 0 | 0 | 0 | brightness, state |
-| osram.ac03642 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.ac03641 | 0 | 0 | 0 | brightness, state, effect |
+| osram.ac03642 | 0 | 0 | 0 | brightness, color_temp, state, effect |
 | osram.ac03645 | 0 | 0 | 0 | brightness, color_temp, state |
 | osram.ac03647 | 0 | 0 | 0 | brightness, color_temp, state |
-| osram.ac03648 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.ac03648 | 0 | 0 | 0 | brightness, color_temp, state, effect |
 | osram.ac08559 | 0 | 0 | 0 | brightness, color_temp, state |
-| osram.ac08560_dim | 0 | 0 | 0 | brightness, state |
-| osram.ac08562 | 0 | 0 | 0 | brightness, state |
+| osram.ac08560_dim | 0 | 0 | 0 | brightness, state, effect |
+| osram.ac08562 | 0 | 0 | 0 | brightness, state, effect |
 | osram.ac10691 | 0 | 0 | 0 | state |
-| osram.ac10786_dim | 0 | 0 | 0 | brightness, state |
-| osram.ac10787 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.ac10786_dim | 0 | 0 | 0 | brightness, state, effect |
+| osram.ac10787 | 0 | 0 | 0 | brightness, color_temp, state, effect |
 | osram.ac16381 | 0 | 0 | 0 | brightness, color_temp, state |
-| osram.st8au_con | 0 | 0 | 0 | brightness, state |
+| osram.st8au_con | 0 | 0 | 0 | brightness, state, effect |
 | ouellet.oth3600_ga_zb | 0 | 0 | 0 | identify |
-| owon.cb432 | 0 | 0 | 0 | state |
-| owon.slc611 | 0 | 0 | 0 | state |
+| owon.cb432 | 0 | 0 | 0 | state, power_on_behavior |
+| owon.slc611 | 0 | 0 | 0 | state, power_on_behavior |
 | owon.slc631 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
 | owon.wsp402 | 0 | 0 | 0 | state |
 | owon.wsp403 | 0 | 0 | 0 | state |
-| owon.wsp404 | 0 | 0 | 0 | state |
+| owon.wsp404 | 0 | 0 | 0 | state, power_on_behavior |
 | owon.wsp406 | 0 | 0 | 0 | state |
 | oz_smart_things.dl41_03_10_r_zb | 0 | 0 | 0 | brightness, color_temp, state |
 | oz_smart_things.mg_au01zlpv01_nometer | 0 | 0 | 0 | state_l1, backlight_switch |
@@ -1607,663 +1624,663 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | oz_smart_things.mg_au04zlpv01_nometer | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, backlight_switch |
 | oz_smart_things.mg_au05zlpv01_nometer | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, backlight_switch |
 | oz_smart_things.mg_au06zlpv01_nometer | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, backlight_switch |
-| paul_neuhaus.100_001_96 | 0 | 0 | 0 | state |
-| paul_neuhaus.100_075_74 | 0 | 0 | 0 | state |
-| paul_neuhaus.100_110_51 | 0 | 0 | 0 | state |
-| paul_neuhaus.100_425_90 | 0 | 0 | 0 | state |
-| paul_neuhaus.100_491_61 | 0 | 0 | 0 | state |
-| paul_neuhaus.nlg_cct_light | 0 | 0 | 0 | state |
-| paul_neuhaus.nlg_rgb_tw_light | 0 | 0 | 0 | state |
-| paul_neuhaus.nlg_rgbw_light | 0 | 0 | 0 | state |
-| paul_neuhaus.nlg_rgbw_light_3b6811d0 | 0 | 0 | 0 | state |
-| paul_neuhaus.nlg_tw_light | 0 | 0 | 0 | state |
-| paulmann.150257 | 0 | 0 | 0 | brightness, state |
-| paulmann.291_45 | 0 | 0 | 0 | brightness, color_temp, state |
-| paulmann.291_46 | 0 | 0 | 0 | brightness, color_temp, state |
-| paulmann.291_48 | 0 | 0 | 0 | brightness, color_temp, state |
-| paulmann.371000001 | 0 | 0 | 0 | brightness, color_temp, state |
-| paulmann.371000002 | 0 | 0 | 0 | brightness, color_temp, state |
+| paul_neuhaus.100_001_96 | 0 | 0 | 0 | state, color_temp_startup, power_on_behavior |
+| paul_neuhaus.100_075_74 | 0 | 0 | 0 | state, color_temp_startup, power_on_behavior |
+| paul_neuhaus.100_110_51 | 0 | 0 | 0 | state, color_temp_startup, effect, power_on_behavior |
+| paul_neuhaus.100_425_90 | 0 | 0 | 0 | state, power_on_behavior |
+| paul_neuhaus.100_491_61 | 0 | 0 | 0 | state, color_temp_startup, power_on_behavior |
+| paul_neuhaus.nlg_cct_light | 0 | 0 | 0 | state, color_temp_startup, effect, power_on_behavior |
+| paul_neuhaus.nlg_rgb_tw_light | 0 | 0 | 0 | state, color_temp_startup, power_on_behavior |
+| paul_neuhaus.nlg_rgbw_light | 0 | 0 | 0 | state, color_temp_startup, power_on_behavior |
+| paul_neuhaus.nlg_rgbw_light_3b6811d0 | 0 | 0 | 0 | state, color_temp_startup, power_on_behavior |
+| paul_neuhaus.nlg_tw_light | 0 | 0 | 0 | state, color_temp_startup, effect, power_on_behavior |
+| paulmann.150257 | 0 | 0 | 0 | brightness, state, power_on_behavior |
+| paulmann.291_45 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| paulmann.291_46 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| paulmann.291_48 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| paulmann.371000001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| paulmann.371000002 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | paulmann.371050043 | 0 | 0 | 0 | state |
-| paulmann.371222402 | 0 | 0 | 0 | brightness, state |
-| paulmann.371232040 | 0 | 0 | 0 | brightness, color_temp, state |
-| paulmann.4137 | 0 | 0 | 0 | brightness, color_temp, state |
-| paulmann.50043 | 0 | 0 | 0 | state |
-| paulmann.50044_50045 | 0 | 0 | 0 | brightness, state |
-| paulmann.50049_500_63 | 0 | 0 | 0 | brightness, color_temp, state |
-| paulmann.50064 | 0 | 0 | 0 | brightness, color_temp, state |
+| paulmann.371222402 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| paulmann.371232040 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| paulmann.4137 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| paulmann.50043 | 0 | 0 | 0 | state, power_on_behavior |
+| paulmann.50044_50045 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| paulmann.50049_500_63 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| paulmann.50064 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
 | paulmann.500_43 | 0 | 0 | 0 | state |
-| paulmann.500_44 | 0 | 0 | 0 | brightness, state |
-| paulmann.500_45 | 0 | 0 | 0 | brightness, state |
-| paulmann.500_46 | 0 | 0 | 0 | brightness, color_temp, state |
-| paulmann.500_47 | 0 | 0 | 0 | brightness, color_temp, state |
-| paulmann.500_48 | 0 | 0 | 0 | brightness, state |
+| paulmann.500_44 | 0 | 0 | 0 | brightness, state, power_on_behavior |
+| paulmann.500_45 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| paulmann.500_46 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| paulmann.500_47 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| paulmann.500_48 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | paulmann.500_54 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| paulmann.501_22 | 0 | 0 | 0 | brightness, state |
-| paulmann.501_31 | 0 | 0 | 0 | state |
+| paulmann.501_22 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| paulmann.501_31 | 0 | 0 | 0 | state, power_on_behavior |
 | paulmann.501_39 | 0 | 0 | 0 | state |
-| paulmann.798_15 | 0 | 0 | 0 | brightness, state |
-| paulmann.924_70 | 0 | 0 | 0 | brightness, color_temp, state |
-| paulmann.929_60 | 0 | 0 | 0 | brightness, state |
-| paulmann.929_63 | 0 | 0 | 0 | brightness, color_temp, state |
-| paulmann.929_66 | 0 | 0 | 0 | brightness, color_temp, state |
-| paulmann.93999 | 0 | 0 | 0 | brightness, state |
-| paulmann.94191 | 0 | 0 | 0 | brightness, color_temp, state |
-| paulmann.94842 | 0 | 0 | 0 | brightness, color_temp, state |
-| paulmann.948_47_29165 | 0 | 0 | 0 | brightness, color_temp, state |
-| paulmann.968_93 | 0 | 0 | 0 | brightness, state |
-| paulmann.984_42 | 0 | 0 | 0 | brightness, color_temp, state |
-| paulmann.cct_i | 0 | 0 | 0 | brightness, color_temp, state |
-| paulmann.paulmann_cct_light_2200_6500k | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| paulmann.798_15 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| paulmann.924_70 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| paulmann.929_60 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| paulmann.929_63 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| paulmann.929_66 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| paulmann.93999 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| paulmann.94191 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| paulmann.94842 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| paulmann.948_47_29165 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| paulmann.968_93 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| paulmann.984_42 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| paulmann.cct_i | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| paulmann.paulmann_cct_light_2200_6500k | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
 | perenio.pehpl0x | 0 | 0 | 0 | state |
 | perenio.pehwe20 | 0 | 0 | 0 | EP1 state, EP2 state |
-| philips.046677476816 | 0 | 0 | 0 | brightness, state, identify |
-| philips.046677551780 | 0 | 0 | 0 | brightness, state, identify |
-| philips.046677562229 | 0 | 0 | 0 | brightness, state, identify |
-| philips.046677577490 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.046677577520 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.046677577957 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.046677578138 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.046677584658 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.046677584719 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.046677590161 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.046677592530 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.046677592622 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.046677803087 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.13190230 | 0 | 0 | 0 | brightness, state, identify |
-| philips.1740193p0 | 0 | 0 | 0 | brightness, state, identify |
-| philips.1740293p0 | 0 | 0 | 0 | brightness, state, identify |
-| philips.1740393p0 | 0 | 0 | 0 | brightness, state, identify |
-| philips.1741530p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1741730v7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1741830p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1741930v7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1742030p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1742330p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1742830p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1742930p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1743030p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1743130p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1743230p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1743430p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.17435_30_p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.17436_30_p7 | 0 | 0 | 0 | brightness, state, identify |
-| philips.1743730p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1743830p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1743830v7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1743930p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1744130p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1744230p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1745130p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1745430p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1745530p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1745630p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1745730v7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1745930p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1745930v7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1746130p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1746230v7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1746330p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1746430p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1746447p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1746530p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1746547p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1746630p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1746630v7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.1746730v7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3115331ph | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.31154 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3216131p5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3216131p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3216231p5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3216231p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3216331p5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3216331p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3216431p5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3216431p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3261030p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3261030p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3261031p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3261048p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3261330p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3261331p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3261331p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3261348p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3306431p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.33850000 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3402831p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3417511p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3417711p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3417831p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3417931p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3418031p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3418131p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3418331p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3418411p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3418631p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3418931p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3435011p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.3435731p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4023330p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4023330p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4023331p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4033930p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4033930p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4033931p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4034030p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4034031p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4034031p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4076130p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4076131p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4080148p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4080148p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4080148u9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4080248p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4080248p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4080248u9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4090130p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4090130p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4090230p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4090231p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4090330p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4090331p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4090431p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4090531p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4090531p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4090631p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4090631p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4090631u9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4096730p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4096730u7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4098430p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4100448u9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.433714 | 0 | 0 | 0 | brightness, state, identify |
-| philips.442296118491 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4440156p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4503748c6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4503848c5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4505748c5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4505848c5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.4507748c5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.464800 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5041131p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5042131p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5042148p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5045131p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5045148p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5047130p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5047130p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5047131p8 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5047131p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5047230p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5047231p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5047330p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5047331p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5047430p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5055131p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5055148p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5060730p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5060731p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5060830p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5060831p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5060930p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5060931p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5061030p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5061031p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5062131p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5062148p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5062231p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5062248p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5062331p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5062348p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5062431p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5062448p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5063130p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5063131p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5063230p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5063231p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5063330p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5063331p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5063430p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5063431p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5110131h5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5110731h5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5111531h5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5309030p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5309031p8 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5309230p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5309331p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.548727 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5633030p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5633031p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.578526 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.579573 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5900131c5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5995111u5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5996311u5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5996411u5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5996511u5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.5996611u5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.6109231c5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.6109331c5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.7099860ph | 0 | 0 | 0 | brightness, state, identify |
-| philips.7099930ph | 0 | 0 | 0 | brightness, state, identify |
-| philips.7121131pu_7120031ph_7120131ph_7120231pu | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.7146060ph | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.7199960ph | 0 | 0 | 0 | brightness, state, identify |
-| philips.7299355ph | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.7299760ph | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.7531609 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.7602031k6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.7602031n6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.7602031p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.800094 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.801480 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8718696126523 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8718696153055 | 0 | 0 | 0 | brightness, state, identify |
-| philips.8718696153062 | 0 | 0 | 0 | brightness, state, identify |
-| philips.8718696166079 | 0 | 0 | 0 | brightness, state, identify |
-| philips.8718696167991 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8718696170557 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8718696170625 | 0 | 0 | 0 | brightness, state, identify |
-| philips.8718696170656 | 0 | 0 | 0 | brightness, state, identify |
-| philips.8718696174548 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8718696175798 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8718696485880 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8718696548738 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8718696598283 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8718696695203 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8718699673147 | 0 | 0 | 0 | brightness, state, identify |
-| philips.8718699688820 | 0 | 0 | 0 | brightness, state, identify |
-| philips.8718699688882 | 0 | 0 | 0 | brightness, state, identify |
-| philips.8718699689308 | 0 | 0 | 0 | state, identify |
-| philips.8718699703424 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8719514279131 | 0 | 0 | 0 | brightness, state, identify |
-| philips.8719514279155 | 0 | 0 | 0 | brightness, state, identify |
-| philips.8719514279193 | 0 | 0 | 0 | brightness, state, identify |
-| philips.8719514301443 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8719514301481 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8719514301528 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8719514301542 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8719514302235 | 0 | 0 | 0 | brightness, state, identify |
-| philips.8719514328242 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8719514329843 | 0 | 0 | 0 | brightness, state, identify |
-| philips.8719514338142 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8719514338487 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8719514338524 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.871951433908 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8719514339125 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8719514339163 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8719514342361 | 0 | 0 | 0 | state, identify |
-| philips.8719514343320 | 0 | 0 | 0 | brightness, state, identify |
-| philips.8719514344723 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8719514382350 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8719514392830 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8719514419155 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8719514419278 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8719514434479 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8719514434530 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8719514434592 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8719514491106 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8719514491229 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8719514491342 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8720169264151 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.046677476816 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.046677551780 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.046677562229 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.046677577490 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.046677577520 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.046677577957 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.046677578138 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.046677584658 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.046677584719 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.046677590161 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.046677592530 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.046677592622 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.046677803087 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.13190230 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.1740193p0 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.1740293p0 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.1740393p0 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.1741530p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1741730v7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1741830p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1741930v7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1742030p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1742330p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1742830p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1742930p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1743030p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1743130p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1743230p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1743430p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.17435_30_p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.17436_30_p7 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.1743730p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1743830p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1743830v7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1743930p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1744130p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1744230p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1745130p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1745430p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1745530p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1745630p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1745730v7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1745930p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1745930v7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1746130p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1746230v7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1746330p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1746430p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1746447p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1746530p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1746547p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1746630p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1746630v7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.1746730v7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3115331ph | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.31154 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3216131p5 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3216131p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3216231p5 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3216231p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3216331p5 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| philips.3216331p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3216431p5 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3216431p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3261030p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3261030p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3261031p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3261048p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3261330p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3261331p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3261331p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3261348p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3306431p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.33850000 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3402831p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3417511p9 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3417711p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3417831p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3417931p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3418031p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3418131p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3418331p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3418411p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3418631p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3418931p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3435011p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.3435731p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4023330p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4023330p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4023331p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4033930p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4033930p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4033931p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4034030p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4034031p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4034031p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4076130p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4076131p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4080148p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4080148p9 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4080148u9 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4080248p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4080248p9 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4080248u9 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4090130p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4090130p9 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4090230p9 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4090231p9 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4090330p9 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4090331p9 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4090431p9 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4090531p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4090531p9 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4090631p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4090631p9 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4090631u9 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4096730p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4096730u7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4098430p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4100448u9 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.433714 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.442296118491 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4440156p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4503748c6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4503848c5 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4505748c5 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4505848c5 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.4507748c5 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.464800 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5041131p9 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5042131p9 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5042148p9 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5045131p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5045148p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5047130p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5047130p9 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5047131p8 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5047131p9 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5047230p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5047231p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5047330p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5047331p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5047430p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5055131p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5055148p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5060730p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5060731p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5060830p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5060831p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5060930p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5060931p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5061030p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5061031p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5062131p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5062148p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5062231p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5062248p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5062331p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5062348p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5062431p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5062448p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5063130p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5063131p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5063230p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5063231p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5063330p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5063331p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5063430p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5063431p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5110131h5 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5110731h5 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5111531h5 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5309030p9 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5309031p8 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5309230p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5309331p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.548727 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5633030p6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5633031p9 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.578526 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.579573 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5900131c5 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5995111u5 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5996311u5 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5996411u5 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5996511u5 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.5996611u5 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.6109231c5 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.6109331c5 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.7099860ph | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.7099930ph | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.7121131pu_7120031ph_7120131ph_7120231pu | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.7146060ph | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.7199960ph | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.7299355ph | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.7299760ph | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.7531609 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.7602031k6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.7602031n6 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.7602031p7 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.800094 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.801480 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8718696126523 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8718696153055 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.8718696153062 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.8718696166079 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.8718696167991 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8718696170557 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8718696170625 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.8718696170656 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.8718696174548 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8718696175798 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8718696485880 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8718696548738 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8718696598283 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8718696695203 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8718699673147 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.8718699688820 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.8718699688882 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.8718699689308 | 0 | 0 | 0 | state, power_on_behavior, identify |
+| philips.8718699703424 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8719514279131 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.8719514279155 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.8719514279193 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.8719514301443 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8719514301481 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8719514301528 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8719514301542 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8719514302235 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.8719514328242 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8719514329843 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.8719514338142 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8719514338487 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8719514338524 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.871951433908 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8719514339125 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8719514339163 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8719514342361 | 0 | 0 | 0 | state, power_on_behavior, identify |
+| philips.8719514343320 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.8719514344723 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8719514382350 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8719514392830 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8719514419155 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8719514419278 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8719514434479 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8719514434530 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8719514434592 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8719514491106 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8719514491229 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8719514491342 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8720169264151 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
 | philips.8720169277243 | 0 | 0 | 0 | identify |
-| philips.8720169363649 | 0 | 0 | 0 | brightness, state, identify |
-| philips.8720169364066 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8720169392182 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.8720169392540 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.912401483126 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005106701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005587401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005732902 | 0 | 0 | 0 | brightness, state, identify |
-| philips.915005733701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005821901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005914501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005914601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005916901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005986901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005987001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005987101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005987301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005987401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005987501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005987601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005987701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005987801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005987901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005988001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005988101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005988201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005988401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005988501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005988502 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005988602 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005996401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005996601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005996701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005996901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005997001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005997301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005997501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005997601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005997701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005997801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005997901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005998001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005998101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.915005998201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290002269a | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290002579a | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290011370 | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290011998b | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290012573a | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290018187b | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290018189 | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290018194 | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290018195 | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290018215 | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290018216 | 0 | 0 | 0 | brightness, state, identify |
-| philips.929001821618 | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290018216a | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290018217 | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290018609 | 0 | 0 | 0 | brightness, state, identify |
-| philips.929001953101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290019532 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290019533 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929001953301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290019534 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290019536 | 0 | 0 | 0 | brightness, state, identify |
-| philips.929002039801 | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290020399 | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290020400 | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290022166 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290022167 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290022169 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290022266a | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290022267 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290022267a | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290022268 | 0 | 0 | 0 | brightness, state, identify |
-| philips.929002240401 | 0 | 0 | 0 | state, identify |
-| philips.9290022407 | 0 | 0 | 0 | state, identify |
-| philips.9290022408 | 0 | 0 | 0 | state, identify |
-| philips.9290022411 | 0 | 0 | 0 | brightness, state, identify |
-| philips.929002241201 | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290022415 | 0 | 0 | 0 | brightness, state, identify |
-| philips.929002277501 | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290022890 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290022891 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929002294101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929002294102 | 0 | 0 | 0 | brightness, state, identify |
-| philips.929002294203 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290022943 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290022944 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290022975 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929002297503 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290023349 | 0 | 0 | 0 | brightness, state, identify |
-| philips.929002335001 | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290023351 | 0 | 0 | 0 | brightness, state, identify |
-| philips.929002335105 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290023351b | 0 | 0 | 0 | brightness, state, identify |
-| philips.929002375901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929002376001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929002376101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929002376201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929002376301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929002376401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929002376501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929002376701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929002376703 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929002376801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929002376803 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929002376901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929002401001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929002401101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929002401201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929002422702 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929002422801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929002422901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290024406 | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290024406a | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290024426 | 0 | 0 | 0 | state, identify |
-| philips.92900244777 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929002459201 | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290024683 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290024684 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290024687 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290024688 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290024691 | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290024691a | 0 | 0 | 0 | brightness, state, identify |
-| philips.929002469202 | 0 | 0 | 0 | brightness, state, identify |
-| philips.929002469216 | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290024693 | 0 | 0 | 0 | brightness, state, identify |
-| philips.929002471601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290024717 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929002471901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929002477901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290024782 | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290024783 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929002478401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290024785 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290024796 | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290024896 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929002966501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290029808 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929002980901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929002994901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290030211 | 0 | 0 | 0 | brightness, state, identify |
-| philips.929003021301 | 0 | 0 | 0 | brightness, state, identify |
-| philips.929003045201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003045301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003045401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003045501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003045901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003046201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003046601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003047001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003047101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003047401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003047501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003047601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003047801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003048201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003050601 | 0 | 0 | 0 | state, identify |
-| philips.9290030509 | 0 | 0 | 0 | state, identify |
-| philips.9290030514 | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290030516 | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290030517 | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290030518 | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290030519 | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290030520 | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290030521 | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290030523 | 0 | 0 | 0 | brightness, state, identify |
-| philips.929003052601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003052701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003052901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003053001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003053201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003053401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003054001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003054101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003054201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003054301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003054401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003054501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003054601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003054701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003054801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003055201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003055401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003055501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003055701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003055801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003055901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003056001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003056701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003056801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003056901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003074701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003074801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003089301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003098601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003098901 | 0 | 0 | 0 | brightness, state, identify |
-| philips.929003099001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003099101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003099301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003103601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003115701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003116001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003116101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003116401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003116601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003117201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003117401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003117801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003128401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003128501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003128601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003128701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003128801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003128901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003129001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290031345 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290031346 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290031347 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003134801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290031451 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290031452 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290031508 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290031509 | 0 | 0 | 0 | brightness, state, identify |
-| philips.9290031512 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003151501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003151601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003151701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.92900336667 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003479901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003498601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003516101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003521401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003521501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003521601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003521701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003526301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003531502 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003531702 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003535301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003536001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003553001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003555701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8720169363649 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.8720169364066 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8720169392182 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.8720169392540 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.912401483126 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior, identify |
+| philips.915005106701 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005587401 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005732902 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.915005733701 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005821901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005914501 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005914601 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005916901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005986901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005987001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005987101 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005987301 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005987401 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005987501 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005987601 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005987701 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005987801 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005987901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005988001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005988101 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005988201 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005988401 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005988501 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005988502 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005988602 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005996401 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005996601 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005996701 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005996901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005997001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005997301 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005997501 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005997601 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005997701 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005997801 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005997901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005998001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005998101 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.915005998201 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290002269a | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290002579a | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290011370 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290011998b | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290012573a | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290018187b | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290018189 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290018194 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290018195 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290018215 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290018216 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.929001821618 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290018216a | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290018217 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290018609 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.929001953101 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290019532 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290019533 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929001953301 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290019534 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290019536 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.929002039801 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290020399 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290020400 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290022166 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290022167 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290022169 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290022266a | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290022267 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290022267a | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290022268 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.929002240401 | 0 | 0 | 0 | state, power_on_behavior, identify |
+| philips.9290022407 | 0 | 0 | 0 | state, power_on_behavior, identify |
+| philips.9290022408 | 0 | 0 | 0 | state, power_on_behavior, identify |
+| philips.9290022411 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.929002241201 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290022415 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.929002277501 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290022890 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290022891 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929002294101 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929002294102 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.929002294203 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290022943 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290022944 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290022975 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929002297503 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290023349 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.929002335001 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290023351 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.929002335105 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290023351b | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.929002375901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929002376001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929002376101 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929002376201 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929002376301 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929002376401 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929002376501 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929002376701 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929002376703 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929002376801 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929002376803 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929002376901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929002401001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929002401101 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929002401201 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929002422702 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929002422801 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929002422901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290024406 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290024406a | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290024426 | 0 | 0 | 0 | state, power_on_behavior, identify |
+| philips.92900244777 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929002459201 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290024683 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290024684 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290024687 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290024688 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290024691 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290024691a | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.929002469202 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.929002469216 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290024693 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.929002471601 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290024717 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929002471901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929002477901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290024782 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290024783 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929002478401 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290024785 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290024796 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290024896 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929002966501 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290029808 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929002980901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929002994901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290030211 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.929003021301 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.929003045201 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003045301 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003045401 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003045501 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003045901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003046201 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003046601 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003047001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003047101 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003047401 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003047501 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003047601 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003047801 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003048201 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003050601 | 0 | 0 | 0 | state, power_on_behavior, identify |
+| philips.9290030509 | 0 | 0 | 0 | state, power_on_behavior, identify |
+| philips.9290030514 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290030516 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290030517 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290030518 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290030519 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290030520 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290030521 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290030523 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.929003052601 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003052701 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003052901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003053001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003053201 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003053401 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003054001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003054101 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003054201 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003054301 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003054401 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003054501 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003054601 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003054701 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003054801 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003055201 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003055401 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003055501 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003055701 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003055801 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003055901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003056001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003056701 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003056801 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003056901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003074701 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003074801 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003089301 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003098601 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003098901 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.929003099001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003099101 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003099301 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003103601 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003115701 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003116001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003116101 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003116401 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003116601 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003117201 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003117401 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003117801 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003128401 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003128501 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003128601 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003128701 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003128801 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003128901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003129001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290031345 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290031346 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290031347 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003134801 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290031451 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290031452 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290031508 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290031509 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.9290031512 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003151501 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003151601 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003151701 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.92900336667 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003479901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003498601 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003516101 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003521401 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003521501 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003521601 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003521701 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003526301 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003531502 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003531702 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003535301 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003536001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003553001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003555701 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
 | philips.9290035639 | 0 | 0 | 0 | identify |
-| philips.9290035753 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003575501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003575701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290035842 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003596001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003596101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003597601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003597701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003597702 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003597802 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003597901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003621101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003621301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003666501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003666701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003666901 | 0 | 0 | 0 | brightness, state, identify |
-| philips.929003667001 | 0 | 0 | 0 | brightness, state, identify |
-| philips.929003693901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290037121 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003736101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003736201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003736301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003736401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003736501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003736601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003736701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003736801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003777301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003802101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290038022 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003808401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003808501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003808601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003808701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003808801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003808901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003809001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003809101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003809301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003809401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003809501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003809601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003809701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003810901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003812301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003812701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003812901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003816901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003817002 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003822701 | 0 | 0 | 0 | brightness, state, identify |
-| philips.929003822901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003823501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003853404 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290038535a | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290038536h | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290038539 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003853901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290038548h | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290038549a | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290038549h | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290038550h | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290038551 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290038552 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929003855201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290038561 | 0 | 0 | 0 | brightness, state, identify |
-| philips.929003856201 | 0 | 0 | 0 | brightness, state, identify |
-| philips.929003856303 | 0 | 0 | 0 | brightness, state, identify |
-| philips.929003856401 | 0 | 0 | 0 | brightness, state, identify |
-| philips.929003856501 | 0 | 0 | 0 | brightness, state, identify |
-| philips.929003858301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929004276602 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929004276902 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929004284702 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929004291001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929004291501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929004291601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929004294901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929004294903 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929004295101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929004295401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929004295601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.9290042959 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290035753 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003575501 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003575701 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290035842 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003596001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003596101 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003597601 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003597701 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003597702 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003597802 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003597901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003621101 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003621301 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003666501 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003666701 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003666901 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.929003667001 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.929003693901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290037121 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003736101 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003736201 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003736301 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003736401 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003736501 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003736601 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003736701 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003736801 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003777301 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003802101 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290038022 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003808401 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003808501 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003808601 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003808701 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003808801 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003808901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003809001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003809101 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003809301 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003809401 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003809501 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003809601 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003809701 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003810901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003812301 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003812701 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003812901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003816901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003817002 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003822701 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.929003822901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003823501 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003853404 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290038535a | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290038536h | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290038539 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003853901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290038548h | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290038549a | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290038549h | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290038550h | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290038551 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290038552 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929003855201 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290038561 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.929003856201 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.929003856303 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.929003856401 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.929003856501 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.929003858301 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929004276602 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929004276902 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929004284702 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929004291001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929004291501 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929004291601 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929004294901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929004294903 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929004295101 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929004295401 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929004295601 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.9290042959 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
 | philips.929004296801 | 0 | 0 | 0 | EP11 state, EP12 state |
-| philips.929004296901 | 0 | 0 | 0 | brightness, state, identify |
-| philips.929004297401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929004308301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929004308401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929004320801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929004320901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929004321001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929004440102 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929004456604 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929004581801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929004581901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929004582001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929004608001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929004610402 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929004611002 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929004611201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.929004611301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| philips.lp_cf_7904008_eu | 0 | 0 | 0 | brightness, state, identify |
-| philips.lwg004 | 0 | 0 | 0 | brightness, state, identify |
-| phoscon.hive | 0 | 0 | 0 | brightness, color_temp, state |
+| philips.929004296901 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.929004297401 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929004308301 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929004308401 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929004320801 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929004320901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929004321001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929004440102 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929004456604 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929004581801 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929004581901 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929004582001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929004608001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929004610402 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929004611002 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929004611201 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.929004611301 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior, identify |
+| philips.lp_cf_7904008_eu | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| philips.lwg004 | 0 | 0 | 0 | brightness, state, power_on_behavior, identify |
+| phoscon.hive | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | plugwise.160_01 | 0 | 0 | 0 | state |
 | powernity.po_thco_eau | 0 | 0 | 0 | boost_heating, open_window_time, boost_time |
 | powernity_xanlite.po_boco_elec | 0 | 0 | 0 | boost_heating, window_detection, window_opening_mode_duration, power_rating, temperature_unit, mode_switching |
-| prolight.5412748727364 | 0 | 0 | 0 | brightness, state |
-| prolight.5412748727371 | 0 | 0 | 0 | brightness, color_temp, state |
-| prolight.5412748727395 | 0 | 0 | 0 | brightness, state |
-| prolight.5412748727401 | 0 | 0 | 0 | brightness, color_temp, state |
-| prolight.5412748727432 | 0 | 0 | 0 | brightness, state |
+| prolight.5412748727364 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| prolight.5412748727371 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| prolight.5412748727395 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| prolight.5412748727401 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| prolight.5412748727432 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | pushok_hardware.pok001 | 0 | 0 | 0 | state, identify |
 | pushok_hardware.pok006 | 0 | 0 | 0 | state, identify |
 | pushok_hardware.pok008 | 0 | 0 | 0 | state |
@@ -2290,70 +2307,70 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | qa.qat44z6 | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, backlight_brightness, switch_mode_l1, switch_mode_l2, switch_mode_l3, switch_mode_l4, switch_mode_l5, switch_mode_l6 |
 | qa.qat44z6plus | 0 | 0 | 0 | backlight_brightness, state_l1, countdown_l1, state_l2, countdown_l2, state_l3, countdown_l3, state_l4, countdown_l4, state_l5, countdown_l5, state_l6, countdown_l6, power_on_behavior, switch_mode_l1, power_on_behavior_l1, switch_mode_l2, power_on_behavior_l2, switch_mode_l3, power_on_behavior_l3, switch_mode_l4, power_on_behavior_l4, switch_mode_l5, power_on_behavior_l5, switch_mode_l6, power_on_behavior_l6 |
 | qmotion.hdm40pv620 | 0 | 0 | 0 | position |
-| quotra.b07cvl9szf | 0 | 0 | 0 | brightness, state |
-| quotra.b07jhl6drv | 0 | 0 | 0 | brightness, color_temp, state |
-| rademacher.35104001 | 0 | 0 | 0 | brightness, color_temp, state |
-| rademacher.35144001 | 0 | 0 | 0 | brightness, color_temp, state |
-| rademacher.rdm_35274001 | 0 | 0 | 0 | brightness, color_temp, state |
-| radium.lmza4376 | 0 | 0 | 0 | brightness, state |
+| quotra.b07cvl9szf | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| quotra.b07jhl6drv | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| rademacher.35104001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| rademacher.35144001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| rademacher.rdm_35274001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| radium.lmza4376 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | raex.tql25_2211 | 0 | 0 | 0 | position |
-| repenic_ltd.rd_250zg | 0 | 0 | 0 | brightness, state |
+| repenic_ltd.rd_250zg | 0 | 0 | 0 | brightness, state, power_on_behavior |
 | repenic_ltd.rs_t03azg | 0 | 0 | 0 | state |
 | repenic_ltd.rst_2gcczg | 0 | 0 | 0 | EP1 state, EP2 state |
-| rgb_genie.zb_1026 | 0 | 0 | 0 | brightness, state |
-| ribag_licht.ribag_air_o | 0 | 0 | 0 | state |
-| robb.rob_200_003_0 | 0 | 0 | 0 | state |
+| rgb_genie.zb_1026 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| ribag_licht.ribag_air_o | 0 | 0 | 0 | state, color_temp_startup, effect, power_on_behavior |
+| robb.rob_200_003_0 | 0 | 0 | 0 | state, power_on_behavior |
 | robb.rob_200_003_1 | 0 | 0 | 0 | state |
-| robb.rob_200_004_0 | 0 | 0 | 0 | brightness, state |
-| robb.rob_200_004_1 | 0 | 0 | 0 | brightness, state |
-| robb.rob_200_006_0 | 0 | 0 | 0 | brightness, state |
+| robb.rob_200_004_0 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| robb.rob_200_004_1 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| robb.rob_200_006_0 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | robb.rob_200_010_0 | 0 | 0 | 0 | position |
-| robb.rob_200_011_0 | 0 | 0 | 0 | brightness, state |
-| robb.rob_200_011_1 | 0 | 0 | 0 | brightness, state |
-| robb.rob_200_014_0 | 0 | 0 | 0 | brightness, state |
+| robb.rob_200_011_0 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| robb.rob_200_011_1 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| robb.rob_200_014_0 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | robb.rob_200_017_0 | 0 | 0 | 0 | state |
 | robb.rob_200_017_1 | 0 | 0 | 0 | state |
 | robb.rob_200_026_0 | 0 | 0 | 0 | EP1 state, EP2 state |
 | robb.rob_200_029_0 | 0 | 0 | 0 | position |
-| robb.rob_200_030_0 | 0 | 0 | 0 | state |
+| robb.rob_200_030_0 | 0 | 0 | 0 | state, power_on_behavior |
 | robb.rob_200_030_1 | 0 | 0 | 0 | state |
 | robb.rob_200_035_0 | 0 | 0 | 0 | state |
 | robb.rob_200_050_0 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state |
-| robb.rob_200_060_0 | 0 | 0 | 0 | brightness, color_temp, state |
-| robb.rob_200_061_0 | 0 | 0 | 0 | brightness, color_temp, state |
-| robb.rob_200_063_0 | 0 | 0 | 0 | brightness, state |
-| robb.rob_200_065_0 | 0 | 0 | 0 | brightness, color_temp, state |
+| robb.rob_200_060_0 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| robb.rob_200_061_0 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| robb.rob_200_063_0 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| robb.rob_200_065_0 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | robb_smarrt.rob_200_026_1 | 0 | 0 | 0 | EP1 state, EP2 state |
 | ronco.rm28_le | 0 | 0 | 0 | favorite_position, slow_mode, countdown, click_control |
-| salus_controls.sp600 | 0 | 0 | 0 | state |
-| salus_controls.spe600 | 0 | 0 | 0 | state |
-| salus_controls.sr600 | 0 | 0 | 0 | state |
-| salus_controls.sx885zb | 0 | 0 | 0 | state |
-| samotech.sm308 | 0 | 0 | 0 | state |
+| salus_controls.sp600 | 0 | 0 | 0 | state, power_on_behavior |
+| salus_controls.spe600 | 0 | 0 | 0 | state, power_on_behavior |
+| salus_controls.sr600 | 0 | 0 | 0 | state, power_on_behavior |
+| salus_controls.sx885zb | 0 | 0 | 0 | state, power_on_behavior |
+| samotech.sm308 | 0 | 0 | 0 | state, power_on_behavior |
 | samotech.sm308_2ch | 0 | 0 | 0 | EP1 state, EP2 state |
-| samotech.sm308_s | 0 | 0 | 0 | state |
-| samotech.sm309 | 0 | 0 | 0 | brightness, state |
-| samotech.sm309_s | 0 | 0 | 0 | brightness, state |
+| samotech.sm308_s | 0 | 0 | 0 | state, power_on_behavior |
+| samotech.sm309 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| samotech.sm309_s | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | samotech.sm315 | 0 | 0 | 0 | brightness, state |
-| samotech.sm323_v1 | 0 | 0 | 0 | brightness, state |
-| samotech.sm323_v2 | 0 | 0 | 0 | brightness, state |
-| samotech.sm324 | 0 | 0 | 0 | brightness, color_temp, state |
+| samotech.sm323_v1 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| samotech.sm323_v2 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| samotech.sm324 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
 | samotech.sm325_zg | 0 | 0 | 0 | brightness, state |
 | saswell.sas936rhb_7_z03 | 0 | 0 | 0 | current_heating_setpoint, temporary_leaving |
-| savolar.sav_dl6in_24v_12w | 0 | 0 | 0 | brightness, color_temp, state |
-| sber.sbdv_00202 | 0 | 0 | 0 | state, identify |
+| savolar.sav_dl6in_24v_12w | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| sber.sbdv_00202 | 0 | 0 | 0 | state, power_on_behavior, identify |
 | sber.sbdv_00205 | 0 | 0 | 0 | identify |
-| sber.sbdv_00301 | 0 | 0 | 0 | state, identify |
-| scan_products.12501 | 0 | 0 | 0 | brightness, state |
-| scan_products.12502 | 0 | 0 | 0 | state |
+| sber.sbdv_00301 | 0 | 0 | 0 | state, power_on_behavior, identify |
+| scan_products.12501 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| scan_products.12502 | 0 | 0 | 0 | state, power_on_behavior |
 | schneider_electric.3025csgz | 0 | 0 | 0 | EP1 state, EP2 state |
 | schneider_electric.545d6115 | 0 | 0 | 0 | state |
-| schneider_electric.cct5010_0001 | 0 | 0 | 0 | brightness, state |
+| schneider_electric.cct5010_0001 | 0 | 0 | 0 | brightness, state, effect |
 | schneider_electric.cct5011_0001_cct5011_0002_meg5011_0001 | 0 | 0 | 0 | state |
 | schneider_electric.cct5015_0001 | 0 | 0 | 0 | position |
-| schneider_electric.cct711119 | 0 | 0 | 0 | state |
+| schneider_electric.cct711119 | 0 | 0 | 0 | state, power_on_behavior |
 | schneider_electric.cctfr6000 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state, EP6 state, EP7 state, EP8 state |
-| schneider_electric.cctfr6730 | 0 | 0 | 0 | state, identify |
+| schneider_electric.cctfr6730 | 0 | 0 | 0 | state, power_on_behavior, identify |
 | schneider_electric.e8331dst300zb | 0 | 0 | 0 | brightness, state |
 | schneider_electric.e8332sry800zb | 0 | 0 | 0 | EP10 state, EP11 state |
 | schneider_electric.e8332sry800zb_new | 0 | 0 | 0 | EP10 state, EP11 state |
@@ -2369,46 +2386,46 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | schneider_electric.meg5126_0300 | 0 | 0 | 0 | EP1 state, EP2 state |
 | schneider_electric.meg5126_0300_meg5152_0000 | 0 | 0 | 0 | EP1 state, EP2 state |
 | schneider_electric.meg5161_0000 | 0 | 0 | 0 | state |
-| schneider_electric.mur36014 | 0 | 0 | 0 | state |
+| schneider_electric.mur36014 | 0 | 0 | 0 | state, power_on_behavior |
 | schneider_electric.s520530w | 0 | 0 | 0 | state |
-| schneider_electric.u201dst600zb | 0 | 0 | 0 | brightness, state |
-| schneider_electric.u201sry2kwzb | 0 | 0 | 0 | state |
+| schneider_electric.u201dst600zb | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| schneider_electric.u201sry2kwzb | 0 | 0 | 0 | state, power_on_behavior |
 | schneider_electric.u202sry2kwzb | 0 | 0 | 0 | EP10 state, EP11 state |
 | schneider_electric.wde002334 | 0 | 0 | 0 | brightness, state |
-| schneider_electric.wde002386 | 0 | 0 | 0 | state, identify |
+| schneider_electric.wde002386 | 0 | 0 | 0 | state, power_on_behavior, identify |
 | schneider_electric.wde002960 | 0 | 0 | 0 | brightness, state |
-| schwaiger.hal300 | 0 | 0 | 0 | brightness, color_temp, state |
-| schwaiger.hal400 | 0 | 0 | 0 | brightness, state |
-| schwaiger.hal500 | 0 | 0 | 0 | brightness, color_temp, state |
-| schwaiger.hal550 | 0 | 0 | 0 | brightness, color_temp, state |
-| schwaiger.hal600 | 0 | 0 | 0 | brightness, state |
-| schwaiger.hal800 | 0 | 0 | 0 | brightness, color_temp, state |
+| schwaiger.hal300 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| schwaiger.hal400 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| schwaiger.hal500 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| schwaiger.hal550 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| schwaiger.hal600 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| schwaiger.hal800 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | schwaiger.zhs_15 | 0 | 0 | 0 | state |
 | securifi.pp_wht_us | 0 | 0 | 0 | state |
 | sengled.e11_g13 | 0 | 0 | 0 | brightness, state |
 | sengled.e11_g23_e11_g33 | 0 | 0 | 0 | brightness, state |
 | sengled.e11_n13_e11_n13a_e11_n14_e11_n14a | 0 | 0 | 0 | brightness, state |
-| sengled.e11_n1ea | 0 | 0 | 0 | brightness, color_temp, state |
+| sengled.e11_n1ea | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
 | sengled.e11_n1g | 0 | 0 | 0 | brightness, state |
 | sengled.e11_u21u31 | 0 | 0 | 0 | brightness, state |
-| sengled.e11_u2e | 0 | 0 | 0 | brightness, color_temp, state |
-| sengled.e11_u3e | 0 | 0 | 0 | brightness, color_temp, state |
+| sengled.e11_u2e | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| sengled.e11_u3e | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
 | sengled.e12_n14 | 0 | 0 | 0 | brightness, state |
-| sengled.e12_n1e | 0 | 0 | 0 | brightness, color_temp, state |
+| sengled.e12_n1e | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
 | sengled.e13_a21 | 0 | 0 | 0 | brightness, state, identify |
 | sengled.e13_n11 | 0 | 0 | 0 | brightness, state |
 | sengled.e1aca4abe38a | 0 | 0 | 0 | brightness, state |
-| sengled.e1c_nb6 | 0 | 0 | 0 | state |
+| sengled.e1c_nb6 | 0 | 0 | 0 | state, power_on_behavior |
 | sengled.e1c_nb7 | 0 | 0 | 0 | state |
-| sengled.e1f_n5e | 0 | 0 | 0 | brightness, color_temp, state |
+| sengled.e1f_n5e | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
 | sengled.e1f_n9g | 0 | 0 | 0 | brightness, state |
-| sengled.e1g_g8e | 0 | 0 | 0 | brightness, color_temp, state |
+| sengled.e1g_g8e | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
 | sengled.e21_n13a | 0 | 0 | 0 | brightness, state |
 | sengled.e21_n14a | 0 | 0 | 0 | brightness, state |
-| sengled.e21_n1ea | 0 | 0 | 0 | brightness, color_temp, state |
-| sengled.e22_n1e | 0 | 0 | 0 | brightness, color_temp, state |
-| sengled.z01_a19nae26 | 0 | 0 | 0 | brightness, color_temp, state |
-| sengled.z01_a60eae27 | 0 | 0 | 0 | brightness, color_temp, state |
+| sengled.e21_n1ea | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| sengled.e22_n1e | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| sengled.z01_a19nae26 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| sengled.z01_a60eae27 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
 | sengled.z01_cia19nae26 | 0 | 0 | 0 | brightness, state |
 | senoro.senoro_win_v2 | 0 | 0 | 0 | transmission_power |
 | sensy_one.airbee | 0 | 0 | 0 | identify |
@@ -2417,7 +2434,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | sercomm.sz_esw01_au | 0 | 0 | 0 | state |
 | sercomm.sz_esw02 | 0 | 0 | 0 | state |
 | sercomm.sz_esw02n_cz3 | 0 | 0 | 0 | state |
-| shada.0190015 | 0 | 0 | 0 | brightness, state |
+| shada.0190015 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | shade_control.mc_02 | 0 | 0 | 0 | position |
 | shelly.blu_inkbird_iam_t1 | 0 | 0 | 0 | identify |
 | shelly.s4em_001pxceu16 | 0 | 0 | 0 | identify |
@@ -2432,15 +2449,15 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | shelly.sbmo_103z | 0 | 0 | 0 | identify |
 | shelly.sbrc_005b_b | 0 | 0 | 0 | identify |
 | shelly.sbtr_001aeu | 0 | 0 | 0 | identify |
-| shenzhen_homa.hlc610_z | 0 | 0 | 0 | brightness, state |
+| shenzhen_homa.hlc610_z | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | shenzhen_homa.hlc614_zll | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
-| shenzhen_homa.hlc821_z_sc | 0 | 0 | 0 | brightness, state |
-| shenzhen_homa.hlc833_z_sc | 0 | 0 | 0 | brightness, state |
-| shenzhen_homa.hld503_z_ct | 0 | 0 | 0 | brightness, color_temp, state |
-| shenzhen_homa.hld812_z_sc | 0 | 0 | 0 | brightness, state |
-| shenzhen_homa.homa1001_ct | 0 | 0 | 0 | brightness, state |
-| shenzhen_homa.homa1001_rgb | 0 | 0 | 0 | brightness, state |
-| shenzhen_homa.homa1001_sc | 0 | 0 | 0 | brightness, state |
+| shenzhen_homa.hlc821_z_sc | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| shenzhen_homa.hlc833_z_sc | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| shenzhen_homa.hld503_z_ct | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| shenzhen_homa.hld812_z_sc | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| shenzhen_homa.homa1001_ct | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| shenzhen_homa.homa1001_rgb | 0 | 0 | 0 | brightness, state, power_on_behavior |
+| shenzhen_homa.homa1001_sc | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | shinasystem.ccm_300_wz | 0 | 0 | 0 | state |
 | shinasystem.dio_300z | 0 | 0 | 0 | state |
 | shinasystem.ism300z3 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
@@ -2464,37 +2481,37 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | simon.70e852ty | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
 | simon.s2100_1002 | 0 | 0 | 0 | EP1 state, EP2 state |
 | simon.s2100_1003 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
-| sinop.dm2500zb | 0 | 0 | 0 | brightness, state |
-| sinop.dm2550zb | 0 | 0 | 0 | brightness, state |
-| sinop.rm3250zb | 0 | 0 | 0 | state |
+| sinop.dm2500zb | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| sinop.dm2550zb | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| sinop.rm3250zb | 0 | 0 | 0 | state, power_on_behavior |
 | sinop.rm3500zb | 0 | 0 | 0 | state |
-| sinop.sp2600zb | 0 | 0 | 0 | state |
-| sinop.sp2610zb | 0 | 0 | 0 | state |
-| sinop.sw2500zb | 0 | 0 | 0 | state |
+| sinop.sp2600zb | 0 | 0 | 0 | state, power_on_behavior |
+| sinop.sp2610zb | 0 | 0 | 0 | state, power_on_behavior |
+| sinop.sw2500zb | 0 | 0 | 0 | state, power_on_behavior |
 | skydance.wzs2 | 0 | 0 | 0 | brightness, color_temp, state |
 | skydance.wzs5 | 0 | 0 | 0 | state |
-| slacky_diy.rcs_st16_z_sld | 0 | 0 | 0 | state |
-| slacky_diy.ts0001_power_sld | 0 | 0 | 0 | state |
-| slacky_diy.ts011f_plug_sld | 0 | 0 | 0 | state |
-| slacky_diy.tsm1_sld | 0 | 0 | 0 | state |
-| slc.s32052 | 0 | 0 | 0 | brightness, color_temp, state |
-| slv.1001248 | 0 | 0 | 0 | brightness, color_temp, state |
-| slv.1001923 | 0 | 0 | 0 | brightness, color_temp, state |
-| slv.1005314 | 0 | 0 | 0 | brightness, color_temp, state |
-| slv.1005318 | 0 | 0 | 0 | brightness, color_temp, state |
-| smabit_bitron_video.av2010_16 | 0 | 0 | 0 | brightness, state |
-| smabit_bitron_video.av2010_18 | 0 | 0 | 0 | state |
+| slacky_diy.rcs_st16_z_sld | 0 | 0 | 0 | state, power_on_behavior |
+| slacky_diy.ts0001_power_sld | 0 | 0 | 0 | state, power_on_behavior |
+| slacky_diy.ts011f_plug_sld | 0 | 0 | 0 | state, power_on_behavior |
+| slacky_diy.tsm1_sld | 0 | 0 | 0 | state, power_on_behavior |
+| slc.s32052 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| slv.1001248 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| slv.1001923 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| slv.1005314 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| slv.1005318 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| smabit_bitron_video.av2010_16 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| smabit_bitron_video.av2010_18 | 0 | 0 | 0 | state, power_on_behavior |
 | smabit_bitron_video.av2010_25 | 0 | 0 | 0 | state |
-| smabit_bitron_video.av2010_26 | 0 | 0 | 0 | brightness, state |
-| smabit_bitron_video.av2010_28 | 0 | 0 | 0 | state |
+| smabit_bitron_video.av2010_26 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| smabit_bitron_video.av2010_28 | 0 | 0 | 0 | state, power_on_behavior |
 | smarli.s_zb_1re1_r251 | 0 | 0 | 0 | EP1 state, EP2 state |
-| smarli.s_zb_pdm1_r251 | 0 | 0 | 0 | brightness, state |
-| smart_home_pty.hgzb_07a | 0 | 0 | 0 | brightness, color_temp, state |
-| smart_home_pty.hgzb_20_de | 0 | 0 | 0 | state |
-| smartthings.7za_a806st_q1r | 0 | 0 | 0 | brightness, state |
+| smarli.s_zb_pdm1_r251 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| smart_home_pty.hgzb_07a | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| smart_home_pty.hgzb_20_de | 0 | 0 | 0 | state, power_on_behavior |
+| smartthings.7za_a806st_q1r | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | smartthings.f_app_uk_v2 | 0 | 0 | 0 | state |
-| smartthings.gp_lbu019bbawu | 0 | 0 | 0 | brightness, state |
-| smartthings.gp_wou019bbdwg | 0 | 0 | 0 | state |
+| smartthings.gp_lbu019bbawu | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| smartthings.gp_wou019bbdwg | 0 | 0 | 0 | state, power_on_behavior |
 | smartthings.im6001_otp05 | 0 | 0 | 0 | state |
 | smartthings.sts_out_us_2 | 0 | 0 | 0 | state |
 | smartwings.wm25l_z | 0 | 0 | 0 | position |
@@ -2502,8 +2519,8 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | smlight.zrel | 0 | 0 | 0 | identify |
 | smtonoff.zxb3_125 | 0 | 0 | 0 | state, leakage_test |
 | soda.s8 | 0 | 0 | 0 | update_frequency, duration, vacation, sensitivity, keysound, handlesound |
-| sohan_electric.rdcbc_z | 0 | 0 | 0 | state |
-| solaredge.sehazb_dr_switch_2 | 0 | 0 | 0 | state |
+| sohan_electric.rdcbc_z | 0 | 0 | 0 | state, power_on_behavior |
+| solaredge.sehazb_dr_switch_2 | 0 | 0 | 0 | state, power_on_behavior |
 | soma.smartshades3 | 0 | 0 | 0 | position |
 | somfy.1003296 | 0 | 0 | 0 | position |
 | somfy.1241754 | 0 | 0 | 0 | position |
@@ -2518,97 +2535,97 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | somfy.1811680 | 0 | 0 | 0 | identify |
 | somfy.1811681 | 0 | 0 | 0 | identify |
 | somfy.1822647a | 0 | 0 | 0 | state |
-| somfy.1871215b | 0 | 0 | 0 | state |
+| somfy.1871215b | 0 | 0 | 0 | state, power_on_behavior |
 | somfy.somfy_1241752 | 0 | 0 | 0 | position |
-| sonoff.mini_zb1gs | 0 | 0 | 0 | state |
-| sonoff.mini_zb1gsp | 0 | 0 | 0 | state |
-| sonoff.mini_zbdim | 0 | 0 | 0 | brightness, state |
+| sonoff.mini_zb1gs | 0 | 0 | 0 | state, power_on_behavior |
+| sonoff.mini_zb1gsp | 0 | 0 | 0 | state, power_on_behavior |
+| sonoff.mini_zbdim | 0 | 0 | 0 | brightness, state, power_on_behavior |
 | sonoff.s26r2zb | 0 | 0 | 0 | state |
-| sonoff.sa_028_sa_029 | 0 | 0 | 0 | state |
+| sonoff.sa_028_sa_029 | 0 | 0 | 0 | state, power_on_behavior |
 | sonoff.snzb_02 | 3 | 4 | 2 | - |
 | sonoff.z111pl0h_1jx | 0 | 0 | 0 | state |
 | sonoff.zbcurtain | 0 | 0 | 0 | position |
 | sonoff.zbm5_2c_120 | 2 | 2 | 2 | EP1 state, EP2 state |
 | sonoff.zbm5_3c_120 | 3 | 3 | 3 | EP1 state, EP2 state, EP3 state |
-| sonoff.zbmicro | 0 | 0 | 0 | state |
+| sonoff.zbmicro | 0 | 0 | 0 | state, power_on_behavior |
 | sonoff.zbmini | 0 | 0 | 0 | state |
-| sonoff.zbmini_l | 0 | 0 | 0 | state |
-| sowilo_ds.l258 | 0 | 0 | 0 | brightness, color_temp, state |
-| spotmau.sp_ps1_02 | 0 | 0 | 0 | state |
+| sonoff.zbmini_l | 0 | 0 | 0 | state, power_on_behavior |
+| sowilo_ds.l258 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| spotmau.sp_ps1_02 | 0 | 0 | 0 | state, power_on_behavior |
 | spotmau.sp_ps2_02 | 0 | 0 | 0 | EP16 state, EP17 state |
 | spotmau.sp_ps3_02 | 0 | 0 | 0 | EP16 state, EP17 state, EP18 state |
-| spotmau.sp_ws_02 | 0 | 0 | 0 | state |
+| spotmau.sp_ws_02 | 0 | 0 | 0 | state, power_on_behavior |
 | sprut_device.bed_box | 0 | 0 | 0 | EP1 state, EP7 state, EP8 state, EP9 state, EP10 state, EP16 state, EP21 state, EP24 state, EP26 state, EP27 state |
 | sprut_device.drivent | 0 | 0 | 0 | position |
 | sprut_device.neptun_smart | 0 | 0 | 0 | EP2 state, EP3 state |
 | stello.stlo_23 | 0 | 0 | 0 | state |
-| sunricher.50208702 | 0 | 0 | 0 | brightness, state |
-| sunricher.hk_sl_dim_au_r_a | 0 | 0 | 0 | brightness, state, identify |
-| sunricher.hk_sl_dim_us_a | 0 | 0 | 0 | brightness, state |
-| sunricher.hk_zd_cct_a | 0 | 0 | 0 | brightness, color_temp, state |
-| sunricher.sr_zg2835pac_au | 0 | 0 | 0 | brightness, state |
-| sunricher.sr_zg2835rac_nk4 | 0 | 0 | 0 | brightness, state |
-| sunricher.sr_zg2835rac_uk | 0 | 0 | 0 | brightness, state |
+| sunricher.50208702 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| sunricher.hk_sl_dim_au_r_a | 0 | 0 | 0 | brightness, state, effect, power_on_behavior, identify |
+| sunricher.hk_sl_dim_us_a | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| sunricher.hk_zd_cct_a | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| sunricher.sr_zg2835pac_au | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| sunricher.sr_zg2835rac_nk4 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| sunricher.sr_zg2835rac_uk | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | sunricher.sr_zg9001t2_sw | 0 | 0 | 0 | EP1 state, EP2 state |
-| sunricher.sr_zg9021a | 0 | 0 | 0 | state |
+| sunricher.sr_zg9021a | 0 | 0 | 0 | state, power_on_behavior |
 | sunricher.sr_zg9023a_eu | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state |
-| sunricher.sr_zg9040a_s | 0 | 0 | 0 | brightness, state |
-| sunricher.sr_zg9040a_zg9041a_d | 0 | 0 | 0 | brightness, state |
+| sunricher.sr_zg9040a_s | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| sunricher.sr_zg9040a_zg9041a_d | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | sunricher.sr_zg9041a_2r | 0 | 0 | 0 | EP1 state, EP2 state |
 | sunricher.sr_zg9041a_r | 0 | 0 | 0 | state |
 | sunricher.sr_zg9080a | 0 | 0 | 0 | position |
 | sunricher.sr_zg9093trv | 0 | 0 | 0 | identify |
 | sunricher.sr_zg9098a_light | 0 | 0 | 0 | EP1 state, EP2 state |
-| sunricher.sr_zg9100a_s | 0 | 0 | 0 | state |
-| sunricher.sr_zg9101cs | 0 | 0 | 0 | brightness, state |
-| sunricher.sr_zg9101sac_hp_cln | 0 | 0 | 0 | brightness, state |
+| sunricher.sr_zg9100a_s | 0 | 0 | 0 | state, power_on_behavior |
+| sunricher.sr_zg9101cs | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| sunricher.sr_zg9101sac_hp_cln | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | sunricher.sr_zg9101sac_hp_switch_2ch | 0 | 0 | 0 | EP1 state, EP2 state |
-| sunricher.srp_zg9105_cc | 0 | 0 | 0 | brightness, state |
-| sunricher.srp_zg9105_cv | 0 | 0 | 0 | brightness, color_temp, state |
-| sunricher.zg192910_4 | 0 | 0 | 0 | brightness, color_temp, state |
-| sunricher.zg2835rac | 0 | 0 | 0 | brightness, state |
-| sunricher.zg9101sac_hp | 0 | 0 | 0 | brightness, state |
-| sunricher.zg9101sac_hp_switch | 0 | 0 | 0 | state, identify |
-| sunricher.zg9101sac_hp_switch_b | 0 | 0 | 0 | state, identify |
+| sunricher.srp_zg9105_cc | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| sunricher.srp_zg9105_cv | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| sunricher.zg192910_4 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| sunricher.zg2835rac | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| sunricher.zg9101sac_hp | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| sunricher.zg9101sac_hp_switch | 0 | 0 | 0 | state, power_on_behavior, identify |
+| sunricher.zg9101sac_hp_switch_b | 0 | 0 | 0 | state, power_on_behavior, identify |
 | superled.70012 | 0 | 0 | 0 | brightness, state |
 | suton.stb3l_125_zj | 0 | 0 | 0 | state, leakage_test |
-| svetomaniya.ldr_gu10_mod | 0 | 0 | 0 | brightness, color_temp, state |
-| svetomaniya.lf101w2_mod | 0 | 0 | 0 | brightness, color_temp, state |
-| svetomaniya.qs_zigbee_sec01_mod | 0 | 0 | 0 | state |
-| sylvania.484719 | 0 | 0 | 0 | brightness, state |
-| sylvania.70552 | 0 | 0 | 0 | brightness, state |
-| sylvania.71831 | 0 | 0 | 0 | brightness, color_temp, state |
-| sylvania.72567 | 0 | 0 | 0 | brightness, color_temp, state |
-| sylvania.72569 | 0 | 0 | 0 | brightness, color_temp, state |
-| sylvania.72922_a | 0 | 0 | 0 | state |
+| svetomaniya.ldr_gu10_mod | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| svetomaniya.lf101w2_mod | 0 | 0 | 0 | brightness, color_temp, state, power_on_behavior |
+| svetomaniya.qs_zigbee_sec01_mod | 0 | 0 | 0 | state, power_on_behavior |
+| sylvania.484719 | 0 | 0 | 0 | brightness, state, effect |
+| sylvania.70552 | 0 | 0 | 0 | brightness, state, effect |
+| sylvania.71831 | 0 | 0 | 0 | brightness, color_temp, state, effect |
+| sylvania.72567 | 0 | 0 | 0 | brightness, color_temp, state, effect |
+| sylvania.72569 | 0 | 0 | 0 | brightness, color_temp, state, effect |
+| sylvania.72922_a | 0 | 0 | 0 | state, power_on_behavior |
 | sylvania.73693 | 0 | 0 | 0 | brightness, color_temp, state |
 | sylvania.73739 | 0 | 0 | 0 | brightness, color_temp, state |
-| sylvania.73740 | 0 | 0 | 0 | brightness, color_temp, state |
+| sylvania.73740 | 0 | 0 | 0 | brightness, color_temp, state, effect |
 | sylvania.73741 | 0 | 0 | 0 | brightness, color_temp, state |
-| sylvania.73742 | 0 | 0 | 0 | brightness, color_temp, state |
+| sylvania.73742 | 0 | 0 | 0 | brightness, color_temp, state, effect |
 | sylvania.73773 | 0 | 0 | 0 | brightness, color_temp, state |
-| sylvania.73807 | 0 | 0 | 0 | brightness, state |
-| sylvania.74282 | 0 | 0 | 0 | brightness, color_temp, state |
-| sylvania.74283 | 0 | 0 | 0 | brightness, state |
-| sylvania.74453 | 0 | 0 | 0 | brightness, state |
-| sylvania.74580 | 0 | 0 | 0 | brightness, state |
-| sylvania.74696 | 0 | 0 | 0 | brightness, state |
+| sylvania.73807 | 0 | 0 | 0 | brightness, state, effect |
+| sylvania.74282 | 0 | 0 | 0 | brightness, color_temp, state, effect |
+| sylvania.74283 | 0 | 0 | 0 | brightness, state, effect |
+| sylvania.74453 | 0 | 0 | 0 | brightness, state, effect |
+| sylvania.74580 | 0 | 0 | 0 | brightness, state, effect |
+| sylvania.74696 | 0 | 0 | 0 | brightness, state, effect |
 | sylvania.75541 | 0 | 0 | 0 | brightness, color_temp, state |
 | sylvania.75564 | 0 | 0 | 0 | brightness, color_temp, state |
 | sylvania.ltfy004 | 0 | 0 | 0 | brightness, state |
-| task_lighting.t_twav_60w_psr | 0 | 0 | 0 | brightness, color_temp, state |
-| tci.122576 | 0 | 0 | 0 | brightness, state |
-| tci.151570 | 0 | 0 | 0 | brightness, state |
-| tci.676_00301024955z | 0 | 0 | 0 | brightness, state |
-| tci.tci_mini_zll_i | 0 | 0 | 0 | brightness, state |
+| task_lighting.t_twav_60w_psr | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| tci.122576 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| tci.151570 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| tci.676_00301024955z | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| tci.tci_mini_zll_i | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | tech.vnth_t2_v1 | 0 | 0 | 0 | current_heating_setpoint, window_detection, holiday_temperature, temperature_sensitivity, eco_temperature, comfort_temperature |
 | tech.vnth_t2_v2 | 0 | 0 | 0 | current_heating_setpoint, window_detection, holiday_temperature, temperature_sensitivity, eco_temperature, comfort_temperature |
 | teelicht_pro.teelicht | 0 | 0 | 0 | brightness, color_temp, state, identify |
-| terncy.cl001 | 0 | 0 | 0 | brightness, color_temp, state |
+| terncy.cl001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
 | terncy.dim002 | 0 | 0 | 0 | brightness, color_temp, state |
 | terncy.dim003 | 0 | 0 | 0 | brightness, color_temp, state |
 | terncy.dim004 | 0 | 0 | 0 | brightness, color_temp, state |
-| terncy.dl001 | 0 | 0 | 0 | brightness, color_temp, state |
+| terncy.dl001 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
 | terncy.terncy_ls01 | 0 | 0 | 0 | state |
 | terncy.terncy_ws07_d3 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
 | tervix.119710 | 0 | 0 | 0 | window_detection, current_heating_setpoint, comfort_temperature, pid_p, eco_temperature, window_open_detection_time, window_open_detection_temperature, window_open_delay_time, boost_time, pid_i, quick_pair, humidity_control, humidity_setpoint, backlight |
@@ -2618,36 +2635,37 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | tesla.sv60_tvr | 0 | 0 | 0 | target_temperature, upper_temp, lower_temp, vacation_duration, boost_duration, comfort_set_temp, eco_set_temp, antifreeze_set_temp, mode, brightness, screen_orientation |
 | thaleos.thah202001 | 0 | 0 | 0 | current_heating_setpoint, window_detection, holiday_temperature, eco_temperature, away_temperature |
 | thaleos.twc_r01 | 0 | 0 | 0 | eco_mode, open_window, open_window_temperature, device_mode_type, pilot_wire_mode |
-| the_light_group.s24013 | 0 | 0 | 0 | brightness, state |
+| the_light_group.s24013 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | the_light_group.s24019 | 0 | 0 | 0 | brightness, state |
-| the_light_group.s32053 | 0 | 0 | 0 | brightness, state |
-| the_light_group.s32055 | 0 | 0 | 0 | brightness, color_temp, state |
-| third_reality.3rcb01057z | 0 | 0 | 0 | brightness, color_temp, state |
+| the_light_group.s32053 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| the_light_group.s32055 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| third_reality.3rcb01057z | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | third_reality.3rdp01072z | 0 | 0 | 0 | EP1 state, EP2 state |
 | third_reality.3rfs1108z | 0 | 0 | 0 | identify |
 | third_reality.3rsb015bz | 0 | 0 | 0 | position |
 | third_reality.3rsb02015z | 0 | 0 | 0 | position |
-| third_reality.3rsl011z | 0 | 0 | 0 | brightness, color_temp, state |
-| third_reality.3rsl012z | 0 | 0 | 0 | brightness, color_temp, state |
-| third_reality.3rsp019bz | 0 | 0 | 0 | state |
+| third_reality.3rsl011z | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| third_reality.3rsl012z | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| third_reality.3rsp019bz | 0 | 0 | 0 | state, power_on_behavior |
 | third_reality.3rsp02028bz | 0 | 0 | 0 | state |
-| third_reality.3rsp02064z | 0 | 0 | 0 | state |
+| third_reality.3rsp02064z | 0 | 0 | 0 | state, power_on_behavior |
 | third_reality.3rspe01044bz | 0 | 0 | 0 | state |
+| third_reality.3rss007z | 0 | 0 | 0 | power_on_behavior |
 | third_reality.3rss008z | 0 | 0 | 0 | state |
 | third_reality.3rss009z | 0 | 0 | 0 | state |
 | third_reality.3rwk0148z | 0 | 0 | 0 | state |
 | third_reality.3rws18bz | 0 | 0 | 0 | state |
 | third_reality.trzb3 | 0 | 0 | 0 | position |
-| third_reality_inc.3rre0194z | 0 | 0 | 0 | state |
-| tlw_global.k10_1220z | 0 | 0 | 0 | brightness, state |
-| tlw_global.k10_1230z | 0 | 0 | 0 | brightness, state |
-| tlw_global.k10_1250z | 0 | 0 | 0 | brightness, state |
+| third_reality_inc.3rre0194z | 0 | 0 | 0 | state, power_on_behavior |
+| tlw_global.k10_1220z | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| tlw_global.k10_1230z | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| tlw_global.k10_1250z | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | tnce.rmdzb_1pnl63 | 0 | 0 | 0 | state |
 | tomzn.dds238_1_z1 | 0 | 0 | 0 | state |
-| trust.zcm_300 | 0 | 0 | 0 | brightness, state |
-| trust.zled_2709 | 0 | 0 | 0 | brightness, state |
-| trust.zled_rgb9 | 0 | 0 | 0 | brightness, color_temp, state |
-| trust.zled_tune9 | 0 | 0 | 0 | brightness, color_temp, state |
+| trust.zcm_300 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| trust.zled_2709 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| trust.zled_rgb9 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup |
+| trust.zled_tune9 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
 | tuya.07p4 | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, led_switch_l1, led_switch_l2, led_switch_l3, led_switch_l4, led_bright_l1, led_bright_l2, led_bright_l3, led_bright_l4, led_warm_l1, led_warm_l2, led_warm_l3, led_warm_l4, cover_position_l1, cover_position_l2, cover_position_l3, cover_position_l4, power_on_behavior_l1, power_on_behavior_l2, power_on_behavior_l3, power_on_behavior_l4, cover_state_l1, cover_state_l2, cover_state_l3, cover_state_l4 |
 | tuya.2ct | 0 | 0 | 0 | update_frequency |
 | tuya.872wz | 0 | 0 | 0 | max_set, min_set, silent_mode, installation_height, liquid_depth_max |
@@ -2659,8 +2677,8 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | tuya.bac_001 | 0 | 0 | 0 | current_heating_setpoint, fan_mode |
 | tuya.ble_yl01 | 0 | 0 | 0 | backlightvalue, ph_max, ph_min, ec_max, ec_min, orp_max, orp_min, free_chlorine_max, free_chlorine_min |
 | tuya.bot_r15w | 0 | 0 | 0 | current_heating_setpoint, temperature_delta |
-| tuya.ck_bl702_al_01 | 0 | 0 | 0 | color_temp, state |
-| tuya.ck_bl702_al_01_7008_z102lg01_1 | 0 | 0 | 0 | color_temp, state |
+| tuya.ck_bl702_al_01 | 0 | 0 | 0 | color_temp, state, power_on_behavior |
+| tuya.ck_bl702_al_01_7008_z102lg01_1 | 0 | 0 | 0 | color_temp, state, power_on_behavior |
 | tuya.ctl_r1_ty_zigbee | 0 | 0 | 0 | presence_sensitivity, detection_range, illuminance_treshold_max, illuminance_treshold_min, detection_delay, indicator_light, detection_method |
 | tuya.ds_1450wn | 0 | 0 | 0 | state_usb_a, state_usb_c, state_plug_1, state_plug_2, countdown_usb_a, countdown_usb_c, countdown_plug_1, countdown_plug_2, switch_backlight, relay_status |
 | tuya.f3_pro | 0 | 0 | 0 | led_bright_l1, led_bright_l2, led_bright_l3, led_bright_l4, led_warm_l1, led_warm_l2, led_warm_l3, led_warm_l4, cover_position_l1, cover_position_l2, cover_position_l3, cover_position_l4, led_switch_l1, led_switch_l2, led_switch_l3, led_switch_l4, state_l1, state_l2, state_l3, state_l4, backlight_switch, cover_state_l1, cover_state_l2, cover_state_l3, cover_state_l4 |
@@ -2727,7 +2745,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | tuya.ts0013_switch_module | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
 | tuya.ts0014 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
 | tuya.ts004f | 0 | 0 | 0 | identify |
-| tuya.ts0052 | 0 | 0 | 0 | brightness, state |
+| tuya.ts0052 | 0 | 0 | 0 | brightness, state, effect |
 | tuya.ts0101 | 0 | 0 | 0 | state |
 | tuya.ts0105 | 0 | 0 | 0 | state_l1, state_l2, state_l3 |
 | tuya.ts0111 | 0 | 0 | 0 | state |
@@ -2753,23 +2771,23 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | tuya.ts0301 | 0 | 0 | 0 | position |
 | tuya.ts0301_cover_2 | 0 | 0 | 0 | favorite_position, slow_mode, cover_type, click_control |
 | tuya.ts030f | 0 | 0 | 0 | position |
-| tuya.ts0501a | 0 | 0 | 0 | brightness, state |
-| tuya.ts0501b | 0 | 0 | 0 | brightness, state |
+| tuya.ts0501a | 0 | 0 | 0 | brightness, state, effect |
+| tuya.ts0501b | 0 | 0 | 0 | brightness, state, effect |
 | tuya.ts0501b_dimmer | 0 | 0 | 0 | brightness, color_temp, state |
 | tuya.ts0501b_dimmer_2 | 0 | 0 | 0 | brightness, state |
-| tuya.ts0502a | 0 | 0 | 0 | brightness, color_temp, state |
-| tuya.ts0502b | 0 | 0 | 0 | brightness, color_temp, state |
+| tuya.ts0502a | 0 | 0 | 0 | brightness, color_temp, state, effect |
+| tuya.ts0502b | 0 | 0 | 0 | brightness, color_temp, state, effect |
 | tuya.ts0503a | 0 | 0 | 0 | brightness, state |
 | tuya.ts0503b | 0 | 0 | 0 | brightness, state |
 | tuya.ts0503b_hs | 0 | 0 | 0 | brightness, state |
 | tuya.ts0504a | 0 | 0 | 0 | brightness, color_temp, state |
 | tuya.ts0504b | 0 | 0 | 0 | brightness, color_temp, state |
-| tuya.ts0505 | 0 | 0 | 0 | brightness, color_temp, state |
+| tuya.ts0505 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | tuya.ts0505a | 0 | 0 | 0 | brightness, color_temp, state |
-| tuya.ts0505a_led | 0 | 0 | 0 | state |
+| tuya.ts0505a_led | 0 | 0 | 0 | state, effect |
 | tuya.ts0505b_1 | 0 | 0 | 0 | color_temp |
 | tuya.ts0505b_2 | 0 | 0 | 0 | brightness, color_temp, state |
-| tuya.ts0505b_3 | 0 | 0 | 0 | brightness, color_temp, state |
+| tuya.ts0505b_3 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | tuya.ts0505b_hs | 0 | 0 | 0 | brightness, color_temp, state |
 | tuya.ts0601_1gang_switch | 0 | 0 | 0 | state, backlight_mode |
 | tuya.ts0601_2gang_switch | 0 | 0 | 0 | state_l1, state_l2, backlight_mode |
@@ -2847,15 +2865,15 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | tuya.ts0726_multi_3_gang | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
 | tuya.ts0726_multi_4_gang | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
 | tuya.ts0726_switch_4g_2s | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
-| tuya.ts0901 | 0 | 0 | 0 | brightness, state |
-| tuya.ts1101_dimmer_module_1ch | 0 | 0 | 0 | brightness, state |
+| tuya.ts0901 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| tuya.ts1101_dimmer_module_1ch | 0 | 0 | 0 | brightness, state, effect |
 | tuya.ts110e_2gang_2 | 0 | 0 | 0 | EP1 state, EP2 state |
-| tuya.ts202pir1_z | 0 | 0 | 0 | state |
-| tuya.ts202pir2_z | 0 | 0 | 0 | state |
-| tuya.ts202pir3_z | 0 | 0 | 0 | state |
+| tuya.ts202pir1_z | 0 | 0 | 0 | state, power_on_behavior |
+| tuya.ts202pir2_z | 0 | 0 | 0 | state, power_on_behavior |
+| tuya.ts202pir3_z | 0 | 0 | 0 | state, power_on_behavior |
 | tuya.tv02_zigbee | 0 | 0 | 0 | open_window, current_heating_setpoint, holiday_temperature, boost_timeset_countdown, open_window_temperature, comfort_temperature, eco_temperature, working_day |
 | tuya.tw_03 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
-| tuya.tyzs1l | 0 | 0 | 0 | brightness |
+| tuya.tyzs1l | 0 | 0 | 0 | brightness, effect |
 | tuya.tz3000_a8mhmsol | 0 | 0 | 0 | EP1 state, EP2 state |
 | tuya.tz3000_h1ipgkwn | 0 | 0 | 0 | EP1 state, EP2 state |
 | tuya.tz3000_mw1pqqqt | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
@@ -2897,29 +2915,29 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | tuya.zy_m100_s_3 | 0 | 0 | 0 | sensitivity, keep_time |
 | tuya.zy_n1 | 0 | 0 | 0 | collect_time, noise_hold_time, indicator, noise_delay, report_mode, report_threshold |
 | tuya.zy_zhps01_24g | 0 | 0 | 0 | presence_delay, movesensitivity, breathsensitivity, movedistance_max, movedistance_min, breathdistance_max, breathdistance_min, self_learning |
-| ubisys.s1 | 0 | 0 | 0 | state |
-| ubisys.s1_r | 0 | 0 | 0 | state |
+| ubisys.s1 | 0 | 0 | 0 | state, power_on_behavior |
+| ubisys.s1_r | 0 | 0 | 0 | state, power_on_behavior |
 | uhome.twv | 0 | 0 | 0 | state |
 | vareo.hyt001zb | 0 | 0 | 0 | current_heating_setpoint, holiday_days, holiday_temperature, hysteresis, sensor_type |
-| vav.vav_256215_mod1 | 0 | 0 | 0 | state |
-| vav.vav_256215_mod2 | 0 | 0 | 0 | state |
-| vbled.43023 | 0 | 0 | 0 | brightness, state |
-| vesternet.ves_zb_dim_004 | 0 | 0 | 0 | brightness, state |
+| vav.vav_256215_mod1 | 0 | 0 | 0 | state, power_on_behavior |
+| vav.vav_256215_mod2 | 0 | 0 | 0 | state, power_on_behavior |
+| vbled.43023 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| vesternet.ves_zb_dim_004 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | vesternet.ves_zb_hld_017 | 0 | 0 | 0 | state |
 | vesternet.ves_zb_mot_019 | 0 | 0 | 0 | position |
 | vesternet.ves_zb_swi_005 | 0 | 0 | 0 | state |
 | vesternet.ves_zb_swi_015 | 0 | 0 | 0 | EP1 state, EP2 state |
 | videosec.krc_103 | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6 |
-| villeroy_boch.c0040000 | 0 | 0 | 0 | brightness, color_temp, state |
-| villeroy_boch.c5850000 | 0 | 0 | 0 | brightness, color_temp, state |
-| villeroy_boch.ec1366 | 0 | 0 | 0 | brightness, color_temp, state |
+| villeroy_boch.c0040000 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| villeroy_boch.c5850000 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| villeroy_boch.ec1366 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
 | vimar.03981 | 0 | 0 | 0 | state |
 | vimar.03982 | 0 | 0 | 0 | position |
 | vimar.14592_0 | 0 | 0 | 0 | state |
 | vimar.14593 | 0 | 0 | 0 | state |
 | vimar.14594 | 0 | 0 | 0 | position |
-| vimar.14595_0 | 0 | 0 | 0 | brightness, state |
-| vrey.vr_x701u | 0 | 0 | 0 | state |
+| vimar.14595_0 | 0 | 0 | 0 | brightness, state, effect |
+| vrey.vr_x701u | 0 | 0 | 0 | state, power_on_behavior |
 | vsmart.hs_sw100zb_vnm | 0 | 0 | 0 | state |
 | vsmart.hs_sw200zb_vnm | 0 | 0 | 0 | EP1 state, EP2 state |
 | vsmart.hs_sw300zb_vnm | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
@@ -2927,27 +2945,27 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | waxman.8850100 | 0 | 0 | 0 | state |
 | wenzhi.mtd285_zb | 0 | 0 | 0 | min_distance, max_distance, configuration_gate, move_threshold, presence_threshold, delay_time, gate_enable_01, gate_enable_02, gate_enable_03, gate_enable_04, gate_enable_05, gate_enable_06, gate_enable_07, gate_enable_08, gate_enable_09, gate_enable_10, gate_enable_11, debug_switch, led_mode, judge_logic, device_control, presence_sensitivity, move_sensitivity, scene_mode, illuminance_report, move_detect, distance_report, speed_report |
 | wenzhi.wz_m100 | 0 | 0 | 0 | sensitivity, minimum_range, maximum_range, interval_time, detection_delay, fading_time |
-| weten.1gnnts | 0 | 0 | 0 | state |
+| weten.1gnnts | 0 | 0 | 0 | state, power_on_behavior |
 | weten.pci_e | 0 | 0 | 0 | state, rf_pairing, buzzer_feedback |
-| wisdom.dmz250 | 0 | 0 | 0 | brightness, state |
+| wisdom.dmz250 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | woox.r9077 | 0 | 0 | 0 | brightness, color_temp, state |
-| xal.050_0131558m | 0 | 0 | 0 | brightness, state |
-| xal.050_0511558f | 0 | 0 | 0 | brightness, state |
-| xal.050_1212558h | 0 | 0 | 0 | brightness, state |
+| xal.050_0131558m | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| xal.050_0511558f | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
+| xal.050_1212558h | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | xiaomi.zncz02lm | 0 | 0 | 0 | state |
 | xiaomi.zncz03lm | 0 | 0 | 0 | state |
 | xiaomi.zncz04lm | 0 | 0 | 0 | state |
-| xinghuoyuan.x2sk11 | 0 | 0 | 0 | state |
+| xinghuoyuan.x2sk11 | 0 | 0 | 0 | state, power_on_behavior |
 | yandex.yndx_00518 | 0 | 0 | 0 | state |
-| yandex.yndx_00530 | 0 | 0 | 0 | brightness, state |
+| yandex.yndx_00530 | 0 | 0 | 0 | brightness, state, effect, power_on_behavior |
 | yandex.yndx_00532 | 0 | 0 | 0 | EP1 state, EP2 state |
 | yandex.yndx_00538 | 0 | 0 | 0 | EP1 state, EP2 state |
 | yandex.yndx_00591 | 0 | 0 | 0 | position |
 | yija.yija_m8_pro_en_fyo3jcz7 | 0 | 0 | 0 | time_display, backlight, radar, countdown_l1, state_l1, curtain_switch_l1, dimmer_switch_l1, countdown_l2, state_l2, curtain_switch_l2, dimmer_switch_l2, countdown_l3, state_l3, curtain_switch_l3, dimmer_switch_l3, countdown_l4, state_l4, curtain_switch_l4, dimmer_switch_l4, language, power_on_behavior, mode_l1, power_on_behavior_l1, mode_l2, power_on_behavior_l2, mode_l3, power_on_behavior_l3, mode_l4, power_on_behavior_l4 |
-| ynoa.8718801528204 | 0 | 0 | 0 | brightness, color_temp, state |
-| ynoa.8718801528273 | 0 | 0 | 0 | brightness, color_temp, state |
-| ynoa.la_a60_cct | 0 | 0 | 0 | brightness, color_temp, state |
-| ynoa.la_gu10_rgbw | 0 | 0 | 0 | brightness, color_temp, state |
+| ynoa.8718801528204 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
+| ynoa.8718801528273 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| ynoa.la_a60_cct | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, effect, power_on_behavior |
+| ynoa.la_gu10_rgbw | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | ynoa.la_plug_10amp | 0 | 0 | 0 | state |
 | yokis.mfp_up | 0 | 0 | 0 | identify |
 | yokis.mtr1300e_up | 0 | 0 | 0 | state, identify |
@@ -2958,16 +2976,16 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | yokis.tlc1_up | 0 | 0 | 0 | identify |
 | yokis.tlm1_up | 0 | 0 | 0 | identify |
 | yookee.d10110 | 0 | 0 | 0 | position |
-| ysrsai.ysr_mini_01_dimmer | 0 | 0 | 0 | brightness, state |
+| ysrsai.ysr_mini_01_dimmer | 0 | 0 | 0 | brightness, state, effect |
 | ysrsai.ysr_mini_01_rgbcct | 0 | 0 | 0 | brightness, color_temp, state |
-| ysrsai.ysr_mini_01_wwcw | 0 | 0 | 0 | brightness, color_temp, state |
+| ysrsai.ysr_mini_01_wwcw | 0 | 0 | 0 | brightness, color_temp, state, effect |
 | zbeacon.th03 | 0 | 0 | 0 | identify |
 | zbeacon.ts0721 | 0 | 0 | 0 | state |
-| zemismart.hgzb_dlc4_n15b | 0 | 0 | 0 | brightness, color_temp, state |
+| zemismart.hgzb_dlc4_n15b | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | zemismart.kes_606us_l1 | 0 | 0 | 0 | state |
 | zemismart.kes_606us_l4 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
-| zemismart.lxn56_ss27lx1_1 | 0 | 0 | 0 | state |
-| zemismart.lxzb_12a | 0 | 0 | 0 | brightness, color_temp, state |
+| zemismart.lxn56_ss27lx1_1 | 0 | 0 | 0 | state, power_on_behavior |
+| zemismart.lxzb_12a | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | zemismart.tb25 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
 | zemismart.zigbee_b09_uk | 0 | 0 | 0 | EP1 state, EP2 state |
 | zemismart.zm16b | 0 | 0 | 0 | click_control |
@@ -2980,7 +2998,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | zemismart.zms_208us_2 | 0 | 0 | 0 | countdown_l1, countdown_l2 |
 | zemismart.zms_208us_3 | 0 | 0 | 0 | countdown_l1, countdown_l2, countdown_l3 |
 | zemismart.zmz609_2 | 0 | 0 | 0 | state_l1, state_l2, countdown_l1, countdown_l2, radar_switch, backlight, radar_distance, screen_off_time |
-| zipato.rgbw2_zbee27 | 0 | 0 | 0 | brightness, color_temp, state |
+| zipato.rgbw2_zbee27 | 0 | 0 | 0 | brightness, color_temp, state, color_temp_startup, power_on_behavior |
 | zorro_alert.zr360cdb | 0 | 0 | 0 | backlight_mode |
 | zsviot.pn16 | 0 | 0 | 0 | state_all, state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, state_l7, state_l8, state_l9, state_l10, state_l11, state_l12, state_l13, state_l14, state_l15, state_l16, power_on_behavior, switch_mode_l11_l12, switch_mode_l13_l14, switch_mode_l15_l16 |
 | zsviot.pn6 | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, state, power_on_behavior, switch_mode_l1_l2, switch_mode_l3_l4, switch_mode_l5_l6 |
@@ -3083,12 +3101,9 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [etop.ht_08](../devices/etop/ht_08.cpp) | - | 0 | 8 |
 | [etop.ht_10](../devices/etop/ht_10.cpp) | - | 0 | 8 |
 | [evanell.ez200](../devices/evanell/ez200.cpp) | - | 0 | 8 |
-| [ewelink.ck_bl702_msw_01_7010](../devices/ewelink/ck_bl702_msw_01_7010.cpp) | - | 0 | 2 |
 | [ewelink.ck_bl702_router_01_7018](../devices/ewelink/ck_bl702_router_01_7018.cpp) | - | 0 | 2 |
 | [ewelink.sa_003_zigbee](../devices/ewelink/sa_003_zigbee.cpp) | - | 0 | 2 |
-| [ewelink.sa_030_1](../devices/ewelink/sa_030_1.cpp) | - | 0 | 2 |
 | [ewelink.switch_zr02](../devices/ewelink/switch_zr02.cpp) | - | 0 | 2 |
-| [ewelink.switch_zr03_1](../devices/ewelink/switch_zr03_1.cpp) | - | 0 | 2 |
 | [ewelink.ws01](../devices/ewelink/ws01.cpp) | - | 0 | 1 |
 | [ewelink.zb_sw01](../devices/ewelink/zb_sw01.cpp) | - | 0 | 2 |
 | [feibit.sss401zb](../devices/feibit/sss401zb.cpp) | - | 0 | 1 |
@@ -3154,7 +3169,6 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [lupus.12031](../devices/lupus/12031.cpp) | - | 0 | 4 |
 | [lupus.ls12128](../devices/lupus/ls12128.cpp) | - | 0 | 4 |
 | [makediy.md_gate_zb1](../devices/makediy/md_gate_zb1.cpp) | - | 0 | 4 |
-| [manhot.zbc_zb1gsp](../devices/manhot/zbc_zb1gsp.cpp) | - | 0 | 4 |
 | [meian.md_2105r_zb](../devices/meian/md_2105r_zb.cpp) | - | 0 | 8 |
 | [miele.km6839](../devices/miele/km6839.cpp) | - | 0 | 2 |
 | [moes.bht_002](../devices/moes/bht_002.cpp) | - | 0 | 8 |
@@ -4160,6 +4174,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [evvr.srb01](../devices/evvr/srb01.cpp) | switch | 0 | 2 |
 | [ewelink.am25b_1_25_es_e_z](../devices/ewelink/am25b_1_25_es_e_z.cpp) | battery, lift, voltage | 0 | 5 |
 | [ewelink.ck_bl702_al_01_1](../devices/ewelink/ck_bl702_al_01_1.cpp) | level, mired, switch | 0 | 6 |
+| [ewelink.ck_bl702_msw_01_7010](../devices/ewelink/ck_bl702_msw_01_7010.cpp) | - | 0 | 2 |
 | [ewelink.ck_mg22_jldj_01_7015](../devices/ewelink/ck_mg22_jldj_01_7015.cpp) | battery, lift, voltage | 0 | 5 |
 | [ewelink.ck_tlsr8258_l5pi_01_7009](../devices/ewelink/ck_tlsr8258_l5pi_01_7009.cpp) | level, mired, switch | 0 | 6 |
 | [ewelink.ck_tlsr8656_ss5_01_7035](../devices/ewelink/ck_tlsr8656_ss5_01_7035.cpp) | battery, smoke | 0 | 7 |
@@ -4169,7 +4184,9 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [ewelink.myrx25z_1](../devices/ewelink/myrx25z_1.cpp) | battery, lift, voltage | 0 | 5 |
 | [ewelink.nas_ab03b3](../devices/ewelink/nas_ab03b3.cpp) | battery, low_battery | 0 | 9 |
 | [ewelink.nas_ab06b3](../devices/ewelink/nas_ab06b3.cpp) | battery, low_battery | 0 | 9 |
+| [ewelink.sa_030_1](../devices/ewelink/sa_030_1.cpp) | - | 0 | 2 |
 | [ewelink.snzb_05](../devices/ewelink/snzb_05.cpp) | battery, low_battery, voltage, water_leak | 0 | 5 |
+| [ewelink.switch_zr03_1](../devices/ewelink/switch_zr03_1.cpp) | - | 0 | 2 |
 | [ewelink.zb_sw02](../devices/ewelink/zb_sw02.cpp) | switch | 0 | 2 |
 | [ewelink.zb_sw03](../devices/ewelink/zb_sw03.cpp) | switch | 0 | 2 |
 | [ewelink.zb_sw04](../devices/ewelink/zb_sw04.cpp) | switch | 0 | 2 |
@@ -5286,6 +5303,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [manhot.mh03_4z_oled](../devices/manhot/mh03_4z_oled.cpp) | - | 22 | 8 |
 | [manhot.mh03_6z_oled](../devices/manhot/mh03_6z_oled.cpp) | - | 28 | 8 |
 | [manhot.mh03_8z_oled](../devices/manhot/mh03_8z_oled.cpp) | - | 34 | 8 |
+| [manhot.zbc_zb1gsp](../devices/manhot/zbc_zb1gsp.cpp) | - | 0 | 4 |
 | [matcall.zg401224](../devices/matcall/zg401224.cpp) | level, switch | 0 | 4 |
 | [matcall.zg430700](../devices/matcall/zg430700.cpp) | level, switch | 0 | 4 |
 | [mazda.tr_m2z](../devices/mazda/tr_m2z.cpp) | - | 11 | 8 |

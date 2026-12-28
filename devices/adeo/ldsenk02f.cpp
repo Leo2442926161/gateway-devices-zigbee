@@ -1,3 +1,4 @@
 ZB_DEVICE("ADEO", "LDSENK02F")
 ZB_MODEL("LDSENK02F")
 ZB_PROPERTY(switch, GetSet)
+ZB_SETTING(power_on_behavior)

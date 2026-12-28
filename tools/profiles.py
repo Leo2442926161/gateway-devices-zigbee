@@ -3,7 +3,7 @@ import argparse
 import re
 from pathlib import Path
 
-from find import profiles
+from find import has_decoder, profiles
 from operations import control_rules, setup_steps
 
 RULES = (
@@ -52,7 +52,7 @@ def generate(path: Path, selected: str) -> None:
     attributes = ["    {},"]
     plans = ["    {},"]
     shared_plans = {}
-    routes = {(0, 0, 0, 0, 0, 0, 0, 0, 0): 0}
+    routes = {(0,) * 13: 0}
     requests = ["    {},"]
     controls = ["    {},"]
     declarations = []
@@ -117,7 +117,10 @@ def generate(path: Path, selected: str) -> None:
         for rule in ("level", "mired", "lift_inverse" if "lift_inverse" in props else "lift"):
             spec = props.get(rule, ["State"])
             bounds.extend(spec[1:] if "Set" in spec[0] else [0, 0])
-        route = tuple(masks + bounds + [int(row["identify"])])
+        settings = row["settings"]
+        bounds.extend(settings.get("color_temp_startup", [0, 0]))
+        route = tuple(masks + bounds + [int(row["identify"]), int("power_on_behavior" in settings),
+                                        int("effect" in settings)])
         index = routes.setdefault(route, len(routes))
         return f'{{"{name}", {mask}u, {start}, {len(points)-start}, {row["services"]}, {group}, {plan}, {index}, {row.get("endpoint", 0)}, {decoder}}}'
 
@@ -134,7 +137,7 @@ def generate(path: Path, selected: str) -> None:
         records.append(f"    {record(row)},")
         for child in row["endpoints"]:
             endpoints.append(f"    {{&kProfiles[{index}], {child['endpoint']}, {record(child)}}},")
-        active += any(r["decoders"] or r["points"] or r["custom"] or r["texts"] for r in row["endpoints"] or [row])
+        active += any(has_decoder(r) for r in row["endpoints"] or [row])
     if not records:
         raise ValueError("No matching profile")
     flags = [f"constexpr uint32_t k{r.title().replace('_', '')} = 1u << {i};" for i, r in enumerate(RULES)]

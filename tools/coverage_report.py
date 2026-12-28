@@ -1,9 +1,10 @@
 """List the exact scope of each adapter. Write a build report."""
 import argparse
 import csv
+from collections import Counter, defaultdict
 from pathlib import Path
 
-from find import profiles
+from find import has_decoder, profiles
 from display import describe
 
 
@@ -41,6 +42,11 @@ def compare(row: dict, fields: list) -> list[dict]:
     return result
 
 
+def safe(value: str) -> str:
+    """Prevent spreadsheet formulas in public names."""
+    return "'" + value if value.lstrip().startswith(("=", "+", "-", "@")) else value
+
+
 def comparison(rows: list, output: Path) -> None:
     """Export one row per catalog property and distinguish unmatched names from access gaps."""
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -52,9 +58,6 @@ def comparison(rows: list, output: Path) -> None:
         def directions(mask: int) -> str:
             return " ".join(name for bit, name in [(1, "state/event"), (2, "set/invoke"), (4, "get")] if mask & bit)
 
-        def safe(value: str) -> str:
-            return "'" + value if value.lstrip().startswith(("=", "+", "-", "@")) else value
-
         for row in rows:
             prefix = [row["id"], int(row["conditional"])]
             items = compare(row, describe(row))
@@ -65,6 +68,30 @@ def comparison(rows: list, output: Path) -> None:
                 writer.writerow([*prefix, safe(item["key"]), safe(item["channel"]), item["widget"],
                                  directions(expected), directions(actual), directions(expected & ~actual),
                                  directions(actual & ~expected), item["result"]])
+
+
+def manufacturers(rows: list, output: Path) -> None:
+    """Count product outcomes separately from individual property discrepancies."""
+    groups = defaultdict(Counter)
+    gaps = defaultdict(Counter)
+    for row in rows:
+        vendor = row["manufacturer"]
+        counts = groups[vendor]
+        items = compare(row, describe(row))
+        bad = [item for item in items if item["result"] != "matched"]
+        counts["products"] += 1
+        counts["review" if bad else "matched" if items else "no catalog"] += 1
+        counts.update(item["result"] for item in bad)
+        gaps[vendor].update(item["key"] for item in bad)
+    columns = ["products", "matched", "review", "no catalog", "missing property", "access differs",
+               "check channel", "ambiguous"]
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("w", encoding="ascii", errors="backslashreplace", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(["manufacturer", *columns, "frequent gaps"])
+        for vendor in sorted(groups, key=lambda v: (-groups[v]["products"], v)):
+            summary = " / ".join(f"{key} ({n})" for key, n in gaps[vendor].most_common(5))
+            writer.writerow([safe(vendor), *(groups[vendor][k] for k in columns), safe(summary)])
 
 
 def inventory(rows: list, output: Path) -> None:
@@ -95,7 +122,7 @@ def inventory(rows: list, output: Path) -> None:
 def _report(rows: list) -> str:
     active, pending = [], []
     for row in rows:
-        group = active if any(r["custom"] or r["decoders"] or r["points"] or r["texts"]
+        group = active if any(has_decoder(r)
                               for r in row["endpoints"] or [row]) else pending
         group.append(row)
     lines = ["# Product coverage", "",
@@ -156,9 +183,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, nargs="?", default=Path("build/coverage.md"))
     parser.add_argument("--inventory", type=Path)
+    parser.add_argument("--manufacturers", type=Path)
     parser.add_argument("--compare", type=Path)
     args = parser.parse_args()
     rows = list(profiles())
+    if args.manufacturers:
+        manufacturers(rows, args.manufacturers)
     if args.compare:
         comparison(rows, args.compare)
     if args.inventory:

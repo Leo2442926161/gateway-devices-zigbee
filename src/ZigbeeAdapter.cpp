@@ -31,7 +31,10 @@ struct StandardAccess
     uint16_t levelMin, levelMax;
     uint16_t miredMin, miredMax;
     uint16_t liftMin, liftMax;
+    uint16_t startupMin, startupMax;
     bool identify;
+    bool powerOnBehavior;
+    bool effect;
 };
 
 struct Endpoint
@@ -346,6 +349,7 @@ std::optional<Reading> DecodeSensorReports(const Profile & profile, uint16_t clu
 #define ZB_MODEL(...)
 #define ZB_MATCH(...)
 #define ZB_RESERVED(...)
+#define ZB_SETTING(...)
 #define ZB_IDENTIFY()
 #define ZB_PROPERTY(...)
 #define ZB_SLIDER(...)
@@ -385,6 +389,7 @@ std::optional<Reading> DecodeSensorReports(const Profile & profile, uint16_t clu
 #undef ZB_MODEL
 #undef ZB_MATCH
 #undef ZB_RESERVED
+#undef ZB_SETTING
 #undef ZB_IDENTIFY
 #undef ZB_PROPERTY
 #undef ZB_SLIDER
@@ -498,22 +503,40 @@ const ManualAttribute * FindManual(const Profile & profile, std::string_view nam
     return nullptr;
 }
 
-Request AttributeRequest(const ManualAttribute & field, uint8_t sequence)
+const zcl::Attribute * StartupAttribute(const StandardAccess & access, std::string_view key)
 {
-    const bool write = field.maxLength != 0;
-    Request request{ write ? Operation::Write : Operation::Read, field.endpoint, field.cluster, 0, {} };
+    if (access.powerOnBehavior && key == "power_on_behavior")
+    {
+        return &zcl::OnOff::StartUpOnOff;
+    }
+    if (access.startupMin && key == "color_temp_startup")
+    {
+        return &zcl::ColorControl::StartUpColorTemperature;
+    }
+    return nullptr;
+}
+
+bool ValidStartupTemperature(const StandardAccess & access, int32_t value)
+{
+    return value == UINT16_MAX || (value >= access.startupMin && value <= access.startupMax);
+}
+
+Request AttributeRequest(uint8_t endpoint, uint16_t cluster, uint16_t manufacturer, uint16_t attribute,
+                         uint8_t sequence, bool write = false)
+{
+    Request request{ write ? Operation::Write : Operation::Read, endpoint, cluster, 0, {} };
     const auto putWord = [&](uint16_t word) {
         request.zcl[request.size++] = static_cast<uint8_t>(word);
         request.zcl[request.size++] = static_cast<uint8_t>(word >> 8);
     };
-    request.zcl[request.size++] = field.manufacturer ? 4 : 0;
-    if (field.manufacturer)
+    request.zcl[request.size++] = manufacturer ? 4 : 0;
+    if (manufacturer)
     {
-        putWord(field.manufacturer);
+        putWord(manufacturer);
     }
     request.zcl[request.size++] = sequence;
     request.zcl[request.size++] = static_cast<uint8_t>(write ? zcl::Command::WriteAttributes : zcl::Command::ReadAttributes);
-    putWord(field.attribute);
+    putWord(attribute);
     return request;
 }
 } // namespace
@@ -525,7 +548,7 @@ std::optional<Request> EncodeRead(const Profile & profile, std::string_view prop
     {
         return std::nullopt;
     }
-    return AttributeRequest(*field, sequence);
+    return AttributeRequest(field->endpoint, field->cluster, field->manufacturer, field->attribute, sequence);
 }
 
 std::optional<Request> ReadAt(const Profile & profile, uint8_t endpoint, std::string_view property, uint8_t sequence)
@@ -534,11 +557,15 @@ std::optional<Request> ReadAt(const Profile & profile, uint8_t endpoint, std::st
     {
         return std::nullopt;
     }
+    if (const auto * field = StartupAttribute(kStandard[profile.standard], property))
+    {
+        return AttributeRequest(endpoint, field->cluster, 0, field->id, sequence);
+    }
     for (const auto & row : kAttributes)
     {
         if ((kStandard[profile.standard].reads & row.rule) && row.property == property)
         {
-            return AttributeRequest({ row.property, endpoint, row.field.cluster, 0, row.field.id, 0, 0, false }, sequence);
+            return AttributeRequest(endpoint, row.field.cluster, 0, row.field.id, sequence);
         }
     }
     return std::nullopt;
@@ -561,6 +588,32 @@ std::optional<Request> SetAt(const Profile & profile, uint8_t endpoint, std::str
         return std::nullopt;
     }
     const auto & access = kStandard[profile.standard];
+    if (access.effect && property == "effect")
+    {
+        constexpr uint8_t effects[] = { 0, 1, 2, 11, 254, 255 };
+        if (value < 0 || static_cast<size_t>(value) >= std::size(effects))
+        {
+            return std::nullopt;
+        }
+        constexpr uint8_t triggerEffect = 0x40;
+        return Request{ Operation::Command, endpoint, zcl::Identify::Id, 5, { 1, sequence, triggerEffect, effects[value], 0 } };
+    }
+    if (const auto * field = StartupAttribute(access, property))
+    {
+        const bool power = field->type == zcl::Type::Enum8;
+        if (power ? (value < 0 || value > 3) : !ValidStartupTemperature(access, value))
+        {
+            return std::nullopt;
+        }
+        auto request = AttributeRequest(endpoint, field->cluster, 0, field->id, sequence, true);
+        request.zcl[request.size++] = static_cast<uint8_t>(field->type);
+        request.zcl[request.size++] = static_cast<uint8_t>(power && value == 3 ? 255 : value);
+        if (!power)
+        {
+            request.zcl[request.size++] = static_cast<uint8_t>(value >> 8);
+        }
+        return request;
+    }
     for (const auto & row : kAttributes)
     {
         if (!(row.rule & access.writes) || row.property != property)
@@ -615,7 +668,7 @@ bool WithPasswordRequest(const Profile & profile, std::string_view property, std
             return false;
         }
     }
-    auto request = AttributeRequest(*field, sequence);
+    auto request = AttributeRequest(field->endpoint, field->cluster, field->manufacturer, field->attribute, sequence, true);
     if (request.size + 2 + value.size() > sizeof(request.zcl))
     {
         return false;
@@ -655,7 +708,8 @@ const Profile * FindEndpoint(const Profile & product, uint8_t endpoint)
 
 bool HasDecoder(const Profile & profile)
 {
-    if (profile.rules || profile.pointCount || profile.decoder || kPlans[profile.plan].texts)
+    const auto & access = kStandard[profile.standard];
+    if (access.powerOnBehavior || access.startupMin || profile.rules || profile.pointCount || profile.decoder || kPlans[profile.plan].texts)
     {
         return true;
     }
@@ -1076,6 +1130,23 @@ std::optional<Reading> DecodeStandardFrame(const Profile & profile, uint16_t clu
 std::optional<Reading> DecodeAttribute(const Profile & profile, uint16_t cluster, uint16_t attribute, uint8_t type,
                                        std::string_view bytes)
 {
+    const auto & access = kStandard[profile.standard];
+    if (access.powerOnBehavior && zcl::OnOff::StartUpOnOff.Matches(cluster, attribute, type) && bytes.size() == 1)
+    {
+        const auto raw = static_cast<uint8_t>(bytes[0]);
+        if (raw <= 2 || raw == 255)
+        {
+            return Reading{ "power_on_behavior", raw == 255 ? 3 : raw, 1 };
+        }
+    }
+    if (access.startupMin && zcl::ColorControl::StartUpColorTemperature.Matches(cluster, attribute, type) && bytes.size() == 2)
+    {
+        const int32_t raw = static_cast<uint8_t>(bytes[0]) | (static_cast<uint8_t>(bytes[1]) << 8);
+        if (ValidStartupTemperature(access, raw))
+        {
+            return Reading{ "color_temp_startup", raw, 1 };
+        }
+    }
     for (const auto & row : kAttributes)
     {
         if (!(profile.rules & row.rule) || !row.field.Matches(cluster, attribute, type))

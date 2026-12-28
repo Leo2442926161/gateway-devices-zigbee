@@ -1,3 +1,4 @@
 ZB_DEVICE("SONOFF", "MINI-ZB1GSP")
 ZB_MODEL("MINI-ZB1GSP")
 ZB_PROPERTY(switch, GetSet)
+ZB_SETTING(power_on_behavior)

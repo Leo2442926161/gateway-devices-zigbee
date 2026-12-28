@@ -4,3 +4,5 @@ ZB_FINGERPRINT(R"fp({"modelID":"Candeo Zigbee Dimmer","softwareBuildID":"1.04","
 ZB_FINGERPRINT(R"fp({"modelID":"Candeo Zigbee Dimmer","softwareBuildID":"1.20","dateCode":"20240813"})fp")
 ZB_SLIDER(level, GetSet, 1, 254)
 ZB_PROPERTY(switch, GetSet)
+ZB_SETTING(effect)
+ZB_SETTING(power_on_behavior)

@@ -1,3 +1,4 @@
 ZB_DEVICE("Konke", "KK-LP-Q01D")
 ZB_MODEL("3AFE292000068621")
 ZB_PROPERTY(switch, GetSet)
+ZB_SETTING(power_on_behavior)

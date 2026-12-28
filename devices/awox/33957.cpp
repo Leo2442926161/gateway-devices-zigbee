@@ -6,3 +6,6 @@ ZB_FINGERPRINT(R"fp({"type":"Router","manufacturerName":"AwoX","modelID":"TLSR82
 ZB_SLIDER(level, GetSet, 1, 254)
 ZB_SLIDER(mired, GetSet, 153, 454)
 ZB_PROPERTY(switch, GetSet)
+ZB_SETTING(color_temp_startup, 153, 454)
+ZB_SETTING(effect)
+ZB_SETTING(power_on_behavior)

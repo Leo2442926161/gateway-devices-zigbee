@@ -1,3 +1,4 @@
 ZB_DEVICE("Legrand", "412173")
 ZB_MODEL(" Dry contact\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000")
 ZB_PROPERTY(switch, GetSet)
+ZB_SETTING(power_on_behavior)

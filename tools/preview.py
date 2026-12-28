@@ -53,6 +53,10 @@ def preview(row: dict, decoder: Path | None = None) -> str:
                 key = (case["cluster"], case["zcl"])
                 frames.setdefault(key, {})[case["property"]] = case["expected"]
         if not cases and not section["custom"] and not section["secrets"]:
+            if "power_on_behavior" in section["settings"]:
+                frames[6, "182a0103400030ff"] = {"power_on_behavior": [3, 1]}
+            if "color_temp_startup" in section["settings"]:
+                frames[768, "182a0a104021ffff"] = {"color_temp_startup": [65535, 1]}
             for rule in section["decoders"]:
                 if rule in EXAMPLES:
                     cluster, data, key, value = EXAMPLES[rule]

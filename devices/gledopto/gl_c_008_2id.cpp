@@ -4,3 +4,4 @@ ZB_FINGERPRINT(R"fp({"type":"Router","manufacturerName":"GLEDOPTO","modelID":"GL
 ZB_PROPERTY(level, Get)
 ZB_PROPERTY(mired, Get)
 ZB_PROPERTY(switch, Get)
+ZB_SETTING(color_temp_startup, 150, 500)

@@ -80,3 +80,13 @@ const readings = new DeviceReadings([bound]);
 assert.equal(readings.update(1, "brightness", [72,1]), false);
 assert.equal(readings.update(12, "brightness", [72,1]), true);
 assert.equal(readings.format(bound), "72");
+
+const startupFields = catalog.profiles["adeo.9cza_a806st_q1z"].map(i => catalog.fields[i]);
+const startup = startupFields.find(f => f.key === "color_temp_startup");
+const effect = startupFields.find(f => f.key === "effect");
+assert.equal(commandInput(startup, "65535"), 65535);
+assert.equal(commandInput(startup, "371"), null);
+assert.equal(formatReading(startup, new Map([[startup.key, [65535, 1]]]), startupFields), "Previous");
+assert.equal(commandInput(effect, "5"), 5);
+assert.equal(commandInput(effect, "6"), null);
+assert.equal(formatReading(effect, new Map([["effect", [2, 1]]]), startupFields), "Unavailable");

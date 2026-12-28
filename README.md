@@ -28,7 +28,7 @@ See the [HS1SA-E-PLUS adapter](devices/heiman/hs1sa_e_plus.cpp) for binding, rep
 
 ## Check feature coverage
 
-Run `python3 -B tools/coverage_report.py --compare build/properties.csv` to compare the public catalog with compiled state, refresh and write or action declarations. Inspect channel differences manually. A matching name and access mask do not verify the payload, reporting schedule, nested options or device firmware. See the [CO alarm](devices/heiman/hs1ca_e_plus.cpp) and its [synthetic frames](tests/heiman/hs1ca_e_plus.json).
+Run `python3 -B tools/coverage_report.py --compare build/properties.csv --manufacturers build/manufacturers.csv` to compare the public catalog with compiled state, refresh and write or action declarations. The manufacturer report groups products by result and counts individual property discrepancies in separate columns. Inspect channel differences manually. A matching name and access mask do not verify the payload, reporting schedule, nested options or device firmware. See the [CO alarm](devices/heiman/hs1ca_e_plus.cpp) and its [synthetic frames](tests/heiman/hs1ca_e_plus.json).
 
 ## Manufacturer data points
 

@@ -1,3 +1,4 @@
 ZB_DEVICE("CASAIA", "CSAC451-WTC-E")
 ZB_MODEL("CSAC451-WTC-E")
 ZB_PROPERTY(switch, GetSet)
+ZB_SETTING(power_on_behavior)

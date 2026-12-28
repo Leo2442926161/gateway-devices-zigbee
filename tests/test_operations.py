@@ -1,5 +1,7 @@
 """Check the published smoke alarm properties and reject invalid setup rules."""
+import csv
 import json
+import tempfile
 import sys
 import unittest
 from pathlib import Path
@@ -7,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from find import profiles, frame_cases
-from coverage_report import compare
+from coverage_report import compare, manufacturers
 from display import describe
 from zcl import Operations as Declarations, dictionary
 from operations import control_rules, setup_steps
@@ -15,6 +17,21 @@ from operations import control_rules, setup_steps
 
 class Operations(unittest.TestCase):
     """Verify the declared directions independently of frame encoding."""
+
+    def test_manufacturer_report(self) -> None:
+        """Count a product with multiple missing properties only once for review."""
+        model = next(profiles("ikea.90504044"))
+        rows = [dict(model, capabilities=items) for items in [
+            [], [dict(property="effect", access=2)],
+            [dict(property="unknown"), dict(property="missing"), dict(property="effect", access=7)]]]
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / "manufacturers.csv"
+            manufacturers(rows, output)
+            with output.open() as stream:
+                vendor, = csv.DictReader(stream)
+        self.assertEqual([vendor[k] for k in ("manufacturer", "products", "matched", "review", "no catalog",
+                                              "missing property", "access differs")],
+                         ["IKEA", "3", "1", "1", "1", "2", "1"])
 
     def test_named_fields(self) -> None:
         """Build named operations without repeating numeric types in a product."""

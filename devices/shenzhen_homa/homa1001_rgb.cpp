@@ -3,3 +3,4 @@ ZB_FINGERPRINT(R"fp({"modelID":"HOMA1001","endpoints":[{"ID":11,"profileID":4924
 ZB_SLIDER(level, GetSet, 1, 254)
 ZB_PROPERTY(mired, State)
 ZB_PROPERTY(switch, GetSet)
+ZB_SETTING(power_on_behavior)

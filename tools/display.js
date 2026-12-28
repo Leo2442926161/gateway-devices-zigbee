@@ -13,6 +13,7 @@ function formatReading(field, readings, fields) {
     const [value, divisor] = reading;
     if (!Number.isSafeInteger(value) || !Number.isSafeInteger(divisor) || divisor < 1) return unknown;
     const number = value / divisor;
+    if (number === field.previousValue) return "Previous";
     switch (field.widget) {
     case "status":
     case "select":
@@ -50,13 +51,15 @@ function validPassword(field, value) {
 // Convert decimal text exactly. Return only a proposed input to EncodeCommand.
 function commandInput(field, text) {
     if (field.widget === "button" && field.access === "invoke") return 1;
-    if (field.access !== "readWrite" || !["switch", "select", "input", "slider"].includes(field.widget)) return null;
+    const writeSelect = field.access === "write" && field.canSet && !field.sensitive && field.widget === "select";
+    if ((!writeSelect && field.access !== "readWrite") || !["switch", "select", "input", "slider"].includes(field.widget)) return null;
     const parts = /^(-?)(\d{1,10})(?:\.(\d{1,10}))?$/.exec(String(text));
     if (!parts) return null;
     const digits = Math.log10(field.scale ?? 1);
     const fraction = (parts[3] ?? "").replace(/0+$/, "");
     if (!Number.isInteger(digits) || fraction.length > digits) return null;
     const raw = Number(parts[1] + parts[2] + fraction.padEnd(digits, "0"));
+    if (raw !== undefined && raw === field.previousValue) return raw;
     if (!Number.isSafeInteger(raw) || raw < field.rawMin || raw > field.rawMax ||
         (raw - field.rawMin) % field.rawStep !== 0) return null;
     return raw;

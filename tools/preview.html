@@ -154,7 +154,7 @@ function render() {
             continue;
         }
         if (f.widget !== "button") {
-            add(label, "small", "Reported " + current);
+            add(label, "small", f.hasState ? "Reported " + current : "Write only");
             if (f.widget === "select") {
                 input = add(edit, "select");
                 input.add(new Option("Choose", ""));
@@ -173,7 +173,14 @@ function render() {
                 input.max = f.rawMax / f.scale;
                 input.step = f.rawStep / f.scale;
                 add(label, "small", input.min + " to " + input.max + " " + f.unit + " / step " + input.step);
-                if (current !== "Unavailable") input.value = parseFloat(current);
+                if (Number.isFinite(parseFloat(current))) input.value = parseFloat(current);
+                if (f.previousValue !== undefined) {
+                    const previous = add(edit, "button", "Previous");
+                    previous.setAttribute("aria-label", "Preview previous " + name);
+                    previous.onclick = () => {
+                        el("result").textContent = "Preview only / " + f.key + " = Previous / " + route + ". No command sent.";
+                    };
+                }
                 if (f.widget === "slider") {
                     const proposal = add(label, "small", "Move to propose a value");
                     input.oninput = () => {

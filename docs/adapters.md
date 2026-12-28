@@ -206,6 +206,9 @@ ZB_SLIDER(level, GetSet, 1, 254)
 ZB_SLIDER(mired, GetSet, 250, 454)
 ZB_PROPERTY(switch, GetSet)
 ZB_IDENTIFY()
+ZB_SETTING(color_temp_startup, 250, 454)
+ZB_SETTING(effect)
+ZB_SETTING(power_on_behavior)
 ```
 
 | Declaration | Result |
@@ -214,6 +217,9 @@ ZB_IDENTIFY()
 | ZB_PROPERTY(temperature, Get) | Also allow a fresh attribute read |
 | ZB_PROPERTY(switch, Set) | Display reports and allow Off or On |
 | ZB_PROPERTY(switch, GetSet) | Also allow a fresh OnOff read |
+| ZB_SETTING(power_on_behavior) | Read and write StartUpOnOff. Select Off, On, Toggle or Previous with indices 0 to 3. Previous maps to wire value 255. |
+| ZB_SETTING(color_temp_startup, 153, 370) | Read and write StartUpColorTemperature. Use the verified mired range for the model. The separate Previous choice uses 65535. |
+| ZB_SETTING(effect) | Write-only Identify TriggerEffect. Indices 0 to 5 select Blink, Breathe, Okay, Channel change, Finish effect and Stop effect. No state or refresh. |
 | ZB_SLIDER(level, GetSet, 1, 254) | Integer brightness with an immediate move to level with on/off |
 | ZB_SLIDER(mired, Set, 250, 454) | Color temperature in the verified physical range |
 | ZB_SLIDER(lift_inverse, GetSet, 0, 100) | Position with both directions converted by 100 minus the value |

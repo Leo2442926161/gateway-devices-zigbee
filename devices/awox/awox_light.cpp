@@ -3,3 +3,5 @@ ZB_FINGERPRINT(R"fp({"type":"Router","manufacturerName":"AwoX","modelID":"TLSR82
 ZB_FINGERPRINT(R"fp({"type":"Router","manufacturerName":"AwoX","modelID":"TLSR82xx","endpoints":[{"ID":1,"profileID":260,"deviceID":257},{"ID":3,"profileID":4751,"deviceID":257}]})fp")
 ZB_SLIDER(level, GetSet, 1, 254)
 ZB_PROPERTY(switch, GetSet)
+ZB_SETTING(effect)
+ZB_SETTING(power_on_behavior)

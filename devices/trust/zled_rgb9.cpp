@@ -3,3 +3,4 @@ ZB_FINGERPRINT(R"fp({"modelID":"ZLL-ExtendedColo","manufacturerName":"Trust Inte
 ZB_SLIDER(level, GetSet, 1, 254)
 ZB_SLIDER(mired, GetSet, 153, 500)
 ZB_PROPERTY(switch, GetSet)
+ZB_SETTING(color_temp_startup, 153, 500)

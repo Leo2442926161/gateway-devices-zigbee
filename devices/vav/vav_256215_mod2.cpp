@@ -1,3 +1,4 @@
 ZB_DEVICE("VAV", "VAV-256215-MOD2")
 ZB_MODEL("VAV-256215-MOD2")
 ZB_PROPERTY(switch, GetSet)
+ZB_SETTING(power_on_behavior)

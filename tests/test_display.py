@@ -30,7 +30,7 @@ class Display(unittest.TestCase):
             if row["decoders"] or row["points"]:
                 self.assertTrue(fields, row["id"])
             sections = row["endpoints"] or [row]
-            if not any(r["controls"] or r["secrets"] or r["identify"] or
+            if not any(r["settings"] or r["controls"] or r["secrets"] or r["identify"] or
                        any(dp["field"]["canSet"] for dp in r["dp"].values()) or
                        any("Set" in s[0] for s in r["standard"].values()) for r in sections):
                 self.assertTrue(all(f["access"] == "read" for f in fields.values()), row["id"])
@@ -62,12 +62,21 @@ class Display(unittest.TestCase):
         self.assertEqual(lamp["color_temp"]["widget"], "slider")
         self.assertEqual(lamp["color_temp"]["rawMin"], 250)
         self.assertEqual(lamp["color_temp"]["serverCluster"], 768)
+        self.assertEqual(lamp["power_on_behavior"]["labels"], ["Off", "On", "Toggle", "Previous"])
+        effect = lamp.pop("effect")
+        self.assertTrue(effect["canSet"])
+        self.assertFalse(effect["canGet"] or effect["hasState"])
+        self.assertEqual(effect["serverCluster"], 3)
+        startup = next(f for f in describe(next(profiles("adeo.9cza_a806st_q1z"))) if f["key"] == "color_temp_startup")
+        self.assertEqual((startup["rawMin"], startup["rawMax"], startup["previousValue"]), (153, 370, 65535))
         self.assertTrue(lamp.pop("identify")["canInvoke"])
         self.assertTrue(all(f["discoverEndpoint"] and f["canGet"] and f["canSet"] for f in lamp.values()))
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "demo/lamp.cpp"
             path.parent.mkdir()
-            for bad in ['ZB_RESERVED(108)\nZB_POINT(108, "reading", 1)', 'ZB_POINT(1, "admin_code", 1)',
+            for bad in ['ZB_SETTING(effect)\nZB_SETTING(effect)', 'ZB_SETTING(color_temp_startup, 0, 65535)',
+                        'ZB_SETTING(power_on_behavior, 5)', 'ZB_SETTING(other)',
+                        'ZB_RESERVED(108)\nZB_POINT(108, "reading", 1)', 'ZB_POINT(1, "admin_code", 1)',
                         "ZB_SLIDER(level, GetSet, 0, 254)", "ZB_PROPERTY(temperature, Set)",
                         "ZB_PROPERTY(action_toggle, Get)", "ZB_SLIDER(mired, State, 50, 60)",
                         "ZB_PROPERTY(switch, Set)\nZB_PROPERTY(switch, Get)"]:
@@ -225,7 +234,7 @@ class Display(unittest.TestCase):
     @unittest.skipUnless(shutil.which("node"), "Node.js is optional outside CI")
     def test_formatter(self) -> None:
         """Exercise the preview formatter against the exported model."""
-        data = catalog(profiles("heiman.hs1sa_e_plus"))
+        data = catalog([*profiles("heiman.hs1sa_e_plus"), *profiles("adeo.9cza_a806st_q1z")])
         subprocess.run(["node", ROOT / "tests/display.js"], text=True, input=json.dumps(data), check=True)
 
 

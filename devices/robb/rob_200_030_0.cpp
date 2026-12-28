@@ -1,3 +1,4 @@
 ZB_DEVICE("ROBB", "ROB_200-030-0")
 ZB_MODEL("ROB_200-030-0")
 ZB_PROPERTY(switch, GetSet)
+ZB_SETTING(power_on_behavior)
