@@ -10,7 +10,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from display import catalog, describe
+from display import catalog, describe, review_field
 from find import _device, profiles
 from expose import expose
 from zcl import Operations
@@ -34,6 +34,25 @@ class Display(unittest.TestCase):
                        any("Set" in s[0] for s in r["standard"].values()) for r in sections):
                 self.assertTrue(all(f["access"] == "read" for f in fields.values()), row["id"])
             self.assertTrue({p[1] for p in row["points"]} <= {key for _, key in fields}, row["id"])
+
+    def test_review(self) -> None:
+        """Catalog suggestions cannot grant access, even for nested items."""
+        rows = list(profiles())
+        data = catalog(rows, review=True)
+        self.assertTrue(data["reviewOnly"])
+        for row in rows:
+            self.assertEqual(len(row["capabilities"]), len(data["profiles"][row["id"]]))
+        pending = list(data["fields"])
+        while pending:
+            field = pending.pop()
+            self.assertFalse(any(field[key] for key in ("enabled", "canGet", "canSet", "canInvoke", "hasState")))
+            pending.extend(field.get("children", []))
+            if "item" in field:
+                pending.append(field["item"])
+        secret = review_field(dict(name="pin_code", type="text", access=7))
+        self.assertTrue(secret["sensitive"])
+        self.assertNotIn("catalogHints", secret)
+        self.assertEqual(secret["widget"], "password")
 
     def test_standard_fields(self) -> None:
         """A standard control needs bounds, access and a discovered endpoint."""

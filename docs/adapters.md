@@ -405,3 +405,9 @@ The model accepts IAS Zone notifications, successful reads and reports. The exte
 | identify, trigger_selftest | Explicit one-shot commands. Value 1 requests identification or a self-test. |
 
 The simulation does not establish hardware compatibility or safety certification. Verify firmware, setup responses, actual reports and physical behavior separately. Keep alarm and sounder control behind an independent authorization decision.
+
+## Review unimplemented features
+
+Run `python3 -B tools/display.py --review --only ikea.90504044` for an offline design review. Run `python3 -B tools/display.py --review build/Review.json` to translate the entire catalog, including conditional features, nested groups, color coordinates, schedules and list items. This separate export includes implemented features as well. Every suggestion is disabled. Catalog hints describe potential operations only. Sensitive entries omit hints and options. Channel names are logical labels, never numeric routing instructions.
+
+Only load the normal Display.json in a live client. Never merge suggestions into effective permissions. To implement a missing property, verify its endpoint, units, wire type, command and limits. Add the declaration and synthetic tests to the adapter, then rebuild.

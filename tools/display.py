@@ -186,13 +186,67 @@ def describe(row: dict) -> list[dict]:
     return list(fields.values())
 
 
-def catalog(rows) -> dict:
+def review_field(item: dict) -> dict:
+    """Translate a catalog feature into an inert review entry, including nested items."""
+    kind = item["type"]
+    name = item.get("name") or kind
+    key = item.get("property", name)
+    mask = item.get("access", 0)
+    writable = bool(mask & 2)
+    sensitive = name not in ("password_set", "pin_to_unlock") and (
+        "password" in name or "pin_code" in name or "pincode" in name or
+        name in {"admin_code", "last_added_user_code", "credential_code", "auth_token", "action_code"})
+    if "features" in item:
+        widget = {"color_xy": "colorXY", "color_hs": "colorHS", "schedule": "schedule",
+                  "time": "time"}.get(name, "group")
+    elif sensitive:
+        widget = "password"
+    elif name == "action" and not writable:
+        widget = "event"
+    elif kind == "binary":
+        widget = "switch" if writable else "status"
+    elif kind == "enum":
+        widget = "select" if writable else "status"
+        if mask == 2 and len(item.get("values", [])) == 1:
+            widget = "button"
+    elif kind == "numeric":
+        widget = "input" if writable else "value"
+        if writable and name in ("brightness", "position", "color_temp", "tilt") and (
+                "value_min" in item and "value_max" in item):
+            widget = "slider"
+    elif kind == "text":
+        widget = "textInput" if writable else "text"
+    else:
+        widget = "list" if kind == "list" else "group"
+    field = dict(key=key, label=name.replace("_", " ").capitalize(), widget=widget, enabled=False,
+                 access="disabled", hasState=False, canGet=False, canSet=False, canInvoke=False)
+    if "endpoint" in item:
+        field["channel"] = item["endpoint"]
+    if sensitive:
+        field["sensitive"] = True
+    else:
+        field["catalogHints"] = dict(state=bool(mask & 1), get=bool(mask & 4), setOrInvoke=writable)
+        for original, target in (("value_min", "min"), ("value_max", "max"), ("value_step", "step"),
+                                 ("unit", "unit"), ("values", "options"), ("value_on", "on"), ("value_off", "off")):
+            if original in item:
+                field[target] = item[original]
+    if "features" in item:
+        field["children"] = [review_field(child) for child in item["features"]]
+    if "item" in item:
+        field["item"] = review_field(item["item"])
+    return field
+
+
+def catalog(rows, review: bool = False) -> dict:
     """Share identical field definitions across products."""
     data = dict(schema=1, fields=[], profiles={})
+    if review:
+        data["reviewOnly"] = True
     indices = {}
     for row in rows:
         refs = []
-        for field in describe(row):
+        fields = [review_field(item) for item in row["capabilities"]] if review else describe(row)
+        for field in fields:
             token = json.dumps(field, sort_keys=True)
             if token not in indices:
                 indices[token] = len(data["fields"])
@@ -206,11 +260,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, nargs="?")
     parser.add_argument("--only", default="")
+    parser.add_argument("--review", action="store_true", help="Export disabled catalog suggestions separately")
     args = parser.parse_args()
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(catalog(profiles(args.only)), separators=(",", ":")) + "\n", encoding="ascii")
+        args.output.write_text(json.dumps(catalog(profiles(args.only), args.review), separators=(",", ":")) + "\n", encoding="ascii")
     elif args.only:
-        print(json.dumps(describe(next(profiles(args.only))), indent=2))
+        product = next(profiles(args.only))
+        print(json.dumps([review_field(item) for item in product["capabilities"]] if args.review else describe(product),
+                         indent=2))
     else:
         parser.error("Provide an output file or --only vendor.model")
