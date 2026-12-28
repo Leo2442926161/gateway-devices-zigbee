@@ -31,6 +31,17 @@ bool Check(const zigbee::Profile & profile, const std::string & operation)
     {
         bytes.push_back(static_cast<char>(std::stoul(hex.substr(i, 2), nullptr, 16)));
     }
+    if (operation == "writeDp")
+    {
+        const auto request = EncodeDp(profile, attr, field, expected, 42, 0x1234);
+        if (!divisor)
+        {
+            return !request;
+        }
+        return request && request->cluster == DataPointCluster && request->endpoint == attr &&
+            request->operation == Operation::Command &&
+            std::string_view(reinterpret_cast<const char *>(request->zcl), request->size) == bytes;
+    }
     if (operation == "invokeAt" || operation == "readAt" || operation == "setAt" || operation == "relay")
     {
         const auto request = operation == "invokeAt" ? InvokeAt(profile, attr, field, 42) :
@@ -45,6 +56,22 @@ bool Check(const zigbee::Profile & profile, const std::string & operation)
             std::string_view(reinterpret_cast<const char *>(request->zcl), request->size) == bytes;
     }
     std::optional<Reading> result;
+    if (operation == "inspectRaw")
+    {
+        const auto raw = DecodeRawDp(profile, cluster, bytes, field);
+        if (!raw)
+        {
+            std::cout << "null\n";
+            return true;
+        }
+        std::cout << '"';
+        for (unsigned char byte : *raw)
+        {
+            std::cout << std::hex << std::setw(2) << std::setfill('0') << static_cast<unsigned>(byte);
+        }
+        std::cout << std::dec << "\"\n";
+        return true;
+    }
     if (operation == "text" || operation == "inspectText")
     {
         const auto text = DecodeTextFrame(profile, cluster, bytes, field);

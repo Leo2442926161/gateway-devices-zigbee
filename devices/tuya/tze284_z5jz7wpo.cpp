@@ -1,4 +1,6 @@
 ZB_DEVICE("Tuya", "_TZE284_z5jz7wpo")
 ZB_MATCH("_TZE284_z5jz7wpo", "TS0601")
-ZB_POINT(1, "state", 0)
-ZB_STATUS("state", "State", "OFF", "ON")
+ZB_SERVICES(BasicInit)
+ZB_DP(1, "state", "State", Bool(), Switch(), StateSet)
+ZB_DP(11, "power_on_behavior", "Power on behavior", Enum(), Select("Off", "On", "Restore"), StateSet)
+ZB_DP(12, "light_mode", "Light mode", Enum(), Select("None", "Relay", "Pos"), StateSet)

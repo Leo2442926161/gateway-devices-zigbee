@@ -1,5 +1,6 @@
 ZB_DEVICE("Lincukoo", "SZW08")
 ZB_MATCH("_TZE284_ajhu0zqb", "TS0601")
 ZB_MATCH("_TZE2841000000_ajhu0zqb", "TS0601")
-ZB_POINT(4, "battery", 1)
-ZB_VALUE("battery", "Battery", "%")
+ZB_SERVICES(BasicInit)
+ZB_DP(4, "battery", "Battery", Number(1), Value("%"), State)
+ZB_DP(101, "mode", "Mode", Enum(), Select("Leakage", "Shortage"), StateSet)

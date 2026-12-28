@@ -1,5 +1,5 @@
 ZB_DEVICE("Nous", "E12")
 ZB_MATCH("_TZE284_sonkaxrd", "TS0601")
 ZB_MATCH("_TZE2841000000_sonkaxrd", "TS0601")
-ZB_POINT(2, "carbon_monoxide_value", 1)
-ZB_VALUE("carbon_monoxide_value", "Carbon monoxide value", "ppm")
+ZB_SERVICES(BasicInit)
+ZB_DP(2, "carbon_monoxide_value", "Carbon monoxide value", Number(1), Value("ppm"), State)

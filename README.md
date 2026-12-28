@@ -26,6 +26,10 @@ See [a standard sensor](devices/sonoff/snzb_02.cpp), [a custom door contact](dev
 
 See the [HS1SA-E-PLUS adapter](devices/heiman/hs1sa_e_plus.cpp) for binding, reporting configuration, initial reads, smoke measurements and explicit command encoding. Read the [transport contract](docs/adapters.md#bind-configure-reporting-and-read-initial-values) before using these operations.
 
+## Manufacturer data points
+
+The [DP guide](docs/adapters.md#data-points-on-cluster-0xef00) covers typed values, multi-point frames, writes, transactions, device-wide queries and time responses. Run `python3 -B tools/watch.py --profile tuya.07p4 --once` for the [four-channel sample](devices/tuya/07p4.cpp). Logical channels share a physical endpoint. Keep unverified settings passive.
+
 ## Standard controls
 
 See the [light with two sliders](devices/ikea/90504044.cpp), [cover position](devices/aqara/c200.cpp) and [access guide](docs/adapters.md#standard-properties-and-discovered-endpoints). For discovered fields, resolve a single verified server endpoint before enabling a command. Use the inventory to review missing properties.

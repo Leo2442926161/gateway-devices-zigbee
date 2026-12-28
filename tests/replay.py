@@ -119,8 +119,34 @@ def _cases(row: dict, cases: list):
     for number in row["reserved"]:
         yield f"point 0 {number} 2 00000000 reject 0 1"
         yield f"point 0 {number} 1 01 reject 0 1"
+    endpoint = row.get("endpoint", 1)
     for number, field, divisor in row["points"]:
-        if divisor:
+        spec = row["dp"].get(str(number))
+        if spec:
+            f = spec["field"]
+            kind = f["dpType"]
+            if kind in ("String", "Raw"):
+                continue
+            wire = {"Bool": 1, "Number": 2, "Signed": 2, "Enum": 4, "Bitmap": 5}[kind]
+            width = 4 if wire in (2, 5) else 1
+            header = f"{number:02x}{wire:02x}00{width:02x}"
+            raw = -125 if kind == "Signed" else 421 if wire == 2 else 0 if wire == 4 else 1
+            data = raw.to_bytes(width, "big", signed=raw < 0).hex()
+            yield f"point 0 {number} {wire} {data} {field} {raw} {divisor or 1}"
+            yield f"frame 61184 0 0 192a023412{header}{data} {field} {raw} {divisor or 1}"
+            yield f"frame 61184 0 0 192a023412{header}{data}01 {field} 0 0"
+            if f["canSet"]:
+                low, high, step = spec["bounds"]
+                for v in (low, high):
+                    payload = v.to_bytes(width, "big", signed=v < 0).hex()
+                    yield f"writeDp 0 {endpoint} 0 112a003412{header}{payload} {field} {v} 1"
+                for v in (low - 1, high + 1):
+                    yield f"writeDp 0 {endpoint} 0 00 {field} {v} 0"
+                if step > 1:
+                    yield f"writeDp 0 {endpoint} 0 00 {field} {low+1} 0"
+            else:
+                yield f"writeDp 0 {endpoint} 0 00 {field} 1 0"
+        elif divisor:
             yield f"point 0 {number} 2 000001a5 {field} 421 {divisor}"
         else:
             yield f"point 0 {number} 1 01 {field} 1 1"

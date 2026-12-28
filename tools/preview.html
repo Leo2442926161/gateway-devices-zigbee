@@ -100,17 +100,25 @@ function render() {
     el("values").replaceChildren();
     el("controls").replaceChildren();
     el("result").textContent = "No request selected";
+    if (model.services.includes("QueryAll")) {
+        const query = add(el("controls"), "button", "Preview full DP query", "refresh");
+        query.onclick = () => {
+            el("result").textContent = "Preview only / query all data points. No request sent.";
+        };
+    }
     for (const f of fields) {
         const readOnly = f.access === "read";
         const row = add(el(readOnly ? "values" : "controls"), "div", "", "row");
         row.dataset.key = f.key;
-        const name = f.endpointLabel ? f.endpointLabel + " / " + f.label : f.label;
+        const name = [f.endpointLabel, f.channel, f.label].filter(Boolean).join(" / ");
         const label = add(row, "div", name);
+        if (f.dpIds) add(label, "small", "DP " + f.dpIds.join(", ") + " / " + f.dpType);
         if (f.endpointLabel) {
             row.dataset.endpoint = f.endpoint;
             add(label, "small", "Endpoint " + f.endpoint);
         }
-        const route = f.discoverEndpoint ? "discovered server" : "endpoint " + (f.getEndpoint ?? f.endpoint);
+        const route = (f.discoverEndpoint ? "discovered server" : "endpoint " + (f.getEndpoint ?? f.endpoint)) +
+            (f.dpIds ? " / DP " + f.dpIds.join(", ") : "");
         if (f.canGet) {
             const refresh = add(label, "button", "Preview read", "refresh");
             refresh.setAttribute("aria-label", "Read " + name);

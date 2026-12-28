@@ -24,6 +24,61 @@ bool Matches(std::optional<Request> request, Operation op, uint16_t cluster, std
         request->size == bytes.size() && std::equal(bytes.begin(), bytes.end(), request->zcl);
 }
 
+bool CheckDpPanel(const Profile & profile)
+{
+    using namespace std::literals;
+    constexpr auto frame = "\x19\x2a\x02\x34\x12"
+                           "\x01\x01\x00\x01\x01"
+                           "\x02\x02\x00\x04\xff\xff\xff\xf6"
+                           "\x03\x04\x00\x01\x01"
+                           "\x04\x05\x00\x02\x00\x03"
+                           "\x05\x03\x00\x02OK"
+                           "\x06\x00\x00\x02\x00\xff"sv;
+    const auto offset = DecodeFrame(profile, DataPointCluster, frame, "offset");
+    const auto flags = DecodeFrame(profile, DataPointCluster, frame, "flags");
+    if (!offset || offset->value != -10 || offset->divisor != 10 || !flags || flags->value != 3 ||
+        DecodeTextFrame(profile, DataPointCluster, frame, "name") != "OK"sv ||
+        DecodeRawDp(profile, DataPointCluster, frame, "payload") != "\x00\xff"sv ||
+        DecodeFrame(profile, DataPointCluster, frame.substr(0, frame.size() - 1), "state_l1") ||
+        DecodeFrame(profile, DataPointCluster, "\x19\x01\x02\x00\x00\x03\x04\x00\x01\x02"sv, "mode") ||
+        DecodeTextFrame(profile, DataPointCluster, "\x19\x01\x02\x00\x00\x07\x03\x00\x01X"sv, "access_code"))
+    {
+        return false;
+    }
+    const auto verify = [](void *, const Request & req) {
+        return Matches(req, Operation::Command, DataPointCluster, { 17, 42, 0, 52, 18, 7, 3, 0, 4, 48, 48, 49, 50 });
+    };
+    return WithDpPassword(profile, 1, "access_code", "0012", 42, 0x1234, verify, nullptr) &&
+        !WithDpPassword(profile, 1, "access_code", "12xy", 42, 0x1234, verify, nullptr) &&
+        !EncodeDp(profile, 1, "access_code", 1, 42, 1) &&
+        Matches(ReplyDpTime(profile, 1, "\x19\x2a\x24\x00\x00"sv, 946684801, 3600),
+                Operation::Command, DataPointCluster, { 1, 42, 36, 8, 0, 0, 0, 0, 1, 0, 0, 14, 17 });
+}
+
+bool CheckDpSwitch(const Profile & profile)
+{
+    using namespace std::literals;
+    constexpr auto response = "\x19\x2a\x01\x34\x12\x18\x01\x00\x01\x01\x19\x01\x00\x01\x00"sv;
+    constexpr auto duplicate = "\x19\x2a\x02\x34\x12\x18\x01\x00\x01\x01\x18\x01\x00\x01\x00"sv;
+    constexpr auto time = "\x19\x2a\x24\x00\x00"sv;
+    const auto a = DecodeFrame(profile, DataPointCluster, response, "state_l1");
+    const auto b = DecodeFrame(profile, DataPointCluster, response, "state_l2");
+    return a && b && a->value == 1 && b->value == 0 &&
+        MatchesDpResponse(profile, response, 0x1234, "state_l1") &&
+        !MatchesDpResponse(profile, response, 0x1235, "state_l1") &&
+        !MatchesDpResponse(profile, response, 0x1234, "state_l3") &&
+        !DecodeFrame(profile, DataPointCluster, duplicate, "state_l1") &&
+        !DecodeFrame(profile, 6, response, "state_l1") && !EncodeDp(profile, 0, "state_l1", 1, 42, 1) &&
+        Matches(EncodeDp(profile, 1, "state_l1", 1, 42, 0x1234), Operation::Command, DataPointCluster,
+                { 17, 42, 0, 52, 18, 24, 1, 0, 1, 1 }) &&
+        Matches(DpSetupStep(profile, 1, 0, 42), Operation::Read, 0, { 0, 42, 0, 4, 0, 0, 0, 1, 0, 5, 0, 7, 0, 0xfe, 0xff }) &&
+        Matches(DpSetupStep(profile, 1, 1, 42), Operation::Command, DataPointCluster, { 1, 42, 3 }) &&
+        !DpSetupStep(profile, 1, 2, 42) && !QueryAllDp(profile, 241, 42) &&
+        Matches(ReplyDpTime(profile, 1, time, 1, 3600), Operation::Command, DataPointCluster,
+                { 1, 42, 36, 8, 0, 0, 0, 0, 1, 0, 0, 14, 17 }) &&
+        !ReplyDpTime(profile, 1, response, 1, 3600) && !ReplyDpTime(profile, 1, time, 1, -3600);
+}
+
 bool ConfirmUntilFailure(void * context, const Request & request)
 {
     auto & calls = *static_cast<unsigned *>(context);
@@ -149,6 +204,12 @@ bool CheckSecretExample(const Profile & product)
 
 int main()
 {
+    const auto * panel = FindProfile("demo.panel");
+    const auto * dpSwitch = FindProfile("tuya.07p4");
+    if ((panel && !CheckDpPanel(*panel)) || (dpSwitch && !CheckDpSwitch(*dpSwitch)))
+    {
+        return 1;
+    }
     const auto * example = FindProfile("demo.secure");
     if (example && !CheckSecretExample(*example))
     {

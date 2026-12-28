@@ -1,5 +1,6 @@
 ZB_DEVICE("Zemismart", "ZM16B")
 ZB_MATCH("_TZE284_3mzb0sdz", "TS0601")
 ZB_MATCH("_TZE2841000000_3mzb0sdz", "TS0601")
-ZB_POINT(13, "battery", 1)
-ZB_VALUE("battery", "Battery", "%")
+ZB_SERVICES(BasicInit, QueryAll)
+ZB_DP(13, "battery", "Battery", Number(1), Value("%"), State)
+ZB_DP(20, "click_control", "Click control", Enum(), Select("Up", "Down"), StateSet)

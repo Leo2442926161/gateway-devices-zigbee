@@ -74,7 +74,23 @@ std::optional<Reading> DecodeAttribute(const Profile & profile, uint16_t cluster
 // Client-bound IAS notifications and server-bound button actions use separate entry points.
 std::optional<Reading> DecodeZone(const Profile & profile, std::string_view property, uint16_t status);
 std::optional<std::string_view> DecodeAction(const Profile & profile, uint16_t cluster, uint8_t command);
-// One extracted manufacturer data point. Type 1 is boolean, type 2 is unsigned big endian.
+// Values use wire units. The two transaction bytes are independent of the ZCL sequence.
+inline constexpr uint16_t DataPointCluster = 0xef00;
+std::optional<Request> EncodeDp(const Profile & profile, uint8_t endpoint, std::string_view property, int64_t raw,
+                                uint8_t sequence, uint16_t transaction);
+bool WithDpPassword(const Profile & profile, uint8_t endpoint, std::string_view property, std::string_view value,
+                    uint8_t sequence, uint16_t transaction, Confirm consume, void * context);
+// Returned bytes borrow the input frame. Only explicitly declared raw points are visible.
+std::optional<std::string_view> DecodeRawDp(const Profile & profile, uint16_t cluster, std::string_view frame,
+                                           std::string_view property);
+// Check the source device and endpoint before matching a response to a pending transaction.
+bool MatchesDpResponse(const Profile & profile, std::string_view frame, uint16_t transaction, std::string_view property);
+std::optional<Request> DpSetupStep(const Profile & profile, uint8_t endpoint, size_t index, uint8_t sequence);
+std::optional<Request> QueryAllDp(const Profile & profile, uint8_t endpoint, uint8_t sequence);
+std::optional<Request> ReplyDpTime(const Profile & profile, uint8_t endpoint, std::string_view frame,
+                                   int64_t unixSeconds, int32_t localOffsetSeconds);
+
+// One extracted numeric point. Its declaration determines the wire type and scaling.
 std::optional<Reading> DecodePoint(const Profile & profile, uint8_t number, uint8_t type, std::string_view bytes);
 
 } // namespace zigbee

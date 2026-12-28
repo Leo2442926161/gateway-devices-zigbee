@@ -51,6 +51,14 @@ def _report(rows: list) -> str:
     for flag in ("hasState", "canGet", "canSet", "canInvoke"):
         counts = [sum(f[flag] for f in items) for items in fields.values()]
         lines.append(f"| {flag} | {sum(bool(n) for n in counts)} | {sum(counts)} |")
+    point_rows = [r for row in rows for r in row["endpoints"] or [row] if r["dp"]]
+    writable_points = [sum(dp["field"]["canSet"] for dp in r["dp"].values()) for r in point_rows]
+    lines.extend(["", "## Manufacturer data points", "",
+                  f"{len(point_rows)} profiles declare {sum(len(r['dp']) for r in point_rows)} points. "
+                  f"{sum(bool(n) for n in writable_points)} profiles encode {sum(writable_points)} settings.",
+                  "Device-wide queries are counted separately from property reads.", ""])
+    for service, mask in [("Basic initialization", 1), ("Query all", 2), ("1970 clock", 4), ("2000 clock", 8)]:
+        lines.append(f"- {service} on {sum(bool(r['services'] & mask) for r in point_rows)} profiles")
     lines.extend(["", "## Setup and controls", "",
                   "Counts describe compiled requests. Device acceptance requires a matching response.", "",
                   "| Product | Bind | Report | Read groups | Controls |", "| --- | ---: | ---: | ---: | --- |"])

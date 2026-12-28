@@ -12,9 +12,11 @@ struct Profile
     uint32_t rules;
     uint16_t firstPoint;
     uint8_t pointCount;
+    uint8_t services;
     uint16_t group;
     uint16_t plan;
     uint16_t standard;
+    uint8_t endpoint;
     FrameDecoder * decoder;
 };
 
@@ -86,11 +88,39 @@ Request WithSequence(Request request, uint8_t sequence)
     return request;
 }
 
+enum class DpType : uint8_t
+{
+    Raw, Bool, Number, String, Enum, Bitmap, Signed
+};
+
+struct Wipe
+{
+    Request & request;
+    ~Wipe()
+    {
+        volatile uint8_t * bytes = request.zcl;
+        for (size_t i = 0; i < sizeof(request.zcl); ++i)
+        {
+            bytes[i] = 0;
+        }
+    }
+};
+
+struct DpRange
+{
+    int32_t minimum;
+    int32_t maximum;
+    int32_t step;
+};
+
 struct Point
 {
     const char * property;
     uint8_t number;
+    DpType type;
     uint16_t divisor;
+    uint16_t range;
+    uint8_t mode; // Passive, numeric setting, password or numeric PIN.
 };
 
 enum class Conversion : uint8_t
@@ -287,6 +317,8 @@ std::optional<Reading> DecodeSensorReports(const Profile & profile, uint16_t clu
 #define ZB_SLIDER(...)
 #define ZB_RULES(...)
 #define ZB_FINGERPRINT(...)
+#define ZB_DP(...)
+#define ZB_SERVICES(...)
 #define ZB_POINT(...)
 #define ZB_TEST(...)
 #define ZB_REJECT(...)
@@ -324,6 +356,8 @@ std::optional<Reading> DecodeSensorReports(const Profile & profile, uint16_t clu
 #undef ZB_SLIDER
 #undef ZB_RULES
 #undef ZB_FINGERPRINT
+#undef ZB_DP
+#undef ZB_SERVICES
 #undef ZB_POINT
 #undef ZB_TEST
 #undef ZB_REJECT
@@ -552,18 +586,7 @@ bool WithPasswordRequest(const Profile & profile, std::string_view property, std
     {
         return false;
     }
-    struct Wipe
-    {
-        Request & request;
-        ~Wipe()
-        {
-            volatile uint8_t * bytes = request.zcl;
-            for (size_t i = 0; i < sizeof(request.zcl); ++i)
-            {
-                bytes[i] = 0;
-            }
-        }
-    } wipe{ request };
+    Wipe wipe{ request };
     request.zcl[request.size++] = static_cast<uint8_t>(zcl::Type::CharString);
     request.zcl[request.size++] = static_cast<uint8_t>(value.size());
     std::copy(value.begin(), value.end(), request.zcl + request.size);
@@ -632,9 +655,303 @@ bool AcceptsMessage(const Profile & profile, std::string_view message)
     return false;
 }
 
+namespace {
+constexpr uint8_t kBasicInit = 1;
+constexpr uint8_t kQueryAll = 2;
+constexpr uint8_t kClock1970 = 4;
+constexpr uint8_t kClock2000 = 8;
+
+const Point * ByNumber(const Profile & profile, uint8_t number)
+{
+    for (size_t i = 0; i < profile.pointCount; ++i)
+    {
+        const auto & point = kPoints[profile.firstPoint + i];
+        if (number == point.number)
+        {
+            return &point;
+        }
+    }
+    return nullptr;
+}
+
+bool ValidEndpoint(const Profile & profile, uint8_t endpoint)
+{
+    return endpoint > 0 && endpoint <= 240 && (!profile.endpoint || endpoint == profile.endpoint);
+}
+
+const Point * Writable(const Profile & profile, uint8_t endpoint, std::string_view key)
+{
+    if (!ValidEndpoint(profile, endpoint))
+    {
+        return nullptr;
+    }
+    for (size_t i = 0; i < profile.pointCount; ++i)
+    {
+        const auto & point = kPoints[profile.firstPoint + i];
+        if (point.mode && point.property == key)
+        {
+            return &point;
+        }
+    }
+    return nullptr;
+}
+
+uint32_t BigEndian(std::string_view bytes)
+{
+    uint32_t value = 0;
+    for (unsigned char byte : bytes)
+    {
+        value = (value << 8) | byte;
+    }
+    return value;
+}
+
+bool ValidPoint(const Point & point, uint8_t type, std::string_view bytes)
+{
+    if (type != static_cast<uint8_t>(point.type == DpType::Signed ? DpType::Number : point.type))
+    {
+        return false;
+    }
+    switch (point.type)
+    {
+    case DpType::Bool:
+        return bytes.size() == 1 && static_cast<uint8_t>(bytes[0]) <= 1;
+    case DpType::Number:
+    case DpType::Signed:
+        return bytes.size() == 4;
+    case DpType::Enum:
+        return bytes.size() == 1 && static_cast<uint8_t>(bytes[0]) <= kDpLimits[point.range].maximum;
+    case DpType::Bitmap:
+        return bytes.size() == 1 || bytes.size() == 2 || bytes.size() == 4;
+    case DpType::String:
+        return std::all_of(bytes.begin(), bytes.end(), [](unsigned char c) { return c >= 32 && c <= 126; });
+    case DpType::Raw:
+        return !bytes.empty();
+    }
+    return false;
+}
+
+struct DpRecord
+{
+    const Point * point;
+    uint8_t type;
+    std::string_view bytes;
+};
+
+bool ServerCommand(std::string_view frame)
+{
+    return frame.size() >= 5 && (frame[0] == 0x09 || frame[0] == 0x19);
+}
+
+// Validate the entire payload before returning a reading. Unknown IDs are length-skipped.
+std::optional<DpRecord> FindRecord(const Profile & profile, std::string_view frame, std::string_view key)
+{
+    if (!profile.pointCount || !ServerCommand(frame) ||
+        (frame[2] != 1 && frame[2] != 2 && frame[2] != 5 && frame[2] != 6 && frame[2] != 10))
+    {
+        return std::nullopt;
+    }
+    frame.remove_prefix(5);
+    uint8_t seen[32] = {};
+    std::optional<DpRecord> result;
+    while (!frame.empty())
+    {
+        if (frame.size() < 4)
+        {
+            return std::nullopt;
+        }
+        const uint8_t number = static_cast<uint8_t>(frame[0]);
+        const uint8_t type = static_cast<uint8_t>(frame[1]);
+        const size_t length = BigEndian(frame.substr(2, 2));
+        frame.remove_prefix(4);
+        const auto bit = static_cast<uint8_t>(1u << (number % 8));
+        if (length > frame.size() || (seen[number / 8] & bit))
+        {
+            return std::nullopt;
+        }
+        seen[number / 8] |= bit;
+        const auto bytes = frame.substr(0, length);
+        frame.remove_prefix(length);
+        const auto * point = ByNumber(profile, number);
+        if (!point || point->mode >= 2)
+        {
+            continue;
+        }
+        if (!ValidPoint(*point, type, bytes))
+        {
+            return std::nullopt;
+        }
+        if (point->property == key)
+        {
+            if (result)
+            {
+                return std::nullopt;
+            }
+            result = DpRecord{ point, type, bytes };
+        }
+    }
+    return result;
+}
+
+Request DpHeader(const Point & point, uint8_t endpoint, uint8_t sequence, uint16_t transaction, uint8_t length)
+{
+    const auto type = point.type == DpType::Signed ? DpType::Number : point.type;
+    return Request{ Operation::Command, endpoint, DataPointCluster, static_cast<uint8_t>(9 + length),
+                    { 0x11, sequence, 0, static_cast<uint8_t>(transaction), static_cast<uint8_t>(transaction >> 8),
+                      point.number, static_cast<uint8_t>(type), 0, length } };
+}
+
+void PutWord32(uint8_t * target, uint32_t value)
+{
+    for (size_t i = 0; i < 4; ++i)
+    {
+        target[i] = static_cast<uint8_t>(value >> (24 - i * 8));
+    }
+}
+} // namespace
+
+std::optional<Reading> DecodePoint(const Profile & profile, uint8_t number, uint8_t type, std::string_view bytes)
+{
+    const auto * point = ByNumber(profile, number);
+    if (!point || point->mode >= 2 || point->type == DpType::Raw || point->type == DpType::String ||
+        !ValidPoint(*point, type, bytes))
+    {
+        return std::nullopt;
+    }
+    int64_t value = BigEndian(bytes);
+    if (point->type == DpType::Signed && value >= 0x80000000LL)
+    {
+        value -= 0x100000000LL;
+    }
+    return Reading{ point->property, value, point->divisor };
+}
+
+std::optional<std::string_view> DecodeRawDp(const Profile & profile, uint16_t cluster, std::string_view frame,
+                                           std::string_view property)
+{
+    const auto record = FindRecord(profile, frame, property);
+    if (cluster != DataPointCluster || !record || record->point->type != DpType::Raw)
+    {
+        return std::nullopt;
+    }
+    return record->bytes;
+}
+
+bool MatchesDpResponse(const Profile & profile, std::string_view frame, uint16_t transaction, std::string_view property)
+{
+    return frame.size() >= 5 && frame[2] == 1 && static_cast<uint8_t>(frame[3]) == (transaction & 255) &&
+        static_cast<uint8_t>(frame[4]) == (transaction >> 8) && FindRecord(profile, frame, property).has_value();
+}
+
+std::optional<Request> EncodeDp(const Profile & profile, uint8_t endpoint, std::string_view property, int64_t raw,
+                                uint8_t sequence, uint16_t transaction)
+{
+    const auto * point = Writable(profile, endpoint, property);
+    if (!point || point->mode != 1)
+    {
+        return std::nullopt;
+    }
+    const auto & range = kDpLimits[point->range];
+    if (raw < range.minimum || raw > range.maximum || (raw - range.minimum) % range.step)
+    {
+        return std::nullopt;
+    }
+    const bool large = point->type == DpType::Number || point->type == DpType::Signed;
+    auto request = DpHeader(*point, endpoint, sequence, transaction, large ? 4 : 1);
+    if (large)
+    {
+        PutWord32(request.zcl + 9, static_cast<uint32_t>(raw));
+    }
+    else
+    {
+        request.zcl[9] = static_cast<uint8_t>(raw);
+    }
+    return request;
+}
+
+bool WithDpPassword(const Profile & profile, uint8_t endpoint, std::string_view property, std::string_view value,
+                    uint8_t sequence, uint16_t transaction, Confirm consume, void * context)
+{
+    const auto * point = Writable(profile, endpoint, property);
+    if (!point || point->mode < 2 || !consume || value.size() > sizeof(Request::zcl) - 9)
+    {
+        return false;
+    }
+    const auto & range = kDpLimits[point->range];
+    if (value.size() < static_cast<size_t>(range.minimum) || value.size() > static_cast<size_t>(range.maximum))
+    {
+        return false;
+    }
+    for (unsigned char c : value)
+    {
+        if (point->mode == 3 ? (c < '0' || c > '9') : (c < 32 || c > 126))
+        {
+            return false;
+        }
+    }
+    auto request = DpHeader(*point, endpoint, sequence, transaction, static_cast<uint8_t>(value.size()));
+    Wipe wipe{ request };
+    std::copy(value.begin(), value.end(), request.zcl + 9);
+    return consume(context, request);
+}
+
+std::optional<Request> QueryAllDp(const Profile & profile, uint8_t endpoint, uint8_t sequence)
+{
+    if (!ValidEndpoint(profile, endpoint) || !(profile.services & kQueryAll))
+    {
+        return std::nullopt;
+    }
+    return Request{ Operation::Command, endpoint, DataPointCluster, 3, { 0x01, sequence, 3 } };
+}
+
+std::optional<Request> DpSetupStep(const Profile & profile, uint8_t endpoint, size_t index, uint8_t sequence)
+{
+    if (!ValidEndpoint(profile, endpoint))
+    {
+        return std::nullopt;
+    }
+    if (profile.services & kBasicInit)
+    {
+        if (index == 0)
+        {
+            // Manufacturer, ZCL version, application version, model, power source and vendor attribute.
+            return Request{ Operation::Read, endpoint, 0, 15, { 0, sequence, 0, 4, 0, 0, 0, 1, 0, 5, 0, 7, 0, 0xfe, 0xff } };
+        }
+        --index;
+    }
+    return index == 0 ? QueryAllDp(profile, endpoint, sequence) : std::nullopt;
+}
+
+std::optional<Request> ReplyDpTime(const Profile & profile, uint8_t endpoint, std::string_view frame,
+                                   int64_t unixSeconds, int32_t localOffsetSeconds)
+{
+    const int64_t epoch = profile.services & kClock2000 ? 946684800 : 0;
+    if (!ValidEndpoint(profile, endpoint) || !(profile.services & (kClock1970 | kClock2000)) ||
+        !ServerCommand(frame) || frame.size() != 5 || frame[2] != 0x24 ||
+        unixSeconds < epoch || unixSeconds > epoch + UINT32_MAX)
+    {
+        return std::nullopt;
+    }
+    const int64_t utc = unixSeconds - epoch;
+    const int64_t local = utc + localOffsetSeconds;
+    if (local < 0 || local > UINT32_MAX)
+    {
+        return std::nullopt;
+    }
+    Request request{ Operation::Command, endpoint, DataPointCluster, 13, { 1, static_cast<uint8_t>(frame[1]), 0x24, 8, 0 } };
+    PutWord32(request.zcl + 5, static_cast<uint32_t>(utc));
+    PutWord32(request.zcl + 9, static_cast<uint32_t>(local));
+    return request;
+}
+
 std::optional<Reading> DecodeFrame(const Profile & profile, uint16_t cluster, std::string_view zcl,
                                    std::string_view property)
 {
+    if (cluster == DataPointCluster && profile.pointCount)
+    {
+        const auto record = FindRecord(profile, zcl, property);
+        return record ? DecodePoint(profile, record->point->number, record->type, record->bytes) : std::nullopt;
+    }
     const auto decoder = profile.decoder ? profile.decoder : DecodeStandardFrame;
     const auto result = decoder(profile, cluster, zcl, property);
     if (!result || !result->divisor || result->property != property)
@@ -673,6 +990,15 @@ std::optional<Record> SingleRecord(std::string_view zcl)
 std::optional<std::string_view> DecodeTextFrame(const Profile & profile, uint16_t cluster,
                                                 std::string_view frame, std::string_view property)
 {
+    if (cluster == DataPointCluster)
+    {
+        const auto record = FindRecord(profile, frame, property);
+        if (record && record->point->type == DpType::String)
+        {
+            return record->bytes;
+        }
+        return std::nullopt;
+    }
     const auto record = SingleRecord(frame);
     if (!record || record->type != static_cast<uint8_t>(zcl::Type::CharString) || record->data.empty())
     {
@@ -824,32 +1150,6 @@ std::optional<std::string_view> DecodeAction(const Profile & profile, uint16_t c
     if (cluster == 8 && (command == 3 || command == 7) && (profile.rules & kActionStop))
     {
         return "stop";
-    }
-    return std::nullopt;
-}
-
-std::optional<Reading> DecodePoint(const Profile & profile, uint8_t number, uint8_t type, std::string_view bytes)
-{
-    for (size_t i = 0; i < profile.pointCount; ++i)
-    {
-        const auto & point = kPoints[profile.firstPoint + i];
-        if (point.number != number)
-        {
-            continue;
-        }
-        if (point.divisor == 0 && type == 1 && bytes.size() == 1 && static_cast<uint8_t>(bytes[0]) <= 1)
-        {
-            return Reading{ point.property, bytes[0], 1 };
-        }
-        if (point.divisor && type == 2 && bytes.size() == 4)
-        {
-            uint32_t value = 0;
-            for (unsigned char byte : bytes)
-            {
-                value = (value << 8) | byte;
-            }
-            return Reading{ point.property, value, point.divisor };
-        }
     }
     return std::nullopt;
 }

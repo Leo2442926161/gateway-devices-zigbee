@@ -1,4 +1,5 @@
 ZB_DEVICE("Novato", "ZSM-01")
 ZB_MATCH("_TZE284_zofmmt9s", "TS0601")
-ZB_POINT(19, "favorite_position", 1)
-ZB_VALUE("favorite_position", "Favorite position", "%")
+ZB_SERVICES(BasicInit)
+ZB_DP(19, "favorite_position", "Favorite position", Number(1), Slider("%", 0, 100, 1), StateSet)
+ZB_DP(20, "click_control", "Click control", Enum(), Select("Up", "Down"), StateSet)

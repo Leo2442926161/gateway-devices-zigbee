@@ -43,7 +43,7 @@ if(BUILD_ZIGBEE_ADAPTERS)
     add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/ProductKeys.inc" "${matches}"
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tools/index.py"
                 "${CMAKE_CURRENT_BINARY_DIR}/ProductKeys.inc" --matches "${matches}" "--only=${ZIGBEE_PROFILE}"
-        DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/profile-inputs.txt" ${profiles} tools/find.py tools/expose.py tools/zcl.py include/ZigbeeZcl.h tools/index.py catalog/details.json catalog/candidates.json
+        DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/profile-inputs.txt" ${profiles} tools/find.py tools/points.py tools/expose.py tools/zcl.py include/ZigbeeZcl.h tools/index.py catalog/details.json catalog/candidates.json
         VERBATIM)
     add_custom_target(zigbee_index DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/ProductKeys.inc" "${matches}")
     add_dependencies(devices_zigbee zigbee_index)
@@ -52,13 +52,13 @@ if(BUILD_ZIGBEE_ADAPTERS)
     add_custom_command(OUTPUT "${registry}"
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tools/profiles.py"
                 "${registry}" "--only=${ZIGBEE_PROFILE}"
-        DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/profile-inputs.txt" ${profiles} tools/find.py tools/expose.py tools/zcl.py include/ZigbeeZcl.h tools/profiles.py tools/operations.py catalog/details.json
+        DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/profile-inputs.txt" ${profiles} tools/find.py tools/points.py tools/expose.py tools/zcl.py include/ZigbeeZcl.h tools/profiles.py tools/operations.py catalog/details.json
         VERBATIM)
     set(display "${CMAKE_CURRENT_BINARY_DIR}/Display.json")
     add_custom_command(OUTPUT "${display}"
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tools/display.py"
                 "${display}" "--only=${ZIGBEE_PROFILE}"
-        DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/profile-inputs.txt" ${profiles} tools/find.py tools/expose.py tools/zcl.py
+        DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/profile-inputs.txt" ${profiles} tools/find.py tools/points.py tools/expose.py tools/zcl.py
                 include/ZigbeeZcl.h tools/display.py tools/operations.py catalog/details.json
         VERBATIM)
     add_custom_target(zigbee_display ALL DEPENDS "${display}")

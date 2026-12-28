@@ -1,4 +1,6 @@
 ZB_DEVICE("Tuya", "TS0601_cover_11")
 ZB_MATCH("_TZE284_r3szw0xr", "TS0601")
-ZB_POINT(103, "speed", 1)
-ZB_VALUE("speed", "Speed", "")
+ZB_SERVICES(BasicInit)
+ZB_DP(103, "speed", "Speed", Number(1), Slider("", 1, 5, 1), StateSet)
+ZB_DP(104, "dot_mode", "Dot mode", Enum(), Select("Single", "Multi"), StateSet)
+ZB_DP(11, "direction", "Direction", Enum(), Select("Normal", "Reversed"), StateSet)

@@ -1,4 +1,6 @@
 ZB_DEVICE("Nova Digital", "SWDZ-1-B")
 ZB_MATCH("_TZE28C1000000_1co7rppm", "TS0601")
-ZB_POINT(6, "countdown", 1)
-ZB_VALUE("countdown", "Countdown", "s")
+ZB_SERVICES(BasicInit, Clock1970)
+ZB_DP(6, "countdown", "Countdown", Number(1), Input("s", 0, 86400, 1), StateSet)
+ZB_DP(4, "light_type", "Light type", Enum(), Select("Led", "Incandescent", "Halogen"), StateSet)
+ZB_DP(14, "power_on_behavior", "Power on behavior", Enum(), Select("Off", "On", "Previous"), StateSet)

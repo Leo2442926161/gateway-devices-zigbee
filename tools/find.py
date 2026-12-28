@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path
 
+from points import SERVICES, point
 from expose import add_alias, expose
 from zcl import Operations, dictionary
 
@@ -33,7 +34,7 @@ def _device(source: Path, details: dict) -> dict:
     row = dict(id=name, kind="product", matches=[], decoders=[], points=[], cases=[], custom=False, setup=[], controls=[],
                views=[], converters=[], aliases=[], capabilities=[], conditional=False, messages=[])
     row.update(details.get(name, {}))
-    row.update(endpoints=[], texts=[], gets=[], secrets=[], standard={}, identify=False, reserved=[])
+    row.update(endpoints=[], texts=[], gets=[], secrets=[], standard={}, identify=False, reserved=[], dp={}, services=0)
     product = row
     operations = Operations()
     for number, line in enumerate(source.read_text(encoding="ascii").splitlines(), 1):
@@ -59,11 +60,19 @@ def _device(source: Path, details: dict) -> dict:
                     or not label.isascii() or not label.isprintable() or not label.strip()
                     or any(child["endpoint"] == endpoint for child in product["endpoints"])):
                 raise ValueError(f"{source}:{number}: invalid or duplicate endpoint")
-            if product["identify"] or any(product[k] for k in ("decoders", "points", "cases", "setup", "controls", "views", "texts", "gets", "secrets", "reserved")):
+            if product["identify"] or product["services"] or any(product[k] for k in ("decoders", "points", "cases", "setup", "controls", "views", "texts", "gets", "secrets", "reserved")):
                 raise ValueError(f"{source}:{number}: put all properties inside endpoint sections")
             row = dict(id=name, endpoint=endpoint, endpointLabel=label, decoders=[], points=[], cases=[], custom=False,
-                       setup=[], controls=[], views=[], converters=[], texts=[], gets=[], secrets=[], standard={}, identify=False, reserved=[], capabilities=[], messages=[])
+                       setup=[], controls=[], views=[], converters=[], texts=[], gets=[], secrets=[], standard={}, identify=False, reserved=[], dp={}, services=0, capabilities=[], messages=[])
             product["endpoints"].append(row)
+        elif kind == "DP":
+            point(row, args)
+        elif kind == "SERVICES":
+            names = [s.strip() for s in args.split(",")]
+            if (row["services"] or len(names) != len(set(names)) or set(names) - SERVICES.keys()
+                    or {"Clock1970", "Clock2000"} <= set(names)):
+                raise ValueError("Invalid or conflicting DP services")
+            row["services"] = sum(SERVICES[n] for n in names)
         elif kind == "RELAY":
             label, = json.loads("[" + args + "]")
             if "endpoint" not in row:
@@ -187,9 +196,13 @@ def _device(source: Path, details: dict) -> dict:
 
 
 def _validate_access(section: dict) -> None:
+    if section["services"] and not section["dp"]:
+        raise ValueError("DP services require typed points")
+    if section["dp"] and len(section["dp"]) != len(section["points"]):
+        raise ValueError("Do not mix typed and legacy points")
     reserved_points = section["reserved"]
     if len(set(reserved_points)) != len(reserved_points) or any(
-            n in reserved_points or key.lower() in {"admin_code", "last_added_user_code", "password", "pin_code"}
+            n in reserved_points or (str(n) not in section["dp"] and key.lower() in {"admin_code", "last_added_user_code", "password", "pin_code"})
             for n, key, _ in section["points"]):
         raise ValueError("Reserved or sensitive point")
     keys = set()
@@ -230,6 +243,7 @@ def frame_cases(product: dict):
     for section in sections:
         cases = by_number[section.get("endpoint")]
         sensitive = {item[0] for item in section["secrets"]}
+        sensitive.update(dp["field"]["key"] for dp in section["dp"].values() if dp["field"].get("sensitive"))
         if any(case["property"] in sensitive for case in cases):
             raise ValueError("Do not include passwords in report fixtures")
         yield section, cases

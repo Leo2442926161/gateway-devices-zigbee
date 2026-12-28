@@ -97,7 +97,7 @@ Temperature rules reject values below -273.15 degrees Celsius. Supply the full 1
 
 * DecodeZone(profile, property, status) takes a verified IAS status-change notification. Contact uses inverted bit 0, occupancy uses bit 0, tamper uses bit 2 and battery_low uses bit 3. Request each property separately. The rule names are contact, motion, tamper and low_battery. Missing rules return no value. Do not infer alarm behavior from a zone bit.
 * DecodeAction(profile, cluster, command) handles observed button actions. Cluster 0006 commands 00, 01, 02 map to off, on and toggle. Cluster 0008 commands 03 and 07 map to stop. Each requires the corresponding action_off, action_on, action_toggle or action_stop rule. An action does not confirm state.
-* DecodePoint(profile, number, type, bytes) accepts one extracted manufacturer data point. Check the manufacturer protocol, framing and point length first. For a points entry [1,"state_l1",0], point 1 requires type 1 and exactly one byte 00 or 01. For [16,"current_heating_setpoint",1], point 16 requires type 2 and exactly four unsigned big-endian bytes. Nonzero divisors are 1, 10, 100 or 1000. Confirm the field unit and valid product-specific range before use. Signed, packed, encrypted and context-dependent formats need a separate implementation.
+* DecodePoint accepts a single extracted numeric point after the caller has validated the frame. See the [data point contract](#data-points-on-cluster-0xef00).
 
 ## Write a model decoder
 
@@ -149,6 +149,49 @@ Each declaration supplies a typed attribute, stable key, label, converter and op
 Specify Max in raw units for Value, UnitFrom, NonZero and Input. Signed offsets use symmetric limits. Scale defaults to 1 and accepts 1, 10, 100 or 1000. Step defaults to 1 raw unit. Switch, Select and Input require Write(endpoint). A write still needs explicit authorization. ZB_ALIAS("old_key", "key") reuses an exposed write and its decoder without adding another widget. Pair a fixed ZB_COMMAND with ZB_BUTTON("key", "Label") for an action without a reported state.
 
 For hand-written decoders use ZB_VALUE(key, label, unit), ZB_UNITFROM(key, label, unitKey), ZB_STATUS(key, label, labels...), or ZB_FLAGS(key, label, labels...). ZB_INPUT(key, label, unit, scale), ZB_SWITCH(key, label) and ZB_SELECT(key, label, labels...) need a matching ZB_WRITE. Quote all keys, units and labels. Include a positive replay for each custom reading and a rejection case for the decoder.
+
+## Data points on cluster 0xEF00
+
+Start from the [four-channel switch](../devices/tuya/07p4.cpp) or the [eight-channel switch](../devices/automaton/ch8z.cpp). Match the manufacturer string as well as the model. A shared model name such as TS0601 cannot select a mapping on its own. Verify the firmware and the server endpoint. Logical Channel labels distinguish properties on a single server. Never turn a channel number into an endpoint number.
+
+### Single-file DP example
+
+This complete synthetic example exercises the public types. Use the exact product limits and command evidence for a real device. Each declaration occupies one line.
+
+```cpp
+ZB_DEVICE("Demo", "Panel")
+ZB_MATCH("Demo", "DEMO-PANEL")
+ZB_SERVICES(BasicInit, QueryAll, Clock2000)
+ZB_DP(1, "state_l1", "Power", Bool(), Switch(), StateSet, Channel("l1"))
+ZB_DP(2, "offset", "Offset", Signed(10), Input("Celsius", -50, 50, 5), StateSet)
+ZB_DP(3, "mode", "Mode", Enum(), Select("Auto", "Manual"), StateSet)
+ZB_DP(4, "flags", "Warnings", Bitmap(), Flags("Low battery", "Fault"), State)
+ZB_DP(5, "name", "Name", String(), Text(), State)
+ZB_DP(6, "payload", "Payload", Raw(), Hex(), State)
+ZB_DP(7, "access_code", "Access PIN", String(), Pin(4, 8), SetOnly)
+ZB_DP(8, "humidity", "Humidity", Number(10), Value("%"), State)
+```
+
+| Declaration | Wire and display rules |
+| --- | --- |
+| Bool() | One byte, 0 or 1. Use Status("Off", "On") for passive state or Switch() for control. |
+| Number(divisor), Signed(divisor) | Four big-endian bytes, unsigned or two's complement. Divisors are 1, 10, 100 and 1000. Use Value("unit") for state. Input and Slider take unit, minimum, maximum and step in raw integers. Divide by the divisor for display. |
+| Enum() | One byte. Status or Select labels must follow consecutive wire codes starting at zero. Do not reorder sparse codes. |
+| Bitmap() | One, two or four big-endian bytes. Flags labels start at bit zero. |
+| String() | Text() accepts printable ASCII. Pin and Password accept a minimum and maximum length up to 23 bytes. Only SetOnly is allowed for credentials. |
+| Raw() | Hex() displays opaque bytes. DecodeRawDp returns a borrowed byte span. Add a verified parser before interpreting packed data. |
+
+Use State for incoming readings and StateSet only after checking both directions. Reserved numbers never enter the point table. Add ZB_RESERVED for private reports. Do not store credentials in examples, captures or logs. The old ZB_POINT format is passive and supports only Boolean and unsigned integer readings.
+
+### Routing and transactions
+
+1. Match the device and verify the physical server endpoint. Read dpIds, channel, serverCluster and dpType from the effective display descriptor. Keep each property key distinct. Use the actual source endpoint to isolate different servers.
+2. Pass a server-to-client ZCL frame on cluster 0xEF00 to DecodeFrame, DecodeTextFrame or DecodeRawDp for each requested property. The frame starts with frame control, ZCL sequence, command and two transaction bytes. Each point has an ID, type, two-byte big-endian length and value. The decoder accepts response 0x01 and reports 0x02, 0x05, 0x06 and 0x0A. It scans the complete frame, skips unknown point IDs by length and rejects repeated IDs, malformed known values and truncation. An absent result leaves previous state unchanged.
+3. For numeric writes call EncodeDp(profile, endpoint, key, raw, sequence, transaction). Pass raw integers after scaling, or a switch or enum index. This produces a single-point command 0x00. The transaction is serialized low byte first. Use separate transaction IDs for pending writes. Send only after confirmation. For a credential call WithDpPassword with a synchronous callback. The temporary buffer is cleared on return. The caller owns any copies.
+4. Match the source device, endpoint and cluster first. MatchesDpResponse checks command 0x01, transaction and property. Compare the decoded value with the requested value before marking it confirmed. A spontaneous report can update state independently. Timeouts, retries, transport and authorization belong to the caller.
+5. Check dpServices in Display.json. Iterate DpSetupStep from zero on the verified endpoint until empty. BasicInit reads the Basic identity group. QueryAll enables an empty command 0x03 through QueryAllDp. This is a device-wide query and never grants individual canGet. ReplyDpTime accepts an incoming 0x24 request, Unix UTC seconds and the applicable local offset in seconds. Clock1970 and Clock2000 select the device epoch. Leave unsupported services undeclared.
+
+Use `python3 -B tools/watch.py --profile tuya.07p4 --once` for offline replay and preview. Generated examples are synthetic. A successful encoding test cannot verify acceptance by hardware.
 
 ## Standard properties and discovered endpoints
 

@@ -10,10 +10,20 @@ The columns list implemented rules and the number of manufacturer data points. E
 
 | Capability | Products | Fields |
 | --- | ---: | ---: |
-| hasState | 4422 | 13543 |
+| hasState | 4422 | 14062 |
 | canGet | 2121 | 4529 |
-| canSet | 2438 | 5646 |
+| canSet | 2833 | 7866 |
 | canInvoke | 881 | 882 |
+
+## Manufacturer data points
+
+526 profiles declare 4287 points. 395 profiles encode 2220 settings.
+Device-wide queries are counted separately from property reads.
+
+- Basic initialization on 515 profiles
+- Query all on 49 profiles
+- 1970 clock on 83 profiles
+- 2000 clock on 23 profiles
 
 ## Setup and controls
 
@@ -21,6 +31,9 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 
 | Product | Bind | Report | Read groups | Controls |
 | --- | ---: | ---: | ---: | --- |
+| acmelec.ae_669k | 0 | 0 | 0 | state, current_heating_setpoint, system_mode, fan_mode |
+| acmelec.ae_720k | 0 | 0 | 0 | state, current_heating_setpoint, system_mode, fan_mode |
+| acmelec.ae_940k | 0 | 0 | 0 | state, current_heating_setpoint, system_mode, fan_mode |
 | acuity_brands_lighting_abl.cpxc_2x4_tuwh | 0 | 0 | 0 | brightness, color_temp, state |
 | acuity_brands_lighting_abl.rb56ac | 0 | 0 | 0 | brightness, color_temp, state |
 | acuity_brands_lighting_abl.rb56sc | 0 | 0 | 0 | brightness, color_temp, state |
@@ -108,6 +121,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | aoyan.ay_601zl | 0 | 0 | 0 | state |
 | aoyan.ay_602zl | 0 | 0 | 0 | EP1 state, EP2 state |
 | aoyan.ay_603zl | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| appartme.aprm_04_005 | 0 | 0 | 0 | current_heating_setpoint |
 | aqara.c200 | 0 | 0 | 0 | position, identify |
 | aqara.cd_m15d | 0 | 0 | 0 | position, identify |
 | aqara.dlkzmk11lm | 0 | 0 | 0 | state |
@@ -225,6 +239,10 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | aqara.znxnkg01lm | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
 | aqara.znyb01lm | 0 | 0 | 0 | brightness, color_temp, state, identify |
 | ariston.rem4_heater | 0 | 0 | 0 | state |
+| arteco.zp_301z | 0 | 0 | 0 | brightness_value, illuminance_trigger, presence_time, presence_delay, detection_cycle |
+| arteco.zs_300z | 0 | 0 | 0 | soil_sampling |
+| arteco.zs_301z | 0 | 0 | 0 | report_interval |
+| arteco.zs_sf00 | 0 | 0 | 0 | soil_sampling, soil_warning, soil_fertility_warning_setting |
 | atlantic_group.100040070400 | 0 | 0 | 0 | identify |
 | atlantic_group.100050072300 | 0 | 0 | 0 | identify |
 | atsmart.z6 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
@@ -245,7 +263,19 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | aurora_lighting.au_a1zbr16a | 0 | 0 | 0 | state |
 | aurora_lighting.au_a1zbscrgbcx | 0 | 0 | 0 | brightness, color_temp, state |
 | automaton.aut000069 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state |
+| automaton.ch8z | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, state_l7, state_l8, countdown_l1, countdown_l2, countdown_l3, countdown_l4, countdown_l5, countdown_l6, countdown_l7, countdown_l8 |
 | avatto.lzwsm16_1 | 0 | 0 | 0 | state |
+| avatto.me168_avatto | 0 | 0 | 0 | current_heating_setpoint, window_detection, comfort_temperature, boost_time, eco_temperature |
+| avatto.trv26 | 0 | 0 | 0 | current_heating_setpoint, open_window_temperature, comfort_temperature, eco_temperature, system_mode |
+| avatto.trv60_thermostat | 0 | 0 | 0 | current_heating_setpoint, mode, work_state, screen_orientation |
+| avatto.ts0601_thermostat_14 | 0 | 0 | 0 | current_heating_setpoint, window_detection, holiday_temperature, state, eco_temperature, comfort_temperature |
+| avatto.zbs16 | 0 | 0 | 0 | state, countdown |
+| avatto.zdms16_1 | 0 | 0 | 0 | countdown, switch_type |
+| avatto.zdms16_2 | 0 | 0 | 0 | countdown_l1, countdown_l2, switch_type_l1, switch_type_l2 |
+| avatto.zdms16_us_w2 | 0 | 0 | 0 | countdown_l1, countdown_l2, switch_type_l1, switch_type_l2 |
+| avatto.zot60 | 0 | 0 | 0 | state, countdown, energy, backlight_mode |
+| avatto.zsd20 | 0 | 0 | 0 | self_checking, muffling |
+| avatto.zwt100 | 0 | 0 | 0 | state, current_heating_setpoint, sound, temperature_variation, direction_mode, mode, sensor_selection, backlight |
 | awox.110308 | 0 | 0 | 0 | brightness, color_temp, state |
 | awox.110385 | 0 | 0 | 0 | brightness, color_temp, state, identify |
 | awox.12226 | 0 | 0 | 0 | brightness, state |
@@ -258,10 +288,14 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | awox.ezmb_rgb_tw_i2c | 0 | 0 | 0 | brightness, color_temp, state |
 | axis.gr_zb01_w | 0 | 0 | 0 | position |
 | bankamp.2189_1_xx | 0 | 0 | 0 | brightness, state |
+| beca.bht_209_gczb | 0 | 0 | 0 | state, current_heating_setpoint, deadzone_temperature, heating_mode |
+| beca.bht_209wm_gczb | 0 | 0 | 0 | current_heating_setpoint, min_temperature, max_temperature, deadzone_temperature, heating_mode |
+| beca.bvrf_l001 | 0 | 0 | 0 | state, system_mode, fan_mode |
 | bega.13557 | 0 | 0 | 0 | brightness, color_temp, state |
 | bega.70049 | 0 | 0 | 0 | brightness, state |
 | bega.85000 | 0 | 0 | 0 | brightness, color_temp, state |
 | belkin.f7c033 | 0 | 0 | 0 | brightness, state |
+| beok.bot_r9v_zb | 0 | 0 | 0 | frost, current_heating_setpoint, deadzone_temperature, eco_temperature |
 | besisglas.ms01 | 0 | 0 | 0 | identify |
 | bituo_technik.sdm01b_u01 | 0 | 0 | 0 | state, identify |
 | bituo_technik.sdm01w_u01 | 0 | 0 | 0 | state, identify |
@@ -313,6 +347,9 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | centralite.4257050_rzhac | 0 | 0 | 0 | state |
 | chacon.zb_ersm_01 | 0 | 0 | 0 | position |
 | chacon.zb_pm_01 | 0 | 0 | 0 | state |
+| chayo.to_q_sa1 | 0 | 0 | 0 | over_current_threshold, over_voltage_threshold, under_voltage_threshold, over_power_threshold, over_voltage_setting, under_voltage_setting, over_current_setting, over_power_setting, temperature_setting |
+| chayo.to_q_sys_jzt | 0 | 0 | 0 | state, over_current_threshold, over_voltage_threshold, under_voltage_threshold, over_power_threshold, lcd_backlight_off, current_recloser, power_recloser, voltage_recloser, over_voltage_setting, under_voltage_setting, over_current_setting, over_power_setting, temperature_setting, control_mode, lcd_rotation |
+| chayo.toqcb2_80 | 0 | 0 | 0 | state, current_threshold, over_voltage_threshold, under_voltage_threshold, over_power_threshold, over_voltage_setting, under_voltage_setting, over_current_setting, over_power_setting, temperature_setting |
 | cleode.zplug_boost | 0 | 0 | 0 | state |
 | clicksmart.cma30651 | 0 | 0 | 0 | state |
 | clicksmart.csp041 | 0 | 0 | 0 | state |
@@ -328,6 +365,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | control4.vb_rgbtw_a19 | 0 | 0 | 0 | color_temp, identify |
 | coswall.sm_pw801ez | 0 | 0 | 0 | EP1 state, EP2 state |
 | cree.b00tn589zg | 0 | 0 | 0 | brightness, state |
+| ctl.ctl_mini_dtp_tyz_ac | 0 | 0 | 0 | illuminance_threshold_high, illuminance_threshold_low, presence_timeout, light_switch, installation_height, detection_radius, detection_range, detection_method, sensitivity, installation_mode, environment_learning, manual_annotation, sensor_power, system_setting |
 | ctm_lyng.4503145 | 0 | 0 | 0 | brightness, state, identify |
 | ctm_lyng.mkomfy25 | 0 | 0 | 0 | state |
 | ctm_lyng.mstikk_outlet | 0 | 0 | 0 | state |
@@ -346,6 +384,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | custom_devices_diy.zigup | 0 | 0 | 0 | state |
 | cwd.hll6948v1 | 0 | 0 | 0 | brightness, color_temp, state |
 | cy_lighting.dm_a60f | 0 | 0 | 0 | brightness, state |
+| daewoo.wke502z | 0 | 0 | 0 | arm_delay_time, beep_sound_enabled, quick_home_enabled, quick_arm_enabled, arm_delay_beep_sound |
 | databyte_ch.ed2004_012 | 0 | 0 | 0 | state |
 | datek.hlu2909k | 0 | 0 | 0 | state |
 | dawon_dns.kb_b540r_zb | 0 | 0 | 0 | state |
@@ -385,11 +424,13 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | domraem.dom_z_105p_rgbcct | 0 | 0 | 0 | brightness, color_temp, state |
 | domraem.dom_z_105p_rgbw | 0 | 0 | 0 | brightness, color_temp, state |
 | domraem.dom_z_105p_ww_cw | 0 | 0 | 0 | brightness, color_temp, state |
+| dongguan_pinjia_technology_co_ltd.pj3201a | 0 | 0 | 0 | movement_timeout, idle_timeout, far_movement_sensitivity, near_movement_sensitivity, near_presence_sensitivity, far_presence_sensitivity, closest_detection_distance, largest_movement_detection_distance, largest_presence_detection_distance |
 | dowsing_reynolds.dr3000 | 0 | 0 | 0 | brightness, state |
 | dqhome.dqhome_re4 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
 | dresden_elektronik.fls_ct | 0 | 0 | 0 | brightness, color_temp, state |
 | dresden_elektronik.fls_h | 0 | 0 | 0 | brightness, color_temp, state |
 | dresden_elektronik.kobold | 0 | 0 | 0 | brightness, state |
+| earu.eaycbm_z_1p | 0 | 0 | 0 | state |
 | easyiot.zb_mpl01 | 0 | 0 | 0 | state |
 | easyiot.zb_pm01 | 0 | 0 | 0 | state |
 | easyiot.zb_psw04 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
@@ -400,6 +441,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | easyiot.zb_wc01 | 0 | 0 | 0 | position |
 | easyiot.zb_wc02 | 0 | 0 | 0 | position |
 | eaton_halo_led.rl460whzha69 | 0 | 0 | 0 | brightness, color_temp, state |
+| ecobuy_well.me173 | 0 | 0 | 0 | current_heating_setpoint, window_detection, comfort_temperature, boost_time, eco_temperature, display_orientation |
 | ecodim.eco_dim_06_zgb | 0 | 0 | 0 | brightness, state |
 | ecodim.eco_dim_07_eco_dim_10 | 0 | 0 | 0 | brightness, state |
 | ecodim.eco_dim_13 | 0 | 0 | 0 | brightness, state |
@@ -446,11 +488,16 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | eglo.901471_1 | 0 | 0 | 0 | brightness, color_temp, state |
 | eglo.98847 | 0 | 0 | 0 | brightness, color_temp, state |
 | ekaza.ekac_t3095z | 0 | 0 | 0 | state |
+| ekaza.ekac_t3096z | 0 | 0 | 0 | state_l1 |
 | ekaza.mercurio_3 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| electsmart.pro_900z | 0 | 0 | 0 | current_heating_setpoint, max_temperature, min_temperature, deadzone_temperature, eco_temperature, brightness, display_brightness |
 | enbrighten.43076 | 0 | 0 | 0 | state, identify |
 | enbrighten.43078 | 0 | 0 | 0 | state, identify |
 | enbrighten.43080 | 0 | 0 | 0 | brightness, state, identify |
 | enbrighten.43082 | 0 | 0 | 0 | brightness, state, identify |
+| engo.e25_230 | 0 | 0 | 0 | state, current_heating_setpoint, max_temperature, min_temperature, backlight, frost_set, system_mode, relay_mode |
+| engo.e25_batb | 0 | 0 | 0 | state, current_heating_setpoint, max_temperature, min_temperature, backlight_brightness, delta_t_rcwc_alg, frost_set, system_mode, control_type |
+| engo.ecb62_zb | 0 | 0 | 0 | pump_delay_time |
 | engo.erel_16zb | 0 | 0 | 0 | state |
 | enkin.zdm150 | 0 | 0 | 0 | brightness, state |
 | ensystec.ensystec_leak_protect_zigbee | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
@@ -465,6 +512,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | envilar.zg302_box_relay | 0 | 0 | 0 | state |
 | envilar.zg50cc_cct_driver | 0 | 0 | 0 | brightness, color_temp, state |
 | envilar.zg_led_driver42cc | 0 | 0 | 0 | brightness, state |
+| essentials.tze200_i48qyn9s | 0 | 0 | 0 | comfort_temperature, eco_temperature, detect_window_time_minute, system_mode |
 | essentielb.eb_e14_fla_cct | 0 | 0 | 0 | brightness, color_temp, state |
 | essentielb.eb_e14_p45_rgbw | 0 | 0 | 0 | brightness, color_temp, state |
 | essentielb.eb_e27_a60_cct | 0 | 0 | 0 | brightness, color_temp, state |
@@ -487,6 +535,18 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | ewelink.zb_sw03 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
 | ewelink.zb_sw04 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
 | ewelink.zb_sw05 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state |
+| excellux.dht0001 | 0 | 0 | 0 | sampling_interval, humidity_v0_set, humidity_v1_set |
+| excellux.ez_104upt | 0 | 0 | 0 | sampling_interval, illuminance_v0, illuminance_v1, pressure_v0_set, pressure_v1_set |
+| excellux.ez_500fl | 0 | 0 | 0 | sampling_interval, humidity_v0_set, humidity_v1_set, fertility_v0_set, fertility_v1_set, moisture_v0_set, moisture_v1_set |
+| excellux.ez_500fs | 0 | 0 | 0 | sampling_interval, humidity_v0_set, humidity_v1_set, moisture_v0_set, moisture_v1_set |
+| excellux.zg_102mv | 0 | 0 | 0 | vibration_sensitivity |
+| excellux.zg_103v | 0 | 0 | 0 | vibration_sensitivity |
+| excellux.zg_104plv | 0 | 0 | 0 | vibration_sensitivity, sampling_interval, illuminance_v0, illuminance_v1 |
+| excellux.zg_105nth | 0 | 0 | 0 | sampling_interval, humidity_v0_set, humidity_v1_set |
+| excellux.zg_109tds | 0 | 0 | 0 | sampling_interval, humidity_v0_set, humidity_v1_set, tds_warning_set, ec_v0_set, ec_v1_set |
+| excellux.zg_301a | 0 | 0 | 0 | state, bright_value, illuminance_trig, presence_time, presence_delay, detection_cycle |
+| excellux.zs_300tf | 0 | 0 | 0 | report_period, soil_warning, soil_fertility_set_v0, soil_fertility_set_v1 |
+| eyzee.tze284_0kihjsys | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, restart_status, indicator_mode, restart_status_1, restart_status_2, restart_status_3, restart_status_4, restart_status_5 |
 | ezex.ecw_100_a03 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
 | fantem.zb006_x | 0 | 0 | 0 | brightness, state |
 | feibit.fmrc209w | 0 | 0 | 0 | identify |
@@ -505,11 +565,15 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | feibit.tzsc302w_v1 | 0 | 0 | 0 | brightness, state |
 | feibit.tzsw22fw_l4 | 0 | 0 | 0 | EP16 state, EP17 state |
 | fischer_honsel.020b0b | 0 | 0 | 0 | brightness, color_temp, state |
+| fontastic.tyst11_yfmeg60f | 0 | 0 | 0 | window_detection, current_heating_setpoint, anti_scaling |
+| frankever.fk_bv05 | 0 | 0 | 0 | state, threshold, countdown, single_irrigation_switch, single_irrigation_set, day_irrigation_switch, day_irrigation_set, creep_switch, weather_delay, power_off_state |
+| frankever.fk_v02 | 0 | 0 | 0 | state, countdown, power_off_state |
 | freelux.frx104 | 0 | 0 | 0 | state |
 | frient.smrzb_153 | 0 | 0 | 0 | state |
 | frient.smrzb_342 | 0 | 0 | 0 | state |
 | futurehome.4509243 | 0 | 0 | 0 | brightness, state |
 | futurehome.fh9127 | 0 | 0 | 0 | brightness, state |
+| futurehome.ts0601_futurehome_thermostat | 0 | 0 | 0 | current_heating_setpoint, hysteresis, window_detection, sensor |
 | ge.22670 | 0 | 0 | 0 | brightness, state |
 | ge.45852ge | 0 | 0 | 0 | brightness, state |
 | ge.45853ge | 0 | 0 | 0 | state |
@@ -611,6 +675,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | gledopto.gl_sd_001p | 0 | 0 | 0 | brightness, state |
 | gledopto.gl_sd_002 | 0 | 0 | 0 | state |
 | gledopto.gl_sd_301p | 0 | 0 | 0 | brightness, state |
+| gledopto.gl_spi_206p | 0 | 0 | 0 | state, countdown, lightpixel_number_set, do_not_disturb, light_bead_sequence, chip_type |
 | gledopto.gl_w_001z | 0 | 0 | 0 | state |
 | gmy_smart_bulb.b07kg5kf5r | 0 | 0 | 0 | brightness, color_temp, state |
 | gs.bdhm8e27w70_i1 | 0 | 0 | 0 | brightness, color_temp, state, identify |
@@ -623,6 +688,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | halemeier.ha_zx1 | 0 | 0 | 0 | identify |
 | hampton_bay.54668161 | 0 | 0 | 0 | brightness, color_temp, state |
 | haozee.hz_wt02 | 0 | 0 | 0 | state |
+| heat_decor.hd_t1000 | 0 | 0 | 0 | current_heating_setpoint, max_air_temperature, max_floor_temperature, deadzone_temperature, window_detection_time, window_detection_temperature, window_detection_recovery_time, work_mode |
 | heatit.1444420 | 0 | 0 | 0 | brightness, state |
 | heiman.c1_m | 0 | 0 | 0 | identify |
 | heiman.d1_e | 0 | 0 | 0 | identify |
@@ -640,6 +706,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | heiman.hs2ht | 0 | 0 | 0 | identify |
 | heiman.hs2nlv | 0 | 0 | 0 | brightness, color_temp, state, identify |
 | heiman.hs2rnl | 0 | 0 | 0 | state |
+| heiman.hs2sa_1 | 0 | 0 | 0 | silence |
 | heiman.hs2sk | 0 | 0 | 0 | state |
 | heiman.hs2sk_nxp | 0 | 0 | 0 | state |
 | heiman.hs2sw1a_hs2sw1a_n | 0 | 0 | 0 | state |
@@ -680,12 +747,39 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | hive.hv_gscxzb269 | 0 | 0 | 0 | brightness, color_temp, state |
 | hive.hv_gscxzb279_hv_gscxzb229_hv_gscxzb229k | 0 | 0 | 0 | brightness, color_temp, state |
 | hive.hv_gucxzb5 | 0 | 0 | 0 | brightness, color_temp, state |
+| hobeian.zg_102zl | 0 | 0 | 0 | illuminance_interval |
+| hobeian.zg_102zm | 0 | 0 | 0 | sensitivity |
+| hobeian.zg_107z | 0 | 0 | 0 | online_mode, installation_height, fill_depth_max, min_set, max_set, distance_sampling, upload_threshold |
 | hobeian.zg_204z_z | 0 | 0 | 0 | state |
+| hobeian.zg_204ze | 0 | 0 | 0 | fading_time, motion_detection_sensitivity, indicator, illuminance_interval |
+| hobeian.zg_204zh | 0 | 0 | 0 | fading_time, static_detection_sensitivity, static_detection_distance, indicator, illuminance_interval, motion_detection_sensitivity, motion_detection_mode |
+| hobeian.zg_204zk | 0 | 0 | 0 | fading_time, detection_distance, static_detection_sensitivity, indicator, motion_detection_sensitivity, anti_interference |
+| hobeian.zg_204zl | 0 | 0 | 0 | illuminance_interval, sensitivity, keep_time |
+| hobeian.zg_204zq | 0 | 0 | 0 | fading_time, indicator, illuminance_interval |
+| hobeian.zg_204zv | 0 | 0 | 0 | fading_time, motion_detection_sensitivity, indicator, illuminance_interval |
+| hobeian.zg_204zx | 0 | 0 | 0 | fading_time, anti_interference, detection_distance, static_detection_sensitivity, motion_detection_sensitivity, indicator, illuminance_interval |
+| hobeian.zg_205z_a | 0 | 0 | 0 | large_motion_detection_sensitivity, large_motion_detection_distance, fading_time, medium_motion_detection_distance, medium_motion_detection_sensitivity, indicator, small_detection_distance, small_detection_sensitivity, minimum_range |
+| hobeian.zg_205zl | 0 | 0 | 0 | fading_time, large_motion_detection_distance, large_motion_detection_sensitivity, small_motion_detection_distance, small_motion_detection_sensitivity, static_detection_distance, static_detection_sensitivity, light_mode |
+| hobeian.zg_210z | 0 | 0 | 0 | pressure_intensity, presence_delay, sedentary_reminder |
+| hobeian.zg_223z | 0 | 0 | 0 | sensitivity, illuminance_sampling |
+| hobeian.zg_225z | 0 | 0 | 0 | sensitivity, ring |
+| hobeian.zg_226z | 0 | 0 | 0 | muffling |
+| hobeian.zg_227zp | 0 | 0 | 0 | temperature_sampling |
+| hobeian.zg_228z | 0 | 0 | 0 | muffling, sensitivity |
+| hobeian.zg_229z | 0 | 0 | 0 | doorbell, muffling, doorbell_volume |
 | hobeian.zg_301z | 0 | 0 | 0 | state |
 | hobeian.zg_301z_2ch | 0 | 0 | 0 | EP1 state, EP2 state |
 | hobeian.zg_301z_3ch | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| hobeian.zg_301z_moto | 0 | 0 | 0 | tr_timecon, control_back, indicator_mode, switch_type |
+| hobeian.zg_302zl | 0 | 0 | 0 | sensitivity, switch_1, switch_2, switch_3, backlight, trigger_hold |
+| hobeian.zg_302zm | 0 | 0 | 0 | sensitivity, distance, switch1, switch2, switch3, backlight, trigger_hold, auto_on, auto_off, trigger_switch |
+| hobeian.zg_303z | 0 | 0 | 0 | temperature_sampling, soil_sampling, soil_warning |
 | hobeian.zg_305z | 0 | 0 | 0 | EP1 state, EP2 state |
+| hobeian.zg_307z | 0 | 0 | 0 | switch_prepayment, state, over_current_threshold, over_voltage_threshold, under_voltage_threshold, over_load_threshold, high_temperature_threshold |
+| hobeian.zg_308z | 0 | 0 | 0 | switch, countdown, weather_onoff |
+| hobeian.zg_ir01 | 0 | 0 | 0 | switch1, switch2, switch3, switch4, switch5, switch6, switch1_on, switch1_off, switch2_on, switch2_off, switch3_on, switch3_off, switch4_on, switch4_off, switch5_on, switch5_off, switch6_on, switch6_off |
 | hoftronic.hd300w_zb | 0 | 0 | 0 | brightness, state, identify |
+| homycloud.ept_a30z_gy_pl | 0 | 0 | 0 | current_heating_setpoint_ac, master_power, state_fresh_air, current_heating_setpoint_floor, fan_mode_ac, backlight_state, backlight_timeout, fresh_air_speed, display_page, system_config |
 | honyar.u86k31nd6 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
 | honyar.u86z13a16_zjh_ha | 0 | 0 | 0 | state |
 | honyar.u86z223a10_zju01_gd | 0 | 0 | 0 | EP1 state, EP2 state |
@@ -703,6 +797,10 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | hornbach.10454469 | 0 | 0 | 0 | brightness, color_temp, state |
 | hornbach.10454470 | 0 | 0 | 0 | brightness, color_temp, state |
 | hornbach.10454471 | 0 | 0 | 0 | brightness, color_temp, state |
+| hysyiot.hs206z | 0 | 0 | 0 | pir_delay, pir_sensitivity |
+| hysyiot.hs207z | 0 | 0 | 0 | pir_delay, light_sensor_time, vibration_sensitivity, vibration_delay, pir_sensitivity, temperature_unit |
+| hysyiot.hs208z | 0 | 0 | 0 | pir_delay, light_sensor_time, detection_distance, static_sensitivity, indicator, vibration_sensitivity, vibration_delay, detection_sensitivity, temperature_unit, motion_detection_mode |
+| hysyiot.hs300tf | 0 | 0 | 0 | report_period, soil_warning, soil_fertility_set_v0, soil_fertility_set_v1, temperature_unit |
 | hzc_electric.d077_zg | 0 | 0 | 0 | brightness, state |
 | hzc_electric.d692_zg | 0 | 0 | 0 | brightness, state |
 | icasa.iczb_b1fc60_b3fc64_b2fc95_b2fc125 | 0 | 0 | 0 | brightness, color_temp, state |
@@ -843,6 +941,8 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | immax.07088l | 0 | 0 | 0 | brightness, state |
 | immax.07089l | 0 | 0 | 0 | brightness, color_temp, state |
 | immax.07115l | 0 | 0 | 0 | brightness, color_temp, state |
+| immax.07505l | 0 | 0 | 0 | arm_delay_time, beep_sound_enabled, quick_home_enabled, quick_arm_enabled, arm_delay_beep_sound |
+| immax.07519l | 0 | 0 | 0 | ringtone |
 | immax.07743l | 0 | 0 | 0 | brightness, color_temp, state |
 | immax.07752l | 0 | 0 | 0 | EP1 state, EP2 state |
 | immax.ts0502c | 0 | 0 | 0 | brightness, color_temp, state |
@@ -968,6 +1068,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | insta.57005000 | 0 | 0 | 0 | state |
 | insta.57008000 | 0 | 0 | 0 | position |
 | iolloi.id_uk21fw09 | 0 | 0 | 0 | brightness, state |
+| iotperfect.pf_pm02d_tyz | 0 | 0 | 0 | state |
 | iris.27087_03 | 0 | 0 | 0 | state |
 | iris.3210_l | 0 | 0 | 0 | state |
 | iris.il03_1 | 0 | 0 | 0 | state |
@@ -985,6 +1086,8 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | klikaanklikuit.zcc_250 | 0 | 0 | 0 | brightness, state |
 | klikaanklikuit.zcc_3500 | 0 | 0 | 0 | state |
 | klikaanklikuit.zcm_1800 | 0 | 0 | 0 | state |
+| knockautx.pims3028 | 0 | 0 | 0 | favorite_position, angle_horizontal, mode, control_back |
+| knockautx.wtfha025 | 0 | 0 | 0 | deadzone_temperature, auto_heating_setpoint, current_heating_setpoint, system_mode |
 | konke.kk_lp_q01d | 0 | 0 | 0 | state |
 | konke.kk_lp_q02d | 0 | 0 | 0 | EP1 state, EP2 state |
 | konke.kk_lp_q03d | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
@@ -1107,6 +1210,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | lidl.hg06620 | 0 | 0 | 0 | state |
 | lidl.hg08633 | 0 | 0 | 0 | brightness, color_temp, state |
 | lidl.hg08673 | 0 | 0 | 0 | state |
+| lidl.psbzs_a1 | 0 | 0 | 0 | timer |
 | lifecontrol.mclh_02 | 0 | 0 | 0 | brightness, color_temp, state |
 | lifecontrol.mclh_03 | 0 | 0 | 0 | state |
 | light_solutions.200106v3 | 0 | 0 | 0 | state |
@@ -1118,8 +1222,27 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | light_solutions.91_943_pro | 0 | 0 | 0 | brightness, state |
 | light_solutions.91_943_pro_rgbcw | 0 | 0 | 0 | brightness, color_temp, state |
 | light_solutions.91_947_micro | 0 | 0 | 0 | brightness, state |
+| lincukoo.a08_z10t | 0 | 0 | 0 | mute |
+| lincukoo.b08lrt_z10t | 0 | 0 | 0 | radar_switch, set_detection_distance, hold_time, temp_unit |
+| lincukoo.czf02 | 0 | 0 | 0 | button_hold_duration, arm_end_position, arm_start_position, mode |
+| lincukoo.e02c_z10t | 0 | 0 | 0 | temperature_unit_convert, screen_sleep |
+| lincukoo.e04cf_z10t | 0 | 0 | 0 | self_checking |
+| lincukoo.ezc04 | 0 | 0 | 0 | temperature_unit_convert |
+| lincukoo.ezcp04 | 0 | 0 | 0 | temperature_unit_convert |
+| lincukoo.g08a_z20t | 0 | 0 | 0 | mute, presence_hold_time, night_light_mode, night_light_brightness, play_ringtone |
+| lincukoo.n02_z10t | 0 | 0 | 0 | noise_report_threshold, noise_change_threshold, noise_hold_time, indicator |
 | lincukoo.pze2612 | 0 | 0 | 0 | EP1 state, EP2 state |
+| lincukoo.r12lm_z10t | 0 | 0 | 0 | radar_switch, fading_time, detection_distance, radar_sensitivity, work_mode |
+| lincukoo.r12lm_z11t | 0 | 0 | 0 | radar_switch, set_detection_distance, switch_night_light, mode |
+| lincukoo.r12lm_z20t | 0 | 0 | 0 | radar_switch, set_detection_distance, fading_time, switch_night_light, mode |
+| lincukoo.szlm04u | 0 | 0 | 0 | fading_time |
+| lincukoo.szlmr10 | 0 | 0 | 0 | detection_distance, radar_sensitivity, fading_time, indicator, radar_switch, work_mode |
+| lincukoo.szlr08 | 0 | 0 | 0 | installation_height, radar_sensitivity, fading_time, indicator, relay_switch, radar_switch, relay_mode, radar_mode |
+| lincukoo.szlr08t | 0 | 0 | 0 | installation_height, radar_sensitivity, fading_time, radar_switch, indicator, relay_switch, radar_mode |
+| lincukoo.szr07 | 0 | 0 | 0 | detection_distance, radar_sensitivity, fading_time, radar_switch, indicator |
+| lincukoo.szt04 | 0 | 0 | 0 | temperature_sensitivity, max_humidity, min_humidity, humidity_sensitivity, temperature_unit_convert |
 | lincukoo.szt06 | 0 | 0 | 0 | identify |
+| lincukoo.szw08 | 0 | 0 | 0 | mode |
 | linkind.zl00030014 | 0 | 0 | 0 | brightness, color_temp, state |
 | linkind.zl100010008 | 0 | 0 | 0 | brightness, state |
 | linkind.zl1000100_cct_us_v1a02 | 0 | 0 | 0 | brightness, color_temp, state |
@@ -1129,6 +1252,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | linkind.zl1000701_27_eu_v1a02 | 0 | 0 | 0 | brightness, state |
 | linkind.zl13100314 | 0 | 0 | 0 | brightness, color_temp, state |
 | linkind.zs190000118 | 0 | 0 | 0 | state |
+| linptech.es1zz_ty | 0 | 0 | 0 | fading_time |
 | livingwise.lvs_zb15r | 0 | 0 | 0 | state |
 | livingwise.lvs_zb15s | 0 | 0 | 0 | state |
 | livingwise.lvs_zb500d | 0 | 0 | 0 | brightness, state |
@@ -1138,6 +1262,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | lonsonho.qs_zigbee_d02_triac_ln | 0 | 0 | 0 | brightness, state |
 | lonsonho.qs_zigbee_s04_2c_ln | 0 | 0 | 0 | EP1 state, EP2 state |
 | lonsonho.qs_zigbee_s05_ln | 0 | 0 | 0 | state |
+| lonsonho.vm_zigbee_s02_0_10v | 0 | 0 | 0 | state_l1, countdown_l1, state_l2, countdown_l2 |
 | lonsonho.x701a | 0 | 0 | 0 | state |
 | lonsonho.zb_rgbcw | 0 | 0 | 0 | brightness, color_temp, state |
 | lorenz_brun.fanbee | 0 | 0 | 0 | state |
@@ -1173,13 +1298,26 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | m_ller_licht.45728 | 0 | 0 | 0 | brightness, color_temp, state |
 | m_ller_licht.45730 | 0 | 0 | 0 | brightness, color_temp, state |
 | m_ller_licht.mdgard401 | 0 | 0 | 0 | brightness, color_temp, state |
+| makegood.mg_au01zlmv01_xx | 0 | 0 | 0 | state_l1, backlight_mode, all_on_off |
+| makegood.mg_au03 | 0 | 0 | 0 | state_l1, state_l2, state_l3, backlight_mode, all_on_off |
 | makegood.mg_auzg01 | 0 | 0 | 0 | EP1 state, EP2 state |
 | makegood.mg_gpo01 | 0 | 0 | 0 | EP1 state, EP2 state |
+| makegood.mg_gpo02z | 0 | 0 | 0 | state_l1, state_l2, backlight_mode, all_on_off |
+| manhot.bl82_tyz1 | 0 | 0 | 0 | auto_power |
+| manhot.mb60l_zg_zt_ty | 0 | 0 | 0 | tilt_mode |
+| manhot.mh03_1z_oled | 0 | 0 | 0 | state_l1, countdown_1, backlight_switch, backlight_lightness, displayoff_delay, relay_status, light_mode, on_color, off_color |
+| manhot.mh03_2z_oled | 0 | 0 | 0 | state_l1, state_l2, countdown_1, countdown_2, backlight_switch, backlight_lightness, displayoff_delay, relay_status, light_mode, on_color, off_color, press_on_fun, press_off_fun |
+| manhot.mh03_3z_oled | 0 | 0 | 0 | state_l1, state_l2, state_l3, countdown_1, countdown_2, countdown_3, backlight_switch, backlight_lightness, displayoff_delay, relay_status, light_mode, on_color, off_color, press_on_fun, press_off_fun |
+| manhot.mh03_4z_oled | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, countdown_1, countdown_2, countdown_3, countdown_4, backlight_switch, backlight_lightness, displayoff_delay, relay_status, light_mode, on_color, off_color, press_on_fun, press_off_fun |
+| manhot.mh03_6z_oled | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, countdown_1, countdown_2, countdown_3, countdown_4, countdown_5, countdown_6, backlight_switch, backlight_lightness, displayoff_delay, relay_status, light_mode, on_color, off_color, press_on_fun, press_off_fun |
+| manhot.mh03_8z_oled | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, state_l7, state_l8, countdown_1, countdown_2, countdown_3, countdown_4, countdown_5, countdown_6, countdown_7, countdown_8, backlight_switch, backlight_lightness, displayoff_delay, relay_status, light_mode, on_color, off_color, press_on_fun, press_off_fun |
 | matcall.zg401224 | 0 | 0 | 0 | brightness, state |
 | matcall.zg430700 | 0 | 0 | 0 | brightness, state |
+| mazda.tr_m2z | 0 | 0 | 0 | current_heating_setpoint, window_detection, holiday_temperature, temperature_sensitivity, eco_temperature, comfort_temperature |
 | meazon.meazon_bizy_plug | 0 | 0 | 0 | state |
 | meazon.meazon_dinrail | 0 | 0 | 0 | state |
 | megaman.lc201060 | 0 | 0 | 0 | brightness, state |
+| mercator_iku.siswd11_zb | 0 | 0 | 0 | state |
 | mercator_iku.smd4109w_rgb_zb | 0 | 0 | 0 | brightness, color_temp, state |
 | mercator_iku.spp02g | 0 | 0 | 0 | EP1 state, EP2 state |
 | mercator_iku.spp02gip | 0 | 0 | 0 | EP1 state, EP2 state |
@@ -1187,6 +1325,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | mercator_iku.sppusb02 | 0 | 0 | 0 | EP1 state, EP2 state |
 | mercator_iku.ssw03g | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
 | mercator_iku.sswf01g | 0 | 0 | 0 | state |
+| merrytek.msa201z | 0 | 0 | 0 | trigger_distance, indicator, hold_delay_time, enable_sensor, forbidden_area, daylight_threshold, single_mode, find_device, lux_difference_threshold, lux_timed_interval, absence_circling_report, absence_circling_interval, lux_mode, lux_report_mode |
 | miboxer.fut038z | 0 | 0 | 0 | brightness, color_temp, state |
 | micro_matic_norge_as.zb250 | 0 | 0 | 0 | brightness, state |
 | mill.mill_gen_4 | 0 | 0 | 0 | identify |
@@ -1194,14 +1333,33 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | mli.404114 | 0 | 0 | 0 | brightness, color_temp, state |
 | modular.lwm005 | 0 | 0 | 0 | brightness, state |
 | modular.mwm002 | 0 | 0 | 0 | brightness, state |
+| moes.adcbzi01 | 0 | 0 | 0 | open_threshold, close_threshold, curtain_status |
+| moes.mg_bjq002 | 0 | 0 | 0 | duration, night_light, volume, ringtone, light_mode |
 | moes.ms_104bz | 0 | 0 | 0 | EP1 state, EP2 state |
 | moes.ms_104z | 0 | 0 | 0 | state |
 | moes.ms_108zr | 0 | 0 | 0 | position |
+| moes.sfd02_z | 0 | 0 | 0 | countdown, backlight_mode, indicator_status, vibration_mode |
+| moes.sfd02_z_2 | 0 | 0 | 0 | countdown, backlight_switch, indicator_status, indicator_light_brightness, vibration_gear |
+| moes.sfl02_z_1 | 0 | 0 | 0 | state_l1, countdown_l1, backlight_mode, momentary_1, mode_l1, indicator_status, vibration_mode |
+| moes.sfl02_z_2 | 0 | 0 | 0 | state_l1, state_l2, countdown_l1, countdown_l2, backlight_mode, momentary_1, momentary_2, mode_l1, mode_l2, indicator_status, vibration_mode |
+| moes.sfl02_z_3 | 0 | 0 | 0 | state_l1, state_l2, state_l3, countdown_l1, countdown_l2, countdown_l3, backlight_mode, momentary_1, momentary_2, momentary_3, mode_l1, mode_l2, mode_l3, indicator_status, vibration_mode |
+| moes.sfl02_z_4 | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, countdown_l1, countdown_l2, countdown_l3, countdown_l4, backlight_mode, momentary_1, momentary_2, momentary_3, momentary_4, mode_l1, mode_l2, mode_l3, mode_l4, indicator_status, vibration_mode |
+| moes.sh4_zb | 0 | 0 | 0 | boost_heating, window_detection_time |
 | moes.sr_zs | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| moes.zht_002 | 0 | 0 | 0 | min_temperature, max_temperature, eco_mode, current_heating_setpoint, deadzone_temperature |
+| moes.zht_pt01_m_ms | 0 | 0 | 0 | lower_temp, window_detection, upper_temp, current_heating_setpoint, boost_duration, window_keep_time, temp_unit_convert |
+| moes.zht_s03 | 0 | 0 | 0 | current_heating_setpoint, temperature_delta, working_day |
+| moes.zht_sr | 0 | 0 | 0 | backlight_brightness, current_heating_setpoint, deadzone_temperature, eco_temperature, rgb_light |
 | moes.zk_eu_2u | 0 | 0 | 0 | EP1 state, EP2 state |
 | moes.zp_lz_fr2u | 0 | 0 | 0 | EP1 state, EP2 state |
 | moes.zs_eub_1gang | 0 | 0 | 0 | state |
+| moes.zs_sf_euc_wh_ms | 0 | 0 | 0 | backlight_switch |
+| moes.zss_hm_ssd01 | 0 | 0 | 0 | silence |
+| moes.ztrv_s01 | 0 | 0 | 0 | max_temperature, min_temperature, eco_temperature, eco, current_heating_setpoint, screen_orientation |
 | moes.zwv_yc | 0 | 0 | 0 | state |
+| movesmart.ms_jt_63 | 0 | 0 | 0 | state, recover_cnt, recover_enable, leak_delay |
+| mowe.mw833p | 0 | 0 | 0 | sensitivity, scene, nobody_time |
+| mowe.mw836p | 0 | 0 | 0 | auto_monitoring, infrared, induction_switch, relay, micro_motion_detection, motion_sensitivity, static_sensitivity, relay_delay, detection_range, nobody_time |
 | mumubiz.tyzgth1ch_d1rf | 0 | 0 | 0 | state |
 | mumubiz.tyzgth4ch_d1rf | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
 | nabu_casa.zbt_2 | 0 | 0 | 0 | brightness, color_temp, state, identify |
@@ -1229,6 +1387,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | namron.4512749 | 0 | 0 | 0 | state |
 | namron.4512749_n | 0 | 0 | 0 | state |
 | namron.4512750 | 0 | 0 | 0 | brightness, state |
+| namron.4512752_4512753 | 0 | 0 | 0 | current_heating_setpoint, hysteresis, window_detection, regulator_set_point, sensor, mode, regulator_period |
 | namron.4512758 | 0 | 0 | 0 | state |
 | namron.4512760 | 0 | 0 | 0 | brightness, state |
 | namron.4512761 | 0 | 0 | 0 | state |
@@ -1244,6 +1403,11 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | namron.4566702 | 0 | 0 | 0 | state |
 | namron.89665 | 0 | 0 | 0 | brightness, color_temp, state |
 | nanoleaf.nl08_0800 | 0 | 0 | 0 | brightness, state |
+| nedis.zbhtr20wt | 0 | 0 | 0 | open_window, current_heating_setpoint, leave_home, schedule_mode |
+| neo.nas_ps09b2 | 0 | 0 | 0 | departure_delay, radar_range, radar_sensitivity, presence_sensitivity |
+| neo.nas_ps10b2 | 0 | 0 | 0 | motion_far_detection, motion_sensitivity, motionless_sensitivity, output_switch, output_time, led_switch, work_mode, lux_value |
+| neo.nas_sth02b2 | 0 | 0 | 0 | temperature_sensitivity, humidity_sensitivity, schedule_periodic |
+| neo.nas_wv03b2 | 0 | 0 | 0 | state, countdown, on_with_countdown |
 | neo.nas_wv10b6 | 0 | 0 | 0 | state |
 | neo.nas_wv11b6 | 0 | 0 | 0 | state |
 | net2grid.n2g_sp | 0 | 0 | 0 | state |
@@ -1274,11 +1438,33 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | nordtronic.98425271 | 0 | 0 | 0 | brightness, state |
 | nordtronic.98426061 | 0 | 0 | 0 | identify |
 | nous.a11z | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| nous.d1z | 0 | 0 | 0 | prepayment, state, reclosing_count, reclosing, countdown, reclosing_delay, power_on_behavior |
+| nous.d4z_m | 0 | 0 | 0 | update_frequency |
+| nous.d5z | 0 | 0 | 0 | prepayment, reclosing_count, reclosing, countdown, reclosing_delay, over_current_threshold_time, lost_flow_threshold_time, power_on_behavior |
+| nous.e13 | 0 | 0 | 0 | ringtone |
 | nova_digital.fzb_1 | 0 | 0 | 0 | state |
+| nova_digital.ms_tri_zb | 0 | 0 | 0 | state, power_setting_l1, power_setting_l2, power_setting_l3 |
 | nova_digital.nfzb_2 | 0 | 0 | 0 | EP1 state, EP2 state |
+| nova_digital.qz_4x4_6_w_b | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, backlight_switch, power_on_behavior |
 | nova_digital.sa_4w | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| nova_digital.sa_wk_4x4 | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, state_master, countdown_l1, countdown_l2, countdown_l3, countdown_l4, countdown_l5, countdown_l6, relay_status, light_mode |
+| nova_digital.swdz_1_b | 0 | 0 | 0 | countdown, light_type, power_on_behavior |
+| nova_digital.syzb_6w | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, backlight_switch, power_on_behavior |
+| nova_digital.to_6_w_b | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, countdown_l1, countdown_l2, countdown_l3, countdown_l4, countdown_l5, countdown_l6, backlight_mode, induction, inching_l1, inching_l2, inching_l3, inching_l4, inching_l5, inching_l6, mode_1, mode_2, mode_3, mode_4, mode_5, mode_6, indicator_status, power_on_behavior, vibration_gear |
+| nova_digital.to_dm_w_b | 0 | 0 | 0 | state, countdown, backlight_switch, light_type, power_on_behavior, indicator_mode |
+| nova_digital.to_wk_1w_b | 0 | 0 | 0 | state_l1, state_l2, countdown_l1, countdown_l2, backlight_switch, induction, power_on_behavior, indicator_mode, vibration |
+| nova_digital.to_wk_2w_b | 0 | 0 | 0 | state_l1, state_l2, state_l3, countdown_l1, countdown_l2, countdown_l3, backlight_switch, induction, power_on_behavior, indicator_mode, vibration |
+| nova_digital.ts0601_nd_4gang | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, backlight, power_on_behavior, backlight_mode |
+| nova_digital.zts_8b | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, state_l7, state_l8, backlight_switch, power_on_behavior |
+| nova_digital.zts_8w_b | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, state_l7, state_l8, power_on_behavior, backlight_mode |
+| nova_digital.zvl_pro | 0 | 0 | 0 | state, countdown |
+| novato.zas_01p | 0 | 0 | 0 | duration, night_light, volume, melody, light_mode |
+| novato.zis_01p | 0 | 0 | 0 | presence_distance, presence_sensitivity, radar_switch, pir_sensitivity, delay_time, led_switch, pir_threshold, radar_threshold |
+| novato.zpv_01 | 0 | 0 | 0 | state |
 | novato.zrm01 | 0 | 0 | 0 | state |
 | novato.zrm02 | 0 | 0 | 0 | EP1 state, EP2 state |
+| novato.zsm_01 | 0 | 0 | 0 | favorite_position, click_control |
+| novato.zsn_03p | 0 | 0 | 0 | temperature_unit |
 | nue_3a.3a12s_15 | 0 | 0 | 0 | brightness, color_temp, state |
 | nue_3a.hgzb_01 | 0 | 0 | 0 | state |
 | nue_3a.hgzb_01a | 0 | 0 | 0 | state |
@@ -1305,6 +1491,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | nue_3a.wl_sd001_9w | 0 | 0 | 0 | brightness, color_temp, state |
 | nue_3a.xy12s_15 | 0 | 0 | 0 | brightness, color_temp, state |
 | nue_3a.zw_ec_01 | 0 | 0 | 0 | state |
+| onenuo.288wz | 0 | 0 | 0 | sensitivity |
 | onesti_products_as.s4rx_110 | 0 | 0 | 0 | state |
 | onokom.aux_1_zb_s | 0 | 0 | 0 | state |
 | onokom.dk_1_zb_s | 0 | 0 | 0 | state |
@@ -1353,6 +1540,11 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | orvibo.t41w2z | 0 | 0 | 0 | EP1 state, EP2 state |
 | orvibo.w40cz | 0 | 0 | 0 | position |
 | orvibo.w45cz | 0 | 0 | 0 | position |
+| orztech.tze200_7a5ob7xq | 0 | 0 | 0 | state_t1, state_t2, state_b1, state_b2, state_c1, state_c2, state_c3, state_c4 |
+| orztech.tze200_b0ihkhxh | 0 | 0 | 0 | state_t1, state_c1, state_c2, state_c3 |
+| orztech.tze200_htj3hcpl | 0 | 0 | 0 | state_t1, state_t2, state_c1, state_c2, state_c3, state_c4 |
+| orztech.tze200_pcg0rykt | 0 | 0 | 0 | state_t1, state_t2, state_t3, state_c1, state_c2, state_c3, state_c4 |
+| orztech.tze200_xo3vpoah | 0 | 0 | 0 | state_t1, state_t2, state_t3, state_b1, state_b2, state_b3, state_c1, state_c2, state_c3, state_c4 |
 | osram.4052899926110 | 0 | 0 | 0 | brightness, color_temp, state |
 | osram.4052899926127 | 0 | 0 | 0 | brightness, state |
 | osram.4052899926158 | 0 | 0 | 0 | brightness, state |
@@ -1402,6 +1594,12 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | owon.wsp404 | 0 | 0 | 0 | state |
 | owon.wsp406 | 0 | 0 | 0 | state |
 | oz_smart_things.dl41_03_10_r_zb | 0 | 0 | 0 | brightness, color_temp, state |
+| oz_smart_things.mg_au01zlpv01_nometer | 0 | 0 | 0 | state_l1, backlight_switch |
+| oz_smart_things.mg_au02zlpv01_nometer | 0 | 0 | 0 | state_l1, state_l2, backlight_switch |
+| oz_smart_things.mg_au03zlpv01_nometer | 0 | 0 | 0 | state_l1, state_l2, state_l3, backlight_switch |
+| oz_smart_things.mg_au04zlpv01_nometer | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, backlight_switch |
+| oz_smart_things.mg_au05zlpv01_nometer | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, backlight_switch |
+| oz_smart_things.mg_au06zlpv01_nometer | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, backlight_switch |
 | paul_neuhaus.100_001_96 | 0 | 0 | 0 | state |
 | paul_neuhaus.100_075_74 | 0 | 0 | 0 | state |
 | paul_neuhaus.100_110_51 | 0 | 0 | 0 | state |
@@ -2052,6 +2250,8 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | philips.lwg004 | 0 | 0 | 0 | brightness, state, identify |
 | phoscon.hive | 0 | 0 | 0 | brightness, color_temp, state |
 | plugwise.160_01 | 0 | 0 | 0 | state |
+| powernity.po_thco_eau | 0 | 0 | 0 | boost_heating, open_window_time, boost_time |
+| powernity_xanlite.po_boco_elec | 0 | 0 | 0 | boost_heating, window_detection, window_opening_mode_duration, power_rating, temperature_unit, mode_switching |
 | prolight.5412748727364 | 0 | 0 | 0 | brightness, state |
 | prolight.5412748727371 | 0 | 0 | 0 | brightness, color_temp, state |
 | prolight.5412748727395 | 0 | 0 | 0 | brightness, state |
@@ -2065,14 +2265,23 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | pushok_hardware.pok017 | 0 | 0 | 0 | position |
 | pushok_hardware.pok019 | 0 | 0 | 0 | position |
 | pushok_hardware.pok020 | 0 | 0 | 0 | state |
+| qa.qadz1lr | 0 | 0 | 0 | countdown, dimming_time, power_on_behavior, switch_type |
 | qa.qafz200 | 0 | 0 | 0 | brightness, color_temp, state |
 | qa.qarz2lr | 0 | 0 | 0 | EP1 state, EP2 state |
 | qa.qarz3lr | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
 | qa.qarz4lr | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| qa.qat42z1b | 0 | 0 | 0 | state, backlight_brightness, switch_mode |
+| qa.qat42z1plus | 0 | 0 | 0 | backlight_brightness, state, countdown, power_on_behavior, switch_mode |
 | qa.qat42z2 | 0 | 0 | 0 | EP1 state, EP2 state |
+| qa.qat42z2b | 0 | 0 | 0 | state_l1, state_l2, backlight_brightness, switch_mode_l1, switch_mode_l2 |
 | qa.qat42z2h | 0 | 0 | 0 | EP1 state, EP2 state |
+| qa.qat42z2plus | 0 | 0 | 0 | backlight_brightness, state_l1, countdown_l1, state_l2, countdown_l2, power_on_behavior, switch_mode_l1, power_on_behavior_l1, switch_mode_l2, power_on_behavior_l2 |
 | qa.qat42z3 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| qa.qat42z3b | 0 | 0 | 0 | state_l1, state_l2, state_l3, backlight_brightness, switch_mode_l1, switch_mode_l2, switch_mode_l3 |
 | qa.qat42z3h | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| qa.qat42z3plus | 0 | 0 | 0 | backlight_brightness, state_l1, countdown_l1, state_l2, countdown_l2, state_l3, countdown_l3, power_on_behavior, switch_mode_l1, power_on_behavior_l1, switch_mode_l2, power_on_behavior_l2, switch_mode_l3, power_on_behavior_l3 |
+| qa.qat44z6 | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, backlight_brightness, switch_mode_l1, switch_mode_l2, switch_mode_l3, switch_mode_l4, switch_mode_l5, switch_mode_l6 |
+| qa.qat44z6plus | 0 | 0 | 0 | backlight_brightness, state_l1, countdown_l1, state_l2, countdown_l2, state_l3, countdown_l3, state_l4, countdown_l4, state_l5, countdown_l5, state_l6, countdown_l6, power_on_behavior, switch_mode_l1, power_on_behavior_l1, switch_mode_l2, power_on_behavior_l2, switch_mode_l3, power_on_behavior_l3, switch_mode_l4, power_on_behavior_l4, switch_mode_l5, power_on_behavior_l5, switch_mode_l6, power_on_behavior_l6 |
 | qmotion.hdm40pv620 | 0 | 0 | 0 | position |
 | quotra.b07cvl9szf | 0 | 0 | 0 | brightness, state |
 | quotra.b07jhl6drv | 0 | 0 | 0 | brightness, color_temp, state |
@@ -2108,6 +2317,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | robb.rob_200_063_0 | 0 | 0 | 0 | brightness, state |
 | robb.rob_200_065_0 | 0 | 0 | 0 | brightness, color_temp, state |
 | robb_smarrt.rob_200_026_1 | 0 | 0 | 0 | EP1 state, EP2 state |
+| ronco.rm28_le | 0 | 0 | 0 | favorite_position, slow_mode, countdown, click_control |
 | salus_controls.sp600 | 0 | 0 | 0 | state |
 | salus_controls.spe600 | 0 | 0 | 0 | state |
 | salus_controls.sr600 | 0 | 0 | 0 | state |
@@ -2122,6 +2332,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | samotech.sm323_v2 | 0 | 0 | 0 | brightness, state |
 | samotech.sm324 | 0 | 0 | 0 | brightness, color_temp, state |
 | samotech.sm325_zg | 0 | 0 | 0 | brightness, state |
+| saswell.sas936rhb_7_z03 | 0 | 0 | 0 | current_heating_setpoint, temporary_leaving |
 | savolar.sav_dl6in_24v_12w | 0 | 0 | 0 | brightness, color_temp, state |
 | sber.sbdv_00202 | 0 | 0 | 0 | state, identify |
 | sber.sbdv_00205 | 0 | 0 | 0 | identify |
@@ -2192,6 +2403,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | sengled.z01_a19nae26 | 0 | 0 | 0 | brightness, color_temp, state |
 | sengled.z01_a60eae27 | 0 | 0 | 0 | brightness, color_temp, state |
 | sengled.z01_cia19nae26 | 0 | 0 | 0 | brightness, state |
+| senoro.senoro_win_v2 | 0 | 0 | 0 | transmission_power |
 | sensy_one.airbee | 0 | 0 | 0 | identify |
 | sercomm.se_rz11 | 0 | 0 | 0 | state |
 | sercomm.sz_esw01 | 0 | 0 | 0 | state |
@@ -2281,6 +2493,8 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | smartwings.wm25l_z | 0 | 0 | 0 | position |
 | smlight.slzb_06m | 0 | 0 | 0 | state |
 | smlight.zrel | 0 | 0 | 0 | identify |
+| smtonoff.zxb3_125 | 0 | 0 | 0 | state, leakage_test |
+| soda.s8 | 0 | 0 | 0 | update_frequency, duration, vacation, sensitivity, keysound, handlesound |
 | sohan_electric.rdcbc_z | 0 | 0 | 0 | state |
 | solaredge.sehazb_dr_switch_2 | 0 | 0 | 0 | state |
 | soma.smartshades3 | 0 | 0 | 0 | position |
@@ -2350,6 +2564,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | sunricher.zg9101sac_hp_switch | 0 | 0 | 0 | state, identify |
 | sunricher.zg9101sac_hp_switch_b | 0 | 0 | 0 | state, identify |
 | superled.70012 | 0 | 0 | 0 | brightness, state |
+| suton.stb3l_125_zj | 0 | 0 | 0 | state, leakage_test |
 | svetomaniya.ldr_gu10_mod | 0 | 0 | 0 | brightness, color_temp, state |
 | svetomaniya.lf101w2_mod | 0 | 0 | 0 | brightness, color_temp, state |
 | svetomaniya.qs_zigbee_sec01_mod | 0 | 0 | 0 | state |
@@ -2379,6 +2594,8 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | tci.151570 | 0 | 0 | 0 | brightness, state |
 | tci.676_00301024955z | 0 | 0 | 0 | brightness, state |
 | tci.tci_mini_zll_i | 0 | 0 | 0 | brightness, state |
+| tech.vnth_t2_v1 | 0 | 0 | 0 | current_heating_setpoint, window_detection, holiday_temperature, temperature_sensitivity, eco_temperature, comfort_temperature |
+| tech.vnth_t2_v2 | 0 | 0 | 0 | current_heating_setpoint, window_detection, holiday_temperature, temperature_sensitivity, eco_temperature, comfort_temperature |
 | teelicht_pro.teelicht | 0 | 0 | 0 | brightness, color_temp, state, identify |
 | terncy.cl001 | 0 | 0 | 0 | brightness, color_temp, state |
 | terncy.dim002 | 0 | 0 | 0 | brightness, color_temp, state |
@@ -2387,6 +2604,13 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | terncy.dl001 | 0 | 0 | 0 | brightness, color_temp, state |
 | terncy.terncy_ls01 | 0 | 0 | 0 | state |
 | terncy.terncy_ws07_d3 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| tervix.119710 | 0 | 0 | 0 | window_detection, current_heating_setpoint, comfort_temperature, pid_p, eco_temperature, window_open_detection_time, window_open_detection_temperature, window_open_delay_time, boost_time, pid_i, quick_pair, humidity_control, humidity_setpoint, backlight |
+| tervix.pro_line_x10 | 0 | 0 | 0 | power, zone_1, zone_2, zone_3, zone_4, zone_5, zone_6, zone_7, zone_8 |
+| tervix.tze284_6kijc7nd | 0 | 0 | 0 | window_check, current_heating_setpoint, upper_temp, switch_sensitivity, window_open_detection_time, window_open_detection_temp, window_open_delay_time, humidity_control |
+| tervix.zm79e_dt | 0 | 0 | 0 | opening_mode |
+| tesla.sv60_tvr | 0 | 0 | 0 | target_temperature, upper_temp, lower_temp, vacation_duration, boost_duration, comfort_set_temp, eco_set_temp, antifreeze_set_temp, mode, brightness, screen_orientation |
+| thaleos.thah202001 | 0 | 0 | 0 | current_heating_setpoint, window_detection, holiday_temperature, eco_temperature, away_temperature |
+| thaleos.twc_r01 | 0 | 0 | 0 | eco_mode, open_window, open_window_temperature, device_mode_type, pilot_wire_mode |
 | the_light_group.s24013 | 0 | 0 | 0 | brightness, state |
 | the_light_group.s24019 | 0 | 0 | 0 | brightness, state |
 | the_light_group.s32053 | 0 | 0 | 0 | brightness, state |
@@ -2411,18 +2635,74 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | tlw_global.k10_1220z | 0 | 0 | 0 | brightness, state |
 | tlw_global.k10_1230z | 0 | 0 | 0 | brightness, state |
 | tlw_global.k10_1250z | 0 | 0 | 0 | brightness, state |
+| tnce.rmdzb_1pnl63 | 0 | 0 | 0 | state |
+| tomzn.dds238_1_z1 | 0 | 0 | 0 | state |
 | trust.zcm_300 | 0 | 0 | 0 | brightness, state |
 | trust.zled_2709 | 0 | 0 | 0 | brightness, state |
 | trust.zled_rgb9 | 0 | 0 | 0 | brightness, color_temp, state |
 | trust.zled_tune9 | 0 | 0 | 0 | brightness, color_temp, state |
+| tuya.07p4 | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, led_switch_l1, led_switch_l2, led_switch_l3, led_switch_l4, led_bright_l1, led_bright_l2, led_bright_l3, led_bright_l4, led_warm_l1, led_warm_l2, led_warm_l3, led_warm_l4, cover_position_l1, cover_position_l2, cover_position_l3, cover_position_l4, power_on_behavior_l1, power_on_behavior_l2, power_on_behavior_l3, power_on_behavior_l4, cover_state_l1, cover_state_l2, cover_state_l3, cover_state_l4 |
+| tuya.2ct | 0 | 0 | 0 | update_frequency |
+| tuya.872wz | 0 | 0 | 0 | max_set, min_set, silent_mode, installation_height, liquid_depth_max |
+| tuya.ae_5503_s_h_zigbee | 0 | 0 | 0 | current_heating_setpoint |
+| tuya.aetz01_ac | 0 | 0 | 0 | state, current_heating_setpoint, sleep, turbo, quiet, system_mode, fan_mode |
+| tuya.ar331pro | 0 | 0 | 0 | window_detection, window_temp, display_brightness, boost_heating, eco_temperature, comfort_temperature, summer_mode, override_active |
 | tuya.atms1601z | 0 | 0 | 0 | state |
+| tuya.bab_1413_pro | 0 | 0 | 0 | current_heating_setpoint, window_detection, open_window_temperature, comfort_temperature, eco_temperature |
+| tuya.bac_001 | 0 | 0 | 0 | current_heating_setpoint, fan_mode |
+| tuya.ble_yl01 | 0 | 0 | 0 | backlightvalue, ph_max, ph_min, ec_max, ec_min, orp_max, orp_min, free_chlorine_max, free_chlorine_min |
+| tuya.bot_r15w | 0 | 0 | 0 | current_heating_setpoint, temperature_delta |
 | tuya.ck_bl702_al_01 | 0 | 0 | 0 | color_temp, state |
 | tuya.ck_bl702_al_01_7008_z102lg01_1 | 0 | 0 | 0 | color_temp, state |
+| tuya.ctl_r1_ty_zigbee | 0 | 0 | 0 | presence_sensitivity, detection_range, illuminance_treshold_max, illuminance_treshold_min, detection_delay, indicator_light, detection_method |
+| tuya.ds_1450wn | 0 | 0 | 0 | state_usb_a, state_usb_c, state_plug_1, state_plug_2, countdown_usb_a, countdown_usb_c, countdown_plug_1, countdown_plug_2, switch_backlight, relay_status |
+| tuya.f3_pro | 0 | 0 | 0 | led_bright_l1, led_bright_l2, led_bright_l3, led_bright_l4, led_warm_l1, led_warm_l2, led_warm_l3, led_warm_l4, cover_position_l1, cover_position_l2, cover_position_l3, cover_position_l4, led_switch_l1, led_switch_l2, led_switch_l3, led_switch_l4, state_l1, state_l2, state_l3, state_l4, backlight_switch, cover_state_l1, cover_state_l2, cover_state_l3, cover_state_l4 |
+| tuya.hy607w_3a | 0 | 0 | 0 | occupied_heating_setpoint, state |
+| tuya.l2_t_f_mf | 0 | 0 | 0 | current_heating_setpoint, screen_brightness, deadzone_temperature, eco_temperature_heating, eco_temperature_cooling |
+| tuya.m8pro | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, backlight, backlight_switch, mode_l1, mode_l2, mode_l3, mode_l4, indicator_switch |
+| tuya.m9_zigbee_sl | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, backlight_mode, delay, state_l7, state_l8, switch_mode_l1, switch_mode_l2, switch_mode_l3, switch_mode_l4, switch_mode_l5, switch_mode_l6, switch_mode_l7, switch_mode_l8, light_mode_l1, light_mode_l2, light_mode_l3, light_mode_l4, light_mode_l5, light_mode_l6, light_mode_l7, light_mode_l8 |
+| tuya.m9_zigbee_sl_2 | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, backlight_mode, delay, switch_mode_l1, switch_mode_l2, switch_mode_l3, switch_mode_l4 |
+| tuya.m9pro | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, show_weather, backlight, curtain_switch_l1, curtain_switch_l2, curtain_switch_l3, curtain_switch_l4, dimmer_switch_l1, dimmer_switch_l2, dimmer_switch_l3, dimmer_switch_l4, thermostat, mode_l1, mode_l2, mode_l3, mode_l4, show_screen, power_on_behavior, power_on_behavior_l1, power_on_behavior_l2, power_on_behavior_l3, power_on_behavior_l4, scene_switch |
+| tuya.mg_au03gpozlp_xx | 0 | 0 | 0 | state_left, state_right, backlight_mode |
+| tuya.mg_dim02z | 0 | 0 | 0 | min_brightness, max_brightness |
+| tuya.mg_gpo04zslp | 0 | 0 | 0 | state_right, state_light, state_left, state_master |
+| tuya.mg_zg01w | 0 | 0 | 0 | state, countdown, backlight_mode |
+| tuya.mg_zg02w | 0 | 0 | 0 | state_l1, state_l2 |
+| tuya.mg_zg03w | 0 | 0 | 0 | state_l1, state_l2, state_l3 |
+| tuya.mir_he200_ty | 0 | 0 | 0 | radar_sensitivity, fall_sensitivity |
+| tuya.ms032z | 0 | 0 | 0 | state, step_count, speed, light_off_delay, rgb_order, led_chip |
+| tuya.oxt_4ch_relay_ac | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, countdown_l1, countdown_l2, countdown_l3, countdown_l4 |
+| tuya.pj_1203a | 0 | 0 | 0 | update_frequency |
 | tuya.qs_zigbee_sec01_dc | 0 | 0 | 0 | state |
 | tuya.qs_zigbee_sec01_u | 0 | 0 | 0 | state |
 | tuya.qs_zigbee_sec02_u | 0 | 0 | 0 | EP1 state, EP2 state |
+| tuya.r3_smart_switch | 0 | 0 | 0 | state |
+| tuya.rd24g01 | 0 | 0 | 0 | static_sensitivity, motion_sensitivity |
+| tuya.rt_zcz03z | 0 | 0 | 0 | fading_time, indicator, detection_distance_max, detection_distance_min, presence_sensitivity |
+| tuya.rtsc11r | 0 | 0 | 0 | detection_delay, sensitivity, keep_time, minimum_range, maximum_range |
+| tuya.sdm01v1_5 | 0 | 0 | 0 | update_frequency |
+| tuya.sdm01v1_gt | 0 | 0 | 0 | update_frequency |
+| tuya.sdm02v1 | 0 | 0 | 0 | update_frequency |
+| tuya.sdm02v1_gt | 0 | 0 | 0 | update_frequency |
+| tuya.sgs02z | 0 | 0 | 0 | temperature_unit |
 | tuya.sm0001 | 0 | 0 | 0 | state |
+| tuya.smkg_2knl_sd | 0 | 0 | 0 | state, leakage_threshold, over_voltage_threshold, under_voltage_threshold, over_current_threshold, temp_threshold |
+| tuya.sp107e_zigbee | 0 | 0 | 0 | state, segment_count, segment_pixels, brightness_percent, speed, effect, sensitivity, music_screen_pattern, rgb_order, led_chip |
+| tuya.spm01v1_gt | 0 | 0 | 0 | update_frequency |
+| tuya.spm02v1_gt | 0 | 0 | 0 | update_frequency |
+| tuya.spm02v3 | 0 | 0 | 0 | update_frequency |
+| tuya.sws6tz_white | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6 |
+| tuya.szr07u | 0 | 0 | 0 | detection_range, radar_sensitivity, indicator, fading_time |
 | tuya.szt06_v2_0 | 0 | 0 | 0 | identify |
+| tuya.t3e_mua6ucdj | 0 | 0 | 0 | state_l1, state_l2, state_l3 |
+| tuya.te_1z | 0 | 0 | 0 | current_heating_setpoint, deadzone_temperature, max_temperature |
+| tuya.tgm50_zb | 0 | 0 | 0 | current_heating_setpoint, temperature_delta, sensor, backlight_mode |
+| tuya.tlc2206 | 0 | 0 | 0 | max_set, min_set, installation_height, liquid_depth_max |
+| tuya.tr_m3z | 0 | 0 | 0 | current_heating_setpoint, window_detection, holiday_temperature, temperature_accuracy, eco_temperature, comfort_temperature |
+| tuya.trv601 | 0 | 0 | 0 | current_heating_setpoint, window_detection, min_temperature, max_temperature, switch_deviation_eco, display_brightness, mode |
+| tuya.trv602 | 0 | 0 | 0 | current_heating_setpoint, window_detection, min_temperature, max_temperature, display_brightness, screen_orientation, mode |
+| tuya.trv602z | 0 | 0 | 0 | current_heating_setpoint, max_temperature, min_temperature, window_detection, boost_timeset_countdown, comfort_temperature, eco_temperature, holiday_temperature, display_brightness, screen_orientation, hysteresis |
+| tuya.trv603_wz | 0 | 0 | 0 | holiday_temperature, boost_heating, boost_time, eco_temperature, comfort_temperature, screen_orientation |
 | tuya.ts0001_1_gang_switch | 0 | 0 | 0 | state |
 | tuya.ts0001_switch_module_1 | 0 | 0 | 0 | state |
 | tuya.ts0001_switch_module_2 | 0 | 0 | 0 | state |
@@ -2442,6 +2722,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | tuya.ts004f | 0 | 0 | 0 | identify |
 | tuya.ts0052 | 0 | 0 | 0 | brightness, state |
 | tuya.ts0101 | 0 | 0 | 0 | state |
+| tuya.ts0105 | 0 | 0 | 0 | state_l1, state_l2, state_l3 |
 | tuya.ts0111 | 0 | 0 | 0 | state |
 | tuya.ts0111_valve | 0 | 0 | 0 | state |
 | tuya.ts0115 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP7 state |
@@ -2461,7 +2742,9 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | tuya.ts011f_switch_5_gang | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state |
 | tuya.ts011f_wall_outlet | 0 | 0 | 0 | state |
 | tuya.ts0121_plug | 0 | 0 | 0 | state |
+| tuya.ts020c | 0 | 0 | 0 | light_interval, sensitivity, hold_time |
 | tuya.ts0301 | 0 | 0 | 0 | position |
+| tuya.ts0301_cover_2 | 0 | 0 | 0 | favorite_position, slow_mode, cover_type, click_control |
 | tuya.ts030f | 0 | 0 | 0 | position |
 | tuya.ts0501a | 0 | 0 | 0 | brightness, state |
 | tuya.ts0501b | 0 | 0 | 0 | brightness, state |
@@ -2481,6 +2764,71 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | tuya.ts0505b_2 | 0 | 0 | 0 | brightness, color_temp, state |
 | tuya.ts0505b_3 | 0 | 0 | 0 | brightness, color_temp, state |
 | tuya.ts0505b_hs | 0 | 0 | 0 | brightness, color_temp, state |
+| tuya.ts0601_1gang_switch | 0 | 0 | 0 | state, backlight_mode |
+| tuya.ts0601_2gang_switch | 0 | 0 | 0 | state_l1, state_l2, backlight_mode |
+| tuya.ts0601_3_phase_clamp_meter_relay | 0 | 0 | 0 | state |
+| tuya.ts0601_3ch_bidirectional_meter | 0 | 0 | 0 | state, power_setting_a, power_setting_b, power_setting_c |
+| tuya.ts0601_3gang_rkbxtclc | 0 | 0 | 0 | state, state_l1, state_l2, state_l3, countdown_l1, countdown_l2, countdown_l3, backlight_switch, backlight, indicator_mode, on_color, off_color |
+| tuya.ts0601_3gang_switch | 0 | 0 | 0 | state_l1, state_l2, state_l3, backlight_mode |
+| tuya.ts0601_4gang_7ytnacie | 0 | 0 | 0 | state, countdown_l1, countdown_l2, countdown_l3, countdown_l4, backlight_switch, backlight, indicator_mode, on_color, off_color |
+| tuya.ts0601_6gang_switch | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, backlight_mode |
+| tuya.ts0601_6gang_switch_2 | 0 | 0 | 0 | state_button_1, state_button_2, state_button_3, state_button_4, state_button_5, state_button_6, backlight, indicator, state_all, power_on_behavior_1, power_on_behavior_2, power_on_behavior_3, power_on_behavior_4, power_on_behavior_5, power_on_behavior_6 |
+| tuya.ts0601_bed_presence_sensor | 0 | 0 | 0 | interval_time, presence_delay, presence_time, sensitivity |
+| tuya.ts0601_cover_11 | 0 | 0 | 0 | speed, dot_mode, direction |
+| tuya.ts0601_cover_3 | 0 | 0 | 0 | click_control |
+| tuya.ts0601_cover_6 | 0 | 0 | 0 | opening_mode |
+| tuya.ts0601_cover_switch_2 | 0 | 0 | 0 | backlight_mode, state_l2, state_l1 |
+| tuya.ts0601_cover_with_1_switch | 0 | 0 | 0 | backlight_mode, state_l1 |
+| tuya.ts0601_cover_with_1_switch_limited | 0 | 0 | 0 | state_l1 |
+| tuya.ts0601_cover_with_2_switch | 0 | 0 | 0 | backlight_mode, state_l2, state_l1 |
+| tuya.ts0601_dimmer_1_gang_2 | 0 | 0 | 0 | countdown, backlight_mode |
+| tuya.ts0601_dimmer_1_gang_3 | 0 | 0 | 0 | backlight_mode |
+| tuya.ts0601_dimmer_3 | 0 | 0 | 0 | countdown_l1, countdown_l2, countdown_l3, backlight_brightness, backlight_mode, backlight_color |
+| tuya.ts0601_dimmer_4 | 0 | 0 | 0 | countdown_l1, countdown_l2, light_type_l1, light_type_l2, power_on_behavior |
+| tuya.ts0601_dimmer_5 | 0 | 0 | 0 | countdown, power_on_behavior, switch_type |
+| tuya.ts0601_din_1 | 0 | 0 | 0 | state |
+| tuya.ts0601_din_2 | 0 | 0 | 0 | state |
+| tuya.ts0601_din_3 | 0 | 0 | 0 | state |
+| tuya.ts0601_din_4 | 0 | 0 | 0 | state, reclosing_allowed_times, reclosing_enable, timer |
+| tuya.ts0601_fan_5_levels_and_light_5_levels | 0 | 0 | 0 | fan_state, state |
+| tuya.ts0601_fan_5_levels_and_light_switch | 0 | 0 | 0 | state, status_indication, power_on_behavior |
+| tuya.ts0601_fan_and_light_switch | 0 | 0 | 0 | state, status_indication, fan_speed, power_on_behavior |
+| tuya.ts0601_fan_dimmer_and_light_switch | 0 | 0 | 0 | fan_speed, light_switch, minimum_speed, power_on_behavior, indicator |
+| tuya.ts0601_fan_switch | 0 | 0 | 0 | state, countdown, power_on_behavior |
+| tuya.ts0601_floor_thermostat | 0 | 0 | 0 | current_heating_setpoint, deadzone_temperature |
+| tuya.ts0601_floor_thermostat_006 | 0 | 0 | 0 | current_heating_setpoint, eco_mode, deadzone_temperature |
+| tuya.ts0601_floor_thermostat_jrtvxwvy | 0 | 0 | 0 | current_heating_setpoint, sensor |
+| tuya.ts0601_gtz10 | 0 | 0 | 0 | current_heating_setpoint, max_temperature, min_temperature, window_detection, open_window_temperature, boost_heating, boost_timeset_countdown, switch_type, position |
+| tuya.ts0601_heat_meter | 0 | 0 | 0 | prepayment_switch, report_period |
+| tuya.ts0601_knob_dimmer_switch | 0 | 0 | 0 | state_l1, state_l2, switch_mode_l1, switch_mode_l2, adjustment_mode, mode |
+| tuya.ts0601_lqhqj73n | 0 | 0 | 0 | obstacle_sensitivity |
+| tuya.ts0601_multifunction_switch | 0 | 0 | 0 | state, countdown, backlight_mode, backlight_brightness, indicator_mode, on_color, off_color |
+| tuya.ts0601_pir_sensor | 0 | 0 | 0 | detection_distance, fading_time, static_detection_sensitivity, motion_detection_sensitivity |
+| tuya.ts0601_power_monitoring_switch | 0 | 0 | 0 | state, countdown |
+| tuya.ts0601_smart_temperature_switch | 0 | 0 | 0 | countdown, temperature_range, cooling_delay, temperature_unit |
+| tuya.ts0601_soil_2 | 0 | 0 | 0 | temperature_sensitivity, humidity_sensitivity, schedule_periodic |
+| tuya.ts0601_stairwell_switch | 0 | 0 | 0 | state |
+| tuya.ts0601_switch_10 | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, state_l7, state_l8, state_l9, state_l10 |
+| tuya.ts0601_switch_4_gang_1 | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4 |
+| tuya.ts0601_switch_4_gang_2 | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, backlight_mode |
+| tuya.ts0601_switch_5_gang | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5 |
+| tuya.ts0601_switch_8_2 | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, state_l7, state_l8, countdown_l1, countdown_l2, countdown_l3, countdown_l4, countdown_l5, countdown_l6, countdown_l7, countdown_l8 |
+| tuya.ts0601_temperature_humidity_sensor_2 | 0 | 0 | 0 | temperature_unit |
+| tuya.ts0601_temperature_humidity_sensor_3 | 0 | 0 | 0 | temperature_unit |
+| tuya.ts0601_temperature_humidity_sensor_4 | 0 | 0 | 0 | temperature_unit |
+| tuya.ts0601_thermostat_1 | 0 | 0 | 0 | current_heating_setpoint, boost_heating, boost_time, window_detection, min_temperature, max_temperature, switch_deviation_eco, display_brightness, mode |
+| tuya.ts0601_thermostat_2 | 0 | 0 | 0 | open_window, current_heating_setpoint |
+| tuya.ts0601_thermostat_3 | 0 | 0 | 0 | current_heating_setpoint, system_mode |
+| tuya.ts0601_thermostat_4 | 0 | 0 | 0 | current_heating_setpoint, holiday_temperature, comfort_temperature, eco_temperature, boost_heating |
+| tuya.ts0601_thermostat_5 | 0 | 0 | 0 | current_heating_setpoint, system_mode |
+| tuya.ts0601_thermostat_6 | 0 | 0 | 0 | current_heating_setpoint, window_detection, open_window, comfort_temperature, eco_temperature |
+| tuya.ts0601_thermostat_fancoil | 0 | 0 | 0 | current_heating_setpoint, fan_mode |
+| tuya.ts0601_thermostat_thermosphere | 0 | 0 | 0 | current_heating_setpoint, open_window_active, open_window_sensing_time, open_window_off_time, adaptive_start, holiday_start_stop, holiday_temperature, power_rating, switch_delay, display_brightness, sensor_mode |
+| tuya.ts0601_tze284_gnpflcoq | 0 | 0 | 0 | fading_time, sensitivity |
+| tuya.ts0601_water_switch | 0 | 0 | 0 | state_l1, state_l2, countdown_l1, countdown_l2 |
+| tuya.ts0601_water_valve | 0 | 0 | 0 | auto_clean, report_period |
+| tuya.ts0601_water_valve_1 | 0 | 0 | 0 | state, position |
+| tuya.ts0601_wsek35um | 0 | 0 | 0 | current_heating_setpoint |
 | tuya.ts0726_1_gang | 0 | 0 | 0 | state |
 | tuya.ts0726_2_gang | 0 | 0 | 0 | EP1 state, EP2 state |
 | tuya.ts0726_2_gang_scene_switch | 0 | 0 | 0 | EP1 state, EP2 state |
@@ -2498,16 +2846,54 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | tuya.ts202pir1_z | 0 | 0 | 0 | state |
 | tuya.ts202pir2_z | 0 | 0 | 0 | state |
 | tuya.ts202pir3_z | 0 | 0 | 0 | state |
+| tuya.tv02_zigbee | 0 | 0 | 0 | open_window, current_heating_setpoint, holiday_temperature, boost_timeset_countdown, open_window_temperature, comfort_temperature, eco_temperature, working_day |
 | tuya.tw_03 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
 | tuya.tyzs1l | 0 | 0 | 0 | brightness |
 | tuya.tz3000_a8mhmsol | 0 | 0 | 0 | EP1 state, EP2 state |
 | tuya.tz3000_h1ipgkwn | 0 | 0 | 0 | EP1 state, EP2 state |
 | tuya.tz3000_mw1pqqqt | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| tuya.tze200_rgeapp2c | 0 | 0 | 0 | state_s1, state_s2 |
+| tuya.tze204_3regm3h6 | 0 | 0 | 0 | window_detection, current_heating_setpoint, temperature_sensibility, antifrost, eco_temperature, comfort_temperature, antifrost_temperature |
+| tuya.tze204_8eazvzo6 | 0 | 0 | 0 | state_s1, state_s2, state_s3, state_s4, state_s5, state_s6 |
+| tuya.tze204_w2vunxzm | 0 | 0 | 0 | display_brightness |
+| tuya.tze284_z5jz7wpo | 0 | 0 | 0 | state, power_on_behavior, light_mode |
+| tuya.tze28c1000000_jaunkx9g | 0 | 0 | 0 | countdown_1, countdown_2, delays_time, sensitivity, relay_status, light_mode, turn_on_light_for_person, turn_off_light_for_person |
+| tuya.tze28c1000000_jlbsptkl | 0 | 0 | 0 | state, countdown, delays_time, sensitivity, relay_status, light_mode, turn_on_light_for_person, turn_off_light_for_person |
+| tuya.tze28c1000000_usmqzgdm | 0 | 0 | 0 | countdown_1, countdown_2, countdown_3, delays_time, sensitivity, relay_status, light_mode, turn_on_light_for_person, turn_off_light_for_person |
 | tuya.wz5_rgb_1 | 0 | 0 | 0 | brightness, state |
+| tuya.xz_akt101 | 0 | 0 | 0 | current_heating_setpoint, boost_time, system_mode, fan_mode |
+| tuya.y1_in | 0 | 0 | 0 | fading_time, keep_sensitivity, trigger_sensitivity |
+| tuya.yxzbrb58 | 0 | 0 | 0 | radar_sensitivity, minimum_range, maximum_range, detection_delay, fading_time, radar_scene |
+| tuya.yxzbsl | 0 | 0 | 0 | duration, type, ringtone |
+| tuya.za03 | 0 | 0 | 0 | duration, volume, ringtone |
+| tuya.zbn_dj_63 | 0 | 0 | 0 | switch_prepayment, state, recover_count, recover_enable, countdown, leakage_delay, power_on_delay |
+| tuya.zbn_jt_63 | 0 | 0 | 0 | state |
+| tuya.zd24_presence_sensor | 0 | 0 | 0 | fading_time, motion_detection_sensitivity, static_detection_sensitivity, init |
+| tuya.zf24 | 0 | 0 | 0 | move_sensitivity, detection_distance_max, presence_timeout, presence_sensitivity, state, living_room, bedroom, bathroom, sleep, radar_switch |
+| tuya.zf24pro | 0 | 0 | 0 | move_sensitivity, detection_distance_max, presence_timeout, presence_sensitivity, state, living_room, bedroom, bathroom, sleep, radar_switch |
+| tuya.zg_103z | 0 | 0 | 0 | sensitivity |
+| tuya.zg_205z | 0 | 0 | 0 | none_delay_time, indicator, move_detection_max, move_detection_min, breath_detection_max, breath_detection_min, small_move_detection_max, small_move_detection_min, move_sensitivity, small_move_sensitivity, breath_sensitivity |
+| tuya.zg_wk_da_wh_zigbee | 0 | 0 | 0 | current_heating_setpoint |
 | tuya.zn231392 | 0 | 0 | 0 | state |
+| tuya.zn2s_rs02e | 0 | 0 | 0 | state, state_l1, state_l2, countdown_l1, countdown_l2, backlight_switch, backlight, indicator_mode, on_color, off_color |
+| tuya.zs_tyg3_sm_21z | 0 | 0 | 0 | state_l1, state_l2, countdown_l1, countdown_l2, state, backlight_mode |
+| tuya.zs_tyg3_sm_31z | 0 | 0 | 0 | state_l1, state_l2, state_l3, countdown_l1, countdown_l2, countdown_l3, state, backlight_mode, power_on_behavior |
+| tuya.zs_tyg3_sm_41z | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, countdown_l1, countdown_l2, countdown_l3, countdown_l4, state, backlight_mode, power_on_behavior |
+| tuya.zs_tyg3_sm_61z | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, countdown_l1, countdown_l2, countdown_l3, countdown_l4, countdown_l5, countdown_l6, state, backlight_mode |
+| tuya.zwt07 | 0 | 0 | 0 | current_heating_setpoint, frost |
+| tuya.zwt198_zwt100_bh | 0 | 0 | 0 | current_heating_setpoint, deadzone_temperature, sensor, backlight_mode |
+| tuya.zy_hps01 | 0 | 0 | 0 | presence_timeout, move_sensitivity, breath_sensitivity, move_maximum_range, move_minimum_range, breath_maximum_range, breath_minimum_range |
+| tuya.zy_m100_24g | 0 | 0 | 0 | max_range, presence_timeout |
+| tuya.zy_m100_24gv2 | 0 | 0 | 0 | move_sensitivity, presence_sensitivity, detection_distance_min, detection_distance_max, presence_timeout |
+| tuya.zy_m100_s_1 | 0 | 0 | 0 | radar_sensitivity, detection_delay |
+| tuya.zy_m100_s_2 | 0 | 0 | 0 | radar_sensitivity, detection_delay |
+| tuya.zy_m100_s_3 | 0 | 0 | 0 | sensitivity, keep_time |
+| tuya.zy_n1 | 0 | 0 | 0 | collect_time, noise_hold_time, indicator, noise_delay, report_mode, report_threshold |
+| tuya.zy_zhps01_24g | 0 | 0 | 0 | presence_delay, movesensitivity, breathsensitivity, movedistance_max, movedistance_min, breathdistance_max, breathdistance_min, self_learning |
 | ubisys.s1 | 0 | 0 | 0 | state |
 | ubisys.s1_r | 0 | 0 | 0 | state |
 | uhome.twv | 0 | 0 | 0 | state |
+| vareo.hyt001zb | 0 | 0 | 0 | current_heating_setpoint, holiday_days, holiday_temperature, hysteresis, sensor_type |
 | vav.vav_256215_mod1 | 0 | 0 | 0 | state |
 | vav.vav_256215_mod2 | 0 | 0 | 0 | state |
 | vbled.43023 | 0 | 0 | 0 | brightness, state |
@@ -2516,6 +2902,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | vesternet.ves_zb_mot_019 | 0 | 0 | 0 | position |
 | vesternet.ves_zb_swi_005 | 0 | 0 | 0 | state |
 | vesternet.ves_zb_swi_015 | 0 | 0 | 0 | EP1 state, EP2 state |
+| videosec.krc_103 | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6 |
 | villeroy_boch.c0040000 | 0 | 0 | 0 | brightness, color_temp, state |
 | villeroy_boch.c5850000 | 0 | 0 | 0 | brightness, color_temp, state |
 | villeroy_boch.ec1366 | 0 | 0 | 0 | brightness, color_temp, state |
@@ -2531,7 +2918,10 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | vsmart.hs_sw300zb_vnm | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
 | vsmart.hs_sw400zb_vnm | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
 | waxman.8850100 | 0 | 0 | 0 | state |
+| wenzhi.mtd285_zb | 0 | 0 | 0 | min_distance, max_distance, configuration_gate, move_threshold, presence_threshold, delay_time, gate_enable_01, gate_enable_02, gate_enable_03, gate_enable_04, gate_enable_05, gate_enable_06, gate_enable_07, gate_enable_08, gate_enable_09, gate_enable_10, gate_enable_11, debug_switch, led_mode, judge_logic, device_control, presence_sensitivity, move_sensitivity, scene_mode, illuminance_report, move_detect, distance_report, speed_report |
+| wenzhi.wz_m100 | 0 | 0 | 0 | sensitivity, minimum_range, maximum_range, interval_time, detection_delay, fading_time |
 | weten.1gnnts | 0 | 0 | 0 | state |
+| weten.pci_e | 0 | 0 | 0 | state, rf_pairing, buzzer_feedback |
 | wisdom.dmz250 | 0 | 0 | 0 | brightness, state |
 | woox.r9077 | 0 | 0 | 0 | brightness, color_temp, state |
 | xal.050_0131558m | 0 | 0 | 0 | brightness, state |
@@ -2546,6 +2936,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | yandex.yndx_00532 | 0 | 0 | 0 | EP1 state, EP2 state |
 | yandex.yndx_00538 | 0 | 0 | 0 | EP1 state, EP2 state |
 | yandex.yndx_00591 | 0 | 0 | 0 | position |
+| yija.yija_m8_pro_en_fyo3jcz7 | 0 | 0 | 0 | time_display, backlight, radar, countdown_l1, state_l1, curtain_switch_l1, dimmer_switch_l1, countdown_l2, state_l2, curtain_switch_l2, dimmer_switch_l2, countdown_l3, state_l3, curtain_switch_l3, dimmer_switch_l3, countdown_l4, state_l4, curtain_switch_l4, dimmer_switch_l4, language, power_on_behavior, mode_l1, power_on_behavior_l1, mode_l2, power_on_behavior_l2, mode_l3, power_on_behavior_l3, mode_l4, power_on_behavior_l4 |
 | ynoa.8718801528204 | 0 | 0 | 0 | brightness, color_temp, state |
 | ynoa.8718801528273 | 0 | 0 | 0 | brightness, color_temp, state |
 | ynoa.la_a60_cct | 0 | 0 | 0 | brightness, color_temp, state |
@@ -2572,9 +2963,23 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | zemismart.lxzb_12a | 0 | 0 | 0 | brightness, color_temp, state |
 | zemismart.tb25 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
 | zemismart.zigbee_b09_uk | 0 | 0 | 0 | EP1 state, EP2 state |
+| zemismart.zm16b | 0 | 0 | 0 | click_control |
 | zemismart.zmo_606_20a | 0 | 0 | 0 | state, identify |
 | zemismart.zmo_606_p2 | 0 | 0 | 0 | EP1 state, EP2 state |
+| zemismart.zms_206eu_2 | 0 | 0 | 0 | countdown_l1, countdown_l2, backlight_mode, backlight_brightness, indicator_status, delay_off_schedule, switch_color_on, switch_color_off, radar_config |
+| zemismart.zms_206eu_3 | 0 | 0 | 0 | countdown_l1, countdown_l2, countdown_l3, backlight_mode, backlight_brightness, indicator_status, delay_off_schedule, switch_color_on, switch_color_off, radar_config |
+| zemismart.zms_206us_1 | 0 | 0 | 0 | countdown, backlight_mode, backlight_brightness, indicator_status, delay_off_schedule, switch_color_on, switch_color_off, radar_config |
+| zemismart.zms_206us_4 | 0 | 0 | 0 | countdown_l1, countdown_l2, countdown_l3, countdown_l4, backlight_mode, backlight_brightness, indicator_status, delay_off_schedule, switch_color_on, switch_color_off, radar_config |
+| zemismart.zms_208us_2 | 0 | 0 | 0 | countdown_l1, countdown_l2 |
+| zemismart.zms_208us_3 | 0 | 0 | 0 | countdown_l1, countdown_l2, countdown_l3 |
+| zemismart.zmz609_2 | 0 | 0 | 0 | state_l1, state_l2, countdown_l1, countdown_l2, radar_switch, backlight, radar_distance, screen_off_time |
 | zipato.rgbw2_zbee27 | 0 | 0 | 0 | brightness, color_temp, state |
+| zorro_alert.zr360cdb | 0 | 0 | 0 | backlight_mode |
+| zsviot.pn16 | 0 | 0 | 0 | state_all, state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, state_l7, state_l8, state_l9, state_l10, state_l11, state_l12, state_l13, state_l14, state_l15, state_l16, power_on_behavior, switch_mode_l11_l12, switch_mode_l13_l14, switch_mode_l15_l16 |
+| zsviot.pn6 | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, state, power_on_behavior, switch_mode_l1_l2, switch_mode_l3_l4, switch_mode_l5_l6 |
+| zyxh.ts0601_switch_12 | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, state_l7, state_l8, state_l9, state_l10, state_l11, state_l12 |
+| zyxh.ts0601_switch_8 | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, state_l7, state_l8 |
+| zyxh.zyxh_switch_24 | 0 | 0 | 0 | state_l1, state_l2, state_l3, state_l4, state_l5, state_l6, state_l7, state_l8, state_l9, state_l10, state_l11, state_l12, state_l13, state_l14, state_l15, state_l16, state_l17, state_l18, state_l19, state_l20, state_l21, state_l22, state_l23, state_l24 |
 
 ## Pending value decoders
 
@@ -2933,9 +3338,9 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 
 | Product ID | Decoders | Points | Message types |
 | --- | --- | ---: | ---: |
-| [acmelec.ae_669k](../devices/acmelec/ae_669k.cpp) | - | 2 | 8 |
-| [acmelec.ae_720k](../devices/acmelec/ae_720k.cpp) | - | 2 | 8 |
-| [acmelec.ae_940k](../devices/acmelec/ae_940k.cpp) | - | 2 | 8 |
+| [acmelec.ae_669k](../devices/acmelec/ae_669k.cpp) | - | 4 | 8 |
+| [acmelec.ae_720k](../devices/acmelec/ae_720k.cpp) | - | 4 | 8 |
+| [acmelec.ae_940k](../devices/acmelec/ae_940k.cpp) | - | 4 | 8 |
 | [acova.alcantara2](../devices/acova/alcantara2.cpp) | heating | 0 | 4 |
 | [acova.alcantara3](../devices/acova/alcantara3.cpp) | heating, local_temperature | 0 | 6 |
 | [acova.ihc_enki](../devices/acova/ihc_enki.cpp) | heating, local_temperature | 0 | 2 |
@@ -3247,19 +3652,19 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [automaton.ch8z](../devices/automaton/ch8z.cpp) | - | 16 | 8 |
 | [avatto.lzwsm16_1](../devices/avatto/lzwsm16_1.cpp) | switch | 0 | 12 |
 | [avatto.me168_avatto](../devices/avatto/me168_avatto.cpp) | - | 11 | 8 |
-| [avatto.trv26](../devices/avatto/trv26.cpp) | - | 15 | 8 |
-| [avatto.trv60_thermostat](../devices/avatto/trv60_thermostat.cpp) | - | 11 | 8 |
+| [avatto.trv26](../devices/avatto/trv26.cpp) | - | 16 | 8 |
+| [avatto.trv60_thermostat](../devices/avatto/trv60_thermostat.cpp) | - | 14 | 8 |
 | [avatto.ts0601_thermostat_14](../devices/avatto/ts0601_thermostat_14.cpp) | - | 11 | 8 |
 | [avatto.zbs16](../devices/avatto/zbs16.cpp) | - | 8 | 8 |
-| [avatto.zdms16_1](../devices/avatto/zdms16_1.cpp) | - | 1 | 8 |
-| [avatto.zdms16_2](../devices/avatto/zdms16_2.cpp) | - | 2 | 8 |
-| [avatto.zdms16_us_w2](../devices/avatto/zdms16_us_w2.cpp) | - | 2 | 8 |
+| [avatto.zdms16_1](../devices/avatto/zdms16_1.cpp) | - | 2 | 8 |
+| [avatto.zdms16_2](../devices/avatto/zdms16_2.cpp) | - | 4 | 8 |
+| [avatto.zdms16_us_w2](../devices/avatto/zdms16_us_w2.cpp) | - | 4 | 8 |
 | [avatto.zot60](../devices/avatto/zot60.cpp) | - | 7 | 8 |
 | [avatto.zsd20](../devices/avatto/zsd20.cpp) | - | 3 | 8 |
 | [avatto.zwpm16](../devices/avatto/zwpm16.cpp) | - | 5 | 8 |
 | [avatto.zwpm16_2](../devices/avatto/zwpm16_2.cpp) | - | 10 | 8 |
 | [avatto.zwsh16](../devices/avatto/zwsh16.cpp) | - | 3 | 8 |
-| [avatto.zwt100](../devices/avatto/zwt100.cpp) | - | 11 | 8 |
+| [avatto.zwt100](../devices/avatto/zwt100.cpp) | - | 14 | 8 |
 | [awox.110285](../devices/awox/110285.cpp) | level, switch | 0 | 4 |
 | [awox.110308](../devices/awox/110308.cpp) | level, mired, switch | 0 | 6 |
 | [awox.110385](../devices/awox/110385.cpp) | level, mired, switch | 0 | 6 |
@@ -3286,7 +3691,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [bankamp.2189_1_xx](../devices/bankamp/2189_1_xx.cpp) | level, switch | 0 | 4 |
 | [beca.bht_209_gczb](../devices/beca/bht_209_gczb.cpp) | - | 7 | 8 |
 | [beca.bht_209wm_gczb](../devices/beca/bht_209wm_gczb.cpp) | - | 8 | 8 |
-| [beca.bvrf_l001](../devices/beca/bvrf_l001.cpp) | - | 2 | 8 |
+| [beca.bvrf_l001](../devices/beca/bvrf_l001.cpp) | - | 4 | 8 |
 | [bega.13557](../devices/bega/13557.cpp) | level, mired, switch | 0 | 6 |
 | [bega.70049](../devices/bega/70049.cpp) | level, switch | 0 | 4 |
 | [bega.85000](../devices/bega/85000.cpp) | level, mired, switch | 0 | 6 |
@@ -3385,9 +3790,9 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [centralite.4257050_zhac](../devices/centralite/4257050_zhac.cpp) | switch | 0 | 6 |
 | [chacon.zb_ersm_01](../devices/chacon/zb_ersm_01.cpp) | lift | 0 | 5 |
 | [chacon.zb_pm_01](../devices/chacon/zb_pm_01.cpp) | switch | 0 | 2 |
-| [chayo.to_q_sa1](../devices/chayo/to_q_sa1.cpp) | - | 11 | 8 |
-| [chayo.to_q_sys_jzt](../devices/chayo/to_q_sys_jzt.cpp) | - | 14 | 8 |
-| [chayo.toqcb2_80](../devices/chayo/toqcb2_80.cpp) | - | 10 | 8 |
+| [chayo.to_q_sa1](../devices/chayo/to_q_sa1.cpp) | - | 16 | 8 |
+| [chayo.to_q_sys_jzt](../devices/chayo/to_q_sys_jzt.cpp) | - | 21 | 8 |
+| [chayo.toqcb2_80](../devices/chayo/toqcb2_80.cpp) | - | 15 | 8 |
 | [chayo.towsmr1](../devices/chayo/towsmr1.cpp) | - | 15 | 8 |
 | [cigol_electronics.cigol_connect](../devices/cigol_electronics/cigol_connect.cpp) | switch | 0 | 6 |
 | [cleode.zplug_boost](../devices/cleode/zplug_boost.cpp) | switch | 0 | 4 |
@@ -3415,7 +3820,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [coolo.cs_201z](../devices/coolo/cs_201z.cpp) | - | 11 | 8 |
 | [coswall.sm_pw801ez](../devices/coswall/sm_pw801ez.cpp) | switch | 0 | 10 |
 | [cree.b00tn589zg](../devices/cree/b00tn589zg.cpp) | level, switch | 0 | 4 |
-| [ctl.ctl_mini_dtp_tyz_ac](../devices/ctl/ctl_mini_dtp_tyz_ac.cpp) | - | 8 | 8 |
+| [ctl.ctl_mini_dtp_tyz_ac](../devices/ctl/ctl_mini_dtp_tyz_ac.cpp) | - | 15 | 8 |
 | [ctm_lyng.4503145](../devices/ctm_lyng/4503145.cpp) | level, switch | 0 | 4 |
 | [ctm_lyng.6254380](../devices/ctm_lyng/6254380.cpp) | low_battery, tamper | 0 | 7 |
 | [ctm_lyng.ax_valve_controller](../devices/ctm_lyng/ax_valve_controller.cpp) | low_battery, switch | 0 | 5 |
@@ -3569,7 +3974,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [eaton_halo_led.rl460whzha69](../devices/eaton_halo_led/rl460whzha69.cpp) | level, mired, switch | 0 | 6 |
 | [echostar.sage206611](../devices/echostar/sage206611.cpp) | action_off, action_on | 0 | 2 |
 | [echostar.sage206612](../devices/echostar/sage206612.cpp) | voltage | 0 | 4 |
-| [ecobuy_well.me173](../devices/ecobuy_well/me173.cpp) | - | 11 | 8 |
+| [ecobuy_well.me173](../devices/ecobuy_well/me173.cpp) | - | 12 | 8 |
 | [ecodim.eco_dim_05](../devices/ecodim/eco_dim_05.cpp) | level, switch | 0 | 4 |
 | [ecodim.eco_dim_06_zgb](../devices/ecodim/eco_dim_06_zgb.cpp) | level, switch | 0 | 4 |
 | [ecodim.eco_dim_07_eco_dim_10](../devices/ecodim/eco_dim_07_eco_dim_10.cpp) | level, switch | 0 | 4 |
@@ -3705,10 +4110,10 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [enbrighten.43078](../devices/enbrighten/43078.cpp) | switch | 0 | 8 |
 | [enbrighten.43080](../devices/enbrighten/43080.cpp) | action_stop, level, switch | 0 | 16 |
 | [enbrighten.43082](../devices/enbrighten/43082.cpp) | action_stop, level, switch | 0 | 18 |
-| [engo.e25_230](../devices/engo/e25_230.cpp) | - | 9 | 8 |
-| [engo.e25_batb](../devices/engo/e25_batb.cpp) | - | 15 | 8 |
+| [engo.e25_230](../devices/engo/e25_230.cpp) | - | 11 | 8 |
+| [engo.e25_batb](../devices/engo/e25_batb.cpp) | - | 17 | 8 |
 | [engo.e40](../devices/engo/e40.cpp) | - | 11 | 8 |
-| [engo.ecb62_zb](../devices/engo/ecb62_zb.cpp) | - | 25 | 8 |
+| [engo.ecb62_zb](../devices/engo/ecb62_zb.cpp) | - | 26 | 8 |
 | [engo.eone_230](../devices/engo/eone_230.cpp) | - | 19 | 8 |
 | [engo.eone_bat](../devices/engo/eone_bat.cpp) | - | 19 | 8 |
 | [engo.erel_16zb](../devices/engo/erel_16zb.cpp) | switch | 0 | 12 |
@@ -3726,7 +4131,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [envilar.zg50cc_cct_driver](../devices/envilar/zg50cc_cct_driver.cpp) | level, mired, switch | 0 | 6 |
 | [envilar.zg_led_driver42cc](../devices/envilar/zg_led_driver42cc.cpp) | level, switch | 0 | 4 |
 | [envilar.zgr904_s](../devices/envilar/zgr904_s.cpp) | action_off, action_on, action_stop, battery_full, voltage | 0 | 9 |
-| [essentials.tze200_i48qyn9s](../devices/essentials/tze200_i48qyn9s.cpp) | - | 6 | 8 |
+| [essentials.tze200_i48qyn9s](../devices/essentials/tze200_i48qyn9s.cpp) | - | 7 | 8 |
 | [essentielb.eb_e14_fla_cct](../devices/essentielb/eb_e14_fla_cct.cpp) | level, mired, switch | 0 | 6 |
 | [essentielb.eb_e14_p45_rgbw](../devices/essentielb/eb_e14_p45_rgbw.cpp) | level, mired, switch | 0 | 6 |
 | [essentielb.eb_e27_a60_cct](../devices/essentielb/eb_e27_a60_cct.cpp) | level, mired, switch | 0 | 6 |
@@ -3775,7 +4180,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [excellux.zg_301a](../devices/excellux/zg_301a.cpp) | - | 8 | 8 |
 | [excellux.zs_300tf](../devices/excellux/zs_300tf.cpp) | - | 15 | 8 |
 | [eyzee.ts011f_gpo](../devices/eyzee/ts011f_gpo.cpp) | switch | 2 | 7 |
-| [eyzee.tze284_0kihjsys](../devices/eyzee/tze284_0kihjsys.cpp) | - | 11 | 8 |
+| [eyzee.tze284_0kihjsys](../devices/eyzee/tze284_0kihjsys.cpp) | - | 17 | 8 |
 | [ezex.ecw_100_a03](../devices/ezex/ecw_100_a03.cpp) | switch | 0 | 2 |
 | [ezviz.cs_t10c](../devices/ezviz/cs_t10c.cpp) | battery, low_battery, tamper, water_leak | 0 | 5 |
 | [ezviz.cs_t2c](../devices/ezviz/cs_t2c.cpp) | battery, contact, contact_attribute, low_battery, tamper | 0 | 5 |
@@ -3813,8 +4218,8 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [fischer_honsel.020b0b](../devices/fischer_honsel/020b0b.cpp) | level, mired, switch | 0 | 6 |
 | [fontastic.tyst11_yfmeg60f](../devices/fontastic/tyst11_yfmeg60f.cpp) | - | 8 | 8 |
 | [foria.f00xn00_04_1](../devices/foria/f00xn00_04_1.cpp) | action_stop, battery, voltage | 0 | 15 |
-| [frankever.fk_bv05](../devices/frankever/fk_bv05.cpp) | - | 17 | 8 |
-| [frankever.fk_v02](../devices/frankever/fk_v02.cpp) | - | 3 | 8 |
+| [frankever.fk_bv05](../devices/frankever/fk_bv05.cpp) | - | 19 | 8 |
+| [frankever.fk_v02](../devices/frankever/fk_v02.cpp) | - | 4 | 8 |
 | [freelux.frx104](../devices/freelux/frx104.cpp) | level, switch | 0 | 4 |
 | [frient.emizb_141](../devices/frient/emizb_141.cpp) | battery | 0 | 4 |
 | [frient.sirzb_112](../devices/frient/sirzb_112.cpp) | battery, low_battery, tamper | 0 | 5 |
@@ -3823,7 +4228,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [frient.wiszb_131](../devices/frient/wiszb_131.cpp) | battery, contact, contact_attribute, low_battery, temperature | 0 | 7 |
 | [futurehome.4509243](../devices/futurehome/4509243.cpp) | level, switch | 0 | 4 |
 | [futurehome.fh9127](../devices/futurehome/fh9127.cpp) | level, switch | 0 | 4 |
-| [futurehome.ts0601_futurehome_thermostat](../devices/futurehome/ts0601_futurehome_thermostat.cpp) | - | 7 | 8 |
+| [futurehome.ts0601_futurehome_thermostat](../devices/futurehome/ts0601_futurehome_thermostat.cpp) | - | 8 | 8 |
 | [ge.22670](../devices/ge/22670.cpp) | level, switch | 0 | 4 |
 | [ge.45852ge](../devices/ge/45852ge.cpp) | level, switch | 0 | 4 |
 | [ge.45853ge](../devices/ge/45853ge.cpp) | switch | 0 | 4 |
@@ -3936,7 +4341,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [gledopto.gl_sd_002](../devices/gledopto/gl_sd_002.cpp) | switch | 0 | 2 |
 | [gledopto.gl_sd_003p](../devices/gledopto/gl_sd_003p.cpp) | level, switch | 0 | 4 |
 | [gledopto.gl_sd_301p](../devices/gledopto/gl_sd_301p.cpp) | level, switch | 0 | 4 |
-| [gledopto.gl_spi_206p](../devices/gledopto/gl_spi_206p.cpp) | - | 4 | 8 |
+| [gledopto.gl_spi_206p](../devices/gledopto/gl_spi_206p.cpp) | - | 6 | 8 |
 | [gledopto.gl_w_001z](../devices/gledopto/gl_w_001z.cpp) | switch | 0 | 2 |
 | [gluon.st001](../devices/gluon/st001.cpp) | - | 5 | 8 |
 | [gmy_smart_bulb.b07kg5kf5r](../devices/gmy_smart_bulb/b07kg5kf5r.cpp) | level, mired, switch | 0 | 6 |
@@ -3966,7 +4371,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [handshake_finland.2619839](../devices/handshake_finland/2619839.cpp) | level, switch | 0 | 4 |
 | [haozee.hz_sl10](../devices/haozee/hz_sl10.cpp) | - | 11 | 8 |
 | [haozee.hz_wt02](../devices/haozee/hz_wt02.cpp) | battery, switch | 0 | 5 |
-| [heat_decor.hd_t1000](../devices/heat_decor/hd_t1000.cpp) | - | 12 | 8 |
+| [heat_decor.hd_t1000](../devices/heat_decor/hd_t1000.cpp) | - | 13 | 8 |
 | [heathub.hhst001](../devices/heathub/hhst001.cpp) | - | 14 | 8 |
 | [heatit.1444420](../devices/heatit/1444420.cpp) | level, switch | 0 | 4 |
 | [heatzy.micro_duo](../devices/heatzy/micro_duo.cpp) | switch | 0 | 13 |
@@ -4118,9 +4523,9 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [hobeian.zg_204z](../devices/hobeian/zg_204z.cpp) | battery, motion_attribute, voltage | 0 | 5 |
 | [hobeian.zg_204z_z](../devices/hobeian/zg_204z_z.cpp) | battery, occupancy, switch, voltage | 0 | 10 |
 | [hobeian.zg_204ze](../devices/hobeian/zg_204ze.cpp) | - | 6 | 8 |
-| [hobeian.zg_204zh](../devices/hobeian/zg_204zh.cpp) | - | 12 | 8 |
+| [hobeian.zg_204zh](../devices/hobeian/zg_204zh.cpp) | - | 13 | 8 |
 | [hobeian.zg_204zk](../devices/hobeian/zg_204zk.cpp) | - | 7 | 8 |
-| [hobeian.zg_204zl](../devices/hobeian/zg_204zl.cpp) | - | 4 | 8 |
+| [hobeian.zg_204zl](../devices/hobeian/zg_204zl.cpp) | - | 6 | 8 |
 | [hobeian.zg_204zl_z](../devices/hobeian/zg_204zl_z.cpp) | battery, occupancy, switch, voltage | 0 | 14 |
 | [hobeian.zg_204zm](../devices/hobeian/zg_204zm.cpp) | - | 7 | 10 |
 | [hobeian.zg_204zq](../devices/hobeian/zg_204zq.cpp) | - | 9 | 8 |
@@ -4137,29 +4542,29 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [hobeian.zg_222z](../devices/hobeian/zg_222z.cpp) | battery, low_battery, tamper, voltage | 0 | 3 |
 | [hobeian.zg_223z](../devices/hobeian/zg_223z.cpp) | - | 4 | 8 |
 | [hobeian.zg_223z_z](../devices/hobeian/zg_223z_z.cpp) | battery, temperature, voltage | 0 | 18 |
-| [hobeian.zg_225z](../devices/hobeian/zg_225z.cpp) | - | 1 | 8 |
+| [hobeian.zg_225z](../devices/hobeian/zg_225z.cpp) | - | 3 | 8 |
 | [hobeian.zg_226z](../devices/hobeian/zg_226z.cpp) | - | 3 | 8 |
 | [hobeian.zg_227zp](../devices/hobeian/zg_227zp.cpp) | - | 10 | 8 |
 | [hobeian.zg_228z](../devices/hobeian/zg_228z.cpp) | - | 4 | 8 |
-| [hobeian.zg_229z](../devices/hobeian/zg_229z.cpp) | - | 4 | 8 |
+| [hobeian.zg_229z](../devices/hobeian/zg_229z.cpp) | - | 5 | 8 |
 | [hobeian.zg_301z](../devices/hobeian/zg_301z.cpp) | switch | 0 | 12 |
 | [hobeian.zg_301z_2ch](../devices/hobeian/zg_301z_2ch.cpp) | switch | 0 | 12 |
 | [hobeian.zg_301z_3ch](../devices/hobeian/zg_301z_3ch.cpp) | switch | 0 | 12 |
-| [hobeian.zg_301z_moto](../devices/hobeian/zg_301z_moto.cpp) | - | 1 | 8 |
+| [hobeian.zg_301z_moto](../devices/hobeian/zg_301z_moto.cpp) | - | 4 | 8 |
 | [hobeian.zg_302zl](../devices/hobeian/zg_302zl.cpp) | - | 6 | 8 |
-| [hobeian.zg_302zm](../devices/hobeian/zg_302zm.cpp) | - | 7 | 8 |
+| [hobeian.zg_302zm](../devices/hobeian/zg_302zm.cpp) | - | 10 | 8 |
 | [hobeian.zg_303z](../devices/hobeian/zg_303z.cpp) | - | 10 | 8 |
 | [hobeian.zg_303z_z](../devices/hobeian/zg_303z_z.cpp) | battery, humidity, temperature, voltage | 0 | 8 |
 | [hobeian.zg_305z](../devices/hobeian/zg_305z.cpp) | switch | 0 | 10 |
 | [hobeian.zg_307z](../devices/hobeian/zg_307z.cpp) | - | 24 | 8 |
 | [hobeian.zg_308z](../devices/hobeian/zg_308z.cpp) | - | 7 | 8 |
-| [hobeian.zg_ir01](../devices/hobeian/zg_ir01.cpp) | battery, voltage | 10 | 16 |
+| [hobeian.zg_ir01](../devices/hobeian/zg_ir01.cpp) | battery, voltage | 22 | 16 |
 | [hoftronic.hd300w_zb](../devices/hoftronic/hd300w_zb.cpp) | level, switch | 0 | 4 |
 | [homcloud.hy_szlumpir](../devices/homcloud/hy_szlumpir.cpp) | - | 2 | 8 |
 | [homeseer.ds150zb](../devices/homeseer/ds150zb.cpp) | battery, contact, contact_attribute, low_battery | 0 | 5 |
 | [hommyn.ms_20_z](../devices/hommyn/ms_20_z.cpp) | battery, voltage | 0 | 3 |
 | [hommyn.ws_20_z](../devices/hommyn/ws_20_z.cpp) | low_battery, tamper, water_leak | 0 | 1 |
-| [homycloud.ept_a30z_gy_pl](../devices/homycloud/ept_a30z_gy_pl.cpp) | - | 5 | 8 |
+| [homycloud.ept_a30z_gy_pl](../devices/homycloud/ept_a30z_gy_pl.cpp) | - | 11 | 8 |
 | [honyar.u2_86k11nd10_zd](../devices/honyar/u2_86k11nd10_zd.cpp) | switch | 0 | 2 |
 | [honyar.u2_86k21nd10_zd](../devices/honyar/u2_86k21nd10_zd.cpp) | switch | 0 | 2 |
 | [honyar.u2_86k31nd10_zd](../devices/honyar/u2_86k31nd10_zd.cpp) | switch | 0 | 2 |
@@ -4181,11 +4586,11 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [hornbach.10454470](../devices/hornbach/10454470.cpp) | level, mired, switch | 0 | 6 |
 | [hornbach.10454471](../devices/hornbach/10454471.cpp) | level, mired, switch | 0 | 6 |
 | [hornbach.10731781](../devices/hornbach/10731781.cpp) | battery, contact, contact_attribute, low_battery | 0 | 5 |
-| [hysyiot.hs206z](../devices/hysyiot/hs206z.cpp) | battery, low_battery, motion, motion_attribute, tamper, voltage | 2 | 13 |
-| [hysyiot.hs207z](../devices/hysyiot/hs207z.cpp) | battery, low_battery, motion, motion_attribute, tamper, voltage | 12 | 13 |
-| [hysyiot.hs208z](../devices/hysyiot/hs208z.cpp) | battery, motion, motion_attribute | 13 | 13 |
+| [hysyiot.hs206z](../devices/hysyiot/hs206z.cpp) | battery, low_battery, motion, motion_attribute, tamper, voltage | 3 | 13 |
+| [hysyiot.hs207z](../devices/hysyiot/hs207z.cpp) | battery, low_battery, motion, motion_attribute, tamper, voltage | 14 | 13 |
+| [hysyiot.hs208z](../devices/hysyiot/hs208z.cpp) | battery, motion, motion_attribute | 15 | 13 |
 | [hysyiot.hs209z](../devices/hysyiot/hs209z.cpp) | battery, low_battery, motion, motion_attribute | 0 | 13 |
-| [hysyiot.hs300tf](../devices/hysyiot/hs300tf.cpp) | - | 15 | 8 |
+| [hysyiot.hs300tf](../devices/hysyiot/hs300tf.cpp) | - | 16 | 8 |
 | [hzc_electric.d077_zg](../devices/hzc_electric/d077_zg.cpp) | level, switch | 0 | 4 |
 | [hzc_electric.d086_zg](../devices/hzc_electric/d086_zg.cpp) | level, switch | 0 | 4 |
 | [hzc_electric.d692_zg](../devices/hzc_electric/d692_zg.cpp) | level, switch | 0 | 8 |
@@ -4365,7 +4770,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [immax.07502l](../devices/immax/07502l.cpp) | battery, motion, tamper, voltage | 0 | 8 |
 | [immax.07504l](../devices/immax/07504l.cpp) | battery, voltage | 0 | 8 |
 | [immax.07505l](../devices/immax/07505l.cpp) | - | 8 | 8 |
-| [immax.07519l](../devices/immax/07519l.cpp) | - | 1 | 8 |
+| [immax.07519l](../devices/immax/07519l.cpp) | - | 2 | 8 |
 | [immax.07743l](../devices/immax/07743l.cpp) | level, mired, switch | 0 | 6 |
 | [immax.07752l](../devices/immax/07752l.cpp) | switch | 0 | 14 |
 | [immax.07767l](../devices/immax/07767l.cpp) | battery, voltage | 0 | 3 |
@@ -4546,8 +4951,8 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [klikaanklikuit.zcm_1800](../devices/klikaanklikuit/zcm_1800.cpp) | switch | 0 | 2 |
 | [kmpcil.kmpcil_res005](../devices/kmpcil/kmpcil_res005.cpp) | battery, humidity, pressure, temperature, voltage | 0 | 14 |
 | [kmpcil.kmpcil_tag_001](../devices/kmpcil/kmpcil_tag_001.cpp) | temperature | 0 | 6 |
-| [knockautx.pims3028](../devices/knockautx/pims3028.cpp) | - | 7 | 8 |
-| [knockautx.wtfha025](../devices/knockautx/wtfha025.cpp) | - | 5 | 8 |
+| [knockautx.pims3028](../devices/knockautx/pims3028.cpp) | - | 9 | 8 |
+| [knockautx.wtfha025](../devices/knockautx/wtfha025.cpp) | - | 6 | 8 |
 | [konke.2ajz4kpbs](../devices/konke/2ajz4kpbs.cpp) | voltage | 0 | 3 |
 | [konke.2ajz4kpdr](../devices/konke/2ajz4kpdr.cpp) | contact, low_battery, tamper, voltage | 0 | 3 |
 | [konke.2ajz4kpft](../devices/konke/2ajz4kpft.cpp) | humidity, temperature, voltage | 0 | 6 |
@@ -4743,27 +5148,27 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [light_solutions.91_947_micro](../devices/light_solutions/91_947_micro.cpp) | level, switch | 0 | 4 |
 | [lightpro.227a](../devices/lightpro/227a.cpp) | battery, low_battery, motion, motion_attribute, tamper, voltage | 0 | 5 |
 | [lincukoo.a08_z10t](../devices/lincukoo/a08_z10t.cpp) | - | 2 | 8 |
-| [lincukoo.b08lrt_z10t](../devices/lincukoo/b08lrt_z10t.cpp) | - | 6 | 8 |
+| [lincukoo.b08lrt_z10t](../devices/lincukoo/b08lrt_z10t.cpp) | - | 7 | 8 |
 | [lincukoo.czb01](../devices/lincukoo/czb01.cpp) | battery | 0 | 6 |
-| [lincukoo.czf02](../devices/lincukoo/czf02.cpp) | - | 4 | 8 |
-| [lincukoo.e02c_z10t](../devices/lincukoo/e02c_z10t.cpp) | - | 6 | 8 |
+| [lincukoo.czf02](../devices/lincukoo/czf02.cpp) | - | 5 | 8 |
+| [lincukoo.e02c_z10t](../devices/lincukoo/e02c_z10t.cpp) | - | 8 | 8 |
 | [lincukoo.e04cf_z10t](../devices/lincukoo/e04cf_z10t.cpp) | - | 5 | 8 |
-| [lincukoo.ezc04](../devices/lincukoo/ezc04.cpp) | - | 4 | 8 |
-| [lincukoo.ezcp04](../devices/lincukoo/ezcp04.cpp) | - | 6 | 8 |
-| [lincukoo.g08a_z20t](../devices/lincukoo/g08a_z20t.cpp) | - | 3 | 8 |
+| [lincukoo.ezc04](../devices/lincukoo/ezc04.cpp) | - | 5 | 8 |
+| [lincukoo.ezcp04](../devices/lincukoo/ezcp04.cpp) | - | 7 | 8 |
+| [lincukoo.g08a_z20t](../devices/lincukoo/g08a_z20t.cpp) | - | 6 | 8 |
 | [lincukoo.n02_z10t](../devices/lincukoo/n02_z10t.cpp) | - | 6 | 8 |
 | [lincukoo.pze2612](../devices/lincukoo/pze2612.cpp) | switch | 0 | 2 |
-| [lincukoo.r12lm_z10t](../devices/lincukoo/r12lm_z10t.cpp) | - | 5 | 8 |
-| [lincukoo.r12lm_z11t](../devices/lincukoo/r12lm_z11t.cpp) | - | 4 | 8 |
-| [lincukoo.r12lm_z20t](../devices/lincukoo/r12lm_z20t.cpp) | - | 5 | 8 |
+| [lincukoo.r12lm_z10t](../devices/lincukoo/r12lm_z10t.cpp) | - | 6 | 8 |
+| [lincukoo.r12lm_z11t](../devices/lincukoo/r12lm_z11t.cpp) | - | 5 | 8 |
+| [lincukoo.r12lm_z20t](../devices/lincukoo/r12lm_z20t.cpp) | - | 6 | 8 |
 | [lincukoo.szlm04u](../devices/lincukoo/szlm04u.cpp) | - | 5 | 8 |
-| [lincukoo.szlmr10](../devices/lincukoo/szlmr10.cpp) | - | 6 | 8 |
-| [lincukoo.szlr08](../devices/lincukoo/szlr08.cpp) | - | 8 | 8 |
-| [lincukoo.szlr08t](../devices/lincukoo/szlr08t.cpp) | - | 7 | 8 |
+| [lincukoo.szlmr10](../devices/lincukoo/szlmr10.cpp) | - | 7 | 8 |
+| [lincukoo.szlr08](../devices/lincukoo/szlr08.cpp) | - | 10 | 8 |
+| [lincukoo.szlr08t](../devices/lincukoo/szlr08t.cpp) | - | 8 | 8 |
 | [lincukoo.szr07](../devices/lincukoo/szr07.cpp) | - | 6 | 8 |
-| [lincukoo.szt04](../devices/lincukoo/szt04.cpp) | - | 9 | 8 |
+| [lincukoo.szt04](../devices/lincukoo/szt04.cpp) | - | 10 | 8 |
 | [lincukoo.szt06](../devices/lincukoo/szt06.cpp) | battery, humidity, temperature, voltage | 0 | 6 |
-| [lincukoo.szw08](../devices/lincukoo/szw08.cpp) | - | 1 | 8 |
+| [lincukoo.szw08](../devices/lincukoo/szw08.cpp) | - | 2 | 8 |
 | [lincukoo.w04_z10t](../devices/lincukoo/w04_z10t.cpp) | - | 1 | 8 |
 | [linkind.ls21001](../devices/linkind/ls21001.cpp) | battery, low_battery, tamper, voltage, water_leak | 0 | 3 |
 | [linkind.zl00030014](../devices/linkind/zl00030014.cpp) | level, mired, switch | 0 | 6 |
@@ -4868,12 +5273,12 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [manhot.bl82_tyz1](../devices/manhot/bl82_tyz1.cpp) | - | 3 | 8 |
 | [manhot.bx82_tyz1](../devices/manhot/bx82_tyz1.cpp) | - | 1 | 8 |
 | [manhot.mb60l_zg_zt_ty](../devices/manhot/mb60l_zg_zt_ty.cpp) | - | 3 | 8 |
-| [manhot.mh03_1z_oled](../devices/manhot/mh03_1z_oled.cpp) | - | 7 | 8 |
-| [manhot.mh03_2z_oled](../devices/manhot/mh03_2z_oled.cpp) | - | 10 | 8 |
-| [manhot.mh03_3z_oled](../devices/manhot/mh03_3z_oled.cpp) | - | 13 | 8 |
-| [manhot.mh03_4z_oled](../devices/manhot/mh03_4z_oled.cpp) | - | 16 | 8 |
-| [manhot.mh03_6z_oled](../devices/manhot/mh03_6z_oled.cpp) | - | 22 | 8 |
-| [manhot.mh03_8z_oled](../devices/manhot/mh03_8z_oled.cpp) | - | 28 | 8 |
+| [manhot.mh03_1z_oled](../devices/manhot/mh03_1z_oled.cpp) | - | 11 | 8 |
+| [manhot.mh03_2z_oled](../devices/manhot/mh03_2z_oled.cpp) | - | 16 | 8 |
+| [manhot.mh03_3z_oled](../devices/manhot/mh03_3z_oled.cpp) | - | 19 | 8 |
+| [manhot.mh03_4z_oled](../devices/manhot/mh03_4z_oled.cpp) | - | 22 | 8 |
+| [manhot.mh03_6z_oled](../devices/manhot/mh03_6z_oled.cpp) | - | 28 | 8 |
+| [manhot.mh03_8z_oled](../devices/manhot/mh03_8z_oled.cpp) | - | 34 | 8 |
 | [matcall.zg401224](../devices/matcall/zg401224.cpp) | level, switch | 0 | 4 |
 | [matcall.zg430700](../devices/matcall/zg430700.cpp) | level, switch | 0 | 4 |
 | [mazda.tr_m2z](../devices/mazda/tr_m2z.cpp) | - | 11 | 8 |
@@ -4892,7 +5297,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [mercator_iku.sppusb02](../devices/mercator_iku/sppusb02.cpp) | switch | 0 | 14 |
 | [mercator_iku.ssw03g](../devices/mercator_iku/ssw03g.cpp) | switch | 0 | 10 |
 | [mercator_iku.sswf01g](../devices/mercator_iku/sswf01g.cpp) | switch | 0 | 4 |
-| [merrytek.msa201z](../devices/merrytek/msa201z.cpp) | - | 16 | 8 |
+| [merrytek.msa201z](../devices/merrytek/msa201z.cpp) | - | 18 | 8 |
 | [miaomiaoce.mho_c122](../devices/miaomiaoce/mho_c122.cpp) | battery, humidity, temperature, voltage | 0 | 8 |
 | [miaomiaoce.mho_c401](../devices/miaomiaoce/mho_c401.cpp) | battery, humidity, temperature, voltage | 0 | 8 |
 | [miboxer.fut038z](../devices/miboxer/fut038z.cpp) | level, mired, switch | 0 | 6 |
@@ -4908,16 +5313,16 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [moes.adcbzi01](../devices/moes/adcbzi01.cpp) | lift_inverse | 12 | 7 |
 | [moes.ers_10tzbvb_aa](../devices/moes/ers_10tzbvb_aa.cpp) | action_off, action_on, battery, voltage | 0 | 13 |
 | [moes.gm25teq_tyz_2_25](../devices/moes/gm25teq_tyz_2_25.cpp) | - | 1 | 8 |
-| [moes.mg_bjq002](../devices/moes/mg_bjq002.cpp) | - | 2 | 8 |
+| [moes.mg_bjq002](../devices/moes/mg_bjq002.cpp) | - | 5 | 8 |
 | [moes.ms_104bz](../devices/moes/ms_104bz.cpp) | switch | 0 | 10 |
 | [moes.ms_104z](../devices/moes/ms_104z.cpp) | switch | 0 | 10 |
 | [moes.ms_108zr](../devices/moes/ms_108zr.cpp) | lift | 0 | 10 |
-| [moes.sfd02_z](../devices/moes/sfd02_z.cpp) | - | 2 | 8 |
-| [moes.sfd02_z_2](../devices/moes/sfd02_z_2.cpp) | - | 2 | 8 |
-| [moes.sfl02_z_1](../devices/moes/sfl02_z_1.cpp) | - | 5 | 8 |
-| [moes.sfl02_z_2](../devices/moes/sfl02_z_2.cpp) | - | 8 | 8 |
-| [moes.sfl02_z_3](../devices/moes/sfl02_z_3.cpp) | - | 11 | 8 |
-| [moes.sfl02_z_4](../devices/moes/sfl02_z_4.cpp) | - | 14 | 8 |
+| [moes.sfd02_z](../devices/moes/sfd02_z.cpp) | - | 5 | 8 |
+| [moes.sfd02_z_2](../devices/moes/sfd02_z_2.cpp) | - | 5 | 8 |
+| [moes.sfl02_z_1](../devices/moes/sfl02_z_1.cpp) | - | 8 | 8 |
+| [moes.sfl02_z_2](../devices/moes/sfl02_z_2.cpp) | - | 12 | 8 |
+| [moes.sfl02_z_3](../devices/moes/sfl02_z_3.cpp) | - | 16 | 8 |
+| [moes.sfl02_z_4](../devices/moes/sfl02_z_4.cpp) | - | 20 | 8 |
 | [moes.sh4_zb](../devices/moes/sh4_zb.cpp) | - | 7 | 8 |
 | [moes.sr_zs](../devices/moes/sr_zs.cpp) | switch | 0 | 13 |
 | [moes.ufo_r11](../devices/moes/ufo_r11.cpp) | battery, voltage | 0 | 8 |
@@ -4925,9 +5330,9 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [moes.zc_hm](../devices/moes/zc_hm.cpp) | - | 3 | 8 |
 | [moes.zc_ls02](../devices/moes/zc_ls02.cpp) | - | 1 | 8 |
 | [moes.zht_002](../devices/moes/zht_002.cpp) | - | 8 | 8 |
-| [moes.zht_pt01_m_ms](../devices/moes/zht_pt01_m_ms.cpp) | - | 25 | 8 |
+| [moes.zht_pt01_m_ms](../devices/moes/zht_pt01_m_ms.cpp) | - | 26 | 8 |
 | [moes.zht_s01](../devices/moes/zht_s01.cpp) | - | 9 | 8 |
-| [moes.zht_s03](../devices/moes/zht_s03.cpp) | - | 5 | 8 |
+| [moes.zht_s03](../devices/moes/zht_s03.cpp) | - | 6 | 8 |
 | [moes.zht_sr](../devices/moes/zht_sr.cpp) | - | 11 | 8 |
 | [moes.zk_eu_2u](../devices/moes/zk_eu_2u.cpp) | switch | 0 | 2 |
 | [moes.zm6lt1](../devices/moes/zm6lt1.cpp) | - | 5 | 11 |
@@ -4944,11 +5349,11 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [moes.zt_b_eu1](../devices/moes/zt_b_eu1.cpp) | battery, voltage | 0 | 8 |
 | [moes.zt_b_eu2](../devices/moes/zt_b_eu2.cpp) | battery, voltage | 0 | 8 |
 | [moes.zt_b_eu3](../devices/moes/zt_b_eu3.cpp) | battery, voltage | 0 | 8 |
-| [moes.ztrv_s01](../devices/moes/ztrv_s01.cpp) | - | 12 | 8 |
+| [moes.ztrv_s01](../devices/moes/ztrv_s01.cpp) | - | 13 | 8 |
 | [moes.zwv_yc](../devices/moes/zwv_yc.cpp) | battery, switch | 0 | 4 |
 | [movesmart.ms_jt_63](../devices/movesmart/ms_jt_63.cpp) | - | 5 | 8 |
-| [mowe.mw833p](../devices/mowe/mw833p.cpp) | - | 10 | 8 |
-| [mowe.mw836p](../devices/mowe/mw836p.cpp) | - | 13 | 8 |
+| [mowe.mw833p](../devices/mowe/mw833p.cpp) | - | 12 | 8 |
+| [mowe.mw836p](../devices/mowe/mw836p.cpp) | - | 16 | 8 |
 | [multir.he300_zb](../devices/multir/he300_zb.cpp) | occupancy | 0 | 6 |
 | [multir.mir_ir100](../devices/multir/mir_ir100.cpp) | battery, low_battery, motion, motion_attribute, tamper | 0 | 7 |
 | [multir.mir_mc100](../devices/multir/mir_mc100.cpp) | battery, contact, contact_attribute, low_battery, tamper | 0 | 5 |
@@ -5002,7 +5407,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [namron.4512749](../devices/namron/4512749.cpp) | switch, temperature | 0 | 8 |
 | [namron.4512749_n](../devices/namron/4512749_n.cpp) | switch, temperature | 0 | 8 |
 | [namron.4512750](../devices/namron/4512750.cpp) | level, switch | 0 | 4 |
-| [namron.4512752_4512753](../devices/namron/4512752_4512753.cpp) | - | 12 | 8 |
+| [namron.4512752_4512753](../devices/namron/4512752_4512753.cpp) | - | 15 | 8 |
 | [namron.4512758](../devices/namron/4512758.cpp) | heating, local_temperature, switch | 0 | 10 |
 | [namron.4512760](../devices/namron/4512760.cpp) | level, switch | 0 | 8 |
 | [namron.4512761](../devices/namron/4512761.cpp) | switch | 0 | 6 |
@@ -5032,7 +5437,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [nedis.zbhtr20wt](../devices/nedis/zbhtr20wt.cpp) | - | 8 | 8 |
 | [neo.nas_ab06b2](../devices/neo/nas_ab06b2.cpp) | - | 4 | 8 |
 | [neo.nas_ps09b2](../devices/neo/nas_ps09b2.cpp) | - | 5 | 8 |
-| [neo.nas_ps10b2](../devices/neo/nas_ps10b2.cpp) | - | 7 | 8 |
+| [neo.nas_ps10b2](../devices/neo/nas_ps10b2.cpp) | - | 9 | 8 |
 | [neo.nas_sth02b2](../devices/neo/nas_sth02b2.cpp) | - | 12 | 8 |
 | [neo.nas_th07b2](../devices/neo/nas_th07b2.cpp) | battery, humidity, temperature | 0 | 6 |
 | [neo.nas_wv03b](../devices/neo/nas_wv03b.cpp) | - | 16 | 8 |
@@ -5084,12 +5489,12 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [nordtronic.98425271](../devices/nordtronic/98425271.cpp) | level, switch | 0 | 8 |
 | [nordtronic.98426061](../devices/nordtronic/98426061.cpp) | action_stop, battery | 0 | 27 |
 | [nous.a11z](../devices/nous/a11z.cpp) | switch | 0 | 16 |
-| [nous.d1z](../devices/nous/d1z.cpp) | - | 11 | 8 |
+| [nous.d1z](../devices/nous/d1z.cpp) | - | 12 | 8 |
 | [nous.d4z](../devices/nous/d4z.cpp) | - | 23 | 8 |
 | [nous.d4z_m](../devices/nous/d4z_m.cpp) | - | 16 | 8 |
-| [nous.d5z](../devices/nous/d5z.cpp) | - | 14 | 8 |
+| [nous.d5z](../devices/nous/d5z.cpp) | - | 15 | 8 |
 | [nous.e12](../devices/nous/e12.cpp) | - | 1 | 8 |
-| [nous.e13](../devices/nous/e13.cpp) | - | 1 | 8 |
+| [nous.e13](../devices/nous/e13.cpp) | - | 2 | 8 |
 | [nous.e5](../devices/nous/e5.cpp) | battery, humidity, temperature | 0 | 6 |
 | [nous.e9](../devices/nous/e9.cpp) | - | 1 | 8 |
 | [nova_digital.epj_zb](../devices/nova_digital/epj_zb.cpp) | - | 2 | 8 |
@@ -5097,29 +5502,29 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [nova_digital.ms_tri_zb](../devices/nova_digital/ms_tri_zb.cpp) | - | 27 | 8 |
 | [nova_digital.nfzb_03](../devices/nova_digital/nfzb_03.cpp) | switch | 0 | 14 |
 | [nova_digital.nfzb_2](../devices/nova_digital/nfzb_2.cpp) | switch | 0 | 12 |
-| [nova_digital.qz_4x4_6_w_b](../devices/nova_digital/qz_4x4_6_w_b.cpp) | - | 7 | 8 |
+| [nova_digital.qz_4x4_6_w_b](../devices/nova_digital/qz_4x4_6_w_b.cpp) | - | 8 | 8 |
 | [nova_digital.sa_4w](../devices/nova_digital/sa_4w.cpp) | switch | 0 | 10 |
 | [nova_digital.sa_t2](../devices/nova_digital/sa_t2.cpp) | switch | 0 | 10 |
-| [nova_digital.sa_wk_4x4](../devices/nova_digital/sa_wk_4x4.cpp) | - | 13 | 8 |
-| [nova_digital.swdz_1_b](../devices/nova_digital/swdz_1_b.cpp) | - | 1 | 8 |
-| [nova_digital.syzb_6w](../devices/nova_digital/syzb_6w.cpp) | - | 7 | 8 |
-| [nova_digital.to_6_w_b](../devices/nova_digital/to_6_w_b.cpp) | - | 20 | 8 |
-| [nova_digital.to_dm_w_b](../devices/nova_digital/to_dm_w_b.cpp) | - | 3 | 8 |
-| [nova_digital.to_wk_1w_b](../devices/nova_digital/to_wk_1w_b.cpp) | - | 10 | 8 |
-| [nova_digital.to_wk_2w_b](../devices/nova_digital/to_wk_2w_b.cpp) | - | 12 | 8 |
-| [nova_digital.ts0601_nd_4gang](../devices/nova_digital/ts0601_nd_4gang.cpp) | - | 5 | 8 |
+| [nova_digital.sa_wk_4x4](../devices/nova_digital/sa_wk_4x4.cpp) | - | 15 | 8 |
+| [nova_digital.swdz_1_b](../devices/nova_digital/swdz_1_b.cpp) | - | 3 | 8 |
+| [nova_digital.syzb_6w](../devices/nova_digital/syzb_6w.cpp) | - | 8 | 8 |
+| [nova_digital.to_6_w_b](../devices/nova_digital/to_6_w_b.cpp) | - | 29 | 8 |
+| [nova_digital.to_dm_w_b](../devices/nova_digital/to_dm_w_b.cpp) | - | 6 | 8 |
+| [nova_digital.to_wk_1w_b](../devices/nova_digital/to_wk_1w_b.cpp) | - | 13 | 8 |
+| [nova_digital.to_wk_2w_b](../devices/nova_digital/to_wk_2w_b.cpp) | - | 15 | 8 |
+| [nova_digital.ts0601_nd_4gang](../devices/nova_digital/ts0601_nd_4gang.cpp) | - | 7 | 8 |
 | [nova_digital.zcmr_1](../devices/nova_digital/zcmr_1.cpp) | - | 2 | 8 |
-| [nova_digital.zts_8b](../devices/nova_digital/zts_8b.cpp) | - | 9 | 8 |
-| [nova_digital.zts_8w_b](../devices/nova_digital/zts_8w_b.cpp) | - | 8 | 8 |
+| [nova_digital.zts_8b](../devices/nova_digital/zts_8b.cpp) | - | 10 | 8 |
+| [nova_digital.zts_8w_b](../devices/nova_digital/zts_8w_b.cpp) | - | 10 | 8 |
 | [nova_digital.zvl_pro](../devices/nova_digital/zvl_pro.cpp) | - | 6 | 8 |
-| [novato.zas_01p](../devices/novato/zas_01p.cpp) | - | 2 | 8 |
+| [novato.zas_01p](../devices/novato/zas_01p.cpp) | - | 5 | 8 |
 | [novato.zis_01p](../devices/novato/zis_01p.cpp) | - | 15 | 8 |
 | [novato.zis_03](../devices/novato/zis_03.cpp) | - | 9 | 8 |
 | [novato.zpv_01](../devices/novato/zpv_01.cpp) | - | 2 | 8 |
 | [novato.zrm01](../devices/novato/zrm01.cpp) | switch | 0 | 10 |
 | [novato.zrm02](../devices/novato/zrm02.cpp) | switch | 0 | 10 |
-| [novato.zsm_01](../devices/novato/zsm_01.cpp) | - | 1 | 8 |
-| [novato.zsn_03p](../devices/novato/zsn_03p.cpp) | - | 4 | 8 |
+| [novato.zsm_01](../devices/novato/zsm_01.cpp) | - | 2 | 8 |
+| [novato.zsn_03p](../devices/novato/zsn_03p.cpp) | - | 5 | 8 |
 | [nue_3a.3a12s_15](../devices/nue_3a/3a12s_15.cpp) | level, mired, switch | 0 | 6 |
 | [nue_3a.hgzb_01](../devices/nue_3a/hgzb_01.cpp) | switch | 0 | 2 |
 | [nue_3a.hgzb_01a](../devices/nue_3a/hgzb_01a.cpp) | switch | 0 | 2 |
@@ -5155,7 +5560,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [nyce.ncz_3041_ha](../devices/nyce/ncz_3041_ha.cpp) | battery_full, humidity, low_battery, occupancy, tamper, temperature, voltage | 0 | 13 |
 | [nyce.ncz_3043_ha](../devices/nyce/ncz_3043_ha.cpp) | battery, humidity, low_battery, occupancy, tamper, temperature, voltage | 0 | 13 |
 | [nyce.ncz_3045_ha](../devices/nyce/ncz_3045_ha.cpp) | battery_full, humidity, low_battery, occupancy, tamper, temperature, voltage | 0 | 13 |
-| [onenuo.288wz](../devices/onenuo/288wz.cpp) | - | 2 | 8 |
+| [onenuo.288wz](../devices/onenuo/288wz.cpp) | - | 3 | 8 |
 | [onesti_products_as.easycodetouch_v1](../devices/onesti_products_as/easycodetouch_v1.cpp) | battery_full, voltage | 0 | 9 |
 | [onesti_products_as.nimly](../devices/onesti_products_as/nimly.cpp) | battery_full, voltage | 0 | 7 |
 | [onesti_products_as.nimlycodepro](../devices/onesti_products_as/nimlycodepro.cpp) | battery_full, voltage | 0 | 8 |
@@ -5979,7 +6384,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [plugwise.160_01](../devices/plugwise/160_01.cpp) | switch | 0 | 4 |
 | [plugwise.170_01](../devices/plugwise/170_01.cpp) | battery, heating, humidity, local_temperature, temperature | 0 | 12 |
 | [powernity.po_thco_eau](../devices/powernity/po_thco_eau.cpp) | - | 6 | 8 |
-| [powernity_xanlite.po_boco_elec](../devices/powernity_xanlite/po_boco_elec.cpp) | - | 11 | 8 |
+| [powernity_xanlite.po_boco_elec](../devices/powernity_xanlite/po_boco_elec.cpp) | - | 13 | 8 |
 | [profalux.mai_ztm20c](../devices/profalux/mai_ztm20c.cpp) | battery, voltage | 0 | 5 |
 | [profalux.mai_ztp20](../devices/profalux/mai_ztp20.cpp) | battery, voltage | 0 | 2 |
 | [profalux.mai_ztp20f](../devices/profalux/mai_ztp20f.cpp) | battery, voltage | 0 | 6 |
@@ -6012,7 +6417,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [pushok_hardware.pok020](../devices/pushok_hardware/pok020.cpp) | battery, heating, local_temperature, switch, voltage | 0 | 14 |
 | [pushok_hardware.pok021](../devices/pushok_hardware/pok021.cpp) | battery, voltage | 0 | 4 |
 | [qa.qadz1](../devices/qa/qadz1.cpp) | level, switch | 0 | 4 |
-| [qa.qadz1lr](../devices/qa/qadz1lr.cpp) | - | 2 | 8 |
+| [qa.qadz1lr](../devices/qa/qadz1lr.cpp) | - | 4 | 8 |
 | [qa.qadz2](../devices/qa/qadz2.cpp) | level, switch | 0 | 4 |
 | [qa.qafz200](../devices/qa/qafz200.cpp) | level, mired, switch | 0 | 6 |
 | [qa.qarz1dc](../devices/qa/qarz1dc.cpp) | switch | 0 | 10 |
@@ -6022,19 +6427,19 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [qa.qarzdc1lr](../devices/qa/qarzdc1lr.cpp) | switch | 0 | 12 |
 | [qa.qaszp](../devices/qa/qaszp.cpp) | - | 8 | 12 |
 | [qa.qat42z1](../devices/qa/qat42z1.cpp) | switch | 0 | 13 |
-| [qa.qat42z1b](../devices/qa/qat42z1b.cpp) | - | 2 | 8 |
+| [qa.qat42z1b](../devices/qa/qat42z1b.cpp) | - | 3 | 8 |
 | [qa.qat42z1h](../devices/qa/qat42z1h.cpp) | switch | 0 | 10 |
-| [qa.qat42z1plus](../devices/qa/qat42z1plus.cpp) | - | 3 | 8 |
+| [qa.qat42z1plus](../devices/qa/qat42z1plus.cpp) | - | 5 | 8 |
 | [qa.qat42z2](../devices/qa/qat42z2.cpp) | switch | 0 | 13 |
-| [qa.qat42z2b](../devices/qa/qat42z2b.cpp) | - | 3 | 8 |
+| [qa.qat42z2b](../devices/qa/qat42z2b.cpp) | - | 5 | 8 |
 | [qa.qat42z2h](../devices/qa/qat42z2h.cpp) | switch | 0 | 10 |
-| [qa.qat42z2plus](../devices/qa/qat42z2plus.cpp) | - | 5 | 8 |
+| [qa.qat42z2plus](../devices/qa/qat42z2plus.cpp) | - | 10 | 8 |
 | [qa.qat42z3](../devices/qa/qat42z3.cpp) | switch | 0 | 13 |
-| [qa.qat42z3b](../devices/qa/qat42z3b.cpp) | - | 4 | 8 |
+| [qa.qat42z3b](../devices/qa/qat42z3b.cpp) | - | 7 | 8 |
 | [qa.qat42z3h](../devices/qa/qat42z3h.cpp) | switch | 0 | 10 |
-| [qa.qat42z3plus](../devices/qa/qat42z3plus.cpp) | - | 7 | 8 |
-| [qa.qat44z6](../devices/qa/qat44z6.cpp) | - | 7 | 8 |
-| [qa.qat44z6plus](../devices/qa/qat44z6plus.cpp) | - | 13 | 8 |
+| [qa.qat42z3plus](../devices/qa/qat42z3plus.cpp) | - | 14 | 8 |
+| [qa.qat44z6](../devices/qa/qat44z6.cpp) | - | 13 | 8 |
+| [qa.qat44z6plus](../devices/qa/qat44z6plus.cpp) | - | 26 | 8 |
 | [qingping.cgdk2](../devices/qingping/cgdk2.cpp) | battery, humidity, temperature, voltage | 0 | 8 |
 | [qingping.cgg1](../devices/qingping/cgg1.cpp) | battery, humidity, temperature, voltage | 0 | 8 |
 | [qmotion.hdm40pv620](../devices/qmotion/hdm40pv620.cpp) | battery, lift_inverse, voltage | 0 | 6 |
@@ -6094,7 +6499,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [robb.rob_200_082_0](../devices/robb/rob_200_082_0.cpp) | action_stop, battery | 0 | 14 |
 | [robb.rob_200_084_0](../devices/robb/rob_200_084_0.cpp) | action_stop, battery | 0 | 14 |
 | [robb_smarrt.rob_200_026_1](../devices/robb_smarrt/rob_200_026_1.cpp) | switch | 0 | 6 |
-| [ronco.rm28_le](../devices/ronco/rm28_le.cpp) | - | 5 | 8 |
+| [ronco.rm28_le](../devices/ronco/rm28_le.cpp) | - | 8 | 8 |
 | [roome.hsc1_wd_0](../devices/roome/hsc1_wd_0.cpp) | battery, contact, low_battery, tamper, voltage | 0 | 5 |
 | [rti_tek.etrv_zb01](../devices/rti_tek/etrv_zb01.cpp) | battery, heating, local_temperature | 0 | 6 |
 | [rti_tek.sthzb](../devices/rti_tek/sthzb.cpp) | battery, humidity | 0 | 8 |
@@ -6480,7 +6885,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [smlight.slzb_06m](../devices/smlight/slzb_06m.cpp) | switch | 0 | 4 |
 | [smtonoff.zxb3_125](../devices/smtonoff/zxb3_125.cpp) | - | 4 | 8 |
 | [soanalarm.snt858z](../devices/soanalarm/snt858z.cpp) | - | 3 | 8 |
-| [soda.s8](../devices/soda/s8.cpp) | - | 5 | 8 |
+| [soda.s8](../devices/soda/s8.cpp) | - | 9 | 8 |
 | [sohan_electric.rdcbc_z](../devices/sohan_electric/rdcbc_z.cpp) | switch | 0 | 2 |
 | [solaredge.sehazb_dr_switch_2](../devices/solaredge/sehazb_dr_switch_2.cpp) | switch | 0 | 2 |
 | [soma.smartshades3](../devices/soma/smartshades3.cpp) | battery, lift_inverse | 0 | 4 |
@@ -6722,13 +7127,13 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [terncy.terncy_ws01_s3](../devices/terncy/terncy_ws01_s3.cpp) | switch | 0 | 5 |
 | [terncy.terncy_ws01_s4](../devices/terncy/terncy_ws01_s4.cpp) | switch | 0 | 5 |
 | [terncy.terncy_ws07_d3](../devices/terncy/terncy_ws07_d3.cpp) | switch | 0 | 5 |
-| [tervix.119710](../devices/tervix/119710.cpp) | - | 25 | 8 |
+| [tervix.119710](../devices/tervix/119710.cpp) | - | 26 | 8 |
 | [tervix.pro_line_x10](../devices/tervix/pro_line_x10.cpp) | - | 9 | 8 |
 | [tervix.tze284_6kijc7nd](../devices/tervix/tze284_6kijc7nd.cpp) | - | 18 | 8 |
-| [tervix.zm79e_dt](../devices/tervix/zm79e_dt.cpp) | - | 1 | 8 |
-| [tesla.sv60_tvr](../devices/tesla/sv60_tvr.cpp) | - | 26 | 8 |
+| [tervix.zm79e_dt](../devices/tervix/zm79e_dt.cpp) | - | 2 | 8 |
+| [tesla.sv60_tvr](../devices/tesla/sv60_tvr.cpp) | - | 29 | 8 |
 | [thaleos.thah202001](../devices/thaleos/thah202001.cpp) | - | 12 | 8 |
-| [thaleos.twc_r01](../devices/thaleos/twc_r01.cpp) | - | 24 | 8 |
+| [thaleos.twc_r01](../devices/thaleos/twc_r01.cpp) | - | 25 | 8 |
 | [the_light_group.s24013](../devices/the_light_group/s24013.cpp) | level, switch | 0 | 4 |
 | [the_light_group.s24019](../devices/the_light_group/s24019.cpp) | level, switch | 0 | 8 |
 | [the_light_group.s32053](../devices/the_light_group/s32053.cpp) | level, switch | 0 | 4 |
@@ -6793,17 +7198,17 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [trust.zsdr_850](../devices/trust/zsdr_850.cpp) | battery, low_battery, smoke, tamper, voltage | 0 | 5 |
 | [trust.zwld_100](../devices/trust/zwld_100.cpp) | battery, low_battery, tamper, voltage, water_leak | 0 | 3 |
 | [trust.zyct_202](../devices/trust/zyct_202.cpp) | action_on, action_stop | 0 | 6 |
-| [tuya.07p4](../devices/tuya/07p4.cpp) | - | 20 | 9 |
+| [tuya.07p4](../devices/tuya/07p4.cpp) | - | 28 | 9 |
 | [tuya.228wzh](../devices/tuya/228wzh.cpp) | - | 4 | 8 |
 | [tuya.2ct](../devices/tuya/2ct.cpp) | - | 18 | 8 |
 | [tuya.872wz](../devices/tuya/872wz.cpp) | - | 10 | 8 |
 | [tuya.ae_5503_s_h_zigbee](../devices/tuya/ae_5503_s_h_zigbee.cpp) | - | 2 | 8 |
-| [tuya.aetz01_ac](../devices/tuya/aetz01_ac.cpp) | - | 9 | 8 |
+| [tuya.aetz01_ac](../devices/tuya/aetz01_ac.cpp) | - | 11 | 8 |
 | [tuya.ar331](../devices/tuya/ar331.cpp) | - | 1 | 8 |
 | [tuya.ar331pro](../devices/tuya/ar331pro.cpp) | - | 14 | 8 |
 | [tuya.atms1601z](../devices/tuya/atms1601z.cpp) | switch | 0 | 10 |
 | [tuya.bab_1413_pro](../devices/tuya/bab_1413_pro.cpp) | - | 10 | 8 |
-| [tuya.bac_001](../devices/tuya/bac_001.cpp) | - | 2 | 8 |
+| [tuya.bac_001](../devices/tuya/bac_001.cpp) | - | 3 | 8 |
 | [tuya.bac_002_alzb](../devices/tuya/bac_002_alzb.cpp) | - | 4 | 8 |
 | [tuya.ble_yl01](../devices/tuya/ble_yl01.cpp) | - | 16 | 8 |
 | [tuya.bot_r15w](../devices/tuya/bot_r15w.cpp) | - | 8 | 8 |
@@ -6811,13 +7216,13 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [tuya.cb3s_z](../devices/tuya/cb3s_z.cpp) | battery, humidity, temperature, voltage | 0 | 8 |
 | [tuya.ck_bl702_al_01](../devices/tuya/ck_bl702_al_01.cpp) | level, mired, switch | 0 | 6 |
 | [tuya.ck_bl702_al_01_7008_z102lg01_1](../devices/tuya/ck_bl702_al_01_7008_z102lg01_1.cpp) | level, mired, switch | 0 | 14 |
-| [tuya.ctl_r1_ty_zigbee](../devices/tuya/ctl_r1_ty_zigbee.cpp) | - | 8 | 8 |
+| [tuya.ctl_r1_ty_zigbee](../devices/tuya/ctl_r1_ty_zigbee.cpp) | - | 10 | 8 |
 | [tuya.dcr_rqj](../devices/tuya/dcr_rqj.cpp) | - | 2 | 8 |
-| [tuya.ds_1450wn](../devices/tuya/ds_1450wn.cpp) | - | 13 | 8 |
+| [tuya.ds_1450wn](../devices/tuya/ds_1450wn.cpp) | - | 14 | 8 |
 | [tuya.e220_kr4n0z0_ha](../devices/tuya/e220_kr4n0z0_ha.cpp) | switch | 0 | 10 |
 | [tuya.ea4161c_bi](../devices/tuya/ea4161c_bi.cpp) | - | 4 | 8 |
 | [tuya.ers_10tzbvk_aa](../devices/tuya/ers_10tzbvk_aa.cpp) | action_toggle, battery, voltage | 0 | 20 |
-| [tuya.f3_pro](../devices/tuya/f3_pro.cpp) | - | 21 | 9 |
+| [tuya.f3_pro](../devices/tuya/f3_pro.cpp) | - | 25 | 9 |
 | [tuya.hy607w_3a](../devices/tuya/hy607w_3a.cpp) | - | 3 | 8 |
 | [tuya.ih012_rt01](../devices/tuya/ih012_rt01.cpp) | battery, low_battery, motion, motion_attribute, voltage | 0 | 5 |
 | [tuya.ih012_rt02](../devices/tuya/ih012_rt02.cpp) | battery, low_battery, motion, motion_attribute, tamper, voltage | 0 | 5 |
@@ -6830,10 +7235,10 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [tuya.lcz030](../devices/tuya/lcz030.cpp) | battery, humidity, temperature, voltage | 0 | 18 |
 | [tuya.lktmzl02_z](../devices/tuya/lktmzl02_z.cpp) | battery, humidity, temperature, voltage | 0 | 8 |
 | [tuya.lyai_14](../devices/tuya/lyai_14.cpp) | battery, switch, voltage | 4 | 12 |
-| [tuya.m8pro](../devices/tuya/m8pro.cpp) | - | 6 | 9 |
-| [tuya.m9_zigbee_sl](../devices/tuya/m9_zigbee_sl.cpp) | - | 11 | 11 |
-| [tuya.m9_zigbee_sl_2](../devices/tuya/m9_zigbee_sl_2.cpp) | - | 7 | 11 |
-| [tuya.m9pro](../devices/tuya/m9pro.cpp) | - | 15 | 13 |
+| [tuya.m8pro](../devices/tuya/m8pro.cpp) | - | 11 | 9 |
+| [tuya.m9_zigbee_sl](../devices/tuya/m9_zigbee_sl.cpp) | - | 27 | 11 |
+| [tuya.m9_zigbee_sl_2](../devices/tuya/m9_zigbee_sl_2.cpp) | - | 11 | 11 |
+| [tuya.m9pro](../devices/tuya/m9pro.cpp) | - | 26 | 13 |
 | [tuya.me201wz](../devices/tuya/me201wz.cpp) | - | 7 | 8 |
 | [tuya.mg_au03gpozlp_xx](../devices/tuya/mg_au03gpozlp_xx.cpp) | - | 7 | 8 |
 | [tuya.mg_dim02z](../devices/tuya/mg_dim02z.cpp) | - | 5 | 8 |
@@ -6842,7 +7247,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [tuya.mg_zg02w](../devices/tuya/mg_zg02w.cpp) | - | 2 | 8 |
 | [tuya.mg_zg03w](../devices/tuya/mg_zg03w.cpp) | - | 3 | 8 |
 | [tuya.mir_he200_ty](../devices/tuya/mir_he200_ty.cpp) | - | 7 | 8 |
-| [tuya.ms032z](../devices/tuya/ms032z.cpp) | - | 7 | 8 |
+| [tuya.ms032z](../devices/tuya/ms032z.cpp) | - | 9 | 8 |
 | [tuya.mtg075_zb_rl](../devices/tuya/mtg075_zb_rl.cpp) | - | 15 | 8 |
 | [tuya.oxt_4ch_relay_ac](../devices/tuya/oxt_4ch_relay_ac.cpp) | - | 8 | 8 |
 | [tuya.pa_44z](../devices/tuya/pa_44z.cpp) | - | 5 | 8 |
@@ -6865,14 +7270,14 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [tuya.sdm01v1_gt](../devices/tuya/sdm01v1_gt.cpp) | - | 16 | 8 |
 | [tuya.sdm02v1](../devices/tuya/sdm02v1.cpp) | - | 18 | 8 |
 | [tuya.sdm02v1_gt](../devices/tuya/sdm02v1_gt.cpp) | - | 13 | 8 |
-| [tuya.sgs02z](../devices/tuya/sgs02z.cpp) | - | 3 | 8 |
+| [tuya.sgs02z](../devices/tuya/sgs02z.cpp) | - | 4 | 8 |
 | [tuya.sm0001](../devices/tuya/sm0001.cpp) | switch | 0 | 10 |
 | [tuya.sm0201](../devices/tuya/sm0201.cpp) | battery, humidity, temperature, voltage | 0 | 6 |
 | [tuya.sm0202](../devices/tuya/sm0202.cpp) | battery, voltage | 0 | 3 |
 | [tuya.sm0212](../devices/tuya/sm0212.cpp) | low_battery, tamper | 0 | 3 |
 | [tuya.smkg_2knl_sd](../devices/tuya/smkg_2knl_sd.cpp) | - | 12 | 8 |
 | [tuya.sntz007](../devices/tuya/sntz007.cpp) | battery, contact, low_battery, tamper, voltage | 0 | 3 |
-| [tuya.sp107e_zigbee](../devices/tuya/sp107e_zigbee.cpp) | - | 9 | 8 |
+| [tuya.sp107e_zigbee](../devices/tuya/sp107e_zigbee.cpp) | - | 11 | 8 |
 | [tuya.spm01](../devices/tuya/spm01.cpp) | - | 2 | 8 |
 | [tuya.spm01v1_gt](../devices/tuya/spm01v1_gt.cpp) | - | 6 | 8 |
 | [tuya.spm01v2](../devices/tuya/spm01v2.cpp) | - | 7 | 8 |
@@ -6887,16 +7292,16 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [tuya.szt06_v2_0](../devices/tuya/szt06_v2_0.cpp) | battery, humidity, temperature, voltage | 0 | 6 |
 | [tuya.t3e_mua6ucdj](../devices/tuya/t3e_mua6ucdj.cpp) | - | 3 | 8 |
 | [tuya.te_1z](../devices/tuya/te_1z.cpp) | - | 12 | 8 |
-| [tuya.tgm50_zb](../devices/tuya/tgm50_zb.cpp) | - | 7 | 8 |
+| [tuya.tgm50_zb](../devices/tuya/tgm50_zb.cpp) | - | 9 | 8 |
 | [tuya.th05_z](../devices/tuya/th05_z.cpp) | battery, humidity, temperature, voltage | 0 | 8 |
 | [tuya.the01860a](../devices/tuya/the01860a.cpp) | battery, humidity, temperature, voltage | 0 | 8 |
 | [tuya.ths317_et_ty](../devices/tuya/ths317_et_ty.cpp) | - | 2 | 8 |
 | [tuya.tlc2206](../devices/tuya/tlc2206.cpp) | - | 6 | 8 |
 | [tuya.tr_m3z](../devices/tuya/tr_m3z.cpp) | - | 12 | 8 |
-| [tuya.trv601](../devices/tuya/trv601.cpp) | - | 9 | 8 |
-| [tuya.trv602](../devices/tuya/trv602.cpp) | - | 8 | 8 |
-| [tuya.trv602z](../devices/tuya/trv602z.cpp) | - | 13 | 8 |
-| [tuya.trv603_wz](../devices/tuya/trv603_wz.cpp) | - | 16 | 8 |
+| [tuya.trv601](../devices/tuya/trv601.cpp) | - | 11 | 8 |
+| [tuya.trv602](../devices/tuya/trv602.cpp) | - | 11 | 8 |
+| [tuya.trv602z](../devices/tuya/trv602z.cpp) | - | 16 | 8 |
+| [tuya.trv603_wz](../devices/tuya/trv603_wz.cpp) | - | 17 | 8 |
 | [tuya.ts0001](../devices/tuya/ts0001.cpp) | switch | 0 | 14 |
 | [tuya.ts0001_1_gang_switch](../devices/tuya/ts0001_1_gang_switch.cpp) | switch | 0 | 12 |
 | [tuya.ts0001_fingerbot](../devices/tuya/ts0001_fingerbot.cpp) | switch | 6 | 10 |
@@ -6978,7 +7383,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [tuya.ts0204](../devices/tuya/ts0204.cpp) | gas, low_battery, tamper | 0 | 1 |
 | [tuya.ts0205](../devices/tuya/ts0205.cpp) | battery, smoke, tamper, voltage | 0 | 5 |
 | [tuya.ts0207_water_leak_detector](../devices/tuya/ts0207_water_leak_detector.cpp) | battery, low_battery, tamper, voltage | 0 | 3 |
-| [tuya.ts020c](../devices/tuya/ts020c.cpp) | battery, low_battery, motion, tamper, voltage | 3 | 12 |
+| [tuya.ts020c](../devices/tuya/ts020c.cpp) | battery, low_battery, motion, tamper, voltage | 5 | 12 |
 | [tuya.ts0210](../devices/tuya/ts0210.cpp) | battery, vibration, voltage | 0 | 3 |
 | [tuya.ts0215a_remote](../devices/tuya/ts0215a_remote.cpp) | battery, voltage | 0 | 4 |
 | [tuya.ts0215a_sos](../devices/tuya/ts0215a_sos.cpp) | battery, voltage | 0 | 3 |
@@ -6990,7 +7395,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [tuya.ts0222_temperature_humidity](../devices/tuya/ts0222_temperature_humidity.cpp) | battery, temperature, voltage | 0 | 8 |
 | [tuya.ts0301](../devices/tuya/ts0301.cpp) | battery, lift_inverse | 0 | 4 |
 | [tuya.ts0301_cover_1](../devices/tuya/ts0301_cover_1.cpp) | - | 1 | 8 |
-| [tuya.ts0301_cover_2](../devices/tuya/ts0301_cover_2.cpp) | - | 2 | 8 |
+| [tuya.ts0301_cover_2](../devices/tuya/ts0301_cover_2.cpp) | - | 5 | 8 |
 | [tuya.ts0301_dual_rail](../devices/tuya/ts0301_dual_rail.cpp) | - | 1 | 8 |
 | [tuya.ts0301_dual_rail_2](../devices/tuya/ts0301_dual_rail_2.cpp) | battery, lift | 0 | 4 |
 | [tuya.ts030f](../devices/tuya/ts030f.cpp) | lift_inverse | 0 | 10 |
@@ -7017,26 +7422,26 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [tuya.ts0601_3_phase_clamp_meter](../devices/tuya/ts0601_3_phase_clamp_meter.cpp) | - | 12 | 8 |
 | [tuya.ts0601_3_phase_clamp_meter_relay](../devices/tuya/ts0601_3_phase_clamp_meter_relay.cpp) | - | 3 | 8 |
 | [tuya.ts0601_3ch_bidirectional_meter](../devices/tuya/ts0601_3ch_bidirectional_meter.cpp) | - | 34 | 8 |
-| [tuya.ts0601_3gang_rkbxtclc](../devices/tuya/ts0601_3gang_rkbxtclc.cpp) | - | 10 | 8 |
+| [tuya.ts0601_3gang_rkbxtclc](../devices/tuya/ts0601_3gang_rkbxtclc.cpp) | - | 13 | 8 |
 | [tuya.ts0601_3gang_switch](../devices/tuya/ts0601_3gang_switch.cpp) | - | 5 | 8 |
-| [tuya.ts0601_4gang_7ytnacie](../devices/tuya/ts0601_4gang_7ytnacie.cpp) | - | 12 | 8 |
+| [tuya.ts0601_4gang_7ytnacie](../devices/tuya/ts0601_4gang_7ytnacie.cpp) | - | 15 | 8 |
 | [tuya.ts0601_6gang_switch](../devices/tuya/ts0601_6gang_switch.cpp) | - | 8 | 8 |
-| [tuya.ts0601_6gang_switch_2](../devices/tuya/ts0601_6gang_switch_2.cpp) | - | 13 | 8 |
+| [tuya.ts0601_6gang_switch_2](../devices/tuya/ts0601_6gang_switch_2.cpp) | - | 19 | 8 |
 | [tuya.ts0601_air_quality_sensor_2](../devices/tuya/ts0601_air_quality_sensor_2.cpp) | - | 5 | 8 |
 | [tuya.ts0601_air_quality_sensor_3](../devices/tuya/ts0601_air_quality_sensor_3.cpp) | - | 5 | 8 |
 | [tuya.ts0601_airbox](../devices/tuya/ts0601_airbox.cpp) | - | 5 | 8 |
-| [tuya.ts0601_bed_presence_sensor](../devices/tuya/ts0601_bed_presence_sensor.cpp) | - | 5 | 8 |
+| [tuya.ts0601_bed_presence_sensor](../devices/tuya/ts0601_bed_presence_sensor.cpp) | - | 6 | 8 |
 | [tuya.ts0601_bidirectional_energy_meter](../devices/tuya/ts0601_bidirectional_energy_meter.cpp) | - | 2 | 8 |
 | [tuya.ts0601_co2_temperature_humidity_sensor](../devices/tuya/ts0601_co2_temperature_humidity_sensor.cpp) | - | 3 | 8 |
 | [tuya.ts0601_contact_temperature_humidity_sensor](../devices/tuya/ts0601_contact_temperature_humidity_sensor.cpp) | - | 3 | 8 |
 | [tuya.ts0601_cover_10](../devices/tuya/ts0601_cover_10.cpp) | - | 1 | 8 |
-| [tuya.ts0601_cover_11](../devices/tuya/ts0601_cover_11.cpp) | - | 1 | 8 |
+| [tuya.ts0601_cover_11](../devices/tuya/ts0601_cover_11.cpp) | - | 3 | 8 |
 | [tuya.ts0601_cover_12](../devices/tuya/ts0601_cover_12.cpp) | - | 5 | 8 |
 | [tuya.ts0601_cover_15](../devices/tuya/ts0601_cover_15.cpp) | - | 3 | 8 |
-| [tuya.ts0601_cover_3](../devices/tuya/ts0601_cover_3.cpp) | - | 1 | 8 |
+| [tuya.ts0601_cover_3](../devices/tuya/ts0601_cover_3.cpp) | - | 2 | 8 |
 | [tuya.ts0601_cover_4](../devices/tuya/ts0601_cover_4.cpp) | - | 4 | 8 |
 | [tuya.ts0601_cover_5](../devices/tuya/ts0601_cover_5.cpp) | - | 3 | 8 |
-| [tuya.ts0601_cover_6](../devices/tuya/ts0601_cover_6.cpp) | - | 3 | 8 |
+| [tuya.ts0601_cover_6](../devices/tuya/ts0601_cover_6.cpp) | - | 4 | 8 |
 | [tuya.ts0601_cover_7](../devices/tuya/ts0601_cover_7.cpp) | - | 2 | 8 |
 | [tuya.ts0601_cover_9](../devices/tuya/ts0601_cover_9.cpp) | - | 2 | 8 |
 | [tuya.ts0601_cover_switch_2](../devices/tuya/ts0601_cover_switch_2.cpp) | - | 4 | 8 |
@@ -7044,38 +7449,38 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [tuya.ts0601_cover_with_1_switch_limited](../devices/tuya/ts0601_cover_with_1_switch_limited.cpp) | - | 1 | 8 |
 | [tuya.ts0601_cover_with_2_switch](../devices/tuya/ts0601_cover_with_2_switch.cpp) | - | 4 | 8 |
 | [tuya.ts0601_dimmer_1_gang_1](../devices/tuya/ts0601_dimmer_1_gang_1.cpp) | level, switch | 1 | 12 |
-| [tuya.ts0601_dimmer_1_gang_2](../devices/tuya/ts0601_dimmer_1_gang_2.cpp) | - | 1 | 8 |
+| [tuya.ts0601_dimmer_1_gang_2](../devices/tuya/ts0601_dimmer_1_gang_2.cpp) | - | 2 | 8 |
 | [tuya.ts0601_dimmer_1_gang_3](../devices/tuya/ts0601_dimmer_1_gang_3.cpp) | - | 4 | 8 |
-| [tuya.ts0601_dimmer_3](../devices/tuya/ts0601_dimmer_3.cpp) | - | 4 | 8 |
-| [tuya.ts0601_dimmer_4](../devices/tuya/ts0601_dimmer_4.cpp) | - | 2 | 8 |
-| [tuya.ts0601_dimmer_5](../devices/tuya/ts0601_dimmer_5.cpp) | - | 1 | 8 |
+| [tuya.ts0601_dimmer_3](../devices/tuya/ts0601_dimmer_3.cpp) | - | 6 | 8 |
+| [tuya.ts0601_dimmer_4](../devices/tuya/ts0601_dimmer_4.cpp) | - | 5 | 8 |
+| [tuya.ts0601_dimmer_5](../devices/tuya/ts0601_dimmer_5.cpp) | - | 3 | 8 |
 | [tuya.ts0601_din_1](../devices/tuya/ts0601_din_1.cpp) | - | 9 | 8 |
 | [tuya.ts0601_din_2](../devices/tuya/ts0601_din_2.cpp) | - | 4 | 8 |
 | [tuya.ts0601_din_3](../devices/tuya/ts0601_din_3.cpp) | - | 5 | 8 |
 | [tuya.ts0601_din_4](../devices/tuya/ts0601_din_4.cpp) | - | 8 | 8 |
 | [tuya.ts0601_fan_5_levels_and_light_5_levels](../devices/tuya/ts0601_fan_5_levels_and_light_5_levels.cpp) | - | 2 | 8 |
-| [tuya.ts0601_fan_5_levels_and_light_switch](../devices/tuya/ts0601_fan_5_levels_and_light_switch.cpp) | - | 2 | 8 |
-| [tuya.ts0601_fan_and_light_switch](../devices/tuya/ts0601_fan_and_light_switch.cpp) | - | 2 | 8 |
-| [tuya.ts0601_fan_dimmer_and_light_switch](../devices/tuya/ts0601_fan_dimmer_and_light_switch.cpp) | - | 6 | 8 |
-| [tuya.ts0601_fan_switch](../devices/tuya/ts0601_fan_switch.cpp) | - | 2 | 8 |
+| [tuya.ts0601_fan_5_levels_and_light_switch](../devices/tuya/ts0601_fan_5_levels_and_light_switch.cpp) | - | 3 | 8 |
+| [tuya.ts0601_fan_and_light_switch](../devices/tuya/ts0601_fan_and_light_switch.cpp) | - | 4 | 8 |
+| [tuya.ts0601_fan_dimmer_and_light_switch](../devices/tuya/ts0601_fan_dimmer_and_light_switch.cpp) | - | 8 | 8 |
+| [tuya.ts0601_fan_switch](../devices/tuya/ts0601_fan_switch.cpp) | - | 3 | 8 |
 | [tuya.ts0601_floor_thermostat](../devices/tuya/ts0601_floor_thermostat.cpp) | - | 5 | 8 |
 | [tuya.ts0601_floor_thermostat_006](../devices/tuya/ts0601_floor_thermostat_006.cpp) | - | 4 | 8 |
-| [tuya.ts0601_floor_thermostat_jrtvxwvy](../devices/tuya/ts0601_floor_thermostat_jrtvxwvy.cpp) | - | 3 | 8 |
+| [tuya.ts0601_floor_thermostat_jrtvxwvy](../devices/tuya/ts0601_floor_thermostat_jrtvxwvy.cpp) | - | 4 | 8 |
 | [tuya.ts0601_gas_sensor_1](../devices/tuya/ts0601_gas_sensor_1.cpp) | - | 2 | 8 |
 | [tuya.ts0601_gas_sensor_2](../devices/tuya/ts0601_gas_sensor_2.cpp) | - | 5 | 8 |
 | [tuya.ts0601_gas_sensor_4](../devices/tuya/ts0601_gas_sensor_4.cpp) | - | 4 | 8 |
 | [tuya.ts0601_gtz10](../devices/tuya/ts0601_gtz10.cpp) | - | 33 | 8 |
-| [tuya.ts0601_heat_meter](../devices/tuya/ts0601_heat_meter.cpp) | - | 6 | 8 |
+| [tuya.ts0601_heat_meter](../devices/tuya/ts0601_heat_meter.cpp) | - | 7 | 8 |
 | [tuya.ts0601_illuminance_temperature_humidity_sensor_2](../devices/tuya/ts0601_illuminance_temperature_humidity_sensor_2.cpp) | - | 3 | 8 |
-| [tuya.ts0601_knob_dimmer_switch](../devices/tuya/ts0601_knob_dimmer_switch.cpp) | - | 3 | 8 |
-| [tuya.ts0601_lqhqj73n](../devices/tuya/ts0601_lqhqj73n.cpp) | - | 1 | 8 |
-| [tuya.ts0601_multifunction_switch](../devices/tuya/ts0601_multifunction_switch.cpp) | - | 5 | 8 |
+| [tuya.ts0601_knob_dimmer_switch](../devices/tuya/ts0601_knob_dimmer_switch.cpp) | - | 7 | 8 |
+| [tuya.ts0601_lqhqj73n](../devices/tuya/ts0601_lqhqj73n.cpp) | - | 2 | 8 |
+| [tuya.ts0601_multifunction_switch](../devices/tuya/ts0601_multifunction_switch.cpp) | - | 8 | 8 |
 | [tuya.ts0601_pir](../devices/tuya/ts0601_pir.cpp) | - | 2 | 8 |
 | [tuya.ts0601_pir_sensor](../devices/tuya/ts0601_pir_sensor.cpp) | battery | 6 | 10 |
 | [tuya.ts0601_pir_solar](../devices/tuya/ts0601_pir_solar.cpp) | - | 2 | 8 |
 | [tuya.ts0601_power_monitoring_switch](../devices/tuya/ts0601_power_monitoring_switch.cpp) | - | 6 | 8 |
 | [tuya.ts0601_smart_scene_knob](../devices/tuya/ts0601_smart_scene_knob.cpp) | - | 2 | 14 |
-| [tuya.ts0601_smart_temperature_switch](../devices/tuya/ts0601_smart_temperature_switch.cpp) | - | 8 | 8 |
+| [tuya.ts0601_smart_temperature_switch](../devices/tuya/ts0601_smart_temperature_switch.cpp) | - | 9 | 8 |
 | [tuya.ts0601_smoke_1](../devices/tuya/ts0601_smoke_1.cpp) | - | 1 | 8 |
 | [tuya.ts0601_smoke_4](../devices/tuya/ts0601_smoke_4.cpp) | - | 1 | 8 |
 | [tuya.ts0601_smoke_5](../devices/tuya/ts0601_smoke_5.cpp) | - | 3 | 8 |
@@ -7092,22 +7497,22 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [tuya.ts0601_switch_5_gang](../devices/tuya/ts0601_switch_5_gang.cpp) | - | 5 | 8 |
 | [tuya.ts0601_switch_6_gang](../devices/tuya/ts0601_switch_6_gang.cpp) | - | 12 | 8 |
 | [tuya.ts0601_switch_8_2](../devices/tuya/ts0601_switch_8_2.cpp) | - | 16 | 8 |
-| [tuya.ts0601_temperature_humidity_sensor_2](../devices/tuya/ts0601_temperature_humidity_sensor_2.cpp) | - | 2 | 8 |
-| [tuya.ts0601_temperature_humidity_sensor_3](../devices/tuya/ts0601_temperature_humidity_sensor_3.cpp) | - | 4 | 8 |
-| [tuya.ts0601_temperature_humidity_sensor_4](../devices/tuya/ts0601_temperature_humidity_sensor_4.cpp) | - | 4 | 8 |
-| [tuya.ts0601_thermostat_1](../devices/tuya/ts0601_thermostat_1.cpp) | - | 11 | 8 |
+| [tuya.ts0601_temperature_humidity_sensor_2](../devices/tuya/ts0601_temperature_humidity_sensor_2.cpp) | - | 3 | 8 |
+| [tuya.ts0601_temperature_humidity_sensor_3](../devices/tuya/ts0601_temperature_humidity_sensor_3.cpp) | - | 5 | 8 |
+| [tuya.ts0601_temperature_humidity_sensor_4](../devices/tuya/ts0601_temperature_humidity_sensor_4.cpp) | - | 5 | 8 |
+| [tuya.ts0601_thermostat_1](../devices/tuya/ts0601_thermostat_1.cpp) | - | 13 | 8 |
 | [tuya.ts0601_thermostat_2](../devices/tuya/ts0601_thermostat_2.cpp) | - | 6 | 8 |
-| [tuya.ts0601_thermostat_3](../devices/tuya/ts0601_thermostat_3.cpp) | - | 6 | 8 |
+| [tuya.ts0601_thermostat_3](../devices/tuya/ts0601_thermostat_3.cpp) | - | 7 | 8 |
 | [tuya.ts0601_thermostat_4](../devices/tuya/ts0601_thermostat_4.cpp) | - | 10 | 8 |
-| [tuya.ts0601_thermostat_5](../devices/tuya/ts0601_thermostat_5.cpp) | - | 6 | 8 |
+| [tuya.ts0601_thermostat_5](../devices/tuya/ts0601_thermostat_5.cpp) | - | 7 | 8 |
 | [tuya.ts0601_thermostat_6](../devices/tuya/ts0601_thermostat_6.cpp) | - | 10 | 8 |
-| [tuya.ts0601_thermostat_fancoil](../devices/tuya/ts0601_thermostat_fancoil.cpp) | - | 3 | 8 |
-| [tuya.ts0601_thermostat_thermosphere](../devices/tuya/ts0601_thermostat_thermosphere.cpp) | - | 15 | 8 |
-| [tuya.ts0601_tze284_gnpflcoq](../devices/tuya/ts0601_tze284_gnpflcoq.cpp) | - | 5 | 8 |
+| [tuya.ts0601_thermostat_fancoil](../devices/tuya/ts0601_thermostat_fancoil.cpp) | - | 4 | 8 |
+| [tuya.ts0601_thermostat_thermosphere](../devices/tuya/ts0601_thermostat_thermosphere.cpp) | - | 16 | 8 |
+| [tuya.ts0601_tze284_gnpflcoq](../devices/tuya/ts0601_tze284_gnpflcoq.cpp) | - | 6 | 8 |
 | [tuya.ts0601_vibration_alarm_sensor](../devices/tuya/ts0601_vibration_alarm_sensor.cpp) | - | 2 | 8 |
 | [tuya.ts0601_water_meter](../devices/tuya/ts0601_water_meter.cpp) | - | 3 | 8 |
 | [tuya.ts0601_water_switch](../devices/tuya/ts0601_water_switch.cpp) | battery, voltage | 7 | 10 |
-| [tuya.ts0601_water_valve](../devices/tuya/ts0601_water_valve.cpp) | - | 4 | 8 |
+| [tuya.ts0601_water_valve](../devices/tuya/ts0601_water_valve.cpp) | - | 5 | 8 |
 | [tuya.ts0601_water_valve_1](../devices/tuya/ts0601_water_valve_1.cpp) | - | 3 | 8 |
 | [tuya.ts0601_wsek35um](../devices/tuya/ts0601_wsek35um.cpp) | - | 2 | 8 |
 | [tuya.ts0603](../devices/tuya/ts0603.cpp) | - | 1 | 8 |
@@ -7137,7 +7542,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [tuya.ts202pir2_z](../devices/tuya/ts202pir2_z.cpp) | battery, occupancy, switch, voltage | 0 | 10 |
 | [tuya.ts202pir3_z](../devices/tuya/ts202pir3_z.cpp) | battery, occupancy, switch, voltage | 0 | 10 |
 | [tuya.tt001zav20](../devices/tuya/tt001zav20.cpp) | battery, humidity, temperature, voltage | 0 | 6 |
-| [tuya.tv02_zigbee](../devices/tuya/tv02_zigbee.cpp) | - | 10 | 8 |
+| [tuya.tv02_zigbee](../devices/tuya/tv02_zigbee.cpp) | - | 11 | 8 |
 | [tuya.tw_03](../devices/tuya/tw_03.cpp) | switch | 0 | 12 |
 | [tuya.ty0201_z](../devices/tuya/ty0201_z.cpp) | battery, humidity, temperature, voltage | 0 | 8 |
 | [tuya.tybac_006](../devices/tuya/tybac_006.cpp) | - | 9 | 8 |
@@ -7151,54 +7556,54 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [tuya.tze204_8eazvzo6](../devices/tuya/tze204_8eazvzo6.cpp) | - | 6 | 8 |
 | [tuya.tze204_w2vunxzm](../devices/tuya/tze204_w2vunxzm.cpp) | - | 3 | 8 |
 | [tuya.tze284_grxx6qek](../devices/tuya/tze284_grxx6qek.cpp) | - | 2 | 8 |
-| [tuya.tze284_z5jz7wpo](../devices/tuya/tze284_z5jz7wpo.cpp) | - | 1 | 8 |
-| [tuya.tze28c1000000_jaunkx9g](../devices/tuya/tze28c1000000_jaunkx9g.cpp) | - | 6 | 8 |
-| [tuya.tze28c1000000_jlbsptkl](../devices/tuya/tze28c1000000_jlbsptkl.cpp) | - | 4 | 8 |
-| [tuya.tze28c1000000_usmqzgdm](../devices/tuya/tze28c1000000_usmqzgdm.cpp) | - | 8 | 8 |
+| [tuya.tze284_z5jz7wpo](../devices/tuya/tze284_z5jz7wpo.cpp) | - | 3 | 8 |
+| [tuya.tze28c1000000_jaunkx9g](../devices/tuya/tze28c1000000_jaunkx9g.cpp) | - | 10 | 8 |
+| [tuya.tze28c1000000_jlbsptkl](../devices/tuya/tze28c1000000_jlbsptkl.cpp) | - | 8 | 8 |
+| [tuya.tze28c1000000_usmqzgdm](../devices/tuya/tze28c1000000_usmqzgdm.cpp) | - | 12 | 8 |
 | [tuya.u86kwf_zpsj](../devices/tuya/u86kwf_zpsj.cpp) | heating, local_temperature | 0 | 4 |
 | [tuya.whd02](../devices/tuya/whd02.cpp) | switch | 0 | 14 |
 | [tuya.wsd500a](../devices/tuya/wsd500a.cpp) | humidity, temperature, voltage | 0 | 6 |
 | [tuya.wz5_rgb_1](../devices/tuya/wz5_rgb_1.cpp) | level, mired, switch | 0 | 6 |
-| [tuya.xz_akt101](../devices/tuya/xz_akt101.cpp) | - | 4 | 8 |
+| [tuya.xz_akt101](../devices/tuya/xz_akt101.cpp) | - | 6 | 8 |
 | [tuya.y1_in](../devices/tuya/y1_in.cpp) | - | 5 | 8 |
 | [tuya.ysr_mini_z](../devices/tuya/ysr_mini_z.cpp) | action_off, action_on, action_stop, battery, voltage | 0 | 22 |
-| [tuya.yxzbrb58](../devices/tuya/yxzbrb58.cpp) | - | 7 | 8 |
-| [tuya.yxzbsl](../devices/tuya/yxzbsl.cpp) | - | 2 | 8 |
-| [tuya.za03](../devices/tuya/za03.cpp) | - | 1 | 8 |
+| [tuya.yxzbrb58](../devices/tuya/yxzbrb58.cpp) | - | 8 | 8 |
+| [tuya.yxzbsl](../devices/tuya/yxzbsl.cpp) | - | 4 | 8 |
+| [tuya.za03](../devices/tuya/za03.cpp) | - | 3 | 8 |
 | [tuya.zbn_dj_63](../devices/tuya/zbn_dj_63.cpp) | - | 18 | 8 |
 | [tuya.zbn_jt_63](../devices/tuya/zbn_jt_63.cpp) | - | 2 | 8 |
 | [tuya.zd24_presence_sensor](../devices/tuya/zd24_presence_sensor.cpp) | - | 8 | 8 |
 | [tuya.zf24](../devices/tuya/zf24.cpp) | - | 12 | 8 |
 | [tuya.zf24pro](../devices/tuya/zf24pro.cpp) | - | 16 | 8 |
-| [tuya.zg_103z](../devices/tuya/zg_103z.cpp) | - | 1 | 8 |
+| [tuya.zg_103z](../devices/tuya/zg_103z.cpp) | - | 2 | 8 |
 | [tuya.zg_205z](../devices/tuya/zg_205z.cpp) | - | 13 | 8 |
 | [tuya.zg_227z_z](../devices/tuya/zg_227z_z.cpp) | battery, humidity, temperature, voltage | 0 | 8 |
 | [tuya.zg_227zl](../devices/tuya/zg_227zl.cpp) | - | 5 | 8 |
 | [tuya.zg_wk_da_wh_zigbee](../devices/tuya/zg_wk_da_wh_zigbee.cpp) | - | 3 | 8 |
 | [tuya.zm_35h_q](../devices/tuya/zm_35h_q.cpp) | battery, low_battery, motion, motion_attribute, tamper, voltage | 0 | 6 |
 | [tuya.zn231392](../devices/tuya/zn231392.cpp) | switch | 0 | 10 |
-| [tuya.zn2s_rs02e](../devices/tuya/zn2s_rs02e.cpp) | - | 8 | 8 |
+| [tuya.zn2s_rs02e](../devices/tuya/zn2s_rs02e.cpp) | - | 11 | 8 |
 | [tuya.zp01](../devices/tuya/zp01.cpp) | battery, low_battery, motion, motion_attribute, tamper, voltage | 0 | 5 |
 | [tuya.zpir_10](../devices/tuya/zpir_10.cpp) | - | 2 | 8 |
 | [tuya.zrf01](../devices/tuya/zrf01.cpp) | - | 3 | 8 |
 | [tuya.zs_tyg3_sm_21z](../devices/tuya/zs_tyg3_sm_21z.cpp) | - | 6 | 8 |
-| [tuya.zs_tyg3_sm_31z](../devices/tuya/zs_tyg3_sm_31z.cpp) | - | 8 | 8 |
-| [tuya.zs_tyg3_sm_41z](../devices/tuya/zs_tyg3_sm_41z.cpp) | - | 10 | 8 |
+| [tuya.zs_tyg3_sm_31z](../devices/tuya/zs_tyg3_sm_31z.cpp) | - | 9 | 8 |
+| [tuya.zs_tyg3_sm_41z](../devices/tuya/zs_tyg3_sm_41z.cpp) | - | 11 | 8 |
 | [tuya.zs_tyg3_sm_61z](../devices/tuya/zs_tyg3_sm_61z.cpp) | - | 14 | 8 |
 | [tuya.zss_qy_ssd_a_en](../devices/tuya/zss_qy_ssd_a_en.cpp) | - | 4 | 8 |
 | [tuya.zt08](../devices/tuya/zt08.cpp) | - | 2 | 6 |
 | [tuya.zth05z](../devices/tuya/zth05z.cpp) | - | 13 | 8 |
 | [tuya.zwt07](../devices/tuya/zwt07.cpp) | - | 3 | 8 |
-| [tuya.zwt198_zwt100_bh](../devices/tuya/zwt198_zwt100_bh.cpp) | - | 8 | 8 |
+| [tuya.zwt198_zwt100_bh](../devices/tuya/zwt198_zwt100_bh.cpp) | - | 10 | 8 |
 | [tuya.zy_hps01](../devices/tuya/zy_hps01.cpp) | - | 8 | 8 |
 | [tuya.zy_m100_24g](../devices/tuya/zy_m100_24g.cpp) | - | 8 | 8 |
 | [tuya.zy_m100_24gv2](../devices/tuya/zy_m100_24gv2.cpp) | - | 7 | 8 |
 | [tuya.zy_m100_24gv3](../devices/tuya/zy_m100_24gv3.cpp) | - | 6 | 8 |
 | [tuya.zy_m100_s_1](../devices/tuya/zy_m100_s_1.cpp) | - | 7 | 8 |
 | [tuya.zy_m100_s_2](../devices/tuya/zy_m100_s_2.cpp) | - | 8 | 8 |
-| [tuya.zy_m100_s_3](../devices/tuya/zy_m100_s_3.cpp) | - | 1 | 8 |
-| [tuya.zy_n1](../devices/tuya/zy_n1.cpp) | - | 7 | 8 |
-| [tuya.zy_zhps01_24g](../devices/tuya/zy_zhps01_24g.cpp) | - | 9 | 8 |
+| [tuya.zy_m100_s_3](../devices/tuya/zy_m100_s_3.cpp) | - | 3 | 8 |
+| [tuya.zy_n1](../devices/tuya/zy_n1.cpp) | - | 9 | 8 |
+| [tuya.zy_zhps01_24g](../devices/tuya/zy_zhps01_24g.cpp) | - | 10 | 8 |
 | [tuya.zy_zth01_z](../devices/tuya/zy_zth01_z.cpp) | battery, humidity, temperature, voltage | 0 | 8 |
 | [ubisys.c4](../devices/ubisys/c4.cpp) | action_off, action_on, action_stop, action_toggle | 0 | 13 |
 | [ubisys.d1](../devices/ubisys/d1.cpp) | action_off, action_on, action_stop, action_toggle, level, switch | 0 | 20 |
@@ -7214,7 +7619,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [universal_electronics_inc.xhk1_ue](../devices/universal_electronics_inc/xhk1_ue.cpp) | low_battery, tamper, temperature, voltage | 0 | 9 |
 | [universal_electronics_inc.xhs1_ue](../devices/universal_electronics_inc/xhs1_ue.cpp) | low_battery, motion, tamper, temperature, voltage | 0 | 5 |
 | [universal_electronics_inc.xhs2_ue](../devices/universal_electronics_inc/xhs2_ue.cpp) | contact, low_battery, tamper, temperature, voltage | 0 | 5 |
-| [vareo.hyt001zb](../devices/vareo/hyt001zb.cpp) | - | 7 | 8 |
+| [vareo.hyt001zb](../devices/vareo/hyt001zb.cpp) | - | 8 | 8 |
 | [vav.vav_256215_mod1](../devices/vav/vav_256215_mod1.cpp) | switch | 0 | 6 |
 | [vav.vav_256215_mod2](../devices/vav/vav_256215_mod2.cpp) | switch | 0 | 4 |
 | [vbled.43023](../devices/vbled/43023.cpp) | level, switch | 0 | 4 |
@@ -7264,7 +7669,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [waxman.8850100](../devices/waxman/8850100.cpp) | battery, switch, voltage | 0 | 4 |
 | [weiser.9ged18000_009](../devices/weiser/9ged18000_009.cpp) | battery | 0 | 8 |
 | [weiser.9ged21500_005](../devices/weiser/9ged21500_005.cpp) | battery | 0 | 8 |
-| [wenzhi.mtd285_zb](../devices/wenzhi/mtd285_zb.cpp) | - | 12 | 8 |
+| [wenzhi.mtd285_zb](../devices/wenzhi/mtd285_zb.cpp) | - | 34 | 8 |
 | [wenzhi.wz_m100](../devices/wenzhi/wz_m100.cpp) | - | 8 | 8 |
 | [weten.1gnnts](../devices/weten/1gnnts.cpp) | switch | 0 | 2 |
 | [weten.pci_e](../devices/weten/pci_e.cpp) | - | 3 | 8 |
@@ -7338,7 +7743,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [yandex.yndx_00537](../devices/yandex/yndx_00537.cpp) | switch | 0 | 8 |
 | [yandex.yndx_00538](../devices/yandex/yndx_00538.cpp) | switch | 0 | 8 |
 | [yandex.yndx_00591](../devices/yandex/yndx_00591.cpp) | lift_inverse | 0 | 2 |
-| [yija.yija_m8_pro_en_fyo3jcz7](../devices/yija/yija_m8_pro_en_fyo3jcz7.cpp) | - | 19 | 9 |
+| [yija.yija_m8_pro_en_fyo3jcz7](../devices/yija/yija_m8_pro_en_fyo3jcz7.cpp) | - | 29 | 9 |
 | [ynoa.8718801528204](../devices/ynoa/8718801528204.cpp) | level, mired, switch | 0 | 6 |
 | [ynoa.8718801528273](../devices/ynoa/8718801528273.cpp) | level, mired, switch | 0 | 6 |
 | [ynoa.8718801528334](../devices/ynoa/8718801528334.cpp) | action_off, action_on, action_stop, battery, voltage | 0 | 8 |
@@ -7378,25 +7783,25 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [zemismart.lxzb_12a](../devices/zemismart/lxzb_12a.cpp) | level, mired, switch | 0 | 6 |
 | [zemismart.tb25](../devices/zemismart/tb25.cpp) | switch | 0 | 10 |
 | [zemismart.zigbee_b09_uk](../devices/zemismart/zigbee_b09_uk.cpp) | switch | 0 | 10 |
-| [zemismart.zm16b](../devices/zemismart/zm16b.cpp) | - | 1 | 8 |
+| [zemismart.zm16b](../devices/zemismart/zm16b.cpp) | - | 2 | 8 |
 | [zemismart.zm25rx_08_30](../devices/zemismart/zm25rx_08_30.cpp) | - | 2 | 8 |
 | [zemismart.zm_csw032_d](../devices/zemismart/zm_csw032_d.cpp) | lift | 0 | 2 |
 | [zemismart.zmo_606_20a](../devices/zemismart/zmo_606_20a.cpp) | switch | 0 | 10 |
 | [zemismart.zmo_606_p2](../devices/zemismart/zmo_606_p2.cpp) | switch | 0 | 10 |
 | [zemismart.zmp1](../devices/zemismart/zmp1.cpp) | - | 1 | 8 |
-| [zemismart.zms_206eu_2](../devices/zemismart/zms_206eu_2.cpp) | - | 6 | 8 |
-| [zemismart.zms_206eu_3](../devices/zemismart/zms_206eu_3.cpp) | - | 7 | 8 |
-| [zemismart.zms_206us_1](../devices/zemismart/zms_206us_1.cpp) | - | 5 | 8 |
-| [zemismart.zms_206us_4](../devices/zemismart/zms_206us_4.cpp) | - | 8 | 10 |
+| [zemismart.zms_206eu_2](../devices/zemismart/zms_206eu_2.cpp) | - | 11 | 8 |
+| [zemismart.zms_206eu_3](../devices/zemismart/zms_206eu_3.cpp) | - | 12 | 8 |
+| [zemismart.zms_206us_1](../devices/zemismart/zms_206us_1.cpp) | - | 10 | 8 |
+| [zemismart.zms_206us_4](../devices/zemismart/zms_206us_4.cpp) | - | 13 | 10 |
 | [zemismart.zms_208us_2](../devices/zemismart/zms_208us_2.cpp) | - | 3 | 8 |
 | [zemismart.zms_208us_3](../devices/zemismart/zms_208us_3.cpp) | - | 4 | 8 |
-| [zemismart.zmz609_2](../devices/zemismart/zmz609_2.cpp) | - | 11 | 10 |
+| [zemismart.zmz609_2](../devices/zemismart/zmz609_2.cpp) | - | 13 | 10 |
 | [zemismart.zn_usc1u_ht](../devices/zemismart/zn_usc1u_ht.cpp) | - | 1 | 8 |
 | [zen.zen_01_w](../devices/zen/zen_01_w.cpp) | battery, heating, local_temperature, voltage | 0 | 6 |
 | [zipato.rgbw2_zbee27](../devices/zipato/rgbw2_zbee27.cpp) | level, mired, switch | 0 | 6 |
 | [zorro_alert.zr360cdb](../devices/zorro_alert/zr360cdb.cpp) | - | 4 | 8 |
-| [zsviot.pn16](../devices/zsviot/pn16.cpp) | - | 17 | 8 |
-| [zsviot.pn6](../devices/zsviot/pn6.cpp) | - | 7 | 8 |
+| [zsviot.pn16](../devices/zsviot/pn16.cpp) | - | 21 | 8 |
+| [zsviot.pn6](../devices/zsviot/pn6.cpp) | - | 11 | 8 |
 | [zunzunbee.sswz8t](../devices/zunzunbee/sswz8t.cpp) | battery, temperature | 0 | 7 |
 | [zyxh.ts0601_switch_12](../devices/zyxh/ts0601_switch_12.cpp) | - | 12 | 8 |
 | [zyxh.ts0601_switch_8](../devices/zyxh/ts0601_switch_8.cpp) | - | 8 | 8 |

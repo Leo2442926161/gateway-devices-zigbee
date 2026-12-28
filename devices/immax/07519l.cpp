@@ -1,4 +1,5 @@
 ZB_DEVICE("Immax", "07519L")
 ZB_MATCH("_TZE284_rhocfd6y", "TS0601")
-ZB_POINT(4, "battery", 1)
-ZB_VALUE("battery", "Battery", "%")
+ZB_SERVICES(BasicInit)
+ZB_DP(4, "battery", "Battery", Number(1), Value("%"), State)
+ZB_DP(102, "ringtone", "Ringtone", Enum(), Select("Tone 1", "Tone 2", "Tone 3"), StateSet)

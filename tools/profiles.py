@@ -28,6 +28,8 @@ def _validate(row: dict) -> None:
         raise ValueError("Conflicting zone semantics")
     if any(not re.fullmatch(r"[A-Za-z0-9_.]{1,128}", s) for s in row["messages"]):
         raise ValueError("Invalid message")
+    if len(row["points"]) > 255:
+        raise ValueError("Too many data points")
     seen = set()
     for number, key, divisor in row["points"]:
         if (type(number) is not int or number in seen or not 1 <= number <= 255 or
@@ -42,7 +44,8 @@ def generate(path: Path, selected: str) -> None:
     rows = sorted(profiles(selected), key=lambda x: x["id"])
     names = set()
     products = set()
-    points = ['    {"", 0, 0},']
+    points = ["    {},"]
+    limits = {(0, 0, 0): 0}
     records = []
     endpoints = ["    {},"]
     texts = ["    {},"]
@@ -61,8 +64,16 @@ def generate(path: Path, selected: str) -> None:
         name = row["id"]
         mask = sum(1 << RULES.index(rule) for rule in row["decoders"])
         start = len(points)
+        if start > 65535:
+            raise ValueError("Point table exceeds the compiled index")
         for number, field, divisor in row["points"]:
-            points.append(f'    {{"{field}", {number}, {divisor}}},')
+            spec = row["dp"].get(str(number), {})
+            view = spec.get("field", {})
+            kind = view.get("dpType", "Number" if divisor else "Bool")
+            bounds = tuple(spec.get("bounds", []))
+            limit = limits.setdefault(bounds, len(limits)) if bounds else 0
+            mode = 3 if view.get("digitsOnly") else 2 if view.get("sensitive") else int(view.get("canSet", False))
+            points.append(f'    {{"{field}", {number}, DpType::{kind}, {divisor or 1}, {limit}, {mode}}},')
         group = messages.setdefault("|" + "|".join(row["messages"]) + "|", len(messages))
         decoder = "nullptr"
         if row["custom"]:
@@ -106,7 +117,7 @@ def generate(path: Path, selected: str) -> None:
             bounds.extend(spec[1:] if "Set" in spec[0] else [0, 0])
         route = tuple(masks + bounds + [int(row["identify"])])
         index = routes.setdefault(route, len(routes))
-        return f'{{"{name}", {mask}u, {start}, {len(points)-start}, {group}, {plan}, {index}, {decoder}}}'
+        return f'{{"{name}", {mask}u, {start}, {len(points)-start}, {row["services"]}, {group}, {plan}, {index}, {row.get("endpoint", 0)}, {decoder}}}'
 
     for row in rows:
         name = row["id"]
@@ -133,6 +144,8 @@ def generate(path: Path, selected: str) -> None:
                               "constexpr Plan kPlans[] = {", *plans, "};",
                               "constexpr Request kRequests[] = {", *requests, "};",
                               "constexpr Control kControls[] = {", *controls, "};",
+                              "constexpr DpRange kDpLimits[] = {",
+                              *["    {" + ", ".join(map(str, bounds)) + "}," for bounds in limits], "};",
                               "constexpr Point kPoints[] = {", *points, "};",
                               "constexpr const char * kMessages[] = {", *groups, "};",
                               "constexpr TextField kTextFields[] = {", *texts, "};",

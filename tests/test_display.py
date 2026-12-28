@@ -31,6 +31,7 @@ class Display(unittest.TestCase):
                 self.assertTrue(fields, row["id"])
             sections = row["endpoints"] or [row]
             if not any(r["controls"] or r["secrets"] or r["identify"] or
+                       any(dp["field"]["canSet"] for dp in r["dp"].values()) or
                        any("Set" in s[0] for s in r["standard"].values()) for r in sections):
                 self.assertTrue(all(f["access"] == "read" for f in fields.values()), row["id"])
             self.assertTrue({p[1] for p in row["points"]} <= {key for _, key in fields}, row["id"])
@@ -97,11 +98,36 @@ class Display(unittest.TestCase):
                 with self.subTest(bad=bad), self.assertRaises(ValueError):
                     describe(_device(path, {}))
 
+    def test_dp_permissions(self) -> None:
+        """Logical channels do not grant unrelated queries, credential reads or ambiguous writes."""
+        row = next(profiles("tuya.07p4"))
+        display = catalog([row])
+        self.assertEqual(display["dpServices"][row["id"]], ["BasicInit", "QueryAll", "Clock1970"])
+        self.assertTrue(all(not f["canGet"] for f in display["fields"]))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "demo/panel.cpp"
+            path.parent.mkdir()
+            first = 'ZB_DP(1, "state", "Power", Bool(), Switch(), StateSet)'
+            for bad in [first + "\n" + first, first + "\n" + first.replace("(1,", "(2,"),
+                        'ZB_DP(2, "admin_code", "Code", String(), Text(), State)',
+                        'ZB_DP(1, "code", "Code", String(), Pin(4, 24), SetOnly)',
+                        'ZB_DP(1, "a", "A", Number(3), Value(""), State)',
+                        'ZB_DP(1, "a", "A", Number(1), Slider("", -1, 5, 1), StateSet)',
+                        'ZB_DP(1, "a", "A", Enum(), Select("A", "A"), StateSet)',
+                        first + "\nZB_SERVICES(Clock1970, Clock2000)", first + "\nZB_RESERVED(1)"]:
+                path.write_text('ZB_DEVICE("Demo", "Panel")\nZB_MODEL("Panel")\n' + bad)
+                with self.subTest(bad=bad), self.assertRaises(ValueError):
+                    describe(_device(path, {}))
+
     def test_point(self) -> None:
         """Point units follow the decoded property. Catalog permissions alone never add controls."""
         row = next(profiles("automaton.ch8z"))
         fields = {f["key"]: f for f in describe(row)}
-        self.assertEqual(fields["state_l1"]["access"], "read")
+        self.assertEqual(fields["state_l1"]["access"], "readWrite")
+        self.assertEqual(fields["state_l1"]["channel"], "l1")
+        self.assertEqual(fields["state_l1"]["serverCluster"], 0xef00)
+        self.assertFalse(fields["state_l1"]["canGet"])
+        self.assertEqual(fields["state_l2"]["dpIds"], [2])
         self.assertEqual(fields["countdown_l1"]["unit"], "s")
 
     def test_smoke(self) -> None:

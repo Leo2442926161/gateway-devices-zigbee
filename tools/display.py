@@ -132,7 +132,9 @@ def describe(row: dict) -> list[dict]:
             fields[key] = _field(*definition, controls=controls)
     if actions and "action" not in fields:
         fields["action"] = _field("event", "action", "Last action", *actions, controls=controls)
-    for _, key, divisor in row["points"]:
+    for number, key, divisor in row["points"]:
+        if str(number) in row.get("dp", {}):
+            continue
         if key in fields or key in aliases:
             continue
         title = key.replace("_", " ").capitalize()
@@ -177,6 +179,22 @@ def describe(row: dict) -> list[dict]:
         if "Set" in access:
             field.update(access="readWrite", widget="switch" if rule == "switch" else "slider",
                          canSet=True, rawMin=low, rawMax=high, rawStep=1, scale=1, confirm=True)
+    for number, spec in row.get("dp", {}).items():
+        number = int(number)
+        dp = spec["field"]
+        key = dp["key"]
+        if key in controls or key in aliases or key in {v[1] for v in row["views"]}:
+            raise ValueError("Duplicate DP control")
+        if key in fields and "dpIds" in fields[key]:
+            if dp["canSet"] or fields[key]["canSet"] or fields[key]["widget"] != dp["widget"]:
+                raise ValueError("Ambiguous DP mapping")
+            fields[key]["dpIds"].append(number)
+        else:
+            if key in fields and (fields[key]["canGet"] or fields[key]["canSet"] or dp.get("sensitive")):
+                raise ValueError("Conflicting DP routes")
+            fields[key] = dict(dp, dpIds=[number])
+            if "endpoint" in row:
+                fields[key].pop("discoverEndpoint")
     if row.get("identify"):
         if "identify" in fields or "identify" in controls:
             raise ValueError("Duplicate identify command")
@@ -237,6 +255,12 @@ def review_field(item: dict) -> dict:
     return field
 
 
+def service_names(row: dict) -> list[str]:
+    """List device-wide operations outside property permissions."""
+    from points import SERVICES
+    return [name for name, bit in SERVICES.items() if row["services"] & bit]
+
+
 def catalog(rows, review: bool = False) -> dict:
     """Share identical field definitions across products."""
     data = dict(schema=1, fields=[], profiles={})
@@ -245,6 +269,12 @@ def catalog(rows, review: bool = False) -> dict:
     indices = {}
     for row in rows:
         refs = []
+        if row.get("services") and not review:
+            data.setdefault("dpServices", {})[row["id"]] = service_names(row)
+        if not review and row.get("endpoints"):
+            for section in row["endpoints"]:
+                if section["services"]:
+                    data.setdefault("dpServices", {})[row["id"] + "@" + str(section["endpoint"])] = service_names(section)
         fields = [review_field(item) for item in row["capabilities"]] if review else describe(row)
         for field in fields:
             token = json.dumps(field, sort_keys=True)

@@ -3,7 +3,7 @@ function formatReading(field, readings, fields) {
     if (field.sensitive || field.access === "write") return "Unavailable";
     const reading = readings.get(field.key) ?? field.aliases?.map(key => readings.get(key)).find(Boolean);
     const unknown = "Unavailable";
-    if (field.widget === "text") {
+    if (field.widget === "text" || field.widget === "hex") {
         return typeof reading === "string" ? reading : unknown;
     }
     if (field.widget === "event") {

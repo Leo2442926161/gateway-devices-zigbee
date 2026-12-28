@@ -1,4 +1,5 @@
 ZB_DEVICE("Tuya", "TS0601_lqhqj73n")
 ZB_MATCH("_TZE284_lqhqj73n", "TS0601")
-ZB_POINT(13, "battery", 1)
-ZB_VALUE("battery", "Battery", "%")
+ZB_SERVICES(BasicInit)
+ZB_DP(13, "battery", "Battery", Number(1), Value("%"), State)
+ZB_DP(104, "obstacle_sensitivity", "Obstacle sensitivity", Enum(), Select("Off", "High", "Medium", "Low"), StateSet)

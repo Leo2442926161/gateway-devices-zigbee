@@ -36,3 +36,11 @@ if __name__ == "__main__":
         _run(root, sys.executable, "-B", "tools/watch.py", "--profile", "demo.secure", "--once")
         page = (root / "build/watch/preview.html").read_text()
         assert page.count('"widget": "password"') == 2 and '"temperature": [2100, 100]' in page
+
+        panel = root / "devices/demo/panel.cpp"
+        if panel.exists():
+            raise ValueError("Reserve demo.panel for the documentation test")
+        panel.write_text(guide.split("### Single-file DP example")[1].split("```cpp\n")[1].split("```")[0])
+        _run(root, sys.executable, "-B", "tools/watch.py", "--profile", "demo.panel", "--once")
+        page = (root / "build/watch/preview.html").read_text()
+        assert '"dpType": "Signed"' in page and '"widget": "password"' in page

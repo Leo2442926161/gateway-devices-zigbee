@@ -1,4 +1,5 @@
 ZB_DEVICE("Tuya", "TS0601_dimmer_1_gang_2")
 ZB_MATCH("_TZE200_whpb9yts", "TS0601")
-ZB_POINT(6, "countdown", 1)
-ZB_VALUE("countdown", "Countdown", "s")
+ZB_SERVICES(BasicInit)
+ZB_DP(6, "countdown", "Countdown", Number(1), Input("s", 0, 43200, 1), StateSet)
+ZB_DP(21, "backlight_mode", "Backlight mode", Enum(), Select("Off", "Normal", "Inverted"), StateSet)
