@@ -1,0 +1,88 @@
+"""Compile one typed manufacturer property into a report, display and optional write."""
+import ast
+import re
+
+from zcl import Operations, dictionary
+
+
+def expose(row: dict, ops: Operations, text: str) -> None:
+    """Parse a restricted list of literal arguments. Never evaluate device code."""
+    source, rest = text.split(",", 1)
+    group, name = source.strip().split("::")
+    if (group, name) not in ops.fields:
+        raise ValueError(f"Undeclared manufacturer attribute {source}")
+    attr, typ = ops.fields[group, name]
+    cluster, manufacturer = ops.vendors[group]
+    if row["converters"] and row["converters"][0]["group"] != group:
+        raise ValueError("Use a custom decoder for multiple manufacturer clusters")
+    tree = ast.parse("[" + rest + "]", mode="eval").body
+    key, label, widget, *settings = tree.elts
+
+    def literal(node):
+        if isinstance(node, ast.Constant) and type(node.value) in (int, str):
+            return node.value
+        raise ValueError("Expected a string or integer literal")
+
+    def call(node):
+        if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Name) or node.keywords:
+            raise ValueError("Expected a named conversion")
+        return node.func.id, [literal(arg) for arg in node.args]
+
+    key, label = literal(key), literal(label)
+    if not isinstance(key, str) or not re.fullmatch("[a-z][a-z0-9_]{0,63}", key):
+        raise ValueError("Invalid property key")
+    if any(item["key"] == key for item in row["converters"]):
+        raise ValueError(f"Duplicate property {key}")
+    kind, labels = call(widget)
+    options = {}
+    for setting in settings:
+        option, (value,) = call(setting)
+        if option in options or type(value) is not int:
+            raise ValueError(f"Invalid option {option}")
+        options[option] = value
+    endpoint = options.pop("Write", None)
+    if (endpoint is not None) != (kind in ("Input", "Switch", "Select")):
+        raise ValueError("Only writable widgets require Write(endpoint)")
+    scale, step = 1, 1
+    if kind in ("Value", "UnitFrom", "Input"):
+        maximum = options.pop("Max", None)
+        scale = options.pop("Scale", 1)
+        if len(labels) != 1 or scale not in (1, 10, 100, 1000):
+            raise ValueError("Expected one unit and a decimal scale")
+        if kind == "Input":
+            labels.append(scale)
+            step = options.pop("Step", 1)
+    elif kind == "Switch" and not labels:
+        maximum = 1
+    elif kind == "Flags" and labels:
+        maximum = (1 << len(labels)) - 1
+    elif kind in ("Status", "Select") and labels:
+        maximum = len(labels) - 1
+    elif kind == "NonZero" and len(labels) == 2:
+        maximum = options.pop("Max", None)
+    else:
+        raise ValueError(f"Invalid converter {kind}")
+    types = dictionary()[0]
+    limits = {types["Uint8"]: 255, types["Enum8"]: 255, types["Uint16"]: 65535,
+              types["Bitmap16"]: 65535, types["Int16"]: 32767}
+    if options or maximum is None or not 0 <= maximum <= limits.get(typ, -1):
+        raise ValueError(f"Invalid bounds or options for {key}")
+    row["views"].append(["status" if kind == "NonZero" else kind.lower(), key, label, *labels])
+    row["converters"].append(dict(group=group, name=name, key=key, maximum=maximum, scale=scale,
+                                  conversion="NonZero" if kind == "NonZero" else "Numeric"))
+    if endpoint is not None:
+        minimum = -maximum if typ == types["Int16"] else 0
+        row["controls"].append(["WRITE", [key, endpoint, cluster, manufacturer, attr, typ, minimum, maximum, step]])
+
+
+def add_alias(row: dict, key: str, target: str) -> None:
+    """Reuse both directions without creating a second visible control."""
+    original = next((item for item in row["converters"] if item["key"] == target), None)
+    if original is None or not re.fullmatch("[a-z][a-z0-9_]{0,63}", key):
+        raise ValueError("Expected an existing exposed write")
+    values = next((args for kind, args in row["controls"] if args[0] == target and kind == "WRITE"), None)
+    if not values:
+        raise ValueError("Expected an existing exposed write")
+    row["converters"].append(dict(original, key=key))
+    row["controls"].append(["WRITE", [key, *values[1:]]])
+    row["views"].append(["alias", key, target])

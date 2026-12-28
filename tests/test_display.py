@@ -1,0 +1,109 @@
+"""Keep displayed capabilities aligned with the available decoders and commands."""
+import copy
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from display import catalog, describe
+from find import profiles
+from expose import expose
+from zcl import Operations
+from preview import preview
+
+
+class Display(unittest.TestCase):
+    def test_catalog(self) -> None:
+        """All implemented shared rules and points should have a display."""
+        rows = list(profiles())
+        data = catalog(rows)
+        self.assertLess(len(data["fields"]), sum(map(len, data["profiles"].values())))
+        for row in rows:
+            refs = data["profiles"][row["id"]]
+            fields = {data["fields"][i]["key"]: data["fields"][i] for i in refs}
+            self.assertEqual(len(fields), len(refs), row["id"])
+            if row["decoders"] or row["points"]:
+                self.assertTrue(fields, row["id"])
+            if not row["controls"]:
+                self.assertTrue(all(f["access"] == "read" for f in fields.values()), row["id"])
+            self.assertTrue({p[1] for p in row["points"]} <= fields.keys(), row["id"])
+
+    def test_point(self) -> None:
+        """Point units follow the decoded property. Catalog permissions alone never add controls."""
+        row = next(profiles("automaton.ch8z"))
+        fields = {f["key"]: f for f in describe(row)}
+        self.assertEqual(fields["state_l1"]["access"], "read")
+        self.assertEqual(fields["countdown_l1"]["unit"], "s")
+
+    def test_smoke(self) -> None:
+        """Each visible state has a positive replay. Each control has an encoder."""
+        row = next(profiles("heiman.hs1sa_e_plus"))
+        fields = {f["key"]: f for f in describe(row)}
+        cases = json.loads((ROOT / "tests/heiman/hs1sa_e_plus.json").read_text())
+        read = {c["property"] for c in cases if c["expected"] is not None}
+        self.assertEqual({k for k, f in fields.items() if f["access"] != "invoke"},
+                         read - {"siren_for_automation_only"})
+        self.assertEqual(fields["siren"]["aliases"], ["siren_for_automation_only"])
+        self.assertEqual({k for k, f in fields.items() if f["access"] != "read"},
+                         {args[0] for _, args in row["controls"]} - {"siren_for_automation_only"})
+        offset = fields["temperature_offset"]
+        self.assertEqual([offset[k] for k in ("rawMin", "rawMax", "rawStep", "scale")], [-1500, 1500, 10, 100])
+        self.assertEqual(fields["smoke_level"]["unitFrom"], "smoke_unit")
+        self.assertEqual(fields["battery"]["unit"], "%")
+        self.assertEqual(fields["smoke"]["access"], "read")
+        self.assertTrue(all(f["confirm"] for f in fields.values() if f["access"] != "read"))
+
+    def test_converter(self) -> None:
+        """One declaration supplies the report scale and write range."""
+        ops = Operations()
+        ops.parse("CLUSTER", "Sensor, 0xfc01, 123")
+        ops.parse("FIELD", "Sensor, Offset, 5, Int16")
+        row = dict(views=[], converters=[], controls=[], points=[], decoders=[])
+        prefix = 'Sensor::Offset, "offset", "Calibration", '
+        for invalid in ['Input("Celsius"), Max(100)', 'Status("A", "B"), Write(1)',
+                        'Value(""), Max(33000)', 'Value(""), Max(10), Scale(0)',
+                        'Select("A", "B"), Write(1), Write(2)', 'Value(bad())']:
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                expose(row, ops, prefix + invalid)
+        expose(row, ops, prefix + 'Input("Celsius"), Max(1500), Scale(100), Step(10), Write(2)')
+        field, = describe(row)
+        self.assertEqual(field["source"], "Sensor::Offset")
+        self.assertEqual(field["reportDivisor"], field["scale"])
+        self.assertEqual(row["controls"], [["WRITE", ["offset", 2, 0xfc01, 123, 5, 0x29, -1500, 1500, 10]]])
+
+    def test_invalid_views(self) -> None:
+        """Reject invalid controls, references and aliases at build time."""
+        alarm = next(profiles("heiman.hs1sa_e_plus"))
+        for view in [
+            ["switch", "smoke", "Alarm"], ["button", "heartbeat_indicator", "Indicator"],
+            ["select", "siren", "Siren", "Stop", "Smoke"], ["alias", "temporary_mute", "siren"],
+            ["unitfrom", "value", "Reading", "missing"], ["flags", "x", "Flags", "A", "A"],
+            ["input", "temperature_offset", "Offset", "Celsius", 0],
+        ]:
+            row = copy.deepcopy(alarm)
+            row["views"] = [view]
+            with self.subTest(view=view), self.assertRaises(ValueError):
+                describe(row)
+
+    def test_preview(self) -> None:
+        """Model text remains data even in a standalone HTML file."""
+        row = next(profiles("heiman.hs1sa_e_plus"))
+        row["product"] = "</script><script>bad()</script>"
+        html = preview(row)
+        self.assertNotIn(row["product"], html)
+        self.assertIn("1c0b12010a1600207b1800200117002003", html)
+        self.assertNotIn("/* MODEL */", html)
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is optional outside CI")
+    def test_formatter(self) -> None:
+        """Exercise the preview formatter against the exported model."""
+        data = catalog(profiles("heiman.hs1sa_e_plus"))
+        subprocess.run(["node", ROOT / "tests/display.js"], text=True, input=json.dumps(data), check=True)
+
+
+if __name__ == "__main__":
+    unittest.main()

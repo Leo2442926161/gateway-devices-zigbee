@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Adapter preview</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f7;color:#152c36;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:40px 24px}
+header,.row,.top{display:flex;justify-content:space-between;align-items:center;gap:14px}
+header{flex-wrap:wrap;margin:20px 0 26px}
+h1{font-size:clamp(24px,4vw,36px);letter-spacing:-.04em;margin:0;overflow-wrap:anywhere}
+h2{font-size:17px;margin:0}
+small,.note,code{color:#536b76;font-size:13px}
+.tag{font-weight:700;font-size:11px;color:#146959;letter-spacing:.11em;background:#ddf1eb;padding:6px 10px;border-radius:6px}
+section{background:white;border:1px solid #dbe4e7;border-radius:16px;padding:21px;min-width:0}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:start}
+.row{padding:12px 0;border-top:1px solid #e8edef}
+.row:first-of-type{margin-top:14px}
+.row:last-child{padding-bottom:0}
+.row>div{min-width:0;overflow-wrap:anywhere}
+strong{text-align:right;font-weight:600;max-width:52%;overflow-wrap:anywhere}
+small{display:block;margin-top:3px}
+code{overflow-wrap:anywhere}
+select,input,button{font:inherit;color:inherit;border:1px solid #cad7dc;border-radius:8px;padding:8px;background:white;max-width:100%}
+button{cursor:pointer;border:0;background:#116657;color:white;font-weight:600;padding:9px 14px}
+button:hover{background:#084d41}
+input[type=number]{width:94px}
+input[type=checkbox]{appearance:none;width:42px;height:24px;border-radius:14px;background:#71828c;cursor:pointer;padding:3px;border:none}
+input[type=checkbox]:before{content:"";display:block;width:18px;height:18px;border-radius:50%;background:white}
+input[type=checkbox]:checked{background:#116657}
+input[type=checkbox]:checked:before{transform:translateX(18px)}
+input[type=checkbox]:disabled{cursor:default;background:#c0cad0}
+input[type=checkbox]:disabled:before{transform:translateX(9px)}
+input:disabled,select:disabled{opacity:.6}
+.edit{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:7px}
+output{display:block;overflow-wrap:anywhere;background:#17343e;color:#edfff9;border-radius:12px;padding:16px;margin-top:18px}
+#frame{display:block;margin:-10px 0 20px}
+#frame:empty{display:none}
+#source{max-width:100%;width:245px}
+.note{margin:10px 0}
+@media(max-width:800px){.grid{grid-template-columns:1fr}main{padding:22px 14px}section{padding:16px}.row{flex-wrap:wrap}.edit{justify-content:flex-start}}
+</style>
+<main>
+<div class="top"><b>Device preview</b><span class="tag">OFFLINE SIMULATION</span></div>
+<header><h1 id="title"></h1><select aria-label="Reading source" id="source"></select></header>
+<code id="frame"></code>
+<div class="grid">
+<section><h2>Reported values</h2><div id="values"></div></section>
+<section><h2>Controls</h2><p class="note">Preview a command without sending it. Reported values stay unchanged.</p>
+<div id="controls"></div><output id="result" aria-live="polite">No request selected</output></section>
+</div>
+</main>
+<script type="application/json" id="data">/* MODEL */</script>
+<script>
+/* DISPLAY */
+const el = id => document.getElementById(id);
+const model = JSON.parse(el("data").textContent);
+const {fields, frames} = model;
+el("title").textContent = model.maker + " " + model.product;
+function add(parent, tag, text, style) {
+    const child = document.createElement(tag);
+    if (text) child.textContent = text;
+    if (style) child.className = style;
+    parent.append(child);
+    return child;
+}
+const source = el("source");
+source.add(new Option("No reports", "empty"));
+if (frames.length) {
+    source.add(new Option("Example readings", "examples"));
+    frames.forEach((frame, i) => source.add(new Option("Frame " + (i+1) + " / " + Object.keys(frame.readings).join(", "), i)));
+    source.value = "examples";
+}
+function render() {
+    const readings = new Map();
+    const selected = frames[Number(source.value)];
+    const examples = source.value === "examples";
+    for (const frame of examples ? frames : selected ? [selected] : []) {
+        for (const [key, pair] of Object.entries(frame.readings)) {
+            if (!readings.has(key)) readings.set(key, pair);
+        }
+    }
+    el("frame").textContent = selected ? "Cluster 0x" + selected.cluster.toString(16).padStart(4,"0") + " / " + selected.hex :
+        examples ? model.source + " / First reading per property from independent synthetic frames." : "";
+    el("values").replaceChildren();
+    el("controls").replaceChildren();
+    el("result").textContent = "No request selected";
+    for (const f of fields) {
+        const readOnly = f.access === "read";
+        const row = add(el(readOnly ? "values" : "controls"), "div", "", "row");
+        row.dataset.key = f.key;
+        const label = add(row, "div", f.label);
+        const current = formatReading(f, readings, fields);
+        if (readOnly) {
+            add(row, "strong", current);
+            continue;
+        }
+        const edit = add(row, "div", "", "edit");
+        let input;
+        if (f.widget !== "button") {
+            add(label, "small", "Reported " + current);
+            if (f.widget === "select") {
+                input = add(edit, "select");
+                input.add(new Option("Choose", ""));
+                f.labels.forEach((text, i) => input.add(new Option(text, i)));
+                input.value = current === "Unavailable" ? "" : String(f.labels.indexOf(current));
+            } else if (f.widget === "switch") {
+                input = add(edit, "input");
+                input.type = "checkbox";
+                input.setAttribute("role", "switch");
+                input.checked = current === "On";
+                input.disabled = current === "Unavailable";
+            } else {
+                input = add(edit, "input");
+                input.type = "number";
+                input.min = f.rawMin / f.scale;
+                input.max = f.rawMax / f.scale;
+                input.step = f.rawStep / f.scale;
+                add(label, "small", input.min + " to " + input.max + " " + f.unit + " / step " + input.step);
+                if (current !== "Unavailable") input.value = parseFloat(current);
+            }
+            input.setAttribute("aria-label", f.label);
+        }
+        const button = add(edit, "button", "Preview");
+        button.setAttribute("aria-label", "Preview " + f.label);
+        button.onclick = () => {
+            const value = input?.type === "checkbox" ? Number(input.checked) : input?.value;
+            const raw = input?.disabled ? null : commandInput(f, value);
+            el("result").textContent = raw === null ? "Choose a valid value within the range and step." :
+                "Preview only / " + f.key + " = " + raw + " / endpoint " + f.endpoint + ". No command sent.";
+        };
+    }
+    if (!el("values").children.length) add(el("values"), "p", "No read-only fields", "note");
+    if (!el("controls").children.length) add(el("controls"), "p", "No declared controls", "note");
+}
+source.onchange = render;
+render();
+</script>
+</html>

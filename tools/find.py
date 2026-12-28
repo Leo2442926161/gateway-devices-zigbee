@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path
 
+from expose import add_alias, expose
 from zcl import Operations
 
 
@@ -21,6 +22,7 @@ def _unique(pairs):
     return values
 
 
+VIEWS = ("VALUE", "UNITFROM", "STATUS", "FLAGS", "SELECT", "SWITCH", "INPUT", "BUTTON")
 DEVICES = Path(__file__).resolve().parents[1] / "devices"
 
 
@@ -29,7 +31,7 @@ def _device(source: Path, details: dict) -> dict:
     if not re.fullmatch(r"[a-z0-9_]{1,64}\.[a-z0-9_]{1,64}", name):
         raise ValueError(f"Invalid device name {name}")
     row = dict(id=name, kind="product", matches=[], decoders=[], points=[], cases=[], custom=False, setup=[], controls=[],
-               aliases=[], capabilities=[], conditional=False, messages=[])
+               views=[], converters=[], aliases=[], capabilities=[], conditional=False, messages=[])
     row.update(details.get(name, {}))
     operations = Operations()
     for number, line in enumerate(source.read_text(encoding="ascii").splitlines(), 1):
@@ -37,13 +39,21 @@ def _device(source: Path, details: dict) -> dict:
         if not line or line.startswith("//"):
             continue
         if line == "ZB_DECODE":
+            if row["converters"]:
+                raise ValueError(f"{source}:{number}: choose a custom or generated report decoder")
             row["custom"] = True
             break
         token = re.fullmatch(r"ZB_([A-Z]+)\((.*)\)", line)
         if not token:
             raise ValueError(f"{source}:{number}: expected a device declaration")
         kind, args = token.groups()
-        if kind in ("CLUSTER", "FIELD", "BIND", "REPORT", "READ", "WRITE", "COMMAND"):
+        if kind == "EXPOSE":
+            try:
+                expose(row, operations, args)
+                row["custom"] = True
+            except (SyntaxError, ValueError, TypeError) as exc:
+                raise ValueError(f"{source}:{number}: {exc}") from exc
+        elif kind in ("CLUSTER", "FIELD", "BIND", "REPORT", "READ", "WRITE", "COMMAND"):
             try:
                 values = operations.parse(kind, args)
             except (IndexError, ValueError, OverflowError) as exc:
@@ -64,6 +74,10 @@ def _device(source: Path, details: dict) -> dict:
             elif kind == "MODEL":
                 model, = values
                 row["matches"].append(dict(modelID=model))
+            elif kind == "ALIAS":
+                add_alias(row, *values)
+            elif kind in VIEWS:
+                row["views"].append([kind.lower(), *values])
             elif kind == "POINT":
                 row["points"].append(values)
             elif kind == "MESSAGE":

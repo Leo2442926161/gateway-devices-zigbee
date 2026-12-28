@@ -7,6 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from find import profiles
+from display import DEFAULTS, describe
 
 # Operation, cluster, attribute/command/status, type, bytes, property, numerator, divisor.
 CASES = {
@@ -57,6 +58,13 @@ def _cases(row: dict):
         outcomes.add(value is not None)
         numerator, divisor = value or [0, 0]
         yield f"frame {cluster} 0 0 {raw} {prop} {numerator} {divisor}"
+    if row["views"]:
+        supported = {case["property"] for case in cases if case["expected"] is not None}
+        supported.update(DEFAULTS[rule][1] for rule in row["decoders"] if rule in DEFAULTS)
+        supported.update(key for _, key, _ in row["points"])
+        for field in describe(row):
+            if field["access"] != "invoke" and field["widget"] != "event" and field["key"] not in supported:
+                raise ValueError(f"{row['id']}: missing positive replay for {field['key']}")
     if custom and outcomes != {False, True}:
         raise ValueError(f"Missing frame cases in {fixture}")
     for name in row["messages"]:

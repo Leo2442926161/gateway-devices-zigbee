@@ -68,7 +68,16 @@ def generate(path: Path, selected: str) -> None:
         if row["custom"]:
             vendor, model = name.split(".")
             namespace = f"vendor_{vendor}::model_{model}"
-            declarations.extend([f"namespace {namespace} {{", f'#include "devices/{vendor}/{model}.cpp"', "}"])
+            declarations.extend([f"namespace {namespace} {{", f'#include "devices/{vendor}/{model}.cpp"'])
+            if row["converters"]:
+                vendor_group = row["converters"][0]["group"]
+                declarations.extend(["ZB_DECODE", "{", "    static constexpr ReportField fields[] = {"])
+                for field in row["converters"]:
+                    declarations.append('        { %(group)s::%(name)s, "%(key)s", %(maximum)d, %(scale)d, '
+                                        'Conversion::%(conversion)s },' % field)
+                declarations.extend(["    };", "    return DecodeSensorReports(profile, cluster, zcl, property, "
+                                     f"{vendor_group}::Id, {vendor_group}::Manufacturer, fields);", "}"])
+            declarations.append("}")
             decoder = namespace + "::Decode"
         plan = 0
         steps, writes = setup_steps(row), control_rules(row)

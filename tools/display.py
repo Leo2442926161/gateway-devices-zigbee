@@ -1,0 +1,164 @@
+"""Export the optional display catalog independently of the decoder binary."""
+import argparse
+import json
+import re
+from pathlib import Path
+
+from find import profiles
+from operations import control_rules
+
+# Only rules with an implemented decoder contribute defaults.
+DEFAULTS = {
+    "temperature": ("value", "temperature", "Temperature", "Celsius"),
+    "local_temperature": ("value", "local_temperature", "Local temperature", "Celsius"),
+    "heating": ("value", "occupied_heating_setpoint", "Heating setpoint", "Celsius"),
+    "humidity": ("value", "humidity", "Relative humidity", "%"),
+    "pressure": ("value", "pressure", "Pressure", "hPa"),
+    "level": ("value", "brightness", "Brightness", ""),
+    "mired": ("value", "color_temp", "Color temperature", "mired"),
+    "lift": ("value", "position", "Position", "%"),
+    "battery": ("value", "battery", "Battery", "%"),
+    "voltage": ("value", "voltage", "Battery voltage", "mV"),
+    "contact": ("status", "contact", "Contact", "Open", "Closed"),
+    "motion": ("status", "occupancy", "Occupancy", "Clear", "Occupied"),
+    "tamper": ("status", "tamper", "Tamper", "Clear", "Detected"),
+    "low_battery": ("status", "battery_low", "Battery warning", "Normal", "Low"),
+    "switch": ("status", "state", "Power", "Off", "On"),
+    "smoke": ("status", "smoke", "Smoke alarm", "Clear", "Smoke detected"),
+    "test": ("status", "test", "Test", "Idle", "Running"),
+}
+for rule, base in (("battery_full", "battery"), ("contact_attribute", "contact"), ("lift_inverse", "lift"),
+                   ("motion_attribute", "motion"), ("occupancy", "motion")):
+    DEFAULTS[rule] = DEFAULTS[base]
+
+
+def _field(kind: str, key: str, label: str, *args, controls: dict) -> dict:
+    if not re.fullmatch(r"[a-zA-Z_][a-zA-Z0-9_]{0,95}", key):
+        raise ValueError(f"Invalid property {key}")
+    text = [label, *args[:-1]] if kind == "input" else [label, *args]
+    if not all(isinstance(x, str) and x.isascii() and x.isprintable() for x in text) or not label.strip():
+        raise ValueError(f"Invalid display text for {key}")
+    field = dict(key=key, label=label, widget=kind, access="read")
+    if kind in ("status", "flags", "select", "event"):
+        if not args or any(not isinstance(x, str) or not x.strip() for x in args) or len(set(args)) != len(args):
+            raise ValueError(f"Invalid options for {key}")
+        field["labels"] = list(args)
+    elif kind in ("value", "unitfrom", "input"):
+        if kind == "input":
+            unit, scale = args
+            if type(scale) is not int or scale not in (1, 10, 100, 1000):
+                raise ValueError(f"Invalid scale for {key}")
+            field["scale"] = scale
+        else:
+            unit, = args
+        if not isinstance(unit, str):
+            raise ValueError(f"Invalid unit for {key}")
+        if kind == "unitfrom":
+            field.update(widget="value", unitFrom=unit)
+        else:
+            field["unit"] = unit
+    elif kind not in ("button", "switch") or args:
+        raise ValueError(f"Invalid widget {kind}")
+    if kind in ("button", "switch", "select", "input"):
+        command, values = controls.get(key, (None, []))
+        if command != ("COMMAND" if kind == "button" else "WRITE"):
+            raise ValueError(f"Missing compatible encoder for {key}")
+        field.update(access="invoke" if kind == "button" else "readWrite", confirm=True, endpoint=values[1])
+        if kind != "button":
+            low, high, step = values[-3:]
+            if kind in ("select", "switch") and (low, high, step) != (0, 1 if kind == "switch" else len(args)-1, 1):
+                raise ValueError(f"Options disagree with encoder for {key}")
+            field.update(rawMin=low, rawMax=high, rawStep=step)
+    return field
+
+
+def _unit(features: list, key: str) -> str:
+    units = set()
+    for item in features:
+        if item.get("property") == key and item.get("type") == "numeric" and item.get("unit"):
+            units.add(item["unit"])
+        for child in item.get("features", []):
+            if child.get("property") == key and child.get("type") == "numeric" and child.get("unit"):
+                units.add(child["unit"])
+    if len(units) != 1:
+        return ""
+    unit = units.pop().strip()
+    normalized = {"\u00b0C": "Celsius", "\u2103": "Celsius", "\u2109": "Fahrenheit",
+                  "\u00b5g/m\u00b3": "ug/m3", "\u03bcS/cm": "uS/cm", "\u00b5S/cm": "uS/cm"}
+    return normalized.get(unit, unit if unit.isascii() and unit.isprintable() else "")
+
+
+def describe(row: dict) -> list[dict]:
+    """Resolve model overrides, standard defaults and read-only point fallbacks."""
+    control_rules(row)
+    controls = {values[0]: (kind, values) for kind, values in row["controls"]}
+    fields, aliases, actions = {}, {}, []
+    for kind, key, *args in row["views"]:
+        if key in fields or key in aliases:
+            raise ValueError(f"Duplicate display property {key}")
+        if kind == "alias":
+            target, = args
+            aliases[key] = target
+        else:
+            fields[key] = _field(kind, key, *args, controls=controls)
+    for rule in row["decoders"]:
+        if rule.startswith("action_"):
+            actions.append(rule[7:])
+            continue
+        definition = DEFAULTS[rule]
+        key = definition[1]
+        if key not in fields and key not in aliases:
+            fields[key] = _field(*definition, controls=controls)
+    if actions and "action" not in fields:
+        fields["action"] = _field("event", "action", "Last action", *actions, controls=controls)
+    for _, key, divisor in row["points"]:
+        if key in fields or key in aliases:
+            continue
+        title = key.replace("_", " ").capitalize()
+        if divisor:
+            fields[key] = _field("value", key, title, _unit(row["capabilities"], key), controls=controls)
+        else:
+            fields[key] = _field("status", key, title, "Off", "On", controls=controls)
+    for key, target in aliases.items():
+        if target not in fields or key not in controls or target not in controls or controls[key][0] != controls[target][0] or (
+                controls[key][1][1:] != controls[target][1][1:]):
+            raise ValueError(f"Alias {key} must share its target encoder")
+        fields[target].setdefault("aliases", []).append(key)
+    for item in row["converters"]:
+        if item["key"] in fields:
+            fields[item["key"]]["source"] = item["group"] + "::" + item["name"]
+            fields[item["key"]]["reportDivisor"] = item["scale"]
+    for field in fields.values():
+        if "unitFrom" in field and fields.get(field["unitFrom"], {}).get("widget") != "status":
+            raise ValueError(f"Missing unit labels for {field['key']}")
+    return list(fields.values())
+
+
+def catalog(rows) -> dict:
+    """Share identical field definitions across products."""
+    data = dict(schema=1, fields=[], profiles={})
+    indices = {}
+    for row in rows:
+        refs = []
+        for field in describe(row):
+            token = json.dumps(field, sort_keys=True)
+            if token not in indices:
+                indices[token] = len(data["fields"])
+                data["fields"].append(field)
+            refs.append(indices[token])
+        data["profiles"][row["id"]] = refs
+    return data
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path, nargs="?")
+    parser.add_argument("--only", default="")
+    args = parser.parse_args()
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(catalog(profiles(args.only)), separators=(",", ":")) + "\n", encoding="ascii")
+    elif args.only:
+        print(json.dumps(describe(next(profiles(args.only))), indent=2))
+    else:
+        parser.error("Provide an output file or --only vendor.model")

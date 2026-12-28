@@ -26,6 +26,17 @@ See [a standard sensor](devices/sonoff/snzb_02.cpp), [a custom door contact](dev
 
 See the [HS1SA-E-PLUS adapter](devices/heiman/hs1sa_e_plus.cpp) for binding, reporting configuration, initial reads, smoke measurements and explicit command encoding. Read the [transport contract](docs/adapters.md#bind-configure-reporting-and-read-initial-values) before using these operations.
 
+## Inspect exposed properties
+
+Run the following commands to see the effective fields, build one adapter and preview its decoded reports and controls. Open `build/watch/preview.html` locally. The preview never sends commands.
+
+```sh
+python3 -B tools/display.py --only heiman.hs1sa_e_plus
+python3 -B tools/watch.py --profile heiman.hs1sa_e_plus --once
+```
+
+Use [one declaration per manufacturer property](docs/adapters.md#expose-reports-and-controls) to share conversion, display and optional write settings. Standard rules already supply read-only labels. The optional display catalog is separate from the compiled library.
+
 ## Find an existing product
 
 ```sh

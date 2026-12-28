@@ -48,6 +48,8 @@ def _check(path: str, mode: str, data: bytes) -> bool:
     if path in {".github/workflows/ci.yml", ".github/workflows/cd.yml",
                 ".github/dependabot.yml", ".github/package.py", ".github/test_package.py"}:
         return False
+    if path in {"tools/preview.html", "tools/display.js", "tests/display.js"}:
+        return True
     if ADAPTER.fullmatch(path) or FIXTURE.fullmatch(path) or path in {"devices/profiles/README.md", "src/ZigbeeAdapter.cpp"}:
         return True
     if SAMPLE.fullmatch(path) or path in ROOT_FILES:

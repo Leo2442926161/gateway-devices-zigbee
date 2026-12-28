@@ -16,6 +16,8 @@ Use ZB_MATCH with verified Basic ManufacturerName and ModelIdentifier values. Ne
 
 For devices requiring setup, add ZB_BIND, ZB_REPORT and ZB_READ in the model file. Use verified intervals and native units. Declare controls separately with ZB_COMMAND or ZB_WRITE. Never send commands from decoding or setup. Test configuration failure, rejected values and command bytes. See docs/adapters.md.
 
+For a supported manufacturer sensor, use ZB_EXPOSE to define a field once. For a custom decoder use separate display declarations before ZB_DECODE. Use short English labels and stable keys. Never infer write access from a label or candidate metadata. Check the effective properties with python3 -B tools/display.py --only vendor.model. Include positive and negative cases, including a missing unit or out-of-range control where applicable.
+
 ## Example prompt
 
 > Add a single-file Zigbee adapter for Demo TH-1 with radio maker Demo, model TH-1, standard signed temperature and unsigned relative humidity. Use devices/demo/th_1.cpp. Reuse existing rules and test the adapter. Do not edit any other file.

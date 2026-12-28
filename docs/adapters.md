@@ -115,11 +115,60 @@ The first argument to ZB_DEVICE is the sales manufacturer. The second is the sal
 
 ZB_RULES takes the identifiers from the attribute and notification tables. ZB_POINT(1, "state_l1", 0) registers a manufacturer point. ZB_MESSAGE("ms_temperature_measurement.attribute_report") adds a message name for AcceptsMessage. A message name does not enable decoding. Shared rules have built-in success and rejection tests. Put no ZB_DECODE block in a device that needs only shared rules.
 
+## Expose reports and controls
+
+The property key connects a decoded reading, its English label, optional unit and control. Keep the key stable across translations. Standard rules have default read-only displays. Override a label or the zero and one states in the same model file. For example, a contact reading of 1 means closed.
+
+```cpp
+ZB_RULES(contact, battery)
+ZB_STATUS("contact", "Front door", "Open", "Closed")
+ZB_VALUE("battery", "Remaining charge", "%")
+```
+
+For a sensor with a manufacturer cluster, declare its wire fields with ZB_CLUSTER and ZB_FIELD. Then use one ZB_EXPOSE per property. The following lines are excerpts from the [smoke alarm](../devices/heiman/hs1sa_e_plus.cpp).
+
+```cpp
+ZB_EXPOSE(Alarm::SmokeUnit, "smoke_unit", "Smoke unit", Status("dB/m", "%ft OBS"))
+ZB_EXPOSE(Alarm::SmokeLevel, "smoke_level", "Smoke concentration", UnitFrom("smoke_unit"), Max(254), Scale(100))
+ZB_EXPOSE(Alarm::SirenMode, "siren", "Siren sound", Select("Stop", "Smoke sound", "CO sound"), Write(1))
+```
+
+Each declaration supplies a typed attribute, stable key, label, converter and optional settings. The build generates the C++ report decoder and optional write encoder. The display catalog uses the same declaration. Choose exactly one report path per model. Use ZB_EXPOSE for one manufacturer cluster with standard power, temperature and IAS reports, or ZB_DECODE for custom frame formats. A generated sensor accepts Uint8, Uint16, Enum8, Bitmap16 and Int16 manufacturer values. Test the correct manufacturer code, malformed records and invalid values.
+
+| Converter | Display and conversion |
+| --- | --- |
+| Value("unit") | Numeric reading. Use an empty string for a unitless count. |
+| UnitFrom("key") | Numeric reading with a unit selected by another status. Keep the reading unavailable until the unit is known. |
+| Status("A", "B", ...) | Read-only labels starting at code 0. Unknown codes are unavailable. |
+| Flags("A", "B", ...) | Labels start at bit 0. Show all set bits together. |
+| NonZero("No", "Yes") | Map a valid raw value to zero or one. |
+| Switch() | Binary setting with raw values 0 and 1. |
+| Select("A", "B", ...) | Select a code starting at 0. |
+| Input("unit") | Numeric editor using the encoder limits and step. |
+
+Specify Max in raw units for Value, UnitFrom, NonZero and Input. Signed offsets use symmetric limits. Scale defaults to 1 and accepts 1, 10, 100 or 1000. Step defaults to 1 raw unit. Switch, Select and Input require Write(endpoint). A write still needs explicit authorization. ZB_ALIAS("old_key", "key") reuses an exposed write and its decoder without adding another widget. Pair a fixed ZB_COMMAND with ZB_BUTTON("key", "Label") for an action without a reported state.
+
+For hand-written decoders use ZB_VALUE(key, label, unit), ZB_UNITFROM(key, label, unitKey), ZB_STATUS(key, label, labels...), or ZB_FLAGS(key, label, labels...). ZB_INPUT(key, label, unit, scale), ZB_SWITCH(key, label) and ZB_SELECT(key, label, labels...) need a matching ZB_WRITE. Quote all keys, units and labels. Include a positive replay for each custom reading and a rejection case for the decoder.
+
+### Inspect the result
+
+```sh
+python3 -B tools/display.py --only heiman.hs1sa_e_plus
+python3 -B tools/watch.py --profile heiman.hs1sa_e_plus --once
+```
+
+Open build/watch/preview.html. Select a frame to inspect its cluster, hex bytes and actual C++ results for all exposed fields. Example readings combine independent synthetic frames. No reports clears the display. Without positive frame fixtures the page starts empty. Omit --once to rebuild after edits and reload the page after the tests pass. Running tools/preview.py directly without --decoder shows fixture expectations only.
+
+CMake generates Display.json alongside the build. Resolve a product with `catalog.profiles[id].map(i => catalog.fields[i])`. The optional catalog deduplicates descriptors and adds no strings to the decoder library. Inspect access (read, readWrite or invoke), widget, label, labels, aliases, unit or unitFrom. Use the key for localization. Match the product and endpoint independently. Check firmware and permissions before enabling any control.
+
+The reference formatter in tools/display.js takes a Map keyed by property for a single device and endpoint. Use [Reading.value, Reading.divisor] pairs from confirmed reports or a string for an action. formatReading divides once. A reportDivisor describes the converter and must not be applied again. Missing or invalid readings stay unavailable. commandInput converts decimal text into an integer, validates rawMin, rawMax and rawStep and returns null on invalid input. Require confirmation for controls, revalidate with EncodeCommand and wait for an independent report before updating confirmed state. The offline preview only shows a proposed input.
+
 ### Custom frames in the same file
 
 ```cpp
 ZB_DEVICE("Demo", "Air")
 ZB_MATCH("Demo", "AIR-01")
+ZB_VALUE("humidity", "Relative humidity", "%")
 ZB_TEST(64513, "1901018813", "humidity", 5000, 100)
 ZB_REJECT(64513, "1901011127", "humidity")
 ZB_REJECT(64513, "19010188", "humidity")
@@ -185,7 +234,7 @@ ZB_WRITE("siren", Endpoint(1), Alarm, SirenMode, Min(0), Max(2), Step(1))
 ZB_COMMAND("identify", Endpoint(1), Identify, Identify, Seconds(3))
 ```
 
-The [smoke alarm](../devices/heiman/hs1sa_e_plus.cpp) shows the complete example. In its C++ body each ReportField links an attribute to a property, maximum raw value and optional divisor (default 1). Signed offsets use symmetric limits. DecodeSensorReports handles IAS notifications, power, temperature and one manufacturer cluster. It accepts only the fixed-width types used by that sensor. Extend the decoder and its rejection tests before handling other frame formats.
+The [smoke alarm](../devices/heiman/hs1sa_e_plus.cpp) shows the complete example. Each ZB_EXPOSE generates the corresponding C++ report field. Signed offsets use symmetric limits. DecodeSensorReports handles IAS notifications, power, temperature and one manufacturer cluster. It accepts only the fixed-width types used by that sensor. Extend the decoder and its rejection tests before handling other frame formats.
 
 ### Numeric compatibility syntax
 
@@ -220,7 +269,7 @@ The model accepts IAS Zone notifications, successful reads and reports. The exte
 | fault_state | Raw mask. Bits 0 through 3 indicate general, open circuit, short circuit and contamination faults. |
 | muted | Raw mask. Bits 0 through 5 indicate general, alarm, fault, battery, end-of-life and warning mute states. |
 | temporary_mute, heartbeat_indicator | Reported booleans. Explicit writes accept 0 or 1. |
-| interconnectable, link_available | Boolean and raw enum views of attribute 0x1007. Keep the enum numeric when the firmware mapping is unknown. |
+| interconnectable, link_available | Boolean and raw enum views of attribute 0x1007. Codes 0 through 4 indicate inactive, smoke, CO, gas and heat interconnection states. They do not establish a local alarm. |
 | siren_for_automation_only, alias siren | 0 stop, 1 smoke sound, 2 CO sound. Sound selection does not imply detection of either hazard. |
 | temperature_offset | Read in degrees Celsius. Write hundredths from -1500 to 1500 in steps of 10. |
 | reported_packages, rejoin_count, reboot_count | Unsigned counters, accepted range 0 through 60000. |

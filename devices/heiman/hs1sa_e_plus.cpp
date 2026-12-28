@@ -19,6 +19,33 @@ ZB_FIELD(Alarm, HeartbeatIndicator, 0x1004, Uint8)
 ZB_FIELD(Alarm, LinkAvailable, 0x1007, Uint8)
 ZB_FIELD(Alarm, TemperatureOffset, 0x100d, Int16)
 
+// Exposed reports. Labels follow code order for status and bit order for flags.
+ZB_STATUS("smoke", "Smoke alarm", "Clear", "Smoke detected")
+ZB_EXPOSE(Alarm::SmokeLevel, "smoke_level", "Smoke concentration", UnitFrom("smoke_unit"), Max(254), Scale(100))
+ZB_EXPOSE(Alarm::SmokeUnit, "smoke_unit", "Smoke unit", Status("dB/m", "%ft OBS"))
+ZB_EXPOSE(Alarm::ChamberContamination, "chamber_contamination", "Chamber contamination", Status("Normal", "Light", "Medium", "Critical"))
+ZB_STATUS("test", "Self-test", "Idle", "Running")
+ZB_EXPOSE(Alarm::FaultState, "fault_state", "Faults", Flags("General", "Open circuit", "Short circuit", "Contamination"))
+ZB_EXPOSE(Alarm::Muted, "muted", "Muted alerts", Flags("General", "Alarm", "Fault", "Low battery", "End of life", "Warning"))
+ZB_EXPOSE(Alarm::LinkAvailable, "interconnectable", "Interconnection", NonZero("Inactive", "Active"), Max(4))
+ZB_EXPOSE(Alarm::LinkAvailable, "link_available", "Interconnection source", Status("Inactive", "Smoke active", "CO active", "Gas active", "Heat active"))
+ZB_EXPOSE(Alarm::RebootCount, "reboot_count", "Reboots", Value(""), Max(60000))
+ZB_EXPOSE(Alarm::RejoinCount, "rejoin_count", "Network rejoins", Value(""), Max(60000))
+ZB_EXPOSE(Alarm::ReportedPackages, "reported_packages", "Reports sent", Value(""), Max(60000))
+
+// Explicit commands. They never run during setup or decoding.
+ZB_COMMAND("identify", Endpoint(1), Identify, Identify, Seconds(3))
+ZB_BUTTON("identify", "Identify device")
+ZB_COMMAND("trigger_selftest", Endpoint(1), IasZone, InitiateTestMode, Seconds(1), Sensitivity(1))
+ZB_BUTTON("trigger_selftest", "Run self-test")
+
+// Bidirectional properties. Write(1) enables encoding on endpoint 1.
+ZB_EXPOSE(Alarm::TemporaryMute, "temporary_mute", "Temporary mute", Switch(), Write(1))
+ZB_EXPOSE(Alarm::HeartbeatIndicator, "heartbeat_indicator", "Heartbeat indicator", Switch(), Write(1))
+ZB_EXPOSE(Alarm::SirenMode, "siren", "Siren sound", Select("Stop", "Smoke sound", "CO sound"), Write(1))
+ZB_ALIAS("siren_for_automation_only", "siren")
+ZB_EXPOSE(Alarm::TemperatureOffset, "temperature_offset", "Temperature offset", Input("Celsius"), Max(1500), Step(10), Scale(100), Write(1))
+
 // Bind, configure reporting and read initial state.
 ZB_BIND(Endpoint(1), PowerConfiguration)
 ZB_BIND(Endpoint(1), Alarm)
@@ -31,35 +58,3 @@ ZB_READ(Endpoint(1), TemperatureMeasurement, MeasuredValue)
 ZB_READ(Endpoint(1), Alarm, FaultState, TemporaryMute, Muted, SirenMode)
 ZB_READ(Endpoint(1), Alarm, HeartbeatIndicator, LinkAvailable, SmokeLevel, ChamberContamination)
 ZB_READ(Endpoint(1), Alarm, SmokeUnit, RebootCount, RejoinCount, ReportedPackages, TemperatureOffset)
-
-// Explicit controls only. Siren modes are stop (0), smoke sound (1) and CO sound (2).
-ZB_COMMAND("identify", Endpoint(1), Identify, Identify, Seconds(3))
-ZB_COMMAND("trigger_selftest", Endpoint(1), IasZone, InitiateTestMode, Seconds(1), Sensitivity(1))
-ZB_WRITE("temporary_mute", Endpoint(1), Alarm, TemporaryMute, Min(0), Max(1), Step(1))
-ZB_WRITE("heartbeat_indicator", Endpoint(1), Alarm, HeartbeatIndicator, Min(0), Max(1), Step(1))
-ZB_WRITE("siren", Endpoint(1), Alarm, SirenMode, Min(0), Max(2), Step(1))
-ZB_WRITE("siren_for_automation_only", Endpoint(1), Alarm, SirenMode, Min(0), Max(2), Step(1))
-ZB_WRITE("temperature_offset", Endpoint(1), Alarm, TemperatureOffset, Min(-1500), Max(1500), Step(10))
-
-ZB_DECODE
-{
-    // Optical level uses hundredths of the reported unit. Temperature offset uses hundredths of a degree C.
-    constexpr ReportField fields[] = {
-        { Alarm::FaultState, "fault_state", 0x000f },
-        { Alarm::TemporaryMute, "temporary_mute", 1 },
-        { Alarm::Muted, "muted", 0x003f },
-        { Alarm::SirenMode, "siren_for_automation_only", 2 },
-        { Alarm::SirenMode, "siren", 2 },
-        { Alarm::SmokeLevel, "smoke_level", 254, 100 },
-        { Alarm::ChamberContamination, "chamber_contamination", 3 },
-        { Alarm::SmokeUnit, "smoke_unit", 1 },
-        { Alarm::RebootCount, "reboot_count", 60000 },
-        { Alarm::RejoinCount, "rejoin_count", 60000 },
-        { Alarm::ReportedPackages, "reported_packages", 60000 },
-        { Alarm::HeartbeatIndicator, "heartbeat_indicator", 1 },
-        { Alarm::LinkAvailable, "link_available", 4 },
-        { Alarm::LinkAvailable, "interconnectable", 4, 1, Conversion::NonZero },
-        { Alarm::TemperatureOffset, "temperature_offset", 1500, 100 },
-    };
-    return DecodeSensorReports(profile, cluster, zcl, property, Alarm::Id, Alarm::Manufacturer, fields);
-}

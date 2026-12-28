@@ -1,0 +1,53 @@
+// Pass a Map of confirmed readings for one device and endpoint. Leave absent values unknown.
+function formatReading(field, readings, fields) {
+    const reading = readings.get(field.key) ?? field.aliases?.map(key => readings.get(key)).find(Boolean);
+    const unknown = "Unavailable";
+    if (field.widget === "event") {
+        return field.labels.includes(reading) ? reading : unknown;
+    }
+    if (!Array.isArray(reading)) return unknown;
+    const [value, divisor] = reading;
+    if (!Number.isSafeInteger(value) || !Number.isSafeInteger(divisor) || divisor < 1) return unknown;
+    const number = value / divisor;
+    switch (field.widget) {
+    case "status":
+    case "select":
+        return Number.isInteger(number) ? field.labels[number] ?? unknown : unknown;
+    case "switch":
+        return ["Off", "On"][number] ?? unknown;
+    case "flags":
+        if (!Number.isInteger(number) || number < 0 || number >= 2 ** field.labels.length) return unknown;
+        return field.labels.filter((_, i) => Math.floor(number / 2 ** i) % 2).join(", ") || "None";
+    case "value":
+    case "input": {
+        let unit = field.unit;
+        if (field.unitFrom) {
+            const source = fields.find(f => f.key === field.unitFrom && f.widget === "status");
+            if (!source) return unknown;
+            unit = formatReading(source, readings, fields);
+            if (unit === unknown) return unknown;
+        }
+        if (unit === "Celsius") unit = "\u00b0C";
+        return unit ? number + " " + unit : String(number);
+    }
+    default:
+        return unknown;
+    }
+}
+
+// Convert decimal text exactly. Return only a proposed input to EncodeCommand.
+function commandInput(field, text) {
+    if (field.widget === "button" && field.access === "invoke") return 1;
+    if (field.access !== "readWrite" || !["switch", "select", "input"].includes(field.widget)) return null;
+    const parts = /^(-?)(\d{1,10})(?:\.(\d{1,10}))?$/.exec(String(text));
+    if (!parts) return null;
+    const digits = Math.log10(field.scale ?? 1);
+    const fraction = (parts[3] ?? "").replace(/0+$/, "");
+    if (!Number.isInteger(digits) || fraction.length > digits) return null;
+    const raw = Number(parts[1] + parts[2] + fraction.padEnd(digits, "0"));
+    if (!Number.isSafeInteger(raw) || raw < field.rawMin || raw > field.rawMax ||
+        (raw - field.rawMin) % field.rawStep !== 0) return null;
+    return raw;
+}
+
+if (typeof module !== "undefined") module.exports = {formatReading, commandInput};

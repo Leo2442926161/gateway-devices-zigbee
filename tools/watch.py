@@ -1,6 +1,7 @@
 """Rebuild a local example and replay synthetic cases on edits."""
 import argparse
 import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -26,6 +27,9 @@ def _run(sample: str, profile: str, once: bool) -> None:
                                 f"-DZIGBEE_PROFILE={profile}"], check=True)
                 subprocess.run(["cmake", "--build", output], check=True)
                 subprocess.run(["ctest", "--output-on-failure"], cwd=output, check=True)
+                if profile:
+                    subprocess.run([sys.executable, "-B", ROOT / "tools/preview.py", profile,
+                                    output / "preview.html", "--decoder", output / "test_profiles"], check=True)
                 if once:
                     return
             except subprocess.CalledProcessError:

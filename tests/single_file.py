@@ -23,5 +23,8 @@ if __name__ == "__main__":
             raise ValueError("Reserve demo.air for the documentation test")
         source.write_text(body)
         _run(root, sys.executable, "-B", "tools/watch.py", "--profile", "demo.air", "--once")
+        page = (root / "build/watch/preview.html").read_text()
+        assert '"source": "C++ replay"' in page and '"humidity": [5000, 100]' in page
+        assert '"label": "Relative humidity"' in page
         assert '"AIR-01"' in (root / "build/watch/ProductKeys.inc").read_text()
         _run(root, sys.executable, "-B", "tools/find.py", "Demo", "AIR-01")
