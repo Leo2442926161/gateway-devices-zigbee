@@ -9,12 +9,20 @@ def expose(row: dict, ops: Operations, text: str) -> None:
     """Parse a restricted list of literal arguments. Never evaluate device code."""
     source, rest = text.split(",", 1)
     group, name = source.strip().split("::")
-    if (group, name) not in ops.fields:
-        raise ValueError(f"Undeclared manufacturer attribute {source}")
-    attr, typ = ops.fields[group, name]
-    cluster, manufacturer = ops.vendors[group]
-    if row["converters"] and row["converters"][0]["group"] != group:
-        raise ValueError("Use a custom decoder for multiple manufacturer clusters")
+    standard = {("CarbonMonoxideConcentration", "MeasuredValue"): "Ppm",
+                ("IlluminanceMeasurement", "MeasuredValue"): "Lux",
+                ("OccupancySensing", "PirOToUDelay"): "Input"}.get((group, name))
+    if standard:
+        _, clusters, attributes = dictionary()
+        attr, typ = attributes[group, name]
+        cluster, manufacturer = clusters[group], 0
+    else:
+        if (group, name) not in ops.fields:
+            raise ValueError(f"Undeclared manufacturer attribute {source}")
+        attr, typ = ops.fields[group, name]
+        cluster, manufacturer = ops.vendors[group]
+        if any(c["group"] != group and not c["standard"] for c in row["converters"]):
+            raise ValueError("Use a custom decoder for multiple manufacturer clusters")
     tree = ast.parse("[" + rest + "]", mode="eval").body
     key, label, widget, *settings = tree.elts
 
@@ -34,6 +42,8 @@ def expose(row: dict, ops: Operations, text: str) -> None:
     if any(item["key"] == key for item in row["converters"]):
         raise ValueError(f"Duplicate property {key}")
     kind, labels = call(widget)
+    if (standard and kind != standard) or (not standard and kind in ("Ppm", "Lux")):
+        raise ValueError("Converter incompatible with standard attribute")
     options = {}
     for setting in settings:
         option, (value,) = call(setting)
@@ -58,7 +68,15 @@ def expose(row: dict, ops: Operations, text: str) -> None:
     if (endpoint is not None) != (kind in ("Input", "Switch", "Select")):
         raise ValueError("Only writable widgets require Write(endpoint)")
     scale, step = 1, 1
-    if kind in ("Value", "UnitFrom", "Input"):
+    minimum = options.pop("Min", 0) if kind in ("Input", "Value", "Select") else 0
+    conversion = "NonZero" if kind == "NonZero" else "Numeric"
+    if kind in ("Ppm", "Lux") and not labels:
+        conversion = kind
+        maximum = options.pop("Max", None) if kind == "Ppm" else 65534
+        scale = 1000 if kind == "Ppm" else 100
+        labels = ["ppm" if kind == "Ppm" else "lx"]
+        kind = "Value"
+    elif kind in ("Value", "UnitFrom", "Input"):
         maximum = options.pop("Max", None)
         scale = options.pop("Scale", 1)
         if len(labels) != 1 or scale not in (1, 10, 100, 1000):
@@ -67,11 +85,16 @@ def expose(row: dict, ops: Operations, text: str) -> None:
             labels.append(scale)
             step = options.pop("Step", 1)
     elif kind == "Switch" and not labels:
-        maximum = 1
+        maximum = options.pop("OnCode", 1)
+        if maximum != 1:
+            if maximum < 2 or typ != dictionary()[0]["Uint16"]:
+                raise ValueError("Expected a nonzero Uint16 switch code")
+            conversion = "OnCode"
+            step = maximum
     elif kind == "Flags" and labels:
         maximum = (1 << len(labels)) - 1
     elif kind in ("Status", "Select") and labels:
-        maximum = len(labels) - 1
+        maximum = minimum + len(labels) - 1
     elif kind == "NonZero" and len(labels) == 2:
         maximum = options.pop("Max", None)
     else:
@@ -79,13 +102,15 @@ def expose(row: dict, ops: Operations, text: str) -> None:
     types = dictionary()[0]
     limits = {types["Uint8"]: 255, types["Enum8"]: 255, types["Uint16"]: 65535,
               types["Bitmap16"]: 65535, types["Int16"]: 32767}
-    if options or maximum is None or not 0 <= maximum <= limits.get(typ, -1):
+    limits.update({types["Bitmap8"]: 255, types["Float32"]: 1000000 if standard == "Ppm" else -1})
+    if options or maximum is None or not 0 <= minimum <= maximum <= limits.get(typ, -1):
         raise ValueError(f"Invalid bounds or options for {key}")
     row["views"].append(["status" if kind == "NonZero" else kind.lower(), key, label, *labels])
-    row["converters"].append(dict(group=group, name=name, key=key, maximum=maximum, scale=scale,
-                                  conversion="NonZero" if kind == "NonZero" else "Numeric"))
+    if typ == types["Int16"]:
+        minimum = -maximum
+    row["converters"].append(dict(group=group, name=name, key=key, minimum=minimum, maximum=maximum,
+                                  scale=scale, conversion=conversion, standard=bool(standard)))
     if endpoint is not None:
-        minimum = -maximum if typ == types["Int16"] else 0
         row["controls"].append(["WRITE", [key, endpoint, cluster, manufacturer, attr, typ, minimum, maximum, step]])
 
 

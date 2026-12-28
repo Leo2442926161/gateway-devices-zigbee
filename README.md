@@ -26,6 +26,10 @@ See [a standard sensor](devices/sonoff/snzb_02.cpp), [a custom door contact](dev
 
 See the [HS1SA-E-PLUS adapter](devices/heiman/hs1sa_e_plus.cpp) for binding, reporting configuration, initial reads, smoke measurements and explicit command encoding. Read the [transport contract](docs/adapters.md#bind-configure-reporting-and-read-initial-values) before using these operations.
 
+## Check feature coverage
+
+Run `python3 -B tools/coverage_report.py --compare build/properties.csv` to compare the public catalog with compiled state, refresh and write or action declarations. Inspect channel differences manually. A matching name and access mask do not verify the payload, reporting schedule, nested options or device firmware. See the [CO alarm](devices/heiman/hs1ca_e_plus.cpp) and its [synthetic frames](tests/heiman/hs1ca_e_plus.json).
+
 ## Manufacturer data points
 
 The [DP guide](docs/adapters.md#data-points-on-cluster-0xef00) covers typed values, multi-point frames, writes, transactions, device-wide queries and time responses. Run `python3 -B tools/watch.py --profile tuya.07p4 --once` for the [four-channel sample](devices/tuya/07p4.cpp). Logical channels share a physical endpoint. Keep unverified settings passive.

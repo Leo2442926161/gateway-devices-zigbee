@@ -2,6 +2,9 @@
 #include "ZigbeeZcl.h"
 
 #include <algorithm>
+#include <cmath>
+#include <cstring>
+#include <limits>
 #include <iterator>
 
 namespace zigbee {
@@ -127,12 +130,16 @@ enum class Conversion : uint8_t
 {
     Numeric,
     NonZero,
+    Ppm,
+    Lux,
+    OnCode,
 };
 
 struct ReportField
 {
     zcl::Attribute attribute;
     const char * name;
+    int32_t minimum;
     int32_t maximum;
     uint16_t divisor = 1;
     Conversion conversion = Conversion::Numeric;
@@ -175,7 +182,7 @@ std::optional<Reading> DecodeSensorReports(const Profile & profile, uint16_t clu
         }
         zcl.remove_prefix(2);
     }
-    else if (control != 0x08 || (cluster != zcl::PowerConfiguration::Id && cluster != zcl::TemperatureMeasurement::Id && cluster != zcl::IasZone::Id))
+    else if (control != 0x08)
     {
         return std::nullopt;
     }
@@ -214,6 +221,7 @@ std::optional<Reading> DecodeSensorReports(const Profile & profile, uint16_t clu
         size_t width = 0;
         switch (static_cast<zcl::Type>(type))
         {
+        case zcl::Type::Bitmap8:
         case zcl::Type::Uint8:
         case zcl::Type::Enum8:
             width = 1;
@@ -223,6 +231,9 @@ std::optional<Reading> DecodeSensorReports(const Profile & profile, uint16_t clu
         case zcl::Type::Int16:
         case zcl::Type::Enum16:
             width = 2;
+            break;
+        case zcl::Type::Float32:
+            width = 4;
             break;
         case zcl::Type::IeeeAddress:
             width = 8;
@@ -244,34 +255,57 @@ std::optional<Reading> DecodeSensorReports(const Profile & profile, uint16_t clu
                 current = DecodeZone(profile, property, word(data));
             }
         }
-        else if (cluster == vendorCluster)
+        else
         {
+            if (cluster != vendorCluster)
+            {
+                current = DecodeAttribute(profile, cluster, id, type, data);
+            }
             for (const auto & field : fields)
             {
                 if (!field.attribute.Matches(cluster, id, type))
                 {
                     continue;
                 }
+                if (property != field.name)
+                {
+                    continue;
+                }
+                if (field.conversion == Conversion::Ppm)
+                {
+                    static_assert(sizeof(float) == 4 && std::numeric_limits<float>::is_iec559);
+                    const uint32_t bits = word(data) | (static_cast<uint32_t>(word(data.substr(2))) << 16);
+                    float fraction;
+                    std::memcpy(&fraction, &bits, sizeof(fraction));
+                    if (!std::isfinite(fraction) || fraction < 0 || fraction > field.maximum / 1000000.0f)
+                    {
+                        return std::nullopt;
+                    }
+                    const auto value = static_cast<int64_t>(fraction * 1000000.0 * field.divisor + 0.5);
+                    current = Reading{ field.name, value, field.divisor };
+                    break;
+                }
                 int32_t raw = width == 1 ? byte(data[0]) : word(data);
                 if (field.attribute.type == zcl::Type::Int16 && raw >= 32768)
                 {
                     raw -= 65536;
                 }
-                if (raw < -field.maximum || raw > field.maximum)
+                if (field.conversion == Conversion::OnCode)
+                {
+                    raw = raw == field.maximum;
+                }
+                if (raw < field.minimum || raw > field.maximum)
                 {
                     return std::nullopt;
                 }
-                if (property == field.name)
+                int64_t value = field.conversion == Conversion::NonZero ? raw != 0 : raw;
+                if (field.conversion == Conversion::Lux && raw != 0)
                 {
-                    const auto value = field.conversion == Conversion::NonZero ? raw != 0 : raw;
-                    current = Reading{ field.name, value, field.divisor };
-                    break;
+                    value = static_cast<int64_t>(std::pow(10.0, (raw - 1) / 10000.0) * field.divisor + 0.5);
                 }
+                current = Reading{ field.name, value, field.divisor };
+                break;
             }
-        }
-        else
-        {
-            current = DecodeAttribute(profile, cluster, id, type, data);
         }
         if (current && current->property == property)
         {

@@ -16,7 +16,7 @@ function formatReading(field, readings, fields) {
     switch (field.widget) {
     case "status":
     case "select":
-        return Number.isInteger(number) ? field.labels[number] ?? unknown : unknown;
+        return Number.isInteger(number) ? field.labels[number - (field.rawMin ?? 0)] ?? unknown : unknown;
     case "switch":
         return ["Off", "On"][number] ?? unknown;
     case "flags":

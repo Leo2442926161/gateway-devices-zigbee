@@ -6,7 +6,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from find import profiles
+from find import profiles, frame_cases
+from coverage_report import compare
+from display import describe
 from zcl import Operations as Declarations, dictionary
 from operations import control_rules, setup_steps
 
@@ -45,6 +47,32 @@ class Operations(unittest.TestCase):
                 ops.parse(kind, args)
         with self.assertRaises(ValueError):
             Declarations().parse("READ", "Endpoint(1), Alarm, SmokeLevel")
+
+    def test_alarm_family(self) -> None:
+        """Each published alarm property must have its expected direction and a working source."""
+        models = {"hs1ca_e_plus": 22, "c1_m": 22, "hm_722esy_e_plus": 22, "hm_636thv_ac_m": 26,
+                  "s1_m": 22, "s1_e": 25, "s1_tl": 25, "s2_e_edge": 23, "sc6": 36}
+        rows = {r["id"]: r for r in profiles()}
+        for model, count in models.items():
+            with self.subTest(model=model):
+                row = rows["heiman." + model]
+                fields = describe(row)
+                checks = compare(row, fields)
+                self.assertEqual(len(checks), count)
+                self.assertEqual(len(fields), count)
+                self.assertEqual([i for i in checks if i["result"] != "matched"], [])
+                for section, cases in frame_cases(row):
+                    positive = {c["property"] for c in cases if c["expected"] is not None}
+                    reads = {args[0] for args in section["gets"]}
+                    commands = {args[0] for _, args in section["controls"]}
+                    for field in describe(section):
+                        key = field["key"]
+                        self.assertEqual(field["hasState"], key in positive, key)
+                        self.assertEqual(field["canGet"], key in reads, key)
+                        self.assertEqual(field["canSet"] or field["canInvoke"], key in commands, key)
+                if model in ("s1_e", "s1_tl"):
+                    endpoints = {f["key"]: f["sourceEndpoint"] for f in fields}
+                    self.assertEqual((endpoints["humidity"], endpoints["humidity_offset"]), (2, 1))
 
     def test_smoke_capabilities(self) -> None:
         """Every advertised state needs a positive replay and every control an encoder."""

@@ -133,7 +133,9 @@ ZB_EXPOSE(Alarm::SmokeLevel, "smoke_level", "Smoke concentration", UnitFrom("smo
 ZB_EXPOSE(Alarm::SirenMode, "siren", "Siren sound", Select("Stop", "Smoke sound", "CO sound"), Write(1))
 ```
 
-Each declaration supplies a typed attribute, stable key, label, converter and optional settings. The build generates the C++ report decoder and optional write encoder. The display catalog uses the same declaration. Choose exactly one report path per model. Use ZB_EXPOSE for one manufacturer cluster with standard power, temperature and IAS reports, or ZB_DECODE for custom frame formats. A generated sensor accepts Uint8, Uint16, Enum8, Bitmap16 and Int16 manufacturer values. Test the correct manufacturer code, malformed records and invalid values.
+Each declaration supplies a typed attribute, stable key, label, converter and optional settings. The build generates the C++ report decoder and optional write encoder. The display catalog uses the same declaration. Choose exactly one report path per model. Use ZB_EXPOSE for one manufacturer cluster with standard power, temperature and IAS reports, or ZB_DECODE for custom frame formats. A generated sensor accepts Uint8, Uint16, Enum8, Bitmap8, Bitmap16 and Int16 manufacturer values. For a standard concentration field use CarbonMonoxideConcentration::MeasuredValue with Ppm(), a verified maximum in ppm and Get(endpoint). The decoder reads a little-endian Float32 fraction and returns thousandths of a ppm. Use Ppm(10) in a reporting rule for a change of ten ppm. Keep the separate IAS alarm bit independent of this reading. See the [CO alarm](../devices/heiman/hs1ca_e_plus.cpp) for a complete example.
+
+IlluminanceMeasurement::MeasuredValue with Lux() converts the logarithmic reading to hundredths of a lux. For a numeric input, Min and Max are raw limits. For a Select, Min specifies the first wire code. A Switch with OnCode uses that exact code for On and zero for Off. Check the [combined alarm](../devices/heiman/sc6.cpp) for examples. Test the correct manufacturer code, malformed records and invalid values.
 
 | Converter | Display and conversion |
 | --- | --- |

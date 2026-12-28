@@ -7,6 +7,66 @@ from find import profiles
 from display import describe
 
 
+def compare(row: dict, fields: list) -> list[dict]:
+    """Match public property names and access bits without assuming a logical channel is an endpoint."""
+    result = []
+    by_key = {}
+    for field in fields:
+        for key in (field["key"], *field.get("aliases", [])):
+            by_key.setdefault(key, []).append(field)
+    for group in row["capabilities"]:
+        for item in ([group] if "property" in group else group.get("features", [])):
+            key = item.get("property")
+            if not key:
+                continue
+            wanted = item.get("access", 0)
+            matches = by_key.get(key, [])
+            channel = item.get("endpoint", group.get("endpoint"))
+            actual = 0
+            widget = ""
+            if len(matches) > 1:
+                reason = "ambiguous"
+            elif not matches:
+                reason = "check channel" if channel else "missing property"
+            else:
+                field, = matches
+                widget = field["widget"]
+                actual = (int(field["hasState"] or widget == "event") |
+                          (2 if field["canSet"] or field["canInvoke"] else 0) |
+                          (4 if field["canGet"] else 0))
+                reason = "check channel" if channel and field.get("channel") != channel else (
+                    "access differs" if actual != wanted else "matched")
+            result.append(dict(key=key, channel=channel or "", widget=widget, expected=wanted,
+                               actual=actual, result=reason))
+    return result
+
+
+def comparison(rows: list, output: Path) -> None:
+    """Export one row per catalog property and distinguish unmatched names from access gaps."""
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("w", encoding="ascii", errors="backslashreplace", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(["product", "conditional", "property", "channel", "widget", "catalog", "implemented",
+                         "missing", "additional", "result"])
+
+        def directions(mask: int) -> str:
+            return " ".join(name for bit, name in [(1, "state/event"), (2, "set/invoke"), (4, "get")] if mask & bit)
+
+        def safe(value: str) -> str:
+            return "'" + value if value.lstrip().startswith(("=", "+", "-", "@")) else value
+
+        for row in rows:
+            prefix = [row["id"], int(row["conditional"])]
+            items = compare(row, describe(row))
+            if not items:
+                writer.writerow([*prefix, "", "", "", "", "", "", "", "no catalog properties"])
+            for item in items:
+                expected, actual = item["expected"], item["actual"]
+                writer.writerow([*prefix, safe(item["key"]), safe(item["channel"]), item["widget"],
+                                 directions(expected), directions(actual), directions(expected & ~actual),
+                                 directions(actual & ~expected), item["result"]])
+
+
 def inventory(rows: list, output: Path) -> None:
     """Compare implemented operations with public property names for manual review."""
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -51,6 +111,14 @@ def _report(rows: list) -> str:
     for flag in ("hasState", "canGet", "canSet", "canInvoke"):
         counts = [sum(f[flag] for f in items) for items in fields.values()]
         lines.append(f"| {flag} | {sum(bool(n) for n in counts)} | {sum(counts)} |")
+    checks = [compare(row, fields[row["id"]]) for row in rows]
+    matched = sum(bool(items) and all(i["result"] == "matched" for i in items) for items in checks)
+    empty = sum(not items for items in checks)
+    lines.extend(["", "## Catalog comparison", "",
+                  f"{matched} products match every listed property name and access mask. "
+                  f"{len(rows) - matched - empty} need review. {empty} have no catalog properties.",
+                  "This comparison does not verify hardware, units, composite children or optional firmware behavior.",
+                  "Run `python3 -B tools/coverage_report.py --compare build/properties.csv` for details."])
     point_rows = [r for row in rows for r in row["endpoints"] or [row] if r["dp"]]
     writable_points = [sum(dp["field"]["canSet"] for dp in r["dp"].values()) for r in point_rows]
     lines.extend(["", "## Manufacturer data points", "",
@@ -88,8 +156,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, nargs="?", default=Path("build/coverage.md"))
     parser.add_argument("--inventory", type=Path)
+    parser.add_argument("--compare", type=Path)
     args = parser.parse_args()
     rows = list(profiles())
+    if args.compare:
+        comparison(rows, args.compare)
     if args.inventory:
         inventory(rows, args.inventory)
     args.output.parent.mkdir(exist_ok=True, parents=True)

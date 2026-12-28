@@ -83,13 +83,15 @@ def generate(path: Path, selected: str) -> None:
                 namespace += f"::ep_{row['endpoint']}"
             declarations.extend([f"namespace {namespace} {{", f'#include "devices/{vendor}/{model}.cpp"'])
             if row["converters"]:
-                vendor_group = row["converters"][0]["group"]
+                vendor_group = next((f["group"] for f in row["converters"] if not f["standard"]), None)
+                vendor = f"{vendor_group}::Id, {vendor_group}::Manufacturer" if vendor_group else "0xffff, 0"
                 declarations.extend(["ZB_DECODE", "{", "    static constexpr ReportField fields[] = {"])
                 for field in row["converters"]:
-                    declarations.append('        { %(group)s::%(name)s, "%(key)s", %(maximum)d, %(scale)d, '
-                                        'Conversion::%(conversion)s },' % field)
+                    prefix = "zcl::" if field["standard"] else ""
+                    declarations.append('        { ' + prefix + '%(group)s::%(name)s, "%(key)s", %(minimum)d, '
+                                        '%(maximum)d, %(scale)d, Conversion::%(conversion)s },' % field)
                 declarations.extend(["    };", "    return DecodeSensorReports(profile, cluster, zcl, property, "
-                                     f"{vendor_group}::Id, {vendor_group}::Manufacturer, fields);", "}"])
+                                     f"{vendor}, fields);", "}"])
             declarations.append("}")
             decoder = namespace + "::Decode"
         plan = 0

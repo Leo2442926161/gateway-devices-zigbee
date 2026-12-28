@@ -158,8 +158,8 @@ function render() {
             if (f.widget === "select") {
                 input = add(edit, "select");
                 input.add(new Option("Choose", ""));
-                f.labels.forEach((text, i) => input.add(new Option(text, i)));
-                input.value = current === "Unavailable" ? "" : String(f.labels.indexOf(current));
+                f.labels.forEach((text, i) => input.add(new Option(text, i + f.rawMin)));
+                input.value = current === "Unavailable" ? "" : String(f.labels.indexOf(current) + f.rawMin);
             } else if (f.widget === "switch") {
                 input = add(edit, "input");
                 input.type = "checkbox";
@@ -188,7 +188,7 @@ function render() {
         button.setAttribute("aria-label", "Preview " + name);
         button.disabled = f.widget === "slider" || Boolean(input?.disabled);
         button.onclick = () => {
-            const value = input?.type === "checkbox" ? Number(input.checked) : input?.value;
+            const value = input?.type === "checkbox" ? Number(input.checked) * f.rawMax : input?.value;
             const raw = input?.disabled ? null : commandInput(f, value);
             el("result").textContent = raw === null ? "Choose a valid value within the range and step." :
                 "Preview only / " + f.key + " = " + raw + " / " + route + ". No command sent.";

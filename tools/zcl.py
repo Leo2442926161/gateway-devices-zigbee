@@ -125,6 +125,7 @@ class Operations:
             unit = {("PowerConfiguration", "BatteryPercentageRemaining"): "HalfPercent",
                     ("PowerConfiguration", "BatteryVoltage"): "Decivolts",
                     ("TemperatureMeasurement", "MeasuredValue"): "CentiCelsius",
+                    ("CarbonMonoxideConcentration", "MeasuredValue"): "Ppm",
                     ("RelativeHumidityMeasurement", "MeasuredValue"): "CentiPercent"}.get((name, field), "RawChange")
             prefix.append(_unit(change, unit))
         return prefix

@@ -86,6 +86,31 @@ bool ConfirmUntilFailure(void * context, const Request & request)
     return calls != 4 && request.operation != Operation::Write && request.operation != Operation::Command;
 }
 
+bool CheckCarbonMonoxide(const Profile & profile)
+{
+    constexpr auto cluster = zcl::CarbonMonoxideConcentration::Id;
+    if (!Matches(SetupStep(profile, 6, 7), Operation::Report, cluster,
+                 { 0, 7, 6, 0, 0, 0, 0x39, 1, 0, 0x40, 0x38, 0xac, 0xc5, 0x27, 0x37 }) ||
+        !Matches(EncodeRead(profile, "co", 8), Operation::Read, cluster, { 0, 8, 0, 0, 0 }) ||
+        !Matches(EncodeRead(profile, "alarm_state", 8), Operation::Read, 0xfc90, { 4, 11, 18, 8, 0, 19, 0 }) ||
+        !Matches(EncodeCommand(profile, "identify", 1, 7), Operation::Command, 3, { 1, 7, 0, 3, 0 }) ||
+        !Matches(EncodeCommand(profile, "trigger_selftest", 1, 7), Operation::Command, 1280, { 1, 7, 2, 1, 1 }) ||
+        !Matches(EncodeCommand(profile, "temporary_mute", 1, 7), Operation::Write, 0xfc90,
+                 { 4, 11, 18, 7, 2, 8, 0, 0x20, 1 }) ||
+        !Matches(EncodeCommand(profile, "heartbeat_indicator", 0, 7), Operation::Write, 0xfc90,
+                 { 4, 11, 18, 7, 2, 4, 16, 0x20, 0 }) ||
+        !Matches(EncodeCommand(profile, "temperature_offset", -150, 7), Operation::Write, 0xfc90,
+                 { 4, 11, 18, 7, 2, 13, 16, 0x29, 0x6a, 0xff }) ||
+        !Matches(EncodeCommand(profile, "siren_for_automation_only", 2, 7), Operation::Write, 0xfc90,
+                 { 4, 11, 18, 7, 2, 18, 0, 0x30, 2 }))
+    {
+        return false;
+    }
+    return !EncodeCommand(profile, "co", 0, 1) && !EncodeRead(profile, "carbon_monoxide", 1) &&
+        !EncodeCommand(profile, "siren_for_automation_only", 3, 1) &&
+        !EncodeCommand(profile, "temperature_offset", 1510, 1) && !EncodeCommand(profile, "temperature_offset", 5, 1);
+}
+
 bool CheckSmokeAlarm(const Profile & profile)
 {
     if (!Matches(EncodeRead(profile, "siren", 9), Operation::Read, 0xfc90, { 4, 11, 18, 9, 0, 18, 0 }) ||
@@ -204,6 +229,23 @@ bool CheckSecretExample(const Profile & product)
 
 int main()
 {
+    for (auto id : { "heiman.hs1ca_e_plus", "heiman.c1_m", "heiman.hm_722esy_e_plus" })
+    {
+        const auto * co = FindProfile(id);
+        if (co && !CheckCarbonMonoxide(*co))
+        {
+            return 1;
+        }
+    }
+    const auto * sc6 = FindProfile("heiman.sc6");
+    if (sc6 && (!Matches(EncodeCommand(*sc6, "radar_learning_reset", 65535, 1), Operation::Write, 0xfc90,
+                         { 4, 11, 18, 1, 2, 39, 0, 0x21, 0xff, 0xff }) ||
+                !Matches(EncodeCommand(*sc6, "unoccupied_delay", 20, 1), Operation::Write, 1030,
+                         { 0, 1, 2, 16, 0, 0x21, 20, 0 }) ||
+                EncodeCommand(*sc6, "work_mode", 0, 1) || EncodeCommand(*sc6, "radar_learning", 65535, 1)))
+    {
+        return 1;
+    }
     const auto * panel = FindProfile("demo.panel");
     const auto * dpSwitch = FindProfile("tuya.07p4");
     if ((panel && !CheckDpPanel(*panel)) || (dpSwitch && !CheckDpSwitch(*dpSwitch)))

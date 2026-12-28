@@ -58,6 +58,9 @@ def setup_steps(row: dict) -> list[str]:
                 width = 1 + (typ & 1)
                 _integer(delta, 0, (1 << (8 * width - int(typ >= 0x28))) - 1)
                 data += delta.to_bytes(width, "little")
+            elif typ == 0x39 and (cluster, attr, code) == (0x040c, 0, 0):
+                ppm, = change
+                data += struct.pack("<f", _integer(ppm, 0, 1000000) / 1000000)
             elif typ not in (0x10, 0x18, 0x19, 0x30) or change:
                 raise ValueError("Unsupported type or change for a discrete value")
             key = (ep, cluster, kind, code, attr)
@@ -88,7 +91,8 @@ def control_rules(row: dict) -> list[str]:
             low, high, step, width = 1, 1, 1, 0
         else:
             code, attr, typ, low, high, step = args
-            width, floor, ceiling = {0x20: (1, 0, 254), 0x30: (1, 0, 254),
+            width, floor, ceiling = {0x20: (1, 0, 254), 0x30: (1, 0, 254), 0x18: (1, 0, 255),
+                                     0x21: (2, 0, 65535),
                                      0x29: (2, -32767, 32767)}[typ]
             _integer(low, floor, ceiling)
             _integer(high, low, ceiling)

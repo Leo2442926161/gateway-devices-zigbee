@@ -84,7 +84,8 @@ def _field(kind: str, key: str, label: str, *args, controls: dict) -> dict:
         field.update(access="invoke" if kind == "button" else "readWrite", confirm=True, endpoint=values[1])
         if kind != "button":
             low, high, step = values[-3:]
-            if kind in ("select", "switch") and (low, high, step) != (0, 1 if kind == "switch" else len(args)-1, 1):
+            if ((kind == "select" and (high - low != len(args) - 1 or step != 1)) or
+                    (kind == "switch" and (low != 0 or high != step))):
                 raise ValueError(f"Options disagree with encoder for {key}")
             field.update(rawMin=low, rawMax=high, rawStep=step)
     return field

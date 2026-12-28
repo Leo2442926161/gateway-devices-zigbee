@@ -10,10 +10,16 @@ The columns list implemented rules and the number of manufacturer data points. E
 
 | Capability | Products | Fields |
 | --- | ---: | ---: |
-| hasState | 4422 | 14062 |
-| canGet | 2121 | 4529 |
-| canSet | 2833 | 7866 |
-| canInvoke | 881 | 882 |
+| hasState | 4422 | 14219 |
+| canGet | 2122 | 4695 |
+| canSet | 2842 | 7914 |
+| canInvoke | 882 | 892 |
+
+## Catalog comparison
+
+345 products match every listed property name and access mask. 4439 need review. 32 have no catalog properties.
+This comparison does not verify hardware, units, composite children or optional firmware behavior.
+Run `python3 -B tools/coverage_report.py --compare build/properties.csv` for details.
 
 ## Manufacturer data points
 
@@ -690,13 +696,13 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | haozee.hz_wt02 | 0 | 0 | 0 | state |
 | heat_decor.hd_t1000 | 0 | 0 | 0 | current_heating_setpoint, max_air_temperature, max_floor_temperature, deadzone_temperature, window_detection_time, window_detection_temperature, window_detection_recovery_time, work_mode |
 | heatit.1444420 | 0 | 0 | 0 | brightness, state |
-| heiman.c1_m | 0 | 0 | 0 | identify |
+| heiman.c1_m | 4 | 3 | 7 | EP1 identify, EP1 trigger_selftest, EP1 temporary_mute, EP1 heartbeat_indicator, EP1 siren_for_automation_only, EP1 temperature_offset |
 | heiman.d1_e | 0 | 0 | 0 | identify |
 | heiman.h1_e | 0 | 0 | 0 | identify |
 | heiman.hm_5ha_e | 0 | 0 | 0 | identify |
-| heiman.hm_636thv_ac_m | 0 | 0 | 0 | identify |
-| heiman.hm_722esy_e_plus | 0 | 0 | 0 | identify |
-| heiman.hs1ca_e_plus | 0 | 0 | 0 | identify |
+| heiman.hm_636thv_ac_m | 5 | 4 | 9 | EP1 identify, EP1 trigger_selftest, EP1 temporary_mute, EP1 heartbeat_indicator, EP1 siren_for_automation_only, EP1 temperature_offset |
+| heiman.hm_722esy_e_plus | 4 | 3 | 7 | EP1 identify, EP1 trigger_selftest, EP1 temporary_mute, EP1 heartbeat_indicator, EP1 siren_for_automation_only, EP1 temperature_offset |
+| heiman.hs1ca_e_plus | 4 | 3 | 7 | EP1 identify, EP1 trigger_selftest, EP1 temporary_mute, EP1 heartbeat_indicator, EP1 siren_for_automation_only, EP1 temperature_offset |
 | heiman.hs1rgb | 0 | 0 | 0 | brightness, color_temp, state |
 | heiman.hs1rm_e | 0 | 0 | 0 | EP1 state, EP2 state |
 | heiman.hs1sa_e_lover | 0 | 0 | 0 | identify |
@@ -719,11 +725,12 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | heiman.hs8mls_ef1_3_0 | 0 | 0 | 0 | state |
 | heiman.hs_720es_zb | 0 | 0 | 0 | identify |
 | heiman.l1_e | 0 | 0 | 0 | identify |
-| heiman.s1_e | 0 | 0 | 0 | identify |
-| heiman.s1_m | 0 | 0 | 0 | identify |
-| heiman.s1_tl | 0 | 0 | 0 | identify |
+| heiman.s1_e | 4 | 3 | 8 | EP1 shielding_sensor_detection, EP1 humidity_offset, EP1 identify, EP1 trigger_selftest, EP1 temporary_mute, EP1 heartbeat_indicator, EP1 siren_for_automation_only, EP1 temperature_offset |
+| heiman.s1_m | 3 | 2 | 6 | EP1 identify, EP1 trigger_selftest, EP1 temporary_mute, EP1 heartbeat_indicator, EP1 siren_for_automation_only, EP1 temperature_offset |
+| heiman.s1_tl | 4 | 3 | 8 | EP1 shielding_sensor_detection, EP1 humidity_offset, EP1 identify, EP1 trigger_selftest, EP1 temporary_mute, EP1 heartbeat_indicator, EP1 siren_for_automation_only, EP1 temperature_offset |
 | heiman.s1_tl_ai | 0 | 0 | 0 | identify |
-| heiman.s2_e_edge | 0 | 0 | 0 | identify |
+| heiman.s2_e_edge | 3 | 2 | 6 | EP1 shielding_sensor_detection, EP1 identify, EP1 trigger_selftest, EP1 temporary_mute, EP1 heartbeat_indicator, EP1 siren_for_automation_only, EP1 temperature_offset |
+| heiman.sc6 | 6 | 5 | 12 | EP1 unoccupied_delay, EP1 radar_detection_max_range, EP1 illuminance_threshold, EP1 sensitivity_level, EP1 work_mode, EP1 radar_learning, EP1 radar_learning_reset, EP1 identify, EP1 trigger_selftest, EP1 temporary_mute, EP1 heartbeat_indicator, EP1 siren_for_automation_only, EP1 temperature_offset |
 | heimgard_technologies.hc_iwdim_1 | 0 | 0 | 0 | brightness, state |
 | heimgard_technologies.hc_iwswi_1 | 0 | 0 | 0 | state |
 | hej.glsk3zb_1711 | 0 | 0 | 0 | state |
@@ -4458,7 +4465,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [heiman.s1_tl](../devices/heiman/s1_tl.cpp) | battery, humidity, low_battery, smoke, temperature, test | 0 | 11 |
 | [heiman.s1_tl_ai](../devices/heiman/s1_tl_ai.cpp) | battery, humidity, low_battery, smoke, temperature, test | 0 | 12 |
 | [heiman.s2_e_edge](../devices/heiman/s2_e_edge.cpp) | battery, low_battery, smoke, tamper, temperature, test | 0 | 9 |
-| [heiman.sc6](../devices/heiman/sc6.cpp) | battery, humidity, low_battery, temperature | 0 | 17 |
+| [heiman.sc6](../devices/heiman/sc6.cpp) | battery, humidity, low_battery, smoke, temperature, test | 0 | 17 |
 | [heimgard_technologies.hc_bpw4_1](../devices/heimgard_technologies/hc_bpw4_1.cpp) | action_stop, battery | 0 | 27 |
 | [heimgard_technologies.hc_iwdim_1](../devices/heimgard_technologies/hc_iwdim_1.cpp) | level, switch | 0 | 8 |
 | [heimgard_technologies.hc_iwswi_1](../devices/heimgard_technologies/hc_iwswi_1.cpp) | switch | 0 | 2 |
