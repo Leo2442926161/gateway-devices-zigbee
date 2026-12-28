@@ -9,6 +9,30 @@ namespace zigbee {
 
 struct Profile;
 
+enum class Operation : uint8_t
+{
+    Bind,
+    Report,
+    Read,
+    Command,
+    Write,
+};
+
+struct Request
+{
+    Operation operation;
+    uint8_t endpoint;
+    uint16_t cluster;
+    uint8_t size;
+    uint8_t zcl[32]; // Bind uses the caller's destination and no ZCL payload.
+};
+
+// Missing steps return nullopt. The caller owns progress, timeouts and matching responses.
+std::optional<Request> SetupStep(const Profile & profile, size_t index, uint8_t sequence);
+using Confirm = bool (*)(void * context, const Request & request);
+bool Configure(const Profile & profile, size_t & next, uint8_t & sequence, Confirm confirm, void * context);
+std::optional<Request> EncodeCommand(const Profile & profile, std::string_view property, int32_t value, uint8_t sequence);
+
 struct Reading
 {
     std::string_view property;

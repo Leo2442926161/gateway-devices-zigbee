@@ -10,6 +10,8 @@ from find import profiles
 
 # Operation, cluster, attribute/command/status, type, bytes, property, numerator, divisor.
 CASES = {
+    "smoke": "zone 0 1 0 00 smoke 1 1",
+    "test": "zone 0 256 0 00 test 1 1",
     "switch": "attr 6 0 16 01 state 1 1",
     "level": "attr 8 0 32 2b brightness 43 1",
     "mired": "attr 768 7 33 2201 color_temp 290 1",
@@ -61,6 +63,11 @@ def _cases(row: dict):
         yield "message " + name
     for rule in row["decoders"]:
         yield CASES[rule]
+        if not custom and rule in ("battery", "temperature", "humidity"):
+            _, cluster, attr, typ, raw, field, value, divisor = CASES[rule].split()
+            data = int(attr).to_bytes(2, "little").hex() + "00" + f"{int(typ):02x}" + raw
+            yield f"frame {cluster} 0 0 180101{data} {field} {value} {divisor}"
+            yield f"frame {cluster} 0 0 180101{data[:4]}86 {field} 0 0"
     for number, field, divisor in row["points"]:
         if divisor:
             yield f"point 0 {number} 2 000001a5 {field} 421 {divisor}"

@@ -4,6 +4,16 @@
 
 The columns list implemented rules and the number of manufacturer data points. Each ID corresponds to one adapter file.
 
+## Setup and controls
+
+Counts describe compiled requests. Device acceptance requires a matching response.
+
+| Product | Bind | Report | Read groups | Controls |
+| --- | ---: | ---: | ---: | --- |
+| heiman.hs1sa_e_plus | 3 | 2 | 6 | identify, trigger_selftest, temporary_mute, heartbeat_indicator, siren, siren_for_automation_only, temperature_offset |
+| heiman.hs3ds | 1 | 1 | 1 | - |
+| sonoff.snzb_02 | 3 | 4 | 2 | - |
+
 ## Pending value decoders
 
 | Product ID | Decoders | Points | Message types |
@@ -1432,7 +1442,7 @@ The columns list implemented rules and the number of manufacturer data points. E
 | [heiman.hs1rm_e](../devices/heiman/hs1rm_e.cpp) | switch | 0 | 8 |
 | [heiman.hs1sa_e](../devices/heiman/hs1sa_e.cpp) | battery, low_battery, tamper, voltage | 0 | 5 |
 | [heiman.hs1sa_e_lover](../devices/heiman/hs1sa_e_lover.cpp) | battery, low_battery | 0 | 7 |
-| [heiman.hs1sa_e_plus](../devices/heiman/hs1sa_e_plus.cpp) | battery, low_battery, tamper, temperature, voltage | 0 | 9 |
+| [heiman.hs1sa_e_plus](../devices/heiman/hs1sa_e_plus.cpp) | battery, low_battery, smoke, tamper, temperature, test, voltage | 0 | 9 |
 | [heiman.hs1vs_ef](../devices/heiman/hs1vs_ef.cpp) | battery, low_battery, tamper, voltage | 0 | 3 |
 | [heiman.hs1vs_n](../devices/heiman/hs1vs_n.cpp) | battery, low_battery, tamper, voltage | 0 | 3 |
 | [heiman.hs1wl_hs3wl](../devices/heiman/hs1wl_hs3wl.cpp) | battery, low_battery, tamper, voltage | 0 | 3 |

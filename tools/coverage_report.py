@@ -16,6 +16,15 @@ def _report(rows: list) -> str:
              f"{len(pending)} have no value decoder. No hardware verification is implied.", "",
              "The columns list implemented rules and the number of manufacturer data points. "
              "Each ID corresponds to one adapter file."]
+    lines.extend(["", "## Setup and controls", "",
+                  "Counts describe compiled requests. Device acceptance requires a matching response.", "",
+                  "| Product | Bind | Report | Read groups | Controls |", "| --- | ---: | ---: | ---: | --- |"])
+    for row in rows:
+        if row["setup"] or row["controls"]:
+            ops = [kind for kind, _ in row["setup"]]
+            controls = ", ".join(fields[0] for _, fields in row["controls"]) or "-"
+            lines.append(f"| {row['id']} | {ops.count('BIND')} | {ops.count('REPORT')} | "
+                         f"{ops.count('READ')} | {controls} |")
     for heading, group in [("Pending value decoders", pending), ("Partial decoders", active)]:
         lines.extend(["", "## " + heading, "", "| Product ID | Decoders | Points | Message types |",
                       "| --- | --- | ---: | ---: |"])

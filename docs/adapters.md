@@ -125,7 +125,7 @@ Put ZB_DECODE last. The generated function receives `const Profile & profile`, `
 
 Call `zigbee::DecodeFrame(*profile, cluster, zcl, property)` after independent device and endpoint validation. The numeric cluster is separate. The first ZCL byte is frame control, followed by any manufacturer code, the sequence number, command and payload. Reject wrong direction, lengths, types and units. Delegate standard clusters to DecodeStandardFrame(profile, cluster, zcl, property) when appropriate. Never call DecodeFrame recursively.
 
-The shared path handles one server-to-client Report Attributes record with frame control 08 or 18 and command 0A. Compound reports, read responses and extensions require explicit parsing or a verified extracted-field call.
+The shared path handles one server-to-client report or successful read record with frame control 08 or 18 and command 0A or 01. Compound reports and extensions require explicit parsing or a verified extracted-field call.
 
 ### Tests
 
@@ -141,3 +141,50 @@ ZB_TEST arguments are decimal cluster ID, full hexadecimal ZCL bytes, property, 
 Run `python3 -B tools/watch.py --profile demo.air --once` for this example. Inspect [HS3DS](../devices/heiman/hs3ds.cpp) and its [frame tests](../tests/heiman/hs3ds.json) for a device that combines standard fields and cluster commands.
 
 Synthetic replay does not cover installation, configuration, firmware differences, calibration or hardware verification. Input interpretation never grants permission to control equipment.
+
+## Bind, configure reporting and read initial values
+
+Keep the declarations in the product file above ZB_DECODE. The build validates and encodes them in order. Use only verified endpoints. Do not infer a binding, a reporting interval or write access from a decoder name.
+
+```cpp
+ZB_BIND(1, 0x0402)
+ZB_REPORT(1, 0x0402, 0, 0x0000, 0x29, 10, 3600, 100)
+ZB_READ(1, 0x0402, 0, 0x0000)
+```
+
+* ZB_BIND(endpoint, cluster) describes a ZDO bind operation. The calling transport supplies the verified source identity, destination identity and destination endpoint. A bind request has size zero. Never send it as an empty ZCL frame.
+* ZB_REPORT(endpoint, cluster, manufacturer, attribute, type, minSeconds, maxSeconds, change) configures server reports. Zero manufacturer selects standard ZCL. The change is in native attribute units. For the temperature example above, 100 means one degree Celsius. Omit change for discrete attributes such as type 0x10. Supported analog types are 0x20, 0x21, 0x28 and 0x29. Discrete types are 0x10, 0x18, 0x19 and 0x30.
+* ZB_READ(endpoint, cluster, manufacturer, attribute, ...) requests attributes in one command. Keep each complete ZCL frame within 32 bytes. Split longer lists and manufacturer-specific reads into separate declarations.
+
+For an asynchronous transport, call zigbee::SetupStep(profile, index, sequence) starting at index zero. A missing step means no more declarations. Preserve a separate index per device. For reports and reads, send exactly request.size bytes from request.zcl to request.endpoint on request.cluster. Wait for a response matching the device, endpoint, operation and transaction. Inspect individual attribute statuses. Advance only on success. Timeouts and failures require an explicit retry or a reported failure. A successful bind does not prove a device reports values.
+
+For synchronous tests or an independent worker, zigbee::Configure(profile, next, sequence, confirm, context) invokes a callback with the same requests. Start next at zero. Return true from the callback only after confirmation. False stops at the failed step and retains the index for retry. Each attempt consumes a sequence value. A missing plan returns false. The library opens no transport.
+
+## Explicit commands
+
+ZB_COMMAND("name", endpoint, cluster, command, payload...) defines a fixed client command triggered by value 1. ZB_WRITE("name", endpoint, cluster, manufacturer, attribute, type, minimum, maximum, step) declares a writable numeric field. The supported types are unsigned byte 0x20, enum 0x30 and signed 16-bit 0x29. Limits and steps use raw integer units.
+
+Call zigbee::EncodeCommand(profile, name, value, sequence) only after independently authorizing the request. Unsupported operations and invalid values return no request. The encoder never sends a command. A request does not confirm a new reading. Process a matching response or read back the value. Setup cannot start a siren or silence an alarm.
+
+## Heiman HS1SA-E-PLUS
+
+[Source](../devices/heiman/hs1sa_e_plus.cpp) and [synthetic fixtures](../tests/heiman/hs1sa_e_plus.json). The plan assumes endpoint 1. It binds power, manufacturer and temperature clusters, configures battery and temperature reporting, then reads six groups. The battery change is 10 half-percent units. Temperature change is 100 hundredths of a degree. Verify actual intervals on the device.
+
+The model accepts IAS Zone notifications, successful reads and reports. The extended cluster is 0xFC90 with manufacturer code 0x120B. Pass the full frame to DecodeFrame. Send the same frame to the decoder for each requested property. The decoder checks all record boundaries before returning. For example, cluster 0xFC90 with bytes 1C 0B 12 01 0A 16 00 20 7B 18 00 20 01 17 00 20 03 yields smoke_level 123/100, smoke_unit 1 and chamber_contamination 3.
+
+| Field | Interpretation |
+| --- | --- |
+| smoke, test, tamper, battery_low | Independent IAS bits 0, 8, 2 and 3. Check the test bit separately. |
+| battery, voltage, temperature | Percent, millivolts and degrees Celsius after division. |
+| smoke_level, smoke_unit | Optical measurement divided by 100. Unit 0 is dB/m and 1 is %ft OBS. Never infer an alarm threshold from this reading. |
+| chamber_contamination | 0 normal, 1 light, 2 medium, 3 critical. |
+| fault_state | Raw mask. Bits 0 through 3 indicate general, open circuit, short circuit and contamination faults. |
+| muted | Raw mask. Bits 0 through 5 indicate general, alarm, fault, battery, end-of-life and warning mute states. |
+| temporary_mute, heartbeat_indicator | Reported booleans. Explicit writes accept 0 or 1. |
+| interconnectable, link_available | Boolean and raw enum views of attribute 0x1007. Keep the enum numeric when the firmware mapping is unknown. |
+| siren_for_automation_only, alias siren | 0 stop, 1 smoke sound, 2 CO sound. Sound selection does not imply detection of either hazard. |
+| temperature_offset | Read in degrees Celsius. Write hundredths from -1500 to 1500 in steps of 10. |
+| reported_packages, rejoin_count, reboot_count | Unsigned counters, accepted range 0 through 60000. |
+| identify, trigger_selftest | Explicit one-shot commands. Value 1 requests identification or a self-test. |
+
+The simulation does not establish hardware compatibility or safety certification. Verify firmware, setup responses, actual reports and physical behavior separately. Keep alarm and sounder control behind an independent authorization decision.

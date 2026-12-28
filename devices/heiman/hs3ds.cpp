@@ -3,6 +3,10 @@ ZB_MODEL("DoorSensor-N")
 ZB_MODEL("DoorSensor-N-3.0")
 ZB_RULES(battery, contact, low_battery, tamper, voltage)
 
+ZB_BIND(1, 0x0001)
+ZB_REPORT(1, 0x0001, 0, 0x0021, 0x20, 3600, 65000, 0)
+ZB_READ(1, 0x0001, 0, 0x0021)
+
 ZB_DECODE
 {
     if (cluster != 0x0500)

@@ -4,11 +4,12 @@ import re
 from pathlib import Path
 
 from find import profiles
+from operations import control_rules, setup_steps
 
 RULES = (
     "switch level mired temperature humidity occupancy battery battery_full voltage local_temperature "
     "heating pressure contact motion contact_attribute motion_attribute lift_inverse lift "
-    "action_on action_off action_toggle action_stop tamper low_battery"
+    "action_on action_off action_toggle action_stop tamper low_battery smoke test"
 ).split()
 
 
@@ -22,6 +23,8 @@ def _validate(row: dict) -> None:
                  ("contact_attribute", "motion_attribute")]:
         if a in rules and b in rules:
             raise ValueError("Ambiguous decoder")
+    if "smoke" in rules and set(rules) & {"contact", "motion", "contact_attribute", "motion_attribute"}:
+        raise ValueError("Conflicting zone semantics")
     if any(not re.fullmatch(r"[A-Za-z0-9_.]{1,128}", s) for s in row["messages"]):
         raise ValueError("Invalid message")
     seen = set()
@@ -40,6 +43,9 @@ def generate(path: Path, selected: str) -> None:
     products = set()
     points = ['    {"", 0, 0},']
     records = []
+    plans = ["    {0, 0, 0, 0},"]
+    requests = ["    {},"]
+    controls = ["    {},"]
     declarations = []
     messages = {}
     active = 0
@@ -64,13 +70,24 @@ def generate(path: Path, selected: str) -> None:
             namespace = f"vendor_{vendor}::model_{model}"
             declarations.extend([f"namespace {namespace} {{", f'#include "devices/{vendor}/{model}.cpp"', "}"])
             decoder = namespace + "::Decode"
-        records.append(f'    {{"{name}", {mask}u, {start}, {len(points)-start}, {group}, {decoder}}},')
+        plan = 0
+        steps, writes = setup_steps(row), control_rules(row)
+        if steps or writes:
+            plan = len(plans)
+            plans.append(f"    {{{len(requests)}, {len(steps)}, {len(controls)}, {len(writes)}}},")
+            requests.extend(f"    {step}," for step in steps)
+            controls.extend(f"    {write}," for write in writes)
+        records.append(f'    {{"{name}", {mask}u, {start}, {len(points)-start}, {group}, {plan}, {decoder}}},')
         active += bool(mask or row["points"] or decoder != "nullptr")
     if not records:
         raise ValueError("No matching profile")
     flags = [f"constexpr uint32_t k{r.title().replace('_', '')} = 1u << {i};" for i, r in enumerate(RULES)]
     groups = [f'    "{s}",' for s in messages]
-    path.write_text("\n".join([*declarations, "namespace {", *flags, "constexpr Point kPoints[] = {", *points, "};",
+    path.write_text("\n".join([*declarations, "namespace {", *flags,
+                              "constexpr Plan kPlans[] = {", *plans, "};",
+                              "constexpr Request kRequests[] = {", *requests, "};",
+                              "constexpr Control kControls[] = {", *controls, "};",
+                              "constexpr Point kPoints[] = {", *points, "};",
                               "constexpr const char * kMessages[] = {", *groups, "};",
                               "constexpr Profile kProfiles[] = {", *records, "};", "} // namespace", ""]))
     print(f"{len(records)} products, {active} with decoder rules, {len(points)-1} data points")

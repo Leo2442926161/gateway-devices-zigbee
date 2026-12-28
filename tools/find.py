@@ -26,7 +26,7 @@ def _device(source: Path, details: dict) -> dict:
     name = source.parent.name + "." + source.stem
     if not re.fullmatch(r"[a-z0-9_]{1,64}\.[a-z0-9_]{1,64}", name):
         raise ValueError(f"Invalid device name {name}")
-    row = dict(id=name, kind="product", matches=[], decoders=[], points=[], cases=[], custom=False,
+    row = dict(id=name, kind="product", matches=[], decoders=[], points=[], cases=[], custom=False, setup=[], controls=[],
                aliases=[], capabilities=[], conditional=False, messages=[])
     row.update(details.get(name, {}))
     for number, line in enumerate(source.read_text(encoding="ascii").splitlines(), 1):
@@ -40,7 +40,13 @@ def _device(source: Path, details: dict) -> dict:
         if not token:
             raise ValueError(f"{source}:{number}: expected a device declaration")
         kind, args = token.groups()
-        if kind == "RULES":
+        if kind in ("BIND", "REPORT", "READ", "WRITE", "COMMAND"):
+            values = []
+            for item in args.split(","):
+                word = item.strip()
+                values.append(json.loads(word) if word.startswith('"') else int(word, 0))
+            row["controls" if kind in ("WRITE", "COMMAND") else "setup"].append([kind, values])
+        elif kind == "RULES":
             row["decoders"].extend(s.strip() for s in args.split(","))
         elif kind == "FINGERPRINT" and args.startswith('R"fp(') and args.endswith(')fp"'):
             row["matches"].append(json.loads(args[5:-4], object_pairs_hook=_unique))

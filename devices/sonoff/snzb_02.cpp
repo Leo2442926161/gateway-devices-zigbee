@@ -7,3 +7,13 @@ ZB_FINGERPRINT(R"fp({"type":"EndDevice","manufacturerName":"eWeLink","modelID":"
 ZB_FINGERPRINT(R"fp({"type":"EndDevice","manufacturerName":"eWeLink","modelID":"DS01","endpoints":[{"ID":1,"profileID":260,"deviceID":770,"inputClusters":[0,3,1026,1029,1],"outputClusters":[3]}]})fp")
 ZB_FINGERPRINT(R"fp({"type":"EndDevice","manufacturerName":"Zbeacon","modelID":"TH01"})fp")
 ZB_RULES(battery, humidity, temperature, voltage)
+
+ZB_BIND(1, 0x0402)
+ZB_BIND(1, 0x0405)
+ZB_BIND(1, 0x0001)
+ZB_REPORT(1, 0x0402, 0, 0, 0x29, 30, 3600, 20)
+ZB_REPORT(1, 0x0405, 0, 0, 0x21, 30, 3600, 100)
+ZB_REPORT(1, 0x0001, 0, 0x0020, 0x20, 3600, 65000, 0)
+ZB_READ(1, 0x0001, 0, 0x0020)
+ZB_REPORT(1, 0x0001, 0, 0x0021, 0x20, 3600, 65000, 0)
+ZB_READ(1, 0x0001, 0, 0x0021)

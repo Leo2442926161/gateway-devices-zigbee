@@ -51,12 +51,16 @@ if(BUILD_ZIGBEE_ADAPTERS)
     add_custom_command(OUTPUT "${registry}"
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tools/profiles.py"
                 "${registry}" "--only=${ZIGBEE_PROFILE}"
-        DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/profile-inputs.txt" ${profiles} tools/find.py tools/profiles.py catalog/details.json
+        DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/profile-inputs.txt" ${profiles} tools/find.py tools/profiles.py tools/operations.py catalog/details.json
         VERBATIM)
     add_library(zigbee_adapters STATIC src/ZigbeeAdapter.cpp "${registry}")
     target_include_directories(zigbee_adapters PRIVATE "${CMAKE_CURRENT_BINARY_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}")
     target_link_libraries(zigbee_adapters PUBLIC devices_zigbee)
     if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
+        add_executable(test_setup tests/Setup.cpp)
+        target_link_libraries(test_setup PRIVATE zigbee_adapters)
+        add_test(NAME setup COMMAND test_setup)
+        add_test(NAME operation_rules COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_operations.py")
         add_executable(test_profiles tests/profiles.cpp)
         target_link_libraries(test_profiles PRIVATE zigbee_adapters)
         add_test(NAME profiles COMMAND "${Python3_EXECUTABLE}" -B

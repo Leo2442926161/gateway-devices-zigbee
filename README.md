@@ -22,6 +22,8 @@ Omit `--once` to rerun on save. The file path supplies the ID. The build discove
 
 See [a standard sensor](devices/sonoff/snzb_02.cpp), [a custom door contact](devices/heiman/hs3ds.cpp) and [a manufacturer data point decoder](devices/automaton/ch8z.cpp). Put optional extra frames in [tests](tests/) or use inline test declarations.
 
+See the [HS1SA-E-PLUS adapter](devices/heiman/hs1sa_e_plus.cpp) for binding, reporting configuration, initial reads, smoke measurements and explicit command encoding. Read the [transport contract](docs/adapters.md#bind-configure-reporting-and-read-initial-values) before using these operations.
+
 ## Find an existing product
 
 ```sh

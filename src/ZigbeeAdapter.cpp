@@ -12,10 +12,38 @@ struct Profile
     uint16_t firstPoint;
     uint8_t pointCount;
     uint16_t group;
+    uint16_t plan;
     FrameDecoder * decoder;
 };
 
 namespace {
+struct Plan
+{
+    uint16_t firstStep;
+    uint16_t steps;
+    uint16_t firstControl;
+    uint16_t controls;
+};
+
+struct Control
+{
+    const char * name;
+    int32_t minimum;
+    int32_t maximum;
+    uint16_t step;
+    uint8_t width;
+    Request request;
+};
+
+Request WithSequence(Request request, uint8_t sequence)
+{
+    if (request.size)
+    {
+        request.zcl[(request.zcl[0] & 4) ? 3 : 1] = sequence;
+    }
+    return request;
+}
+
 struct Point
 {
     const char * property;
@@ -25,6 +53,11 @@ struct Point
 
 } // namespace
 
+#define ZB_BIND(...)
+#define ZB_REPORT(...)
+#define ZB_READ(...)
+#define ZB_COMMAND(...)
+#define ZB_WRITE(...)
 #define ZB_DEVICE(...)
 #define ZB_MODEL(...)
 #define ZB_MATCH(...)
@@ -37,6 +70,11 @@ struct Point
 #define ZB_DECODE std::optional<Reading> Decode([[maybe_unused]] const Profile & profile, uint16_t cluster, \
                                                 std::string_view zcl, [[maybe_unused]] std::string_view property)
 #include "Profiles.inc"
+#undef ZB_BIND
+#undef ZB_REPORT
+#undef ZB_READ
+#undef ZB_COMMAND
+#undef ZB_WRITE
 #undef ZB_DEVICE
 #undef ZB_MODEL
 #undef ZB_MATCH
@@ -81,6 +119,59 @@ constexpr Attribute kAttributes[] = {
     { kMotionAttribute, 0x0500, 2, 0x19, "occupancy", 0, 65534, 1 },
 };
 } // namespace
+
+std::optional<Request> SetupStep(const Profile & profile, size_t index, uint8_t sequence)
+{
+    const auto & plan = kPlans[profile.plan];
+    if (index >= plan.steps)
+    {
+        return std::nullopt;
+    }
+    return WithSequence(kRequests[plan.firstStep + index], sequence);
+}
+
+bool Configure(const Profile & profile, size_t & next, uint8_t & sequence, Confirm confirm, void * context)
+{
+    const auto count = kPlans[profile.plan].steps;
+    if (!confirm || !count || next > count)
+    {
+        return false;
+    }
+    while (next < count)
+    {
+        const auto request = SetupStep(profile, next, sequence++);
+        if (!request || !confirm(context, *request))
+        {
+            return false;
+        }
+        ++next;
+    }
+    return true;
+}
+
+std::optional<Request> EncodeCommand(const Profile & profile, std::string_view property, int32_t value, uint8_t sequence)
+{
+    const auto & plan = kPlans[profile.plan];
+    for (size_t i = 0; i < plan.controls; ++i)
+    {
+        const auto & control = kControls[plan.firstControl + i];
+        if (control.name != property)
+        {
+            continue;
+        }
+        if (value < control.minimum || value > control.maximum || (value - control.minimum) % control.step)
+        {
+            return std::nullopt;
+        }
+        auto request = WithSequence(control.request, sequence);
+        for (size_t j = 0; j < control.width; ++j)
+        {
+            request.zcl[request.size - control.width + j] = static_cast<uint8_t>(static_cast<uint32_t>(value) >> (8 * j));
+        }
+        return request;
+    }
+    return std::nullopt;
+}
 
 size_t ProfileCount()
 {
@@ -135,13 +226,19 @@ std::optional<Reading> DecodeFrame(const Profile & profile, uint16_t cluster, st
 std::optional<Reading> DecodeStandardFrame(const Profile & profile, uint16_t cluster, std::string_view zcl,
                                            std::string_view property)
 {
-    // One standard server-to-client Report Attributes record. Reject manufacturer extensions.
-    if (zcl.size() < 7 || (zcl[0] != 0x08 && zcl[0] != 0x18) || zcl[2] != 0x0a)
+    // One standard server-to-client report or successful read record.
+    if (zcl.size() < 7 || (zcl[0] != 0x08 && zcl[0] != 0x18))
     {
         return std::nullopt;
     }
     const uint16_t attribute = static_cast<uint8_t>(zcl[3]) | (static_cast<uint8_t>(zcl[4]) << 8);
-    const auto result = DecodeAttribute(profile, cluster, attribute, static_cast<uint8_t>(zcl[5]), zcl.substr(6));
+    const bool read = zcl[2] == 0x01;
+    if ((read && (zcl.size() < 8 || zcl[5] != 0)) || (!read && zcl[2] != 0x0a))
+    {
+        return std::nullopt;
+    }
+    const size_t offset = read ? 6 : 5;
+    const auto result = DecodeAttribute(profile, cluster, attribute, static_cast<uint8_t>(zcl[offset]), zcl.substr(offset + 1));
     if (result && result->property == property)
     {
         return result;
@@ -203,6 +300,14 @@ std::optional<Reading> DecodeZone(const Profile & profile, std::string_view prop
     if (status == 0xffff)
     {
         return std::nullopt;
+    }
+    if (property == "smoke" && (profile.rules & kSmoke))
+    {
+        return Reading{ "smoke", status & 1, 1 };
+    }
+    if (property == "test" && (profile.rules & kTest))
+    {
+        return Reading{ "test", (status >> 8) & 1, 1 };
     }
     if (property == "contact" && (profile.rules & kContact))
     {

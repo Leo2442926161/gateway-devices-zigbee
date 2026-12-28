@@ -12,6 +12,8 @@ Return a change to exactly one file, devices/<vendor>/<model>.cpp. Do not add a 
 4. Run python3 -B tools/watch.py --profile vendor.model --once using the ID from the filename. Run the complete build in README.md and python3 -B tests/catalog.py before submission.
 5. Report the file changed, supported properties, test results and outstanding hardware checks. Do not infer real-world verification from a simulation.
 
+For devices requiring setup, add ZB_BIND, ZB_REPORT and ZB_READ in the model file. Use verified intervals and native units. Declare controls separately with ZB_COMMAND or ZB_WRITE. Never send commands from decoding or setup. Test configuration failure, rejected values and command bytes. See docs/adapters.md.
+
 ## Example prompt
 
 > Add a single-file Zigbee adapter for Demo TH-1 with radio maker Demo, model TH-1, standard signed temperature and unsigned relative humidity. Use devices/demo/th_1.cpp. Reuse existing rules and test the adapter. Do not edit any other file.
