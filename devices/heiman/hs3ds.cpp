@@ -6,6 +6,7 @@ ZB_RULES(battery, contact, low_battery, tamper, voltage)
 ZB_BIND(Endpoint(1), PowerConfiguration)
 ZB_REPORT(Endpoint(1), PowerConfiguration, BatteryPercentageRemaining, MinSeconds(3600), MaxSeconds(65000), HalfPercent(0))
 ZB_READ(Endpoint(1), PowerConfiguration, BatteryPercentageRemaining)
+ZB_GET("battery", Endpoint(1), PowerConfiguration, BatteryPercentageRemaining)
 
 ZB_DECODE
 {

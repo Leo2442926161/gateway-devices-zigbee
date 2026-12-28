@@ -51,3 +51,16 @@ assert.equal(first.format(channels[6]), "1.5 A");
 first.update(1, "model", "Device 1");
 assert.equal(first.format(channels[3]), "Device 1");
 assert.equal(first.format(channels[7]), "Unavailable");
+
+const {validPassword} = require("../tools/display.js");
+const secret = {key:"access_code", widget:"password", access:"write", sensitive:true,
+                digitsOnly:true, minLength:4, maxLength:8};
+const protectedState = new DeviceReadings([secret]);
+assert.equal(validPassword(secret, "0012"), true);
+assert.equal(validPassword(secret, "12"), false);
+assert.equal(validPassword(secret, "123456789"), false);
+assert.equal(validPassword(secret, "abcd"), false);
+assert.equal(validPassword({...secret, digitsOnly:false}, "a b!"), true);
+assert.equal(commandInput(secret, "0012"), null);
+assert.equal(protectedState.update(null, "access_code", "0012"), false);
+assert.equal(protectedState.format(secret), "Unavailable");

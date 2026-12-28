@@ -41,6 +41,20 @@ def expose(row: dict, ops: Operations, text: str) -> None:
             raise ValueError(f"Invalid option {option}")
         options[option] = value
     endpoint = options.pop("Write", None)
+    if kind in ("Password", "Pin"):
+        if typ != dictionary()[0]["CharString"] or options or endpoint is None or not 1 <= endpoint <= 240:
+            raise ValueError("Secrets require a write-only character string and a valid endpoint")
+        low, high = labels
+        if type(low) is not int or type(high) is not int or not 1 <= low <= high <= 23:
+            raise ValueError("Password length must fit the request buffer")
+        row.setdefault("secrets", []).append([key, endpoint, cluster, manufacturer, attr, low, high, kind == "Pin"])
+        row["views"].append(["password", key, label])
+        return
+    if "Get" in options:
+        read_endpoint = options.pop("Get")
+        if not 1 <= read_endpoint <= 240 or (endpoint is not None and endpoint != read_endpoint):
+            raise ValueError("Invalid or inconsistent read endpoint")
+        row.setdefault("gets", []).append([key, read_endpoint, cluster, manufacturer, attr])
     if (endpoint is not None) != (kind in ("Input", "Switch", "Select")):
         raise ValueError("Only writable widgets require Write(endpoint)")
     scale, step = 1, 1

@@ -28,6 +28,9 @@ button{cursor:pointer;border:0;background:#116657;color:white;font-weight:600;pa
 button:disabled{background:#71828c;cursor:default}
 button:enabled:hover{background:#084d41}
 input[type=number]{width:94px}
+input[type=password]{width:150px}
+.refresh{font-size:12px;background:#e5f3ef;color:#116657;padding:5px 9px;margin-top:5px}
+.refresh:enabled:hover{background:#c9e7de}
 input[type=checkbox]{appearance:none;width:42px;height:24px;border-radius:14px;background:#71828c;cursor:pointer;padding:3px;border:none}
 input[type=checkbox]:before{content:"";display:block;width:18px;height:18px;border-radius:50%;background:white}
 input[type=checkbox]:checked{background:#116657}
@@ -77,7 +80,12 @@ if (frames.length) {
     });
     source.value = "examples";
 }
+function clearSecrets() {
+    document.querySelectorAll('input[type="password"]').forEach(input => { input.value = ""; });
+}
+window.addEventListener("pagehide", clearSecrets);
 function render() {
+    clearSecrets();
     const readings = new DeviceReadings(fields);
     const selected = frames[Number(source.value)];
     const examples = source.value === "examples";
@@ -101,6 +109,13 @@ function render() {
             row.dataset.endpoint = f.endpoint;
             add(label, "small", "Endpoint " + f.endpoint);
         }
+        if (f.canGet) {
+            const refresh = add(label, "button", "Preview read", "refresh");
+            refresh.setAttribute("aria-label", "Read " + name);
+            refresh.onclick = () => {
+                el("result").textContent = "Preview only / read " + f.key + " / endpoint " + f.getEndpoint + ". No request sent.";
+            };
+        }
         const current = readings.format(f);
         if (readOnly) {
             add(row, "strong", current);
@@ -108,6 +123,26 @@ function render() {
         }
         const edit = add(row, "div", "", "edit");
         let input;
+        if (f.widget === "password") {
+            add(label, "small", "Write only / " + f.minLength + "-" + f.maxLength +
+                (f.digitsOnly ? " digits" : " printable ASCII characters"));
+            input = add(edit, "input");
+            input.type = "password";
+            input.autocomplete = "off";
+            input.spellcheck = false;
+            input.placeholder = "Test data only";
+            input.setAttribute("aria-label", name);
+            if (f.digitsOnly) input.inputMode = "numeric";
+            const check = add(edit, "button", "Validate");
+            check.setAttribute("aria-label", "Validate " + name);
+            check.onclick = () => {
+                const valid = validPassword(f, input.value);
+                input.value = "";
+                el("result").textContent = valid ? "Format accepted. Input cleared. Nothing sent." :
+                    "Invalid format. Input cleared. Nothing sent.";
+            };
+            continue;
+        }
         if (f.widget !== "button") {
             add(label, "small", "Reported " + current);
             if (f.widget === "select") {

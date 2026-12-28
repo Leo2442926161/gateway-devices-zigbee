@@ -57,7 +57,7 @@ def _field(kind: str, key: str, label: str, *args, controls: dict) -> dict:
             field.update(widget="value", unitFrom=unit)
         else:
             field["unit"] = unit
-    elif kind not in ("button", "switch", "text") or args:
+    elif kind not in ("button", "switch", "text", "password") or args:
         raise ValueError(f"Invalid widget {kind}")
     if kind in ("button", "switch", "select", "input"):
         command, values = controls.get(key, (None, []))
@@ -136,6 +136,20 @@ def describe(row: dict) -> list[dict]:
     for field in fields.values():
         if "unitFrom" in field and fields.get(field["unitFrom"], {}).get("widget") != "status":
             raise ValueError(f"Missing unit labels for {field['key']}")
+    for key, endpoint, _, _, _, low, high, digits in row.get("secrets", []):
+        if key not in fields or fields[key]["widget"] != "password":
+            raise ValueError("Missing password field")
+        fields[key].update(access="write", endpoint=endpoint, sensitive=True, confirm=True,
+                           minLength=low, maxLength=high, digitsOnly=digits)
+    for field in fields.values():
+        field.update(hasState=field["access"] in ("read", "readWrite") and field["widget"] != "event",
+                     canGet=False, canSet=field["access"] in ("write", "readWrite"),
+                     canInvoke=field["access"] == "invoke")
+    for key, endpoint, *_ in row.get("gets", []):
+        field = fields.get(key)
+        if not field or not field["hasState"] or field.get("endpoint", endpoint) != endpoint:
+            raise ValueError(f"Read needs a matching state and endpoint for {key}")
+        field.update(canGet=True, getEndpoint=endpoint)
     return list(fields.values())
 
 

@@ -29,7 +29,7 @@ class Display(unittest.TestCase):
             self.assertEqual(len(fields), len(refs), row["id"])
             if row["decoders"] or row["points"]:
                 self.assertTrue(fields, row["id"])
-            if not any(r["controls"] for r in row["endpoints"] or [row]):
+            if not any(r["controls"] or r["secrets"] for r in row["endpoints"] or [row]):
                 self.assertTrue(all(f["access"] == "read" for f in fields.values()), row["id"])
             self.assertTrue({p[1] for p in row["points"]} <= {key for _, key in fields}, row["id"])
 
@@ -98,6 +98,39 @@ class Display(unittest.TestCase):
         self.assertEqual(field["source"], "Sensor::Offset")
         self.assertEqual(field["reportDivisor"], field["scale"])
         self.assertEqual(row["controls"], [["WRITE", ["offset", 2, 0xfc01, 123, 5, 0x29, -1500, 1500, 10]]])
+
+    def test_access(self) -> None:
+        """State, explicit refresh, setting and invocation are independent."""
+        alarm = {f["key"]: f for f in describe(next(profiles("heiman.hs1sa_e_plus")))}
+        for key, expected in [("smoke_level", (True, True, False, False)), ("siren", (True, True, True, False)),
+                              ("voltage", (True, False, False, False)), ("identify", (False, False, False, True))]:
+            self.assertEqual(tuple(alarm[key][k] for k in ("hasState", "canGet", "canSet", "canInvoke")), expected)
+        status = next(f for f in describe(next(profiles("engo.eone_230"))) if f["key"] == "password_set")
+        self.assertFalse(status["canSet"] or status["canGet"])
+        self.assertEqual(status["widget"], "status")
+
+    def test_password(self) -> None:
+        """Reject accidental readback, conflicting endpoints, malformed lengths and numeric writes."""
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "demo" / "secure.cpp"
+            path.parent.mkdir()
+            header = ('ZB_DEVICE("Demo", "Example")\nZB_MATCH("Demo", "Example")\n'
+                      'ZB_CLUSTER(Settings, 0xFC01, 0x1234)\nZB_FIELD(Settings, Code, 1, CharString)\n'
+                      'ZB_ENDPOINT(2, "Settings")\n')
+            body = 'ZB_EXPOSE(Settings::Code, "access_code", "Code", Pin(4, 8), Write(2))\n'
+            path.write_text(header + body)
+            field, = describe(_device(path, {}))
+            self.assertTrue(field["canSet"] and field["sensitive"] and field["digitsOnly"])
+            self.assertFalse(field["hasState"] or field["canGet"] or field["canInvoke"])
+            for bad in [body.replace("4, 8", "4, 24"), body.replace("Write(2)", "Write(1)"),
+                        body.replace("Write(2)", "Get(2), Write(2)"),
+                        body + 'ZB_GET("other", Endpoint(2), Settings, Code)',
+                        body + 'ZB_READ(Endpoint(2), Settings, Code)',
+                        body + 'ZB_REPORT(Endpoint(2), Settings, Code, MinSeconds(1), MaxSeconds(30))',
+                        body + 'ZB_WRITE("other", 2, 0xfc01, 0x1234, 1, 0x20, 0, 100, 1)']:
+                path.write_text(header + bad)
+                with self.subTest(bad=bad), self.assertRaises(ValueError):
+                    _device(path, {})
 
     def test_invalid_views(self) -> None:
         """Reject invalid controls, references and aliases at build time."""

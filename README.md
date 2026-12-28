@@ -34,6 +34,10 @@ See the [two-channel switch](devices/sonoff/zbm5_2c_120.cpp) and [three-channel 
 python3 -B tools/watch.py --profile sonoff.zbm5_2c_120 --once
 ```
 
+## Check property access
+
+See [state, refresh, settings and actions](docs/adapters.md#state-refresh-settings-and-actions) and the [synthetic password example](docs/adapters.md#write-only-passwords-and-pins). Use the generated hasState, canGet, canSet and canInvoke flags independently. An incoming report alone does not establish manual read or write access.
+
 ## Inspect exposed properties
 
 Run the following commands to see the effective fields, build one adapter and preview its decoded reports and controls. Open `build/watch/preview.html` locally. The preview never sends commands.

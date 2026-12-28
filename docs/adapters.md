@@ -150,6 +150,52 @@ Specify Max in raw units for Value, UnitFrom, NonZero and Input. Signed offsets 
 
 For hand-written decoders use ZB_VALUE(key, label, unit), ZB_UNITFROM(key, label, unitKey), ZB_STATUS(key, label, labels...), or ZB_FLAGS(key, label, labels...). ZB_INPUT(key, label, unit, scale), ZB_SWITCH(key, label) and ZB_SELECT(key, label, labels...) need a matching ZB_WRITE. Quote all keys, units and labels. Include a positive replay for each custom reading and a rejection case for the decoder.
 
+## State, refresh, settings and actions
+
+The effective display descriptor separates four capabilities. These flags describe compiled operations. They do not grant user permissions or guarantee device acceptance.
+
+| Flag | Meaning | Declaration |
+| --- | --- | --- |
+| hasState | A confirmed value can be displayed | A decoded state, independent of how often it arrives |
+| canGet | The caller can request a fresh value | Get(endpoint) or ZB_GET |
+| canSet | The caller can propose a setting | Write(endpoint), ZB_RELAY or a matching ZB_WRITE and control |
+| canInvoke | The caller can trigger a one-shot action | ZB_COMMAND and ZB_BUTTON |
+
+Keep `access` as the display category. A field with `access="read"` can be display-only. Show a refresh control only for `canGet`. ZB_READ builds an initial read group. ZB_REPORT configures reporting. Neither one automatically creates a manual read. An event has no persistent state. Confirmations and errors are separate from device values.
+
+For manufacturer fields, declare Get and Write independently on the same converter. For a shared rule, name the attribute explicitly. Each example assumes the matching fields or shared rules are present.
+
+```cpp
+ZB_EXPOSE(Alarm::SmokeLevel, "smoke_level", "Smoke concentration", UnitFrom("smoke_unit"), Max(254), Scale(100), Get(1))
+ZB_EXPOSE(Alarm::SirenMode, "siren", "Siren sound", Select("Stop", "Smoke sound", "CO sound"), Get(1), Write(1))
+ZB_GET("battery", Endpoint(1), PowerConfiguration, BatteryPercentageRemaining)
+```
+
+Call EncodeRead(profile, key, sequence) on the verified endpoint profile. It returns a single-attribute read or nullopt. A successful request does not change state. Decode the matching response separately. Fetch a dynamic unit separately if needed. Use EncodeCommand for settings and actions, subject to authorization. Prefer the canonical key for aliases.
+
+### Write-only passwords and PINs
+
+This synthetic example uses one manufacturer-specific short character string per secret. It demonstrates the interface without enabling any production model. Only use this format when device documentation confirms the exact representation. A lock with a slot, user ID, challenge or composite command requires its own verified command implementation.
+
+```cpp
+ZB_DEVICE("Demo", "Secure settings")
+ZB_MATCH("Demo", "DEMO-SETTINGS")
+ZB_CLUSTER(Settings, 0xFC01, 0x1234)
+ZB_FIELD(Settings, AccessCode, 1, CharString)
+ZB_FIELD(Settings, Passphrase, 2, CharString)
+
+ZB_ENDPOINT(2, "Settings")
+ZB_EXPOSE(Settings::AccessCode, "access_code", "Access PIN", Pin(4, 8), Write(2))
+ZB_EXPOSE(Settings::Passphrase, "passphrase", "Password", Password(8, 20), Write(2))
+ZB_RULES(temperature)
+ZB_GET("temperature", Endpoint(2), TemperatureMeasurement, MeasuredValue)
+ZB_TEST(1026, "18010a0000293408", "temperature", 2100, 100)
+```
+
+Pin accepts ASCII digits and preserves leading zeros. Password accepts printable ASCII. Length bounds are inclusive and limited to 23 bytes by the fixed frame capacity. Always treat both as strings. The password widget is masked and has sensitive=true, canSet=true, hasState=false, canGet=false and canInvoke=false. A password_set indicator is a separate boolean. It says nothing about whether the password itself can be retrieved or changed.
+
+Use WithPasswordRequest only after verifying identity, endpoint, firmware, authorization and transport protection. Its synchronous callback borrows the encoded request. The temporary payload is cleared on return. The caller owns the input and all downstream copies. Never put secrets in source, fixtures, logs, state, URLs, analytics or request history. Keep confirmations separate and never send them through the numeric command API. The preview accepts synthetic input for local format validation only, clears the input after validation and omits frames from secret-bearing clusters. Do not enter real credentials.
+
 ## Route multiple endpoints
 
 A widget comes from the field declaration or its shared rule. A UI reads `widget` and `access` from Display.json. Never infer a control from a localized label, a numeric value or a candidate capability.
@@ -211,7 +257,7 @@ python3 -B tools/watch.py --profile heiman.hs1sa_e_plus --once
 
 Open build/watch/preview.html. Select a frame to inspect its cluster, hex bytes and actual C++ results for all exposed fields. Example readings combine independent synthetic frames. No reports clears the display. Without positive frame fixtures the page starts empty. Omit --once to rebuild after edits and reload the page after the tests pass. Running tools/preview.py directly without --decoder shows fixture expectations only.
 
-CMake generates Display.json alongside the build. Resolve a product with `catalog.profiles[id].map(i => catalog.fields[i])`. The optional catalog deduplicates descriptors and adds no strings to the decoder library. Inspect access (read, readWrite or invoke), widget, label, labels, aliases, unit or unitFrom. Use the key for localization. Match the product and endpoint independently. Check firmware and permissions before enabling any control.
+CMake generates Display.json alongside the build. Resolve a product with `catalog.profiles[id].map(i => catalog.fields[i])`. The optional catalog deduplicates descriptors and adds no strings to the decoder library. Inspect access (read, readWrite, write or invoke), widget, label, labels, aliases, unit or unitFrom. Use the key for localization. Match the product and endpoint independently. Check firmware and permissions before enabling any control.
 
 The reference formatter in tools/display.js takes a Map keyed by property for a single device and endpoint. Use [Reading.value, Reading.divisor] pairs from confirmed reports or a string for an action. formatReading divides once. A reportDivisor describes the converter and must not be applied again. Missing or invalid readings stay unavailable. commandInput converts decimal text into an integer, validates rawMin, rawMax and rawStep and returns null on invalid input. Require confirmation for controls, revalidate with EncodeCommand and wait for an independent report before updating confirmed state. The offline preview only shows a proposed input.
 

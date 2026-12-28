@@ -45,6 +45,7 @@ def generate(path: Path, selected: str) -> None:
     records = []
     endpoints = ["    {},"]
     texts = ["    {},"]
+    attributes = ["    {},"]
     plans = ["    {},"]
     requests = ["    {},"]
     controls = ["    {},"]
@@ -79,10 +80,13 @@ def generate(path: Path, selected: str) -> None:
             decoder = namespace + "::Decode"
         plan = 0
         steps, writes = setup_steps(row), control_rules(row)
-        if steps or writes or row["texts"]:
+        access = [a + [0, 0, False] for a in row["gets"]] + row["secrets"]
+        if steps or writes or row["texts"] or access:
             plan = len(plans)
             plans.append(f"    {{{len(requests)}, {len(steps)}, {len(controls)}, {len(writes)}, "
-                         f"{len(texts)}, {len(row['texts'])}}},")
+                         f"{len(texts)}, {len(row['texts'])}, {len(attributes)}, {len(access)}}},")
+            for key, ep, cluster, code, attr, low, high, digits in access:
+                attributes.append(f'    {{"{key}", {ep}, {cluster}, {code}, {attr}, {low}, {high}, {int(digits)}}},')
             texts.extend(f'    {{"{key}", {cluster}, {attr}}},' for key, cluster, attr in row["texts"])
             requests.extend(f"    {step}," for step in steps)
             controls.extend(f"    {write}," for write in writes)
@@ -107,6 +111,7 @@ def generate(path: Path, selected: str) -> None:
     flags = [f"constexpr uint32_t k{r.title().replace('_', '')} = 1u << {i};" for i, r in enumerate(RULES)]
     groups = [f'    "{s}",' for s in messages]
     path.write_text("\n".join([*declarations, "namespace {", *flags,
+                              "constexpr ManualAttribute kManualAttributes[] = {", *attributes, "};",
                               "constexpr Plan kPlans[] = {", *plans, "};",
                               "constexpr Request kRequests[] = {", *requests, "};",
                               "constexpr Control kControls[] = {", *controls, "};",

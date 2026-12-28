@@ -33,6 +33,13 @@ bool ConfirmUntilFailure(void * context, const Request & request)
 
 bool CheckSmokeAlarm(const Profile & profile)
 {
+    if (!Matches(EncodeRead(profile, "siren", 9), Operation::Read, 0xfc90, { 4, 11, 18, 9, 0, 18, 0 }) ||
+        !Matches(EncodeRead(profile, "smoke_level", 8), Operation::Read, 0xfc90, { 4, 11, 18, 8, 0, 22, 0 }) ||
+        !Matches(EncodeRead(profile, "battery", 7), Operation::Read, 1, { 0, 7, 0, 33, 0 }) ||
+        EncodeRead(profile, "identify", 1) || EncodeRead(profile, "voltage", 1))
+    {
+        return false;
+    }
     size_t next = 0;
     uint8_t sequence = 0;
     unsigned calls = 0;
@@ -89,6 +96,11 @@ bool CheckChannels(const Profile & product, uint8_t count)
         {
             return false;
         }
+        const auto read = EncodeRead(*channel, "state", 3);
+        if (!read || read->endpoint != number || read->cluster != 6 || read->operation != Operation::Read)
+        {
+            return false;
+        }
         const auto reading = DecodeFrame(*channel, 6, on, "state");
         if (!reading || reading->value != 1)
         {
@@ -115,10 +127,33 @@ bool CheckChannels(const Profile & product, uint8_t count)
     }
     return true;
 }
+bool CheckSecretExample(const Profile & product)
+{
+    const auto * profile = FindEndpoint(product, 2);
+    unsigned calls = 0;
+    const auto verify = [](void * context, const Request & request) {
+        ++*static_cast<unsigned *>(context);
+        constexpr uint8_t expected[] = { 4, 0x34, 0x12, 7, 2, 1, 0, 0x42, 4, '0', '0', '1', '2' };
+        return request.operation == Operation::Write && request.cluster == 0xfc01 && request.endpoint == 2 &&
+            request.size == sizeof(expected) && std::equal(std::begin(expected), std::end(expected), request.zcl);
+    };
+    return profile && !EncodeRead(*profile, "access_code", 1) && !EncodeCommand(*profile, "access_code", 12, 1) &&
+        !WithPasswordRequest(*profile, "access_code", "12", 7, verify, &calls) &&
+        !WithPasswordRequest(*profile, "access_code", "000000000", 7, verify, &calls) &&
+        !WithPasswordRequest(*profile, "access_code", "ab12", 7, verify, &calls) &&
+        !WithPasswordRequest(*profile, "access_code", "0012", 7, nullptr, &calls) &&
+        !WithPasswordRequest(product, "access_code", "0012", 7, verify, &calls) &&
+        WithPasswordRequest(*profile, "access_code", "0012", 7, verify, &calls) && calls == 1;
+}
 } // namespace
 
 int main()
 {
+    const auto * example = FindProfile("demo.secure");
+    if (example && !CheckSecretExample(*example))
+    {
+        return 1;
+    }
     const auto * dual = FindProfile("sonoff.zbm5_2c_120");
     const auto * triple = FindProfile("sonoff.zbm5_3c_120");
     if ((dual && !CheckChannels(*dual, 2)) || (triple && !CheckChannels(*triple, 3)) ||

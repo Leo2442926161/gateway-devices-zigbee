@@ -11,7 +11,7 @@ TOOLS = Path(__file__).resolve().parent
 
 
 def _decode(executable: Path, profile: str, frames: dict, fields: list[dict]) -> dict:
-    keys = [f["key"] for f in fields if f["access"] != "invoke"]
+    keys = [f["key"] for f in fields if f["hasState"]]
     texts = {f["key"] for f in fields if f["widget"] == "text"}
     queries = [(cluster, data, key) for cluster, data in frames for key in keys]
     lines = [f"{profile} {'inspectText' if key in texts else 'inspect'} {cluster} 0 0 {data} {key} 0 0"
@@ -33,7 +33,7 @@ def preview(row: dict, decoder: Path | None = None) -> str:
         frames = {}
         ep = section.get("endpoint")
         for case in cases:
-            if case["expected"] is not None:
+            if case["expected"] is not None and not any(s[2] == case["cluster"] for s in section["secrets"]):
                 key = (case["cluster"], case["zcl"])
                 frames.setdefault(key, {})[case["property"]] = case["expected"]
         if decoder:

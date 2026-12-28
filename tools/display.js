@@ -1,5 +1,6 @@
 // Pass a Map of confirmed readings for one device and endpoint. Leave absent values unknown.
 function formatReading(field, readings, fields) {
+    if (field.sensitive || field.access === "write") return "Unavailable";
     const reading = readings.get(field.key) ?? field.aliases?.map(key => readings.get(key)).find(Boolean);
     const unknown = "Unavailable";
     if (field.widget === "text") {
@@ -38,6 +39,13 @@ function formatReading(field, readings, fields) {
     }
 }
 
+// Validate synthetic input without returning or converting the secret.
+function validPassword(field, value) {
+    return field.widget === "password" && field.sensitive && field.access === "write" &&
+        typeof value === "string" && value.length >= field.minLength && value.length <= field.maxLength &&
+        !(field.digitsOnly ? /[^0-9]/ : /[^ -~]/).test(value);
+}
+
 // Convert decimal text exactly. Return only a proposed input to EncodeCommand.
 function commandInput(field, text) {
     if (field.widget === "button" && field.access === "invoke") return 1;
@@ -67,7 +75,7 @@ class DeviceReadings {
     update(endpoint, key, value, firstOnly = false) {
         const route = this.routes.get(endpoint);
         const field = route?.fields.find(f => f.key === key || f.aliases?.includes(key));
-        if (!field || field.access === "invoke") return false;
+        if (!field || field.sensitive || field.access === "write" || field.access === "invoke") return false;
         if (!firstOnly || !route.values.has(field.key)) route.values.set(field.key, value);
         return true;
     }
@@ -78,4 +86,4 @@ class DeviceReadings {
     }
 }
 
-if (typeof module !== "undefined") module.exports = {formatReading, commandInput, DeviceReadings};
+if (typeof module !== "undefined") module.exports = {formatReading, commandInput, DeviceReadings, validPassword};

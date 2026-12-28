@@ -20,6 +20,8 @@ For a supported manufacturer sensor, use ZB_EXPOSE to define a field once. For a
 
 For multiple physical endpoints, use one ZB_ENDPOINT section per verified endpoint. Declare all device identity rules first. Keep each channel's reports, controls and tests together. Do not infer endpoint numbers from property names. Test repeated keys with different values and prove that a control only targets the chosen endpoint.
 
+Distinguish device state, manual reads, settings and actions. Check hasState, canGet, canSet and canInvoke. Never infer refresh from a setup read. Keep credentials write-only, separate from status indicators. Use synthetic test data only and never log sensitive payloads.
+
 ## Example prompt
 
 > Add a single-file Zigbee adapter for Demo TH-1 with radio maker Demo, model TH-1, standard signed temperature and unsigned relative humidity. Use devices/demo/th_1.cpp. Reuse existing rules and test the adapter. Do not edit any other file.

@@ -32,6 +32,18 @@ struct TextField
     uint16_t attribute;
 };
 
+struct ManualAttribute
+{
+    const char * name;
+    uint8_t endpoint;
+    uint16_t cluster;
+    uint16_t manufacturer;
+    uint16_t attribute;
+    uint8_t minLength;
+    uint8_t maxLength; // Zero denotes a read. Passwords are always write-only.
+    bool digitsOnly;
+};
+
 struct Plan
 {
     uint16_t firstStep;
@@ -40,6 +52,8 @@ struct Plan
     uint16_t controls;
     uint16_t firstText;
     uint16_t texts;
+    uint16_t firstManual;
+    uint16_t manual;
 };
 
 struct Control
@@ -237,6 +251,7 @@ std::optional<Reading> DecodeSensorReports(const Profile & profile, uint16_t clu
 #define ZB_BIND(...)
 #define ZB_REPORT(...)
 #define ZB_READ(...)
+#define ZB_GET(...)
 #define ZB_COMMAND(...)
 #define ZB_WRITE(...)
 #define ZB_ENDPOINT(...)
@@ -269,6 +284,7 @@ std::optional<Reading> DecodeSensorReports(const Profile & profile, uint16_t clu
 #undef ZB_BIND
 #undef ZB_REPORT
 #undef ZB_READ
+#undef ZB_GET
 #undef ZB_COMMAND
 #undef ZB_WRITE
 #undef ZB_ENDPOINT
@@ -378,6 +394,90 @@ std::optional<Request> EncodeCommand(const Profile & profile, std::string_view p
         return request;
     }
     return std::nullopt;
+}
+
+namespace {
+const ManualAttribute * FindManual(const Profile & profile, std::string_view name)
+{
+    const auto & plan = kPlans[profile.plan];
+    for (size_t i = 0; i < plan.manual; ++i)
+    {
+        const auto & item = kManualAttributes[plan.firstManual + i];
+        if (item.name == name)
+        {
+            return &item;
+        }
+    }
+    return nullptr;
+}
+
+Request AttributeRequest(const ManualAttribute & field, uint8_t sequence)
+{
+    const bool write = field.maxLength != 0;
+    Request request{ write ? Operation::Write : Operation::Read, field.endpoint, field.cluster, 0, {} };
+    const auto putWord = [&](uint16_t word) {
+        request.zcl[request.size++] = static_cast<uint8_t>(word);
+        request.zcl[request.size++] = static_cast<uint8_t>(word >> 8);
+    };
+    request.zcl[request.size++] = field.manufacturer ? 4 : 0;
+    if (field.manufacturer)
+    {
+        putWord(field.manufacturer);
+    }
+    request.zcl[request.size++] = sequence;
+    request.zcl[request.size++] = static_cast<uint8_t>(write ? zcl::Command::WriteAttributes : zcl::Command::ReadAttributes);
+    putWord(field.attribute);
+    return request;
+}
+} // namespace
+
+std::optional<Request> EncodeRead(const Profile & profile, std::string_view property, uint8_t sequence)
+{
+    const auto * field = FindManual(profile, property);
+    if (!field || field->maxLength)
+    {
+        return std::nullopt;
+    }
+    return AttributeRequest(*field, sequence);
+}
+
+bool WithPasswordRequest(const Profile & profile, std::string_view property, std::string_view value,
+                         uint8_t sequence, Confirm consume, void * context)
+{
+    const auto * field = FindManual(profile, property);
+    if (!consume || !field || !field->maxLength || value.size() < field->minLength || value.size() > field->maxLength)
+    {
+        return false;
+    }
+    for (unsigned char c : value)
+    {
+        if (field->digitsOnly ? (c < '0' || c > '9') : (c < 32 || c > 126))
+        {
+            return false;
+        }
+    }
+    auto request = AttributeRequest(*field, sequence);
+    if (request.size + 2 + value.size() > sizeof(request.zcl))
+    {
+        return false;
+    }
+    struct Wipe
+    {
+        Request & request;
+        ~Wipe()
+        {
+            volatile uint8_t * bytes = request.zcl;
+            for (size_t i = 0; i < sizeof(request.zcl); ++i)
+            {
+                bytes[i] = 0;
+            }
+        }
+    } wipe{ request };
+    request.zcl[request.size++] = static_cast<uint8_t>(zcl::Type::CharString);
+    request.zcl[request.size++] = static_cast<uint8_t>(value.size());
+    std::copy(value.begin(), value.end(), request.zcl + request.size);
+    request.size += static_cast<uint8_t>(value.size());
+    return consume(context, request);
 }
 
 size_t ProfileCount()

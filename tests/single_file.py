@@ -28,3 +28,11 @@ if __name__ == "__main__":
         assert '"label": "Relative humidity"' in page
         assert '"AIR-01"' in (root / "build/watch/ProductKeys.inc").read_text()
         _run(root, sys.executable, "-B", "tools/find.py", "Demo", "AIR-01")
+
+        secret = root / "devices/demo/secure.cpp"
+        if secret.exists():
+            raise ValueError("Reserve demo.secure for the documentation test")
+        secret.write_text(guide.split("### Write-only passwords and PINs")[1].split("```cpp\n")[1].split("```")[0])
+        _run(root, sys.executable, "-B", "tools/watch.py", "--profile", "demo.secure", "--once")
+        page = (root / "build/watch/preview.html").read_text()
+        assert page.count('"widget": "password"') == 2 and '"temperature": [2100, 100]' in page

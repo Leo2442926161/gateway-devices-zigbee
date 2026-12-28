@@ -15,5 +15,7 @@ ZB_REPORT(Endpoint(1), TemperatureMeasurement, MeasuredValue, MinSeconds(30), Ma
 ZB_REPORT(Endpoint(1), RelativeHumidityMeasurement, MeasuredValue, MinSeconds(30), MaxSeconds(3600), CentiPercent(100))
 ZB_REPORT(Endpoint(1), PowerConfiguration, BatteryVoltage, MinSeconds(3600), MaxSeconds(65000), Decivolts(0))
 ZB_READ(Endpoint(1), PowerConfiguration, BatteryVoltage)
+ZB_GET("voltage", Endpoint(1), PowerConfiguration, BatteryVoltage)
 ZB_REPORT(Endpoint(1), PowerConfiguration, BatteryPercentageRemaining, MinSeconds(3600), MaxSeconds(65000), HalfPercent(0))
 ZB_READ(Endpoint(1), PowerConfiguration, BatteryPercentageRemaining)
+ZB_GET("battery", Endpoint(1), PowerConfiguration, BatteryPercentageRemaining)

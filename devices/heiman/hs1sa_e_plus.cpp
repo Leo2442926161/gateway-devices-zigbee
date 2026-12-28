@@ -21,17 +21,17 @@ ZB_FIELD(Alarm, TemperatureOffset, 0x100d, Int16)
 
 // Exposed reports. Labels follow code order for status and bit order for flags.
 ZB_STATUS("smoke", "Smoke alarm", "Clear", "Smoke detected")
-ZB_EXPOSE(Alarm::SmokeLevel, "smoke_level", "Smoke concentration", UnitFrom("smoke_unit"), Max(254), Scale(100))
-ZB_EXPOSE(Alarm::SmokeUnit, "smoke_unit", "Smoke unit", Status("dB/m", "%ft OBS"))
-ZB_EXPOSE(Alarm::ChamberContamination, "chamber_contamination", "Chamber contamination", Status("Normal", "Light", "Medium", "Critical"))
+ZB_EXPOSE(Alarm::SmokeLevel, "smoke_level", "Smoke concentration", UnitFrom("smoke_unit"), Max(254), Scale(100), Get(1))
+ZB_EXPOSE(Alarm::SmokeUnit, "smoke_unit", "Smoke unit", Status("dB/m", "%ft OBS"), Get(1))
+ZB_EXPOSE(Alarm::ChamberContamination, "chamber_contamination", "Chamber contamination", Status("Normal", "Light", "Medium", "Critical"), Get(1))
 ZB_STATUS("test", "Self-test", "Idle", "Running")
-ZB_EXPOSE(Alarm::FaultState, "fault_state", "Faults", Flags("General", "Open circuit", "Short circuit", "Contamination"))
-ZB_EXPOSE(Alarm::Muted, "muted", "Muted alerts", Flags("General", "Alarm", "Fault", "Low battery", "End of life", "Warning"))
-ZB_EXPOSE(Alarm::LinkAvailable, "interconnectable", "Interconnection", NonZero("Inactive", "Active"), Max(4))
-ZB_EXPOSE(Alarm::LinkAvailable, "link_available", "Interconnection source", Status("Inactive", "Smoke active", "CO active", "Gas active", "Heat active"))
-ZB_EXPOSE(Alarm::RebootCount, "reboot_count", "Reboots", Value(""), Max(60000))
-ZB_EXPOSE(Alarm::RejoinCount, "rejoin_count", "Network rejoins", Value(""), Max(60000))
-ZB_EXPOSE(Alarm::ReportedPackages, "reported_packages", "Reports sent", Value(""), Max(60000))
+ZB_EXPOSE(Alarm::FaultState, "fault_state", "Faults", Flags("General", "Open circuit", "Short circuit", "Contamination"), Get(1))
+ZB_EXPOSE(Alarm::Muted, "muted", "Muted alerts", Flags("General", "Alarm", "Fault", "Low battery", "End of life", "Warning"), Get(1))
+ZB_EXPOSE(Alarm::LinkAvailable, "interconnectable", "Interconnection", NonZero("Inactive", "Active"), Max(4), Get(1))
+ZB_EXPOSE(Alarm::LinkAvailable, "link_available", "Interconnection source", Status("Inactive", "Smoke active", "CO active", "Gas active", "Heat active"), Get(1))
+ZB_EXPOSE(Alarm::RebootCount, "reboot_count", "Reboots", Value(""), Max(60000), Get(1))
+ZB_EXPOSE(Alarm::RejoinCount, "rejoin_count", "Network rejoins", Value(""), Max(60000), Get(1))
+ZB_EXPOSE(Alarm::ReportedPackages, "reported_packages", "Reports sent", Value(""), Max(60000), Get(1))
 
 // Explicit commands. They never run during setup or decoding.
 ZB_COMMAND("identify", Endpoint(1), Identify, Identify, Seconds(3))
@@ -40,11 +40,16 @@ ZB_COMMAND("trigger_selftest", Endpoint(1), IasZone, InitiateTestMode, Seconds(1
 ZB_BUTTON("trigger_selftest", "Run self-test")
 
 // Bidirectional properties. Write(1) enables encoding on endpoint 1.
-ZB_EXPOSE(Alarm::TemporaryMute, "temporary_mute", "Temporary mute", Switch(), Write(1))
-ZB_EXPOSE(Alarm::HeartbeatIndicator, "heartbeat_indicator", "Heartbeat indicator", Switch(), Write(1))
-ZB_EXPOSE(Alarm::SirenMode, "siren", "Siren sound", Select("Stop", "Smoke sound", "CO sound"), Write(1))
+ZB_EXPOSE(Alarm::TemporaryMute, "temporary_mute", "Temporary mute", Switch(), Write(1), Get(1))
+ZB_EXPOSE(Alarm::HeartbeatIndicator, "heartbeat_indicator", "Heartbeat indicator", Switch(), Write(1), Get(1))
+ZB_EXPOSE(Alarm::SirenMode, "siren", "Siren sound", Select("Stop", "Smoke sound", "CO sound"), Write(1), Get(1))
 ZB_ALIAS("siren_for_automation_only", "siren")
-ZB_EXPOSE(Alarm::TemperatureOffset, "temperature_offset", "Temperature offset", Input("Celsius"), Max(1500), Step(10), Scale(100), Write(1))
+ZB_EXPOSE(Alarm::TemperatureOffset, "temperature_offset", "Temperature offset", Input("Celsius"), Max(1500), Step(10), Scale(100), Write(1), Get(1))
+
+// Explicit refresh requests for shared properties.
+ZB_GET("battery", Endpoint(1), PowerConfiguration, BatteryPercentageRemaining)
+ZB_GET("temperature", Endpoint(1), TemperatureMeasurement, MeasuredValue)
+ZB_GET("smoke", Endpoint(1), IasZone, ZoneStatus)
 
 // Bind, configure reporting and read initial state.
 ZB_BIND(Endpoint(1), PowerConfiguration)

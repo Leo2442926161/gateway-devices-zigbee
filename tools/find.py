@@ -33,7 +33,7 @@ def _device(source: Path, details: dict) -> dict:
     row = dict(id=name, kind="product", matches=[], decoders=[], points=[], cases=[], custom=False, setup=[], controls=[],
                views=[], converters=[], aliases=[], capabilities=[], conditional=False, messages=[])
     row.update(details.get(name, {}))
-    row.update(endpoints=[], texts=[])
+    row.update(endpoints=[], texts=[], gets=[], secrets=[])
     product = row
     operations = Operations()
     for number, line in enumerate(source.read_text(encoding="ascii").splitlines(), 1):
@@ -59,10 +59,10 @@ def _device(source: Path, details: dict) -> dict:
                     or not label.isascii() or not label.isprintable() or not label.strip()
                     or any(child["endpoint"] == endpoint for child in product["endpoints"])):
                 raise ValueError(f"{source}:{number}: invalid or duplicate endpoint")
-            if any(product[k] for k in ("decoders", "points", "cases", "setup", "controls", "views", "texts")):
+            if any(product[k] for k in ("decoders", "points", "cases", "setup", "controls", "views", "texts", "gets", "secrets")):
                 raise ValueError(f"{source}:{number}: put all properties inside endpoint sections")
             row = dict(id=name, endpoint=endpoint, endpointLabel=label, decoders=[], points=[], cases=[], custom=False,
-                       setup=[], controls=[], views=[], converters=[], texts=[], capabilities=[], messages=[])
+                       setup=[], controls=[], views=[], converters=[], texts=[], gets=[], secrets=[], capabilities=[], messages=[])
             product["endpoints"].append(row)
         elif kind == "RELAY":
             label, = json.loads("[" + args + "]")
@@ -82,10 +82,17 @@ def _device(source: Path, details: dict) -> dict:
                 raise ValueError("Invalid text key")
             row["texts"].append([key, clusters[cluster], attrs[cluster, field][0]])
             row["views"].append(["text", key, label])
+        elif kind == "GET":
+            key, rest = args.split(",", 1)
+            key = json.loads(key)
+            ep, cluster, code, attr = operations.parse("READ", rest)
+            if not re.fullmatch("[a-z][a-z0-9_]{0,63}", key):
+                raise ValueError("Invalid read property")
+            row["gets"].append([key, ep, cluster, code, attr])
         elif kind == "EXPOSE":
             try:
                 expose(row, operations, args)
-                row["custom"] = True
+                row["custom"] = bool(row["converters"])
             except (SyntaxError, ValueError, TypeError) as exc:
                 raise ValueError(f"{source}:{number}: {exc}") from exc
         elif kind in ("CLUSTER", "FIELD", "BIND", "REPORT", "READ", "WRITE", "COMMAND"):
@@ -137,14 +144,43 @@ def _device(source: Path, details: dict) -> dict:
     for child in row["endpoints"]:
         child["decoders"].sort()
         if (any(args[0] != child["endpoint"] for _, args in child["setup"])
-                or any(args[1] != child["endpoint"] for _, args in child["controls"])):
+                or any(args[1] != child["endpoint"] for _, args in child["controls"])
+                or any(args[1] != child["endpoint"] for args in child["gets"] + child["secrets"])):
             raise ValueError(f"{name}: operation targets a different endpoint")
-        if not any(child[k] for k in ("decoders", "custom", "points", "texts", "controls", "setup")):
+        if not any(child[k] for k in ("decoders", "custom", "points", "texts", "controls", "setup", "secrets")):
             raise ValueError(f"{name}: empty endpoint")
+    for section in row["endpoints"] or [row]:
+        _validate_access(section)
     if not row.get("manufacturer") or not row.get("product") or not row["matches"]:
         raise ValueError(f"{name}: missing product or fingerprint")
     row["decoders"].sort()
     return row
+
+
+def _validate_access(section: dict) -> None:
+    keys = set()
+    for key, ep, cluster, code, attr in section["gets"]:
+        if key in keys or type(ep) is not int or not 1 <= ep <= 240 or any(
+                type(n) is not int or not 0 <= n <= 65535 for n in (cluster, code, attr)):
+            raise ValueError("Invalid or duplicate property read")
+        keys.add(key)
+    keys.update(args[0] for _, args in section["controls"])
+    keys.update(k for _, k, *_ in section["points"])
+    keys.update(k for kind, k, *_ in section["views"] if kind != "password")
+    reserved = set()
+    for key, ep, cluster, code, attr, *_ in section["secrets"]:
+        if (cluster, attr) in reserved:
+            raise ValueError("Duplicate password attribute")
+        reserved.add((cluster, attr))
+        if key in keys or any((a[2], a[4]) == (cluster, attr) for a in section["gets"]):
+            raise ValueError("Password properties cannot be read or reused")
+        keys.add(key)
+        for kind, args in section["setup"]:
+            if kind in ("READ", "REPORT") and args[1] == cluster and (
+                    attr in args[3:] if kind == "READ" else attr == args[3]):
+                raise ValueError("Password attributes cannot be read or reported")
+        if any(kind == "WRITE" and (args[2], args[4]) == (cluster, attr) for kind, args in section["controls"]):
+            raise ValueError("Password attributes cannot use numeric writes")
 
 
 def frame_cases(product: dict):
@@ -158,7 +194,11 @@ def frame_cases(product: dict):
             raise ValueError(f"{fixture}: missing or unknown source endpoint")
         by_number[endpoint].append(case)
     for section in sections:
-        yield section, by_number[section.get("endpoint")]
+        cases = by_number[section.get("endpoint")]
+        sensitive = {item[0] for item in section["secrets"]}
+        if any(case["property"] in sensitive for case in cases):
+            raise ValueError("Do not include passwords in report fixtures")
+        yield section, cases
 
 
 def profiles(selected: str = ""):
