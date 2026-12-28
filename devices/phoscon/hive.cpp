@@ -1,3 +1,6 @@
 ZB_DEVICE("Phoscon", "Hive")
 ZB_MODEL("Hive")
-ZB_RULES(battery, level, mired, switch)
+ZB_PROPERTY(battery, State)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 370)
+ZB_PROPERTY(switch, GetSet)

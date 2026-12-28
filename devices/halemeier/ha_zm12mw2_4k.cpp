@@ -1,3 +1,5 @@
 ZB_DEVICE("Halemeier", "HA-ZM12mw2-4K")
 ZB_MODEL("HA-ZM12mw2-4K")
-ZB_RULES(level, mired, switch)
+ZB_PROPERTY(level, State)
+ZB_PROPERTY(mired, State)
+ZB_PROPERTY(switch, State)

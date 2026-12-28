@@ -1,3 +1,5 @@
 ZB_DEVICE("OSRAM", "4058075047853")
 ZB_MODEL("Gardenpole RGBW Z3")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

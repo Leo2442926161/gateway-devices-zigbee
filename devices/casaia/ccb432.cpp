@@ -1,3 +1,3 @@
 ZB_DEVICE("CASAIA", "CCB432")
 ZB_MODEL("CCB432")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

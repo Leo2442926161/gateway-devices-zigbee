@@ -1,3 +1,5 @@
 ZB_DEVICE("CTM Lyng", "4503145")
 ZB_MATCH("NorLum Dim OP", "DIMMER")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

@@ -1,3 +1,7 @@
 ZB_DEVICE("Plugwise", "170-01")
 ZB_MODEL("170-01")
-ZB_RULES(battery, heating, humidity, local_temperature, temperature)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(heating, Get)
+ZB_PROPERTY(humidity, Get)
+ZB_PROPERTY(local_temperature, Get)
+ZB_PROPERTY(temperature, Get)

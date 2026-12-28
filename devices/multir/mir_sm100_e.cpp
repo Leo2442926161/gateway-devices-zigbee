@@ -1,3 +1,5 @@
 ZB_DEVICE("MultIR", "MIR-SM100-E")
 ZB_MODEL("MIR-SM100-E")
-ZB_RULES(battery, low_battery, tamper)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)

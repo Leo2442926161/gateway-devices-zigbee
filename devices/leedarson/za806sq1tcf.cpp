@@ -1,3 +1,5 @@
 ZB_DEVICE("Leedarson", "ZA806SQ1TCF")
 ZB_MODEL("LED_E27_OWDT")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

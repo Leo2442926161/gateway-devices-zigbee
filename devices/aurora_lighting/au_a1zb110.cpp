@@ -1,3 +1,5 @@
 ZB_DEVICE("Aurora Lighting", "AU-A1ZB110")
 ZB_MODEL("NPD3032")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

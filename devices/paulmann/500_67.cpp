@@ -1,4 +1,7 @@
 ZB_DEVICE("Paulmann", "500.67")
 ZB_MODEL("RemoteControl")
 ZB_MODEL("50067")
-ZB_RULES(action_off, action_on, action_stop, action_toggle)
+ZB_PROPERTY(action_off, State)
+ZB_PROPERTY(action_on, State)
+ZB_PROPERTY(action_stop, State)
+ZB_PROPERTY(action_toggle, State)

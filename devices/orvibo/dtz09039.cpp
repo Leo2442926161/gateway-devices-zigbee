@@ -1,3 +1,4 @@
 ZB_DEVICE("ORVIBO", "DTZ09039")
 ZB_MODEL("1a20628504bf48c88ed698fe96b7867c")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

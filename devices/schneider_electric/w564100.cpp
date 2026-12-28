@@ -1,3 +1,5 @@
 ZB_DEVICE("Schneider Electric", "W564100")
 ZB_MODEL("W564100")
-ZB_RULES(action_stop, switch, temperature)
+ZB_PROPERTY(action_stop, State)
+ZB_PROPERTY(switch, State)
+ZB_PROPERTY(temperature, State)

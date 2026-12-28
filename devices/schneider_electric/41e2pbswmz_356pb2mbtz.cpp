@@ -1,3 +1,3 @@
 ZB_DEVICE("Schneider Electric", "41E2PBSWMZ/356PB2MBTZ")
 ZB_MODEL("CH2AX/SWITCH/1")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, State)

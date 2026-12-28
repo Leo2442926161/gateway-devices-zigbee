@@ -1,3 +1,5 @@
 ZB_DEVICE("IKEA", "E1926")
 ZB_MODEL("KADRILJ roller blind")
-ZB_RULES(battery, lift_inverse)
+ZB_PROPERTY(battery, Get)
+ZB_SLIDER(lift_inverse, GetSet, 0, 100)
+ZB_IDENTIFY()

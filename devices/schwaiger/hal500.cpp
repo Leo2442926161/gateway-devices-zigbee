@@ -1,3 +1,5 @@
 ZB_DEVICE("Schwaiger", "HAL500")
 ZB_MATCH("LDS", "ZBT-CCTLight-GU100904")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 370)
+ZB_PROPERTY(switch, GetSet)

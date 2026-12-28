@@ -1,3 +1,4 @@
 ZB_DEVICE("Philips", "9290035639")
 ZB_MODEL("SOC001")
-ZB_RULES(battery)
+ZB_PROPERTY(battery, State)
+ZB_IDENTIFY()

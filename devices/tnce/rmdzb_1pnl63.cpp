@@ -1,5 +1,8 @@
 ZB_DEVICE("TNCE", "RMDZB-1PNL63")
 ZB_MATCH("_TZE204_m64smti7", "TS0601")
 ZB_POINT(1, "energy", 100)
+ZB_VALUE("energy", "Energy", "kWh")
 ZB_POINT(16, "state", 0)
+ZB_STATUS("state", "State", "OFF", "ON")
 ZB_POINT(103, "temperature", 1)
+ZB_VALUE("temperature", "Temperature", "Celsius")

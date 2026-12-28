@@ -1,3 +1,6 @@
 ZB_DEVICE("Dawon DNS", "TH-110-ZB")
 ZB_MODEL("ZB30C2")
-ZB_RULES(battery_full, humidity, temperature, voltage)
+ZB_PROPERTY(battery_full, State)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

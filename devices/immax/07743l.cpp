@@ -1,3 +1,5 @@
 ZB_DEVICE("Immax", "07743L")
 ZB_MATCH("_TZ3210_pwauw3g2", "TS0505B")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 500)
+ZB_PROPERTY(switch, GetSet)

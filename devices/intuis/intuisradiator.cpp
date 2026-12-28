@@ -1,3 +1,5 @@
 ZB_DEVICE("Intuis", "intuisradiator")
 ZB_MODEL("intuisradiator                 ")
-ZB_RULES(heating, local_temperature, occupancy)
+ZB_PROPERTY(heating, State)
+ZB_PROPERTY(local_temperature, State)
+ZB_PROPERTY(occupancy, State)

@@ -1,3 +1,4 @@
 ZB_DEVICE("EFEKTA", "EFEKTA_MS_V1_A")
 ZB_MODEL("EFEKTA_MS_V1_A")
-ZB_RULES(humidity, temperature)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(temperature, State)

@@ -1,3 +1,6 @@
 ZB_DEVICE("Sber", "SBDV-00205")
 ZB_MATCH("SDevices", "SBDV-00205")
-ZB_RULES(heating, local_temperature, temperature)
+ZB_PROPERTY(heating, Get)
+ZB_PROPERTY(local_temperature, Get)
+ZB_PROPERTY(temperature, Get)
+ZB_IDENTIFY()

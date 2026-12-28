@@ -1,3 +1,6 @@
 ZB_DEVICE("Sensy-One", "AirBee")
 ZB_MODEL("AirBee")
-ZB_RULES(humidity, pressure, temperature)
+ZB_PROPERTY(humidity, Get)
+ZB_PROPERTY(pressure, Get)
+ZB_PROPERTY(temperature, Get)
+ZB_IDENTIFY()

@@ -1,3 +1,5 @@
 ZB_DEVICE("Zemismart", "HGZB-DLC4-N15B")
 ZB_MODEL("LXT56-LS27LX1.6")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

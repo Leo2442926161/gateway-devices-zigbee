@@ -1,3 +1,5 @@
 ZB_DEVICE("Paul Neuhaus", "100.491.61")
 ZB_MODEL("Neuhaus RGB+CCT light")
-ZB_RULES(level, mired, switch)
+ZB_PROPERTY(level, Get)
+ZB_PROPERTY(mired, Get)
+ZB_PROPERTY(switch, GetSet)

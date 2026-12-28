@@ -1,5 +1,8 @@
 ZB_DEVICE("Tuya", "TS0049")
 ZB_MODEL("TS0049")
 ZB_POINT(26, "error_status", 1)
+ZB_VALUE("error_status", "Error status", "")
 ZB_POINT(101, "state", 0)
+ZB_STATUS("state", "State", "OFF", "ON")
 ZB_POINT(111, "countdown", 1)
+ZB_VALUE("countdown", "Countdown", "minutes")

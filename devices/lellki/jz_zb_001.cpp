@@ -1,3 +1,3 @@
 ZB_DEVICE("LELLKI", "JZ-ZB-001")
 ZB_MODEL("JZ-ZB-001")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

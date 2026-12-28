@@ -1,3 +1,3 @@
 ZB_DEVICE("SONOFF", "ZBMINI")
 ZB_MODEL("01MINIZB")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

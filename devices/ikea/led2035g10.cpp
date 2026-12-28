@@ -1,3 +1,6 @@
 ZB_DEVICE("IKEA", "LED2035G10")
 ZB_MODEL("TRADFRIbulbB22WSglobeopal1055lm")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 250, 454)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

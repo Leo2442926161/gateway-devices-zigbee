@@ -1,3 +1,5 @@
 ZB_DEVICE("UHome", "TWV")
 ZB_MATCH("UHome", "TWV")
-ZB_RULES(battery, switch, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(switch, GetSet)
+ZB_PROPERTY(voltage, State)

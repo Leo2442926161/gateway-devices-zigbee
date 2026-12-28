@@ -10,6 +10,19 @@ from find import frame_cases, profiles
 TOOLS = Path(__file__).resolve().parent
 
 
+# Independent synthetic reports for standard attributes without model-specific fixtures.
+EXAMPLES = {
+    "switch": (6, "18010a00001001", "state", [1, 1]),
+    "level": (8, "18010a00002060", "brightness", [96, 1]),
+    "mired": (768, "18010a0700212c01", "color_temp", [300, 1]),
+    "lift": (258, "18010a08002023", "position", [35, 1]),
+    "lift_inverse": (258, "18010a08002023", "position", [65, 1]),
+    "temperature": (1026, "18010a0000293408", "temperature", [2100, 100]),
+    "humidity": (1029, "18010a0000218813", "humidity", [5000, 100]),
+    "battery": (1, "18010a21002096", "battery", [150, 2]),
+}
+
+
 def _decode(executable: Path, profile: str, frames: dict, fields: list[dict]) -> dict:
     keys = [f["key"] for f in fields if f["hasState"]]
     texts = {f["key"] for f in fields if f["widget"] == "text"}
@@ -36,6 +49,11 @@ def preview(row: dict, decoder: Path | None = None) -> str:
             if case["expected"] is not None and not any(s[2] == case["cluster"] for s in section["secrets"]):
                 key = (case["cluster"], case["zcl"])
                 frames.setdefault(key, {})[case["property"]] = case["expected"]
+        if not cases and not section["custom"] and not section["secrets"]:
+            for rule in section["decoders"]:
+                if rule in EXAMPLES:
+                    cluster, data, key, value = EXAMPLES[rule]
+                    frames[cluster, data] = {key: value}
         if decoder:
             profile = row["id"] + (f"@{ep}" if ep else "")
             frames = _decode(decoder, profile, frames, describe(section))

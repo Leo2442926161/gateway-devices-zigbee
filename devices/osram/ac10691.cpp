@@ -1,3 +1,3 @@
 ZB_DEVICE("OSRAM", "AC10691")
 ZB_MODEL("Plug Z3")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

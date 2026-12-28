@@ -1,3 +1,4 @@
 ZB_DEVICE("YSRSAI", "YSR-MINI-01_dimmer")
 ZB_MODEL("ZB-DL01")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

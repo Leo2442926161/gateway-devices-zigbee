@@ -1,3 +1,4 @@
 ZB_DEVICE("TLW Global", "K10-1250Z")
 ZB_MODEL("K10-1250Z")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

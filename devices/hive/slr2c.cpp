@@ -1,4 +1,5 @@
 ZB_DEVICE("Hive", "SLR2c")
 ZB_MODEL("SLR2c")
 ZB_MODEL("SLR2d")
-ZB_RULES(heating, local_temperature)
+ZB_PROPERTY(heating, State)
+ZB_PROPERTY(local_temperature, State)

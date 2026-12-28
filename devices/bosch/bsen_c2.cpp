@@ -1,3 +1,5 @@
 ZB_DEVICE("Bosch", "BSEN-C2")
 ZB_MODEL("RBSH-SWD-ZB")
-ZB_RULES(battery, contact, contact_attribute)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(contact, State)
+ZB_PROPERTY(contact_attribute, State)

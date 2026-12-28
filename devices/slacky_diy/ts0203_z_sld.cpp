@@ -1,3 +1,6 @@
 ZB_DEVICE("Slacky-DIY", "TS0203-z-Sld")
 ZB_MODEL("TS0203-z20-SlD")
-ZB_RULES(battery, contact, contact_attribute, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(contact, State)
+ZB_PROPERTY(contact_attribute, State)
+ZB_PROPERTY(voltage, State)

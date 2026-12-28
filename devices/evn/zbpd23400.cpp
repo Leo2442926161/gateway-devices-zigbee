@@ -1,3 +1,4 @@
 ZB_DEVICE("EVN", "ZBPD23400")
 ZB_MODEL("ZBPD23400")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

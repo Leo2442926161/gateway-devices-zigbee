@@ -1,3 +1,5 @@
 ZB_DEVICE("eWeLink", "CK-TLSR8258-L5PI-01(7009)")
 ZB_MODEL("CK-TLSR8258-L5PI-01(7009)")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 370)
+ZB_PROPERTY(switch, GetSet)

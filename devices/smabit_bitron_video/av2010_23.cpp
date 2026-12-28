@@ -1,4 +1,7 @@
 ZB_DEVICE("SMaBiT (Bitron Video)", "AV2010/23")
 ZB_MODEL("AV2010/23")
 ZB_MODEL("902010/23")
-ZB_RULES(action_off, action_on, low_battery, tamper)
+ZB_PROPERTY(action_off, State)
+ZB_PROPERTY(action_on, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)

@@ -1,3 +1,4 @@
 ZB_DEVICE("EVOLOGY", "PSE03-V1.1.0")
 ZB_MODEL("PSE03-V1.1.0")
-ZB_RULES(tamper)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(alarm, State)

@@ -25,3 +25,5 @@ Distinguish device state, manual reads, settings and actions. Check hasState, ca
 ## Example prompt
 
 > Add a single-file Zigbee adapter for Demo TH-1 with radio maker Demo, model TH-1, standard signed temperature and unsigned relative humidity. Use devices/demo/th_1.cpp. Reuse existing rules and test the adapter. Do not edit any other file.
+
+Use ZB_PROPERTY for standard reports and ZB_SLIDER for bounded controls. Declare Get, Set or GetSet only with verified wire operations. Check the discovered server cluster or declare each channel explicitly. Use ZB_RESERVED for confidential point IDs. Never expose a credential as a measurement.

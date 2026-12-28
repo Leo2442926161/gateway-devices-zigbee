@@ -1,4 +1,7 @@
 ZB_DEVICE("Philips", "929003117401")
 ZB_MODEL("929003117301")
 ZB_MODEL("929003117401")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, Set, 2, 254)
+ZB_SLIDER(mired, Set, 153, 500)
+ZB_PROPERTY(switch, Set)
+ZB_IDENTIFY()

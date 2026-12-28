@@ -1,4 +1,7 @@
 ZB_DEVICE("Moes", "ZSS-ZK-THL")
 ZB_MATCH("_TYZB01_kvwjujy9", "TS0222")
 ZB_MATCH("_TYZB01_ftdkanlj", "TS0222")
-ZB_RULES(battery, humidity, temperature, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

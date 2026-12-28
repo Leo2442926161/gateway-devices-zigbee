@@ -1,3 +1,6 @@
 ZB_DEVICE("LifeControl", "MCLH-07")
 ZB_MODEL("Leak_Sensor")
-ZB_RULES(battery_full, low_battery, tamper)
+ZB_PROPERTY(battery_full, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(water_leak, State)

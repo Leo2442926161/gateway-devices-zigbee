@@ -1,3 +1,3 @@
 ZB_DEVICE("Legrand", "067776")
 ZB_MODEL(" Shutter switch with neutral\u0000\u0000\u0000")
-ZB_RULES(lift_inverse)
+ZB_PROPERTY(lift_inverse, State)

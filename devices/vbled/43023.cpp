@@ -1,3 +1,4 @@
 ZB_DEVICE("VBLED", "43023")
 ZB_MODEL("43023")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

@@ -1,3 +1,5 @@
 ZB_DEVICE("SmartThings", "STSS-IRM-001")
 ZB_MODEL("PGC314")
-ZB_RULES(low_battery, motion, tamper)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(motion, State)
+ZB_PROPERTY(tamper, State)

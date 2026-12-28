@@ -1,4 +1,5 @@
 ZB_DEVICE("SmartThings", "STSS-PRES-001")
 ZB_MODEL("PGC410EU")
 ZB_MODEL("PGC410")
-ZB_RULES(battery, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(voltage, State)

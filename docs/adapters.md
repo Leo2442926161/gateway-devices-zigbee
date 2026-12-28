@@ -150,6 +150,37 @@ Specify Max in raw units for Value, UnitFrom, NonZero and Input. Signed offsets 
 
 For hand-written decoders use ZB_VALUE(key, label, unit), ZB_UNITFROM(key, label, unitKey), ZB_STATUS(key, label, labels...), or ZB_FLAGS(key, label, labels...). ZB_INPUT(key, label, unit, scale), ZB_SWITCH(key, label) and ZB_SELECT(key, label, labels...) need a matching ZB_WRITE. Quote all keys, units and labels. Include a positive replay for each custom reading and a rejection case for the decoder.
 
+## Standard properties and discovered endpoints
+
+Use one declaration per property. Each rule selects a shared decoder, English label, unit and default widget. This example is the complete [pendant adapter](../devices/ikea/90504044.cpp).
+
+```cpp
+ZB_DEVICE("IKEA", "90504044")
+ZB_MODEL("NYMANE PENDANT")
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 250, 454)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()
+```
+
+| Declaration | Result |
+| --- | --- |
+| ZB_PROPERTY(temperature, State) | Display confirmed values only |
+| ZB_PROPERTY(temperature, Get) | Also allow a fresh attribute read |
+| ZB_PROPERTY(switch, Set) | Display reports and allow Off or On |
+| ZB_PROPERTY(switch, GetSet) | Also allow a fresh OnOff read |
+| ZB_SLIDER(level, GetSet, 1, 254) | Integer brightness with an immediate move to level with on/off |
+| ZB_SLIDER(mired, Set, 250, 454) | Color temperature in the verified physical range |
+| ZB_SLIDER(lift_inverse, GetSet, 0, 100) | Position with both directions converted by 100 minus the value |
+| ZB_IDENTIFY() | A separate three-second action button |
+| ZB_RESERVED(108, 109) | Omit confidential point numbers from decoding, display and replay output |
+
+State includes incoming events for action rules. An event has no persistent state. Only add Get after verifying a read response and Set after checking the actual command, units and range. Never infer writes from catalog flags alone. A slider requires Set or GetSet. The minimum brightness can vary by model. Use the power control for Off. ZB_RULES remains available for groups of passive decoders. Use ZB_STATUS or ZB_VALUE to describe manufacturer points. Leave complex or conditional commands disabled until verified.
+
+For a field with discoverEndpoint, find the verified server for serverCluster on the matched physical device. Pass the confirmed endpoint to ReadAt, SetAt or InvokeAt. Each returns an optional request and performs no I/O. The caller checks the device identity, firmware, endpoint, permissions, response and timeout. Reject absent or ambiguous servers. Never assume endpoint 1. In JavaScript, call bindEndpoints(fields, servers) before creating DeviceReadings. Supply a Map from numeric cluster IDs to arrays of verified endpoint numbers. The function omits unresolved discovered fields. Use ZB_ENDPOINT sections for multiple channels, then FindEndpoint and the fixed EncodeRead or EncodeCommand functions. See the [dual relay](../devices/aoyan/ay301z_2ch.cpp).
+
+Run `python3 -B tools/coverage_report.py --inventory build/access.csv` to audit each model. The last column compares catalog names with implemented keys and aliases. Review differences manually. Channel suffixes, composite values and conditional records can differ from the effective controls. Empty rows remain pending. An adapter can implement only some of the listed operations.
+
 ## State, refresh, settings and actions
 
 The effective display descriptor separates four capabilities. These flags describe compiled operations. They do not grant user permissions or guarantee device acceptance.

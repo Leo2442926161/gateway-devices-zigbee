@@ -1,3 +1,3 @@
 ZB_DEVICE("Busch-Jaeger", "6717-84")
 ZB_MODEL("PU01")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

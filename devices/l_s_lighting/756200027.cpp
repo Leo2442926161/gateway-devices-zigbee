@@ -1,3 +1,6 @@
 ZB_DEVICE("L&S Lighting", "756200027")
 ZB_MODEL("Mec Driver module")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 500)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

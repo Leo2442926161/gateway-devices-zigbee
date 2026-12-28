@@ -1,3 +1,6 @@
 ZB_DEVICE("Keen Home", "RS-THP-MP-1.0")
 ZB_MODEL("RS-THP-MP-1.0")
-ZB_RULES(humidity, pressure, temperature, voltage)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(pressure, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

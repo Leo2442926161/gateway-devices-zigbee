@@ -1,3 +1,5 @@
 ZB_DEVICE("M\u00fcller Licht", "4041xx")
 ZB_MATCH("MLI", "Desk lamp")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 555)
+ZB_PROPERTY(switch, GetSet)

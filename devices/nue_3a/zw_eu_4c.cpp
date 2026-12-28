@@ -1,3 +1,3 @@
 ZB_DEVICE("Nue / 3A", "ZW-EU-4C")
 ZB_MODEL("LXN59-CS27LX1.0")
-ZB_RULES(lift_inverse)
+ZB_PROPERTY(lift_inverse, Get)

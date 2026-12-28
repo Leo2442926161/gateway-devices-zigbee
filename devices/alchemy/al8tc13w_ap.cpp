@@ -1,3 +1,5 @@
 ZB_DEVICE("Alchemy", "AL8TC13W-AP")
 ZB_MODEL("AL8TC13W-AP")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 370)
+ZB_PROPERTY(switch, GetSet)

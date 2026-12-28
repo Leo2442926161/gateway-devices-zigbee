@@ -1,3 +1,4 @@
 ZB_DEVICE("Linkind", "ZL100010008")
 ZB_MODEL("ZBT-DIMLight-GLS0010")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

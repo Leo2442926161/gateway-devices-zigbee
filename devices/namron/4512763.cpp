@@ -1,3 +1,7 @@
 ZB_DEVICE("Namron", "4512763")
 ZB_MODEL("4512763")
-ZB_RULES(battery, motion, motion_attribute, tamper, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(motion, State)
+ZB_PROPERTY(motion_attribute, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(voltage, State)

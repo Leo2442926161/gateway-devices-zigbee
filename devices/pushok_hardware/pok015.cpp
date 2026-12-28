@@ -1,3 +1,5 @@
 ZB_DEVICE("PushOk Hardware", "POK015")
 ZB_MODEL("POK015")
-ZB_RULES(battery, temperature, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

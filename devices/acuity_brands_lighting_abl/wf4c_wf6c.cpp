@@ -1,3 +1,5 @@
 ZB_DEVICE("Acuity Brands Lighting (ABL)", "WF4C_WF6C")
 ZB_MODEL("ABL-LIGHT-Z-001")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 200, 370)
+ZB_PROPERTY(switch, GetSet)

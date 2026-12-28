@@ -1,3 +1,5 @@
 ZB_DEVICE("GIDERWEL", "GD-ZCRGB012")
 ZB_MODEL("A10")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(mired, State)
+ZB_PROPERTY(switch, GetSet)

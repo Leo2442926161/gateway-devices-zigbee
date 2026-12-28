@@ -1,3 +1,6 @@
 ZB_DEVICE("EGLO", "901471")
 ZB_MODEL("EBF-RGB-ZMB-CLB")
-ZB_RULES(action_stop, level, mired, switch)
+ZB_PROPERTY(action_stop, State)
+ZB_PROPERTY(level, State)
+ZB_PROPERTY(mired, State)
+ZB_PROPERTY(switch, State)

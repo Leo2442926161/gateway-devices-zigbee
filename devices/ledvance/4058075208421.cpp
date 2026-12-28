@@ -1,3 +1,4 @@
 ZB_DEVICE("LEDVANCE", "4058075208421")
 ZB_MODEL("LEDVANCE DIM")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

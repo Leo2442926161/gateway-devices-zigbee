@@ -1,3 +1,3 @@
 ZB_DEVICE("Aqara", "WS-K07E")
 ZB_MODEL("lumi.switch.agl009")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, State)

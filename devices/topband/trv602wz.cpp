@@ -1,3 +1,6 @@
 ZB_DEVICE("Topband", "TRV602WZ")
 ZB_MODEL("TRV602WZ")
-ZB_RULES(battery, heating, local_temperature, switch)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(heating, State)
+ZB_PROPERTY(local_temperature, State)
+ZB_PROPERTY(switch, State)

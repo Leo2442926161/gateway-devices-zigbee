@@ -1,4 +1,5 @@
 ZB_DEVICE("Schneider Electric", "MEG5116-0300/MEG5171-0000")
 ZB_MODEL("1GANG/DIMMER/1")
 ZB_MODEL("1GANG/DALI/1")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

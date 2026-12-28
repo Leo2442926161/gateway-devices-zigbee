@@ -1,3 +1,5 @@
 ZB_DEVICE("Light Solutions", "91-943-PRO-RGBCW")
 ZB_MODEL("91-943-PRO-RGBCW")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 158, 500)
+ZB_PROPERTY(switch, GetSet)

@@ -1,3 +1,5 @@
 ZB_DEVICE("Leedarson", "ZBT-CCTLight-GLS0904")
 ZB_MODEL("ZBT-CCTLight-GLS0904")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 370)
+ZB_PROPERTY(switch, GetSet)

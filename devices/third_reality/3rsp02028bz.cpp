@@ -1,3 +1,3 @@
 ZB_DEVICE("Third Reality", "3RSP02028BZ")
 ZB_MODEL("3RSP02028BZ")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

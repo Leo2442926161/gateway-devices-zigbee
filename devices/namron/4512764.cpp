@@ -1,3 +1,5 @@
 ZB_DEVICE("Namron", "4512764")
 ZB_MODEL("4512764")
-ZB_RULES(battery, low_battery)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(water_leak, State)

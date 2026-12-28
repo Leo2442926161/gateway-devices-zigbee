@@ -1,4 +1,7 @@
 ZB_DEVICE("Candeo", "C-ZB-SEMO")
 ZB_MATCH("Candeo", "C-ZB-SEMO")
-ZB_RULES(battery, motion, motion_attribute)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(motion, State)
+ZB_PROPERTY(motion_attribute, State)
 ZB_POINT(102, "illuminance_interval", 1)
+ZB_VALUE("illuminance_interval", "Illuminance interval", "minutes")

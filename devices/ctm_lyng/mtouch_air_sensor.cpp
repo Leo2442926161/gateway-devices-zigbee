@@ -1,3 +1,5 @@
 ZB_DEVICE("CTM Lyng", "mTouch_Air_Sensor")
 ZB_MODEL("Air Sensor")
-ZB_RULES(humidity, temperature, voltage)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

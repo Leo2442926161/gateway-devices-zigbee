@@ -1,3 +1,6 @@
 ZB_DEVICE("Bosch", "BTH-RM230Z")
 ZB_MODEL("RBSH-RTH0-ZB-EU")
-ZB_RULES(heating, humidity, local_temperature, switch)
+ZB_PROPERTY(heating, State)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(local_temperature, State)
+ZB_PROPERTY(switch, State)

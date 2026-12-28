@@ -1,3 +1,5 @@
 ZB_DEVICE("TERNCY", "DL001")
 ZB_MODEL("DL001")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 156, 476)
+ZB_PROPERTY(switch, GetSet)

@@ -1,3 +1,6 @@
 ZB_DEVICE("PushOk Hardware", "POK006")
 ZB_MODEL("POK006")
-ZB_RULES(battery, switch, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(switch, GetSet)
+ZB_PROPERTY(voltage, State)
+ZB_IDENTIFY()

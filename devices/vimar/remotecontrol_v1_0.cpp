@@ -1,3 +1,3 @@
 ZB_DEVICE("Vimar", "RemoteControl_v1.0")
 ZB_MODEL("RemoteControl_v1.0")
-ZB_RULES(action_stop)
+ZB_PROPERTY(action_stop, State)

@@ -1,3 +1,6 @@
 ZB_DEVICE("Lytko", "L101Z-DBI")
 ZB_MODEL("L101Z-DBI")
-ZB_RULES(heating, humidity, local_temperature, temperature)
+ZB_PROPERTY(heating, State)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(local_temperature, State)
+ZB_PROPERTY(temperature, State)

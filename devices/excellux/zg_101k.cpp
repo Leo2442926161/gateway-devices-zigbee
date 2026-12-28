@@ -1,4 +1,6 @@
 ZB_DEVICE("Excellux", "ZG-101K")
 ZB_MATCH("DSS0010", "Excellux")
-ZB_RULES(action_off, action_on)
+ZB_PROPERTY(action_off, State)
+ZB_PROPERTY(action_on, State)
 ZB_POINT(4, "battery", 1)
+ZB_VALUE("battery", "Battery", "%")

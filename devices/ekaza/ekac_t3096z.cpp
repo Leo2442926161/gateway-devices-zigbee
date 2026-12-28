@@ -1,4 +1,6 @@
 ZB_DEVICE("Ekaza", "EKAC-T3096Z")
 ZB_MATCH("_TZE200_ubgdwsnr", "TS110E")
 ZB_POINT(1, "state_l1", 0)
+ZB_STATUS("state_l1", "State l1", "Off", "On")
 ZB_POINT(7, "state_l2", 0)
+ZB_STATUS("state_l2", "State l2", "Off", "On")

@@ -1,3 +1,3 @@
 ZB_DEVICE("OWON", "SLC611")
 ZB_MODEL("SLC611")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

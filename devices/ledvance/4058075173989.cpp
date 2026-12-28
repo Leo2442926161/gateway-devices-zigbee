@@ -1,3 +1,5 @@
 ZB_DEVICE("LEDVANCE", "4058075173989")
 ZB_MODEL("Undercabinet TW Z3")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

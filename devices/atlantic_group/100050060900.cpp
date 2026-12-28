@@ -1,4 +1,6 @@
 ZB_DEVICE("Atlantic Group", "100050060900")
 ZB_MODEL("100050060900")
 ZB_MODEL("100050060900 ")
-ZB_RULES(heating, local_temperature, occupancy)
+ZB_PROPERTY(heating, Get)
+ZB_PROPERTY(local_temperature, Get)
+ZB_PROPERTY(occupancy, State)

@@ -1,3 +1,5 @@
 ZB_DEVICE("LEDVANCE", "74746")
 ZB_MODEL("Panel Light 2x2 TW")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 200, 370)
+ZB_PROPERTY(switch, GetSet)

@@ -1,3 +1,4 @@
 ZB_DEVICE("IKEA", "E1525/E1745")
 ZB_MODEL("TRADFRI motion sensor")
-ZB_RULES(battery)
+ZB_PROPERTY(battery, Get)
+ZB_IDENTIFY()

@@ -1,3 +1,6 @@
 ZB_DEVICE("Namron", "4512762")
 ZB_MODEL("4512762")
-ZB_RULES(battery, contact, contact_attribute, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(contact, State)
+ZB_PROPERTY(contact_attribute, State)
+ZB_PROPERTY(voltage, State)

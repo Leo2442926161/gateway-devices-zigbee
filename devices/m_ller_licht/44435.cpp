@@ -1,3 +1,5 @@
 ZB_DEVICE("M\u00fcller Licht", "44435")
 ZB_MODEL("RGBW Lighting")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

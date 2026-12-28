@@ -1,4 +1,7 @@
 ZB_DEVICE("IKEA", "L2205")
 ZB_MODEL("JETSTROM 3030 wall")
 ZB_MODEL("JETSTROM 3030 NA wall")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 250, 454)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

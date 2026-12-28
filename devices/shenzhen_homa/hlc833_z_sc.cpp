@@ -1,4 +1,5 @@
 ZB_DEVICE("Shenzhen Homa", "HLC833-Z-SC")
 ZB_MODEL("HOMA1064")
 ZB_MODEL("012")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

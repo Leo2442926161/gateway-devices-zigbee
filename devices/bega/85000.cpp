@@ -1,3 +1,5 @@
 ZB_DEVICE("Bega", "85000")
 ZB_MODEL("BEGA 85000 Garden Spotlight")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 50, 1000)
+ZB_PROPERTY(switch, GetSet)

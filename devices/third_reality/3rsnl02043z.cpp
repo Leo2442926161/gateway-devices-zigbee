@@ -1,3 +1,6 @@
 ZB_DEVICE("Third Reality", "3RSNL02043Z")
 ZB_MODEL("3RSNL02043Z")
-ZB_RULES(level, mired, motion_attribute, switch)
+ZB_PROPERTY(level, State)
+ZB_PROPERTY(mired, State)
+ZB_PROPERTY(motion_attribute, State)
+ZB_PROPERTY(switch, State)

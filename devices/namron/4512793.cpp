@@ -1,4 +1,4 @@
 ZB_DEVICE("Namron", "4512793")
 ZB_MODEL("4512793")
 ZB_MODEL("4512794")
-ZB_RULES(battery)
+ZB_PROPERTY(battery, State)

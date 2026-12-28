@@ -1,3 +1,5 @@
 ZB_DEVICE("Selena", "SC0002")
 ZB_MODEL("SC0002")
-ZB_RULES(humidity, pressure, temperature)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(pressure, State)
+ZB_PROPERTY(temperature, State)

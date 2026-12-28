@@ -1,3 +1,6 @@
 ZB_DEVICE("Schneider Electric", "CCT591011_AS")
 ZB_MODEL("CCT591011_AS")
-ZB_RULES(contact, contact_attribute, low_battery, tamper)
+ZB_PROPERTY(contact, State)
+ZB_PROPERTY(contact_attribute, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)

@@ -1,3 +1,3 @@
 ZB_DEVICE("Nue / 3A", "HGZB-01")
 ZB_MODEL("LXN59-1S7LX1.0")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

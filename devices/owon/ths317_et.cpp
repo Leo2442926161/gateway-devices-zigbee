@@ -1,3 +1,5 @@
 ZB_DEVICE("OWON", "THS317-ET")
 ZB_MODEL("THS317-ET")
-ZB_RULES(battery, temperature, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

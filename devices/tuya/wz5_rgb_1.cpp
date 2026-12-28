@@ -1,3 +1,5 @@
 ZB_DEVICE("Tuya", "WZ5_rgb_1")
 ZB_MATCH("_TZB210_zdvrsts8", "TS0503B")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(mired, State)
+ZB_PROPERTY(switch, GetSet)

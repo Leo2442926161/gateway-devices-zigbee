@@ -1,3 +1,5 @@
 ZB_DEVICE("Svetomaniya", "LDR-GU10-Mod")
 ZB_MODEL("LDR-GU10-Mod")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 2, 254)
+ZB_SLIDER(mired, GetSet, 153, 500)
+ZB_PROPERTY(switch, GetSet)

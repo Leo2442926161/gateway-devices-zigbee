@@ -1,3 +1,7 @@
 ZB_DEVICE("Somfy", "1811681")
 ZB_MODEL("1811681")
-ZB_RULES(battery, low_battery, motion, motion_attribute)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(motion, State)
+ZB_PROPERTY(motion_attribute, State)
+ZB_IDENTIFY()

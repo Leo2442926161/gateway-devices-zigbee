@@ -1,3 +1,4 @@
 ZB_DEVICE("Schneider Electric", "E8332DST350ZB")
 ZB_MODEL("E8332DST350ZB")
-ZB_RULES(level, switch)
+ZB_PROPERTY(level, State)
+ZB_PROPERTY(switch, State)

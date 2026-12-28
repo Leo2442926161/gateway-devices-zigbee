@@ -1,3 +1,5 @@
 ZB_DEVICE("LEDVANCE", "4058075729360")
 ZB_MODEL("OUTDOOR FLEX RGBW T")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 526)
+ZB_PROPERTY(switch, GetSet)

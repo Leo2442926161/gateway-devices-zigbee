@@ -1,3 +1,5 @@
 ZB_DEVICE("IKEA", "T2035")
 ZB_MODEL("STOFTMOLN ceiling/wall lamp WW24")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

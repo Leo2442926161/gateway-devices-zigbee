@@ -1,4 +1,6 @@
 ZB_DEVICE("Qmotion", "HDM40PV620")
 ZB_MODEL("Honeycomb Internal Battery")
 ZB_MODEL("Rollershade Internal Battery")
-ZB_RULES(battery, lift_inverse, voltage)
+ZB_PROPERTY(battery, State)
+ZB_SLIDER(lift_inverse, GetSet, 0, 100)
+ZB_PROPERTY(voltage, State)

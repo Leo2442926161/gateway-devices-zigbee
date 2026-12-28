@@ -1,3 +1,4 @@
 ZB_DEVICE("Feibit", "NZRC106W-M2")
 ZB_MODEL("FNB56-ZRC06FB2.0")
-ZB_RULES(battery, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(voltage, State)

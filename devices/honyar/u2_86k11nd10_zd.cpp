@@ -1,3 +1,3 @@
 ZB_DEVICE("Honyar", "U2-86K11ND10-ZD")
 ZB_MODEL("HY0095")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, Get)

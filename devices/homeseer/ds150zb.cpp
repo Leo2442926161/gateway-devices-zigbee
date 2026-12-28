@@ -1,3 +1,6 @@
 ZB_DEVICE("HomeSeer", "DS150ZB")
 ZB_MODEL("DS150ZB")
-ZB_RULES(battery, contact, contact_attribute, low_battery)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(contact, State)
+ZB_PROPERTY(contact_attribute, State)
+ZB_PROPERTY(low_battery, State)

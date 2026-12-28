@@ -1,3 +1,7 @@
 ZB_DEVICE("ROBB", "ROB_200-024-0")
 ZB_MODEL("ROB_200-024-0")
-ZB_RULES(action_off, action_on, action_stop, battery, voltage)
+ZB_PROPERTY(action_off, State)
+ZB_PROPERTY(action_on, State)
+ZB_PROPERTY(action_stop, State)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(voltage, State)

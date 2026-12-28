@@ -1,3 +1,5 @@
 ZB_DEVICE("iCasa", "ICZB-B1FC60/B3FC64/B2FC95/B2FC125")
 ZB_MODEL("ICZB-FC")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

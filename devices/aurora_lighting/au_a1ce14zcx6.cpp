@@ -1,3 +1,5 @@
 ZB_DEVICE("Aurora Lighting", "AU-A1CE14ZCX6")
 ZB_MODEL("AU-A1CE14ZCX6")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 200, 454)
+ZB_PROPERTY(switch, GetSet)

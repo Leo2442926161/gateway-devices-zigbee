@@ -1,3 +1,5 @@
 ZB_DEVICE("Paul Neuhaus", "100.110.51")
 ZB_MODEL("JZ-CT-Z01")
-ZB_RULES(level, mired, switch)
+ZB_PROPERTY(level, Get)
+ZB_PROPERTY(mired, Get)
+ZB_PROPERTY(switch, GetSet)

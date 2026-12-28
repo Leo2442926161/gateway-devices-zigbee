@@ -1,3 +1,5 @@
 ZB_DEVICE("Svetomaniya", "LF101W2-Mod")
 ZB_MODEL("LF101W2-Mod")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 2, 254)
+ZB_SLIDER(mired, GetSet, 454, 500)
+ZB_PROPERTY(switch, GetSet)

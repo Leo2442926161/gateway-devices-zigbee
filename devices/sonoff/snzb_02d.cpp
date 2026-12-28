@@ -1,3 +1,5 @@
 ZB_DEVICE("SONOFF", "SNZB-02D")
 ZB_MODEL("SNZB-02D")
-ZB_RULES(battery, humidity, temperature)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(humidity, Get)
+ZB_PROPERTY(temperature, Get)

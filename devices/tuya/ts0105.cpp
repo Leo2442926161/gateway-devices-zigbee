@@ -1,5 +1,8 @@
 ZB_DEVICE("Tuya", "TS0105")
 ZB_MODEL("TS0105")
 ZB_POINT(1, "state_l1", 0)
+ZB_STATUS("state_l1", "State l1", "Off", "On")
 ZB_POINT(2, "state_l2", 0)
+ZB_STATUS("state_l2", "State l2", "Off", "On")
 ZB_POINT(3, "state_l3", 0)
+ZB_STATUS("state_l3", "State l3", "Off", "On")

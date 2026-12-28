@@ -1,3 +1,5 @@
 ZB_DEVICE("Siemens", "RDZ101ZB")
 ZB_MODEL("RDZ101")
-ZB_RULES(battery, heating, local_temperature)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(heating, Get)
+ZB_PROPERTY(local_temperature, Get)

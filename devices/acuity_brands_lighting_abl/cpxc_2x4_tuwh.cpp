@@ -1,3 +1,6 @@
 ZB_DEVICE("Acuity Brands Lighting (ABL)", "CPXC 2X4 TUWH")
 ZB_MODEL("ABL-LIGHTSENSOR-Z-001")
-ZB_RULES(level, mired, occupancy, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 200, 370)
+ZB_PROPERTY(occupancy, Get)
+ZB_PROPERTY(switch, GetSet)

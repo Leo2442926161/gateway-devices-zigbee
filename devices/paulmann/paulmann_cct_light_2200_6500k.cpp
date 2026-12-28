@@ -3,4 +3,7 @@ ZB_FINGERPRINT(R"fp({"modelID":"CCT Light","manufacturerName":"Paulmann lamp","d
 ZB_FINGERPRINT(R"fp({"modelID":"CCT Light","manufacturerName":"Paulmann lamp","dateCode":"20200710","hardwareVersion":21,"softwareBuildID":"00.00.01","priority":3})fp")
 ZB_FINGERPRINT(R"fp({"modelID":"CCT light bulb","priority":0})fp")
 ZB_FINGERPRINT(R"fp({"modelID":"CCT_light_bulb","priority":0})fp")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 454)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

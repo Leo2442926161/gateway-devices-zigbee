@@ -1,5 +1,8 @@
 ZB_DEVICE("QA", "QAT42Z2B")
 ZB_MATCH("_TZE284_1aqlsquf", "TS0601")
 ZB_POINT(24, "state_l1", 0)
+ZB_STATUS("state_l1", "State l1", "Off", "On")
 ZB_POINT(25, "state_l2", 0)
+ZB_STATUS("state_l2", "State l2", "Off", "On")
 ZB_POINT(101, "backlight_brightness", 1)
+ZB_VALUE("backlight_brightness", "Backlight brightness", "%")

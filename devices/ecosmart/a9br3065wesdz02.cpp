@@ -1,3 +1,5 @@
 ZB_DEVICE("EcoSmart", "A9BR3065WESDZ02")
 ZB_MODEL("Ecosmart-ZBT-BR30-CCT-Bulb")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 370)
+ZB_PROPERTY(switch, GetSet)

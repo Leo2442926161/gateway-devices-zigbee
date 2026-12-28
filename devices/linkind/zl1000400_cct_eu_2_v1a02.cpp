@@ -1,3 +1,5 @@
 ZB_DEVICE("Linkind", "ZL1000400-CCT-EU-2-V1A02")
 ZB_MODEL("ZBT-CCTLight-C4700107")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

@@ -1,3 +1,4 @@
 ZB_DEVICE("Sinop\u00e9", "DM2500ZB")
 ZB_MODEL("DM2500ZB")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

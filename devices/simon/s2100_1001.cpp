@@ -1,3 +1,3 @@
 ZB_DEVICE("SIMON", "S2100-1001")
 ZB_MODEL("S2100-1001")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, State)

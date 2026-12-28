@@ -1,3 +1,7 @@
 ZB_DEVICE("Plugwise", "106-03")
 ZB_MODEL("106-03")
-ZB_RULES(battery, heating, local_temperature, temperature, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(heating, State)
+ZB_PROPERTY(local_temperature, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

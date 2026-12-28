@@ -1,3 +1,4 @@
 ZB_DEVICE("OSRAM", "AC01353010G")
 ZB_MODEL("Motion Sensor-A")
-ZB_RULES(temperature, voltage)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

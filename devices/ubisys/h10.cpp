@@ -1,3 +1,5 @@
 ZB_DEVICE("Ubisys", "H10")
 ZB_MODEL("H10")
-ZB_RULES(heating, local_temperature, switch)
+ZB_PROPERTY(heating, State)
+ZB_PROPERTY(local_temperature, State)
+ZB_PROPERTY(switch, State)

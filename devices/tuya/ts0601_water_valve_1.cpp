@@ -1,5 +1,8 @@
 ZB_DEVICE("Tuya", "TS0601_water_valve_1")
 ZB_MATCH("_TZE200_hbnfokum", "TS0601")
 ZB_POINT(1, "state", 0)
+ZB_STATUS("state", "State", "OFF", "ON")
 ZB_POINT(101, "position", 1)
+ZB_VALUE("position", "Position", "%")
 ZB_POINT(102, "position_current", 1)
+ZB_VALUE("position_current", "Position current", "%")

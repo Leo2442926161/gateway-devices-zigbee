@@ -1,4 +1,7 @@
 ZB_DEVICE("AduroSmart", "81915")
 ZB_MATCH("AduroSmart ERIA", "VMS_ADUROLIGHT")
 ZB_MATCH("ERIA", "VMS_ADUROLIGHT")
-ZB_RULES(battery, humidity, occupancy, temperature)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(occupancy, State)
+ZB_PROPERTY(temperature, State)

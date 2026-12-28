@@ -1,3 +1,6 @@
 ZB_DEVICE("Slacky-DIY", "TS0201-LCD-SlD")
 ZB_MODEL("TS0201-z2C-SlD")
-ZB_RULES(battery, humidity, temperature, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

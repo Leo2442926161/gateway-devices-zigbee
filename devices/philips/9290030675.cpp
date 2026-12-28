@@ -1,3 +1,6 @@
 ZB_DEVICE("Philips", "9290030675")
 ZB_MODEL("SML003")
-ZB_RULES(battery, occupancy, temperature, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(occupancy, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

@@ -1,3 +1,7 @@
 ZB_DEVICE("Develco", "MOSZB-153")
 ZB_MODEL("MOSZB-153")
-ZB_RULES(battery, motion, motion_attribute, temperature, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(motion, State)
+ZB_PROPERTY(motion_attribute, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

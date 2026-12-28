@@ -1,3 +1,3 @@
 ZB_DEVICE("Konke", "KK-LP-Q01D")
 ZB_MODEL("3AFE292000068621")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

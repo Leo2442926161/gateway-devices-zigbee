@@ -1,3 +1,6 @@
 ZB_DEVICE("SONOFF", "TRV-ZBT")
 ZB_MODEL("TRV-ZBT")
-ZB_RULES(battery, heating, local_temperature, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(heating, State)
+ZB_PROPERTY(local_temperature, State)
+ZB_PROPERTY(voltage, State)

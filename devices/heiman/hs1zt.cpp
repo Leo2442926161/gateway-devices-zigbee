@@ -1,3 +1,3 @@
 ZB_DEVICE("Heiman", "HS1ZT")
 ZB_MODEL("HS1ZT")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

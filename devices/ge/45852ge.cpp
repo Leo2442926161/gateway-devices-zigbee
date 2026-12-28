@@ -1,3 +1,4 @@
 ZB_DEVICE("GE", "45852GE")
 ZB_MODEL("45852")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

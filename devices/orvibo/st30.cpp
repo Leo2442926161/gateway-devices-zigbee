@@ -1,4 +1,6 @@
 ZB_DEVICE("ORVIBO", "ST30")
 ZB_MODEL("898ca74409a740b28d5841661e72268d")
 ZB_MODEL("50938c4c3c0b4049923cd5afbc151bde")
-ZB_RULES(battery, humidity, temperature)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(humidity, Get)
+ZB_PROPERTY(temperature, Get)

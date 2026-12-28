@@ -1,3 +1,5 @@
 ZB_DEVICE("HOFTRONIC", "HD300W-ZB")
 ZB_MODEL("HD300W-ZB")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 2, 254)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

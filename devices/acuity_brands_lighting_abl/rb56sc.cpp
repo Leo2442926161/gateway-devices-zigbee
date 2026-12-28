@@ -1,3 +1,5 @@
 ZB_DEVICE("Acuity Brands Lighting (ABL)", "RB56SC")
 ZB_MODEL("ABL-LIGHT-Z-201")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 200, 370)
+ZB_PROPERTY(switch, GetSet)

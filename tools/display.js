@@ -23,6 +23,7 @@ function formatReading(field, readings, fields) {
         if (!Number.isInteger(number) || number < 0 || number >= 2 ** field.labels.length) return unknown;
         return field.labels.filter((_, i) => Math.floor(number / 2 ** i) % 2).join(", ") || "None";
     case "value":
+    case "slider":
     case "input": {
         let unit = field.unit;
         if (field.unitFrom) {
@@ -49,7 +50,7 @@ function validPassword(field, value) {
 // Convert decimal text exactly. Return only a proposed input to EncodeCommand.
 function commandInput(field, text) {
     if (field.widget === "button" && field.access === "invoke") return 1;
-    if (field.access !== "readWrite" || !["switch", "select", "input"].includes(field.widget)) return null;
+    if (field.access !== "readWrite" || !["switch", "select", "input", "slider"].includes(field.widget)) return null;
     const parts = /^(-?)(\d{1,10})(?:\.(\d{1,10}))?$/.exec(String(text));
     if (!parts) return null;
     const digits = Math.log10(field.scale ?? 1);
@@ -59,6 +60,18 @@ function commandInput(field, text) {
     if (!Number.isSafeInteger(raw) || raw < field.rawMin || raw > field.rawMax ||
         (raw - field.rawMin) % field.rawStep !== 0) return null;
     return raw;
+}
+
+// Supply verified server endpoints by cluster. Ambiguous routes require explicit model sections.
+function bindEndpoints(fields, servers) {
+    return fields.flatMap(f => {
+        if (!f.discoverEndpoint) return [f];
+        const endpoints = servers.get(f.serverCluster);
+        if (!Array.isArray(endpoints) || endpoints.length !== 1) return [];
+        const [endpoint] = endpoints;
+        if (!Number.isInteger(endpoint) || endpoint < 1 || endpoint > 240) return [];
+        return [{...f, endpoint, sourceEndpoint: endpoint, ...(f.canGet ? {getEndpoint: endpoint} : {})}];
+    });
 }
 
 // Create one instance per physical device. Source endpoint and property form the local key.
@@ -86,4 +99,4 @@ class DeviceReadings {
     }
 }
 
-if (typeof module !== "undefined") module.exports = {formatReading, commandInput, DeviceReadings, validPassword};
+if (typeof module !== "undefined") module.exports = {formatReading, commandInput, DeviceReadings, validPassword, bindEndpoints};

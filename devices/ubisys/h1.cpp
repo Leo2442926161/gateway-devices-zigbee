@@ -1,3 +1,6 @@
 ZB_DEVICE("Ubisys", "H1")
 ZB_MODEL("H1")
-ZB_RULES(battery, heating, local_temperature, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(heating, Get)
+ZB_PROPERTY(local_temperature, Get)
+ZB_PROPERTY(voltage, State)

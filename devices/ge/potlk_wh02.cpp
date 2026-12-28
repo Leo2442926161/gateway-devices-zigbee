@@ -1,3 +1,3 @@
 ZB_DEVICE("GE", "POTLK-WH02")
 ZB_MODEL("ZHA Smart Plug")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

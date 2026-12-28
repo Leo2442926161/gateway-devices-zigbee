@@ -1,3 +1,5 @@
 ZB_DEVICE("TERNCY", "DIM002")
 ZB_MATCH("Xiaoyan", "DIM002")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 142, 625)
+ZB_PROPERTY(switch, GetSet)

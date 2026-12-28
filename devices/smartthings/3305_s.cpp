@@ -1,4 +1,7 @@
 ZB_DEVICE("SmartThings", "3305-S")
 ZB_MODEL("3305-S")
 ZB_MODEL("3305")
-ZB_RULES(low_battery, tamper, temperature, voltage)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

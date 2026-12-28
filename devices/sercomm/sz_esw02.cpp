@@ -1,3 +1,3 @@
 ZB_DEVICE("Sercomm", "SZ-ESW02")
 ZB_MODEL("SZ-ESW02")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

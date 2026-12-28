@@ -1,3 +1,3 @@
 ZB_DEVICE("Livolo", "TI0001-cover")
 ZB_MODEL("TI0001-cover")
-ZB_RULES(action_off)
+ZB_PROPERTY(action_off, State)

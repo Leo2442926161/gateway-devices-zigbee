@@ -1,3 +1,5 @@
 ZB_DEVICE("ORVIBO", "AM25")
 ZB_MODEL("2a103244da0b406fa51410c692f79ead")
-ZB_RULES(battery, lift_inverse, voltage)
+ZB_PROPERTY(battery, State)
+ZB_SLIDER(lift_inverse, GetSet, 0, 100)
+ZB_PROPERTY(voltage, State)

@@ -1,3 +1,3 @@
 ZB_DEVICE("Iris", "3210-L")
 ZB_MODEL("3210-L")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

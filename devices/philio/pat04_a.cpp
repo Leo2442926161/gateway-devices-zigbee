@@ -1,3 +1,6 @@
 ZB_DEVICE("Philio", "PAT04-A")
 ZB_MODEL("PAT04A-v1.1.5")
-ZB_RULES(battery, low_battery, tamper)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(water_leak, State)

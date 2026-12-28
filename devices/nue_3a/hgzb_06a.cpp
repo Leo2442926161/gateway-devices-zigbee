@@ -1,4 +1,6 @@
 ZB_DEVICE("Nue / 3A", "HGZB-06A")
 ZB_MODEL("FNB56-ZCW25FB1.6")
 ZB_MODEL("FNB56-ZCW25FB2.1")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

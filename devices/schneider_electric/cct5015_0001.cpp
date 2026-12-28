@@ -1,3 +1,3 @@
 ZB_DEVICE("Schneider Electric", "CCT5015-0001")
 ZB_MODEL("PUCK/SHUTTER/1")
-ZB_RULES(lift)
+ZB_SLIDER(lift, GetSet, 0, 100)

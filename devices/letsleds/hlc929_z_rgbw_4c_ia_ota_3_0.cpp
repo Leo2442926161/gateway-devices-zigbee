@@ -1,3 +1,5 @@
 ZB_DEVICE("Letsleds", "HLC929-Z-RGBW-4C-IA-OTA-3.0")
 ZB_MATCH("Letsleds China", "RGBW Down Light")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 370)
+ZB_PROPERTY(switch, GetSet)

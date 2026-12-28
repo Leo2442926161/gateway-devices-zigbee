@@ -1,3 +1,7 @@
 ZB_DEVICE("PushOk Hardware", "POK019")
 ZB_MODEL("POK019")
-ZB_RULES(battery, contact, contact_attribute, lift_inverse, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(contact, State)
+ZB_PROPERTY(contact_attribute, State)
+ZB_SLIDER(lift_inverse, GetSet, 0, 100)
+ZB_PROPERTY(voltage, State)

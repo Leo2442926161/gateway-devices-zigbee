@@ -1,3 +1,7 @@
 ZB_DEVICE("Aqara", "JY-GZ-01AQ")
 ZB_MODEL("lumi.sensor_smoke.acn03")
-ZB_RULES(low_battery, tamper, voltage)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(voltage, State)
+ZB_PROPERTY(smoke, State)
+ZB_PROPERTY(test, State)

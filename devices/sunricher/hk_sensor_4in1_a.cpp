@@ -1,3 +1,6 @@
 ZB_DEVICE("Sunricher", "HK-SENSOR-4IN1-A")
 ZB_MODEL("HK-SENSOR-4IN1-A")
-ZB_RULES(battery_full, humidity, occupancy, temperature)
+ZB_PROPERTY(battery_full, State)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(occupancy, State)
+ZB_PROPERTY(temperature, State)

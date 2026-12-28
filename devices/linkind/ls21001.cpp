@@ -1,3 +1,7 @@
 ZB_DEVICE("Linkind", "LS21001")
 ZB_MODEL("A001082")
-ZB_RULES(battery, low_battery, tamper, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(voltage, State)
+ZB_PROPERTY(water_leak, State)

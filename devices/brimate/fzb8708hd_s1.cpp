@@ -1,3 +1,5 @@
 ZB_DEVICE("Brimate", "FZB8708HD-S1")
 ZB_MODEL("FB56-BOT02HM1A5")
-ZB_RULES(low_battery, motion, tamper)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(motion, State)
+ZB_PROPERTY(tamper, State)

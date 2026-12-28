@@ -1,4 +1,7 @@
 ZB_DEVICE("Candeo", "C-ZB-LC20-RGB")
 ZB_MATCH("Candeo", "C-ZB-LC20-RGB")
 ZB_MATCH("Candeo", "C-ZB-LC20v2-RGB")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(mired, State)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

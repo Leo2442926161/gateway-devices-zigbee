@@ -1,3 +1,5 @@
 ZB_DEVICE("YOKIS", "MTV300E-UP")
 ZB_MODEL("MTV300E-UP")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

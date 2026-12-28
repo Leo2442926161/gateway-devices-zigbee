@@ -1,3 +1,6 @@
 ZB_DEVICE("Aqara", "MCCGQ13LM")
 ZB_MODEL("lumi.magnet.ac01")
-ZB_RULES(contact, low_battery, tamper, voltage)
+ZB_PROPERTY(contact, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(voltage, State)

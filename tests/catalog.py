@@ -29,7 +29,10 @@ for vendor, model, count in [("HEIMAN", "DoorSensor-N", 1), ("AEOTEC", "ZGA002",
 assert len({x["id"] for x in products}) == len(products)
 assert len({x["manufacturer"] for x in original}) == 500
 assert sum(any(r["decoders"] or r["points"] for r in x["endpoints"] or [x]) for x in products) >= 4466
-assert sum(len(x["points"]) for x in products) >= 3772
+# Four credential reports remain reserved and must never become normal readings.
+assert sum(len(x["points"]) for x in products) >= 3768
+for key in ("daewoo.wke502z", "immax.07505l"):
+    assert next(x for x in products if x["id"] == key)["reserved"] == [108, 109]
 for name in ("heiman.hs3ds", "sonoff.snzb_02", "automaton.ch8z"):
     product = next(x for x in products if x["id"] == name)
     found = json.loads(subprocess.check_output([sys.executable, root / "tools/find.py", "--product",

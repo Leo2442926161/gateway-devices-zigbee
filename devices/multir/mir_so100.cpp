@@ -1,3 +1,3 @@
 ZB_DEVICE("MultIR", "MIR-SO100")
 ZB_MODEL("MIR-SO100")
-ZB_RULES(battery)
+ZB_PROPERTY(battery, State)

@@ -1,3 +1,4 @@
 ZB_DEVICE("OSRAM", "73889")
 ZB_MODEL("LIGHTIFY PAR38 ON/OFF/DIM")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

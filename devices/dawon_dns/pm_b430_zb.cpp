@@ -1,3 +1,3 @@
 ZB_DEVICE("Dawon DNS", "PM-B430-ZB")
 ZB_MODEL("PM-B430-ZB")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

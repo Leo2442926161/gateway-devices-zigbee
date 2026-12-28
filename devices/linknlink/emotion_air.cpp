@@ -1,3 +1,6 @@
 ZB_DEVICE("LinknLink", "eMotion Air")
 ZB_MATCH("LinknLink", "eMotion Air")
-ZB_RULES(battery, humidity, occupancy, temperature)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(occupancy, State)
+ZB_PROPERTY(temperature, State)

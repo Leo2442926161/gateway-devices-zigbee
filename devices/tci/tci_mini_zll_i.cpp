@@ -1,3 +1,5 @@
 ZB_DEVICE("TCI", "TCI - Mini ZLL I")
 ZB_MODEL("TCI - Mini ZLL I")
-ZB_RULES(action_stop, level, switch)
+ZB_PROPERTY(action_stop, State)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

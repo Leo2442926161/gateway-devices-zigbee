@@ -1,3 +1,5 @@
 ZB_DEVICE("IKEA", "E1812")
 ZB_MODEL("TRADFRI SHORTCUT Button")
-ZB_RULES(action_stop, battery)
+ZB_PROPERTY(action_stop, State)
+ZB_PROPERTY(battery, Get)
+ZB_IDENTIFY()

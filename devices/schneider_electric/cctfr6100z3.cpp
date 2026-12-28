@@ -1,3 +1,6 @@
 ZB_DEVICE("Schneider Electric", "CCTFR6100Z3")
 ZB_MODEL("CCTFR6100")
-ZB_RULES(battery, heating, local_temperature, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(heating, Get)
+ZB_PROPERTY(local_temperature, State)
+ZB_PROPERTY(voltage, State)

@@ -1,3 +1,5 @@
 ZB_DEVICE("YOKIS", "GALET4-UP")
 ZB_MODEL("GALET4-UP")
-ZB_RULES(action_stop, battery, temperature)
+ZB_PROPERTY(action_stop, State)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(temperature, State)

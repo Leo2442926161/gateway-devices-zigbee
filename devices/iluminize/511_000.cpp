@@ -1,4 +1,6 @@
 ZB_DEVICE("Iluminize", "511.000")
 ZB_MODEL("HK-ZD-RGBCCT-A")
 ZB_MODEL("511.000")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

@@ -1,4 +1,4 @@
 ZB_DEVICE("ORVIBO", "OR-ZB-S010-3C")
 ZB_MODEL("ORVIBO Socket")
 ZB_MODEL("93e29b89b2ee45bea5bdbb7679d75d24")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

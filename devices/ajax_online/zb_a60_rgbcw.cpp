@@ -1,3 +1,5 @@
 ZB_DEVICE("Ajax Online", "ZB_A60_RGBCW")
 ZB_MODEL("ZB_A60_RGBCW")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 500)
+ZB_PROPERTY(switch, GetSet)

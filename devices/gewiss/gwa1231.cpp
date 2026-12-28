@@ -1,4 +1,4 @@
 ZB_DEVICE("Gewiss", "GWA1231")
 ZB_MODEL("GWA1531_Shutter")
 ZB_MODEL("GWA1231_SHUTTER")
-ZB_RULES(lift)
+ZB_SLIDER(lift, GetSet, 0, 100)

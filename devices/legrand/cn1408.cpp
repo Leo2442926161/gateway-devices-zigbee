@@ -1,3 +1,5 @@
 ZB_DEVICE("Legrand", "CN1408")
 ZB_MODEL(" Dimmer switch w/o neutral rota")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

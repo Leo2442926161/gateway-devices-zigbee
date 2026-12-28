@@ -1,4 +1,6 @@
 ZB_DEVICE("JIAWEN", "K2RGBW01")
 ZB_MODEL("FB56-ZCW08KU1.1")
 ZB_MODEL("FB56-ZCW08KU1.0")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

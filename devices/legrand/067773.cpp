@@ -1,3 +1,7 @@
 ZB_DEVICE("Legrand", "067773")
 ZB_MODEL(" Remote switch\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000")
-ZB_RULES(action_off, action_on, action_stop, action_toggle, voltage)
+ZB_PROPERTY(action_off, State)
+ZB_PROPERTY(action_on, State)
+ZB_PROPERTY(action_stop, State)
+ZB_PROPERTY(action_toggle, State)
+ZB_PROPERTY(voltage, State)

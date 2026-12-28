@@ -1,3 +1,6 @@
 ZB_DEVICE("IKEA", "E2489")
 ZB_MODEL("09B9")
-ZB_RULES(action_stop, battery, voltage)
+ZB_PROPERTY(action_stop, State)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(voltage, State)
+ZB_IDENTIFY()

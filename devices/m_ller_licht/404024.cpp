@@ -1,3 +1,5 @@
 ZB_DEVICE("M\u00fcller Licht", "404024")
 ZB_MODEL("ZBT-CCTLight-GU100000")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

@@ -1,3 +1,5 @@
 ZB_DEVICE("easyiot", "ZB-LTH01")
 ZB_MATCH("easyiot", "ZB-LTH01")
-ZB_RULES(battery, humidity, temperature)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(temperature, State)

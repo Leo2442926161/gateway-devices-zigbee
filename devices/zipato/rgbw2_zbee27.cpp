@@ -1,3 +1,5 @@
 ZB_DEVICE("Zipato", "rgbw2.zbee27")
 ZB_MODEL("ZHA-ColorLight")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

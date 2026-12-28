@@ -1,3 +1,5 @@
 ZB_DEVICE("Third Reality", "3RSB015BZ")
 ZB_MODEL("3RSB015BZ")
-ZB_RULES(battery, lift_inverse, voltage)
+ZB_PROPERTY(battery, State)
+ZB_SLIDER(lift_inverse, GetSet, 0, 100)
+ZB_PROPERTY(voltage, State)

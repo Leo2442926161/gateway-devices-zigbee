@@ -1,3 +1,7 @@
 ZB_DEVICE("Centralite", "3315-Geu")
 ZB_MODEL("3315-Geu")
-ZB_RULES(low_battery, tamper, temperature, voltage)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)
+ZB_PROPERTY(water_leak, State)

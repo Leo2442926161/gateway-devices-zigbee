@@ -1,3 +1,4 @@
 ZB_DEVICE("Halemeier", "HA-ZGMW2-S")
 ZB_MODEL("HA-ZGMW2-S")
-ZB_RULES(action_stop, battery)
+ZB_PROPERTY(action_stop, State)
+ZB_PROPERTY(battery, State)

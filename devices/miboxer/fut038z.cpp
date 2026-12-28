@@ -1,3 +1,5 @@
 ZB_DEVICE("MiBoxer", "FUT038Z")
 ZB_MATCH("_TZ3210_ttkgurpb", "TS0504B")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 500)
+ZB_PROPERTY(switch, GetSet)

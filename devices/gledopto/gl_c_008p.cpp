@@ -1,4 +1,6 @@
 ZB_DEVICE("Gledopto", "GL-C-008P")
 ZB_MODEL("GL-C-008P")
 ZB_MODEL("C-ZB-LC20v2-RGBCCT")
-ZB_RULES(level, mired, switch)
+ZB_PROPERTY(level, Get)
+ZB_PROPERTY(mired, Get)
+ZB_PROPERTY(switch, Get)

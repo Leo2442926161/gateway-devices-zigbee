@@ -1,3 +1,3 @@
 ZB_DEVICE("Innr", "SP 224")
 ZB_MODEL("SP 224")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

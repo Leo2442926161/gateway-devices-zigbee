@@ -1,3 +1,4 @@
 ZB_DEVICE("Aqara", "ZNMHLDJ01LM")
 ZB_MODEL("lumi.curtain.acn011")
-ZB_RULES(lift)
+ZB_SLIDER(lift, GetSet, 0, 100)
+ZB_IDENTIFY()

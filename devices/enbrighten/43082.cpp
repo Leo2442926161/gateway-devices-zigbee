@@ -1,3 +1,6 @@
 ZB_DEVICE("Enbrighten", "43082")
 ZB_MODEL("43082")
-ZB_RULES(action_stop, level, switch)
+ZB_PROPERTY(action_stop, State)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

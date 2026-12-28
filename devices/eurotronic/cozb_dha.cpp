@@ -1,3 +1,6 @@
 ZB_DEVICE("Eurotronic", "CoZB_dha")
 ZB_MODEL("CoZB_dha")
-ZB_RULES(battery, heating, local_temperature, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(heating, Get)
+ZB_PROPERTY(local_temperature, Get)
+ZB_PROPERTY(voltage, State)

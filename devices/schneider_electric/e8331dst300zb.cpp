@@ -1,3 +1,4 @@
 ZB_DEVICE("Schneider Electric", "E8331DST300ZB")
 ZB_MODEL("E8331DST300ZB")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

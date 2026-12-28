@@ -1,3 +1,6 @@
 ZB_DEVICE("Zbeacon", "TH03")
 ZB_MODEL("TH03")
-ZB_RULES(battery, humidity, temperature)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(humidity, Get)
+ZB_PROPERTY(temperature, Get)
+ZB_IDENTIFY()

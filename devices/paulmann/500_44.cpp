@@ -1,3 +1,5 @@
 ZB_DEVICE("Paulmann", "500.44")
 ZB_MODEL("500.44")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(mired, State)
+ZB_PROPERTY(switch, GetSet)

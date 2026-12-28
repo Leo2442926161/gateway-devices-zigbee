@@ -1,3 +1,4 @@
 ZB_DEVICE("Yandex", "YNDX_00530")
 ZB_MODEL("YNDX-00530")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

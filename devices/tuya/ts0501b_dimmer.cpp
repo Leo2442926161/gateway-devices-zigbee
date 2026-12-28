@@ -1,3 +1,5 @@
 ZB_DEVICE("Tuya", "TS0501B_dimmer")
 ZB_MATCH("_TZB210_rkgngb5o", "TS0501B")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 500)
+ZB_PROPERTY(switch, GetSet)

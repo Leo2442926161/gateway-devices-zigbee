@@ -1,3 +1,6 @@
 ZB_DEVICE("EFEKTA", "EFEKTA_AQ_Smart_Monitor_Gen2")
 ZB_MODEL("EFEKTA_AQ_Smart_Monitor_Gen2")
-ZB_RULES(humidity, level, switch, temperature)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(level, State)
+ZB_PROPERTY(switch, State)
+ZB_PROPERTY(temperature, State)

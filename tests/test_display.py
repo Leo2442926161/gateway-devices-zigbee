@@ -29,9 +29,31 @@ class Display(unittest.TestCase):
             self.assertEqual(len(fields), len(refs), row["id"])
             if row["decoders"] or row["points"]:
                 self.assertTrue(fields, row["id"])
-            if not any(r["controls"] or r["secrets"] for r in row["endpoints"] or [row]):
+            sections = row["endpoints"] or [row]
+            if not any(r["controls"] or r["secrets"] or r["identify"] or
+                       any("Set" in s[0] for s in r["standard"].values()) for r in sections):
                 self.assertTrue(all(f["access"] == "read" for f in fields.values()), row["id"])
             self.assertTrue({p[1] for p in row["points"]} <= {key for _, key in fields}, row["id"])
+
+    def test_standard_fields(self) -> None:
+        """A standard control needs bounds, access and a discovered endpoint."""
+        lamp = {f["key"]: f for f in describe(next(profiles("ikea.90504044")))}
+        self.assertEqual(lamp["state"]["widget"], "switch")
+        self.assertEqual(lamp["color_temp"]["widget"], "slider")
+        self.assertEqual(lamp["color_temp"]["rawMin"], 250)
+        self.assertEqual(lamp["color_temp"]["serverCluster"], 768)
+        self.assertTrue(lamp.pop("identify")["canInvoke"])
+        self.assertTrue(all(f["discoverEndpoint"] and f["canGet"] and f["canSet"] for f in lamp.values()))
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "demo/lamp.cpp"
+            path.parent.mkdir()
+            for bad in ['ZB_RESERVED(108)\nZB_POINT(108, "reading", 1)', 'ZB_POINT(1, "admin_code", 1)',
+                        "ZB_SLIDER(level, GetSet, 0, 254)", "ZB_PROPERTY(temperature, Set)",
+                        "ZB_PROPERTY(action_toggle, Get)", "ZB_SLIDER(mired, State, 50, 60)",
+                        "ZB_PROPERTY(switch, Set)\nZB_PROPERTY(switch, Get)"]:
+                path.write_text('ZB_DEVICE("Demo", "Lamp")\nZB_MODEL("Lamp")\n' + bad)
+                with self.subTest(bad=bad), self.assertRaises(ValueError):
+                    _device(path, {})
 
     def test_endpoint_fields(self) -> None:
         """Repeated property keys are valid only across different endpoints."""

@@ -1,3 +1,5 @@
 ZB_DEVICE("DOMRAEM", "DOM-Z-105P_WW/CW")
 ZB_MATCH("DOMRAEM", "WW/CW")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 158, 500)
+ZB_PROPERTY(switch, GetSet)

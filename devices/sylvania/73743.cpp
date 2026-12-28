@@ -1,3 +1,6 @@
 ZB_DEVICE("Sylvania", "73743")
 ZB_MODEL("LIGHTIFY Dimming Switch")
-ZB_RULES(action_off, action_on, action_stop, voltage)
+ZB_PROPERTY(action_off, State)
+ZB_PROPERTY(action_on, State)
+ZB_PROPERTY(action_stop, State)
+ZB_PROPERTY(voltage, State)

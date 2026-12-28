@@ -1,4 +1,6 @@
 ZB_DEVICE("Ajax Online", "AJ_ZB_GU10")
 ZB_MODEL("AJ_ZB30_GU10")
 ZB_MODEL("AJ_ZB120_GU10")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 158, 495)
+ZB_PROPERTY(switch, GetSet)

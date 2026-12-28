@@ -1,3 +1,4 @@
 ZB_DEVICE("iCasa", "ICZB-R11D")
 ZB_MODEL("ICZB-R11D")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

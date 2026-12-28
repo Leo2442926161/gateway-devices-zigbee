@@ -1,3 +1,4 @@
 ZB_DEVICE("Leviton", "ZS057-D0Z")
 ZB_MODEL("ZS057")
-ZB_RULES(level, switch)
+ZB_PROPERTY(level, Get)
+ZB_PROPERTY(switch, Get)

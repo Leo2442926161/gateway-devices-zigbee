@@ -1,3 +1,5 @@
 ZB_DEVICE("OSRAM", "71150")
 ZB_MODEL("LIGHTIFY Under Cabinet TW")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 370)
+ZB_PROPERTY(switch, GetSet)

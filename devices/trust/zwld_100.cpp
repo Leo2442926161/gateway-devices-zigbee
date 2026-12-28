@@ -1,3 +1,7 @@
 ZB_DEVICE("Trust", "ZWLD-100")
 ZB_MODEL("WATER_TPV14")
-ZB_RULES(battery, low_battery, tamper, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(voltage, State)
+ZB_PROPERTY(water_leak, State)

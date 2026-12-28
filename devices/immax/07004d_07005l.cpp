@@ -1,3 +1,5 @@
 ZB_DEVICE("Immax", "07004D/07005L")
 ZB_MODEL("IM-Z3.0-RGBW")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

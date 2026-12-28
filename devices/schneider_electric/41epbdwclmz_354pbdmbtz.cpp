@@ -1,3 +1,4 @@
 ZB_DEVICE("Schneider Electric", "41EPBDWCLMZ/354PBDMBTZ")
 ZB_MODEL("CH/DIMMER/1")
-ZB_RULES(level, switch)
+ZB_PROPERTY(level, State)
+ZB_PROPERTY(switch, State)

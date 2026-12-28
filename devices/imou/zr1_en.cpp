@@ -1,3 +1,6 @@
 ZB_DEVICE("IMOU", "ZR1-EN")
 ZB_MODEL("ZR1-EN")
-ZB_RULES(battery, low_battery, tamper)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(alarm, State)

@@ -1,3 +1,5 @@
 ZB_DEVICE("Hejhome", "GKZ-LB431RGBCW-E26")
 ZB_MATCH("_TZ3210_cnicaghm", "TS0505B")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 500)
+ZB_PROPERTY(switch, GetSet)

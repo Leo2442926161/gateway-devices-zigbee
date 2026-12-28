@@ -1,3 +1,4 @@
 ZB_DEVICE("SONOFF", "MINI-ZBDIM")
 ZB_MODEL("MINI-ZBDIM")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

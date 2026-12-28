@@ -1,3 +1,5 @@
 ZB_DEVICE("HORNBACH", "10011722")
 ZB_MODEL("VIYU-C35-470-CCT-10011722")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

@@ -1,4 +1,7 @@
 ZB_DEVICE("HOBEIAN", "ZG-204ZS-z")
 ZB_MODEL("ZG-204ZS-z")
 ZB_MODEL("ZG-204ZM-z")
-ZB_RULES(battery, occupancy, switch, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(occupancy, State)
+ZB_PROPERTY(switch, State)
+ZB_PROPERTY(voltage, State)

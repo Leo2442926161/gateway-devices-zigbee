@@ -1,3 +1,3 @@
 ZB_DEVICE("Lincukoo", "CZB01")
 ZB_MODEL("CZB01")
-ZB_RULES(battery)
+ZB_PROPERTY(battery, State)

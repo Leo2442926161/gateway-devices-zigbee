@@ -1,3 +1,5 @@
 ZB_DEVICE("Leedarson", "6xy-M350ST-W1Z")
 ZB_MODEL("TWGU10Bulb02UK")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

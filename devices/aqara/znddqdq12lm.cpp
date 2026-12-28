@@ -1,3 +1,6 @@
 ZB_DEVICE("Aqara", "ZNDDQDQ12LM")
 ZB_MODEL("lumi.dimmer.acn004")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 154, 370)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

@@ -1,4 +1,6 @@
 ZB_DEVICE("Paulmann", "371000002")
 ZB_MODEL("371000002")
 ZB_MATCH("Paulmann Licht", "RGBW")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

@@ -1,3 +1,5 @@
 ZB_DEVICE("SONOFF", "SNZB-05P")
 ZB_MODEL("SNZB-05P")
-ZB_RULES(battery, low_battery)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(water_leak, State)

@@ -1,3 +1,5 @@
 ZB_DEVICE("Ynoa", "8718801528273")
 ZB_MODEL("ZBT-CCTLight-GU100001")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 454)
+ZB_PROPERTY(switch, GetSet)

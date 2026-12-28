@@ -1,3 +1,3 @@
 ZB_DEVICE("SONOFF", "SNZB-09P")
 ZB_MODEL("SNZB-09P")
-ZB_RULES(battery)
+ZB_PROPERTY(battery, State)

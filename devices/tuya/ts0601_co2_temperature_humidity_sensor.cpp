@@ -1,5 +1,8 @@
 ZB_DEVICE("Tuya", "TS0601_co2_temperature_humidity_sensor")
 ZB_MATCH("_TZE204_pkpfn9hc", "TS0601")
 ZB_POINT(2, "co2", 1)
+ZB_VALUE("co2", "Co2", "ppm")
 ZB_POINT(18, "temperature", 10)
+ZB_VALUE("temperature", "Temperature", "Celsius")
 ZB_POINT(19, "humidity", 1)
+ZB_VALUE("humidity", "Humidity", "%")

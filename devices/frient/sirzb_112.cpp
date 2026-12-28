@@ -1,3 +1,5 @@
 ZB_DEVICE("Frient", "SIRZB-112")
 ZB_MODEL("SIRZB-112")
-ZB_RULES(battery, low_battery, tamper)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)

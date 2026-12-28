@@ -1,3 +1,3 @@
 ZB_DEVICE("CLEODE", "ZPLUG_Boost")
 ZB_MODEL("ZPLUG")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

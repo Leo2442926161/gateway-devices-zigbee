@@ -1,3 +1,3 @@
 ZB_DEVICE("ShinaSystem", "SQM300ZC4")
 ZB_MODEL("SQM300ZC4")
-ZB_RULES(battery)
+ZB_PROPERTY(battery, State)

@@ -1,8 +1,19 @@
 # Product coverage
 
-4816 registered products. 4466 have one or more synthetic decoder cases. 350 have no value decoder. No hardware verification is implied.
+4816 registered products. 4468 have one or more synthetic decoder cases. 348 have no value decoder. No hardware verification is implied.
 
 The columns list implemented rules and the number of manufacturer data points. Each ID corresponds to one adapter file.
+
+## Display and access
+
+336 products have no exposed fields. Counts below include partial implementations.
+
+| Capability | Products | Fields |
+| --- | ---: | ---: |
+| hasState | 4422 | 13543 |
+| canGet | 2121 | 4529 |
+| canSet | 2438 | 5646 |
+| canInvoke | 881 | 882 |
 
 ## Setup and controls
 
@@ -10,11 +21,2560 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 
 | Product | Bind | Report | Read groups | Controls |
 | --- | ---: | ---: | ---: | --- |
-| heiman.hs1sa_e_plus | 3 | 2 | 6 | identify, trigger_selftest, temporary_mute, heartbeat_indicator, siren, siren_for_automation_only, temperature_offset |
+| acuity_brands_lighting_abl.cpxc_2x4_tuwh | 0 | 0 | 0 | brightness, color_temp, state |
+| acuity_brands_lighting_abl.rb56ac | 0 | 0 | 0 | brightness, color_temp, state |
+| acuity_brands_lighting_abl.rb56sc | 0 | 0 | 0 | brightness, color_temp, state |
+| acuity_brands_lighting_abl.wf4c_wf6c | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.84845506 | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.84845509 | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.84870054 | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.84870058 | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.96820343 | 0 | 0 | 0 | identify |
+| adeo.9cza_a806st_q1a | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.9cza_a806st_q1z | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.9cza_g1521_q1a | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.9cza_m350st_q1a | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.9cza_p470t_a1a | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.bd05c_fl_21_g_enk | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.ia_cdzfb2aa007na_mzn_01 | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.ia_cdzfb2aa007na_mzn_02 | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.ia_cdzotaaa007ma_man | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.ic_cdzfb2ac004ha_mzn | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.ic_cdzfb2ac005ha_mzn | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.ig_cdzb2ag009ra_mzn_01 | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.ig_cdzfb2ag010ra_mnz | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.ig_cdzfb2g009ra_mzn_02 | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.ig_cdzotaag014ra_man | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.im_cdzdgaaa0005ka_man | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.im_cdzdgaag005ka_mzn | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.ip_cdzotaap005ja_man | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.ist_cdzfb2as007na_mzn_01 | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.ist_cdzfb2as007na_mzn_02 | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.ldsenk01f | 0 | 0 | 0 | state |
+| adeo.ldsenk01s | 0 | 0 | 0 | state |
+| adeo.ldsenk02f | 0 | 0 | 0 | state |
+| adeo.ldsenk02s | 0 | 0 | 0 | state |
+| adeo.pez1_042_1020_c1d1 | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.sin_4_1_20_equ | 0 | 0 | 0 | state |
+| adeo.sin_4_1_20_lex | 0 | 0 | 0 | state |
+| adeo.sin_4_1_21_equ | 0 | 0 | 0 | state |
+| adeo.sin_4_1_22_lex | 0 | 0 | 0 | state |
+| adeo.sin_4_fp_21_equ | 0 | 0 | 0 | state |
+| adeo.sin_4_rs_20_lex | 0 | 0 | 0 | position |
+| adeo.wsd005 | 0 | 0 | 0 | position |
+| adeo.zbek_30 | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.zbek_32 | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.zbek_33 | 0 | 0 | 0 | brightness, color_temp, state |
+| adeo.zbek_37 | 0 | 0 | 0 | brightness, color_temp, state |
+| adurosmart.81809_81813 | 0 | 0 | 0 | brightness, color_temp, state |
+| adurosmart.81810 | 0 | 0 | 0 | brightness, state |
+| adurosmart.81812_81814 | 0 | 0 | 0 | brightness, color_temp, state |
+| adurosmart.81848 | 0 | 0 | 0 | state |
+| adurosmart.81849 | 0 | 0 | 0 | brightness, state |
+| adurosmart.81853 | 0 | 0 | 0 | state |
+| adurosmart.81855 | 0 | 0 | 0 | brightness, state |
+| adurosmart.81856 | 0 | 0 | 0 | state |
+| adurosmart.81860 | 0 | 0 | 0 | brightness, state |
+| adurosmart.81863 | 0 | 0 | 0 | brightness, color_temp, state |
+| adurosmart.81869 | 0 | 0 | 0 | state |
+| adurosmart.81883 | 0 | 0 | 0 | brightness, state |
+| adurosmart.81895 | 0 | 0 | 0 | brightness, color_temp, state |
+| adurosmart.81898 | 0 | 0 | 0 | state |
+| adurosmart.83839 | 0 | 0 | 0 | state |
+| adurosmart.ad_dl4ct3001 | 0 | 0 | 0 | brightness, color_temp, state |
+| adurosmart.ad_dl4rgbw3001 | 0 | 0 | 0 | brightness, color_temp, state |
+| adurosmart.ad_dl6ct3001 | 0 | 0 | 0 | brightness, color_temp, state |
+| adurosmart.ad_dl6rgbw3001 | 0 | 0 | 0 | brightness, color_temp, state |
+| adurosmart.ad_flmct3001 | 0 | 0 | 0 | brightness, color_temp, state |
+| adurosmart.ad_gu10rgb3001 | 0 | 0 | 0 | brightness, color_temp, state |
+| adurosmart.e1xctw3001 | 0 | 0 | 0 | brightness, color_temp, state |
+| adurosmart.extended_color_ws_strip_v1_0 | 0 | 0 | 0 | brightness, color_temp, state |
+| airam.4713406 | 0 | 0 | 0 | brightness, state |
+| airam.4713407 | 0 | 0 | 0 | brightness, state |
+| airzone.azai6zbemhi | 0 | 0 | 0 | state |
+| ajax_online.aj_rgbcct_ctrl | 0 | 0 | 0 | brightness, color_temp, state |
+| ajax_online.aj_zb_gu10 | 0 | 0 | 0 | brightness, color_temp, state |
+| ajax_online.aj_zigbee_led_strip | 0 | 0 | 0 | brightness, color_temp, state |
+| ajax_online.aj_zigproa60 | 0 | 0 | 0 | brightness, color_temp, state |
+| ajax_online.zb_a60_rgbcw | 0 | 0 | 0 | brightness, color_temp, state |
+| ajax_online.zb_cct_filament | 0 | 0 | 0 | brightness, color_temp, state |
+| alab.alab_switch | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| alchemy.al8rgb13w_ap | 0 | 0 | 0 | brightness, color_temp, state |
+| alchemy.al8tc13w_ap | 0 | 0 | 0 | brightness, color_temp, state |
+| allesin.allesin_cover | 0 | 0 | 0 | position, identify |
+| amina_distribution_as.amina_s | 0 | 0 | 0 | state |
+| anchor.67200bl | 0 | 0 | 0 | state |
+| aoyan.ay301z_2ch | 0 | 0 | 0 | EP1 state, EP2 state |
+| aoyan.ay_601zl | 0 | 0 | 0 | state |
+| aoyan.ay_602zl | 0 | 0 | 0 | EP1 state, EP2 state |
+| aoyan.ay_603zl | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| aqara.c200 | 0 | 0 | 0 | position, identify |
+| aqara.cd_m15d | 0 | 0 | 0 | position, identify |
+| aqara.dlkzmk11lm | 0 | 0 | 0 | state |
+| aqara.dlkzmk12lm | 0 | 0 | 0 | state |
+| aqara.dwztcgq11lm | 0 | 0 | 0 | identify |
+| aqara.fp1e | 0 | 0 | 0 | identify |
+| aqara.gdsd12lm | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| aqara.h1_eu | 0 | 0 | 0 | brightness, color_temp, state |
+| aqara.hcxdd13lm | 0 | 0 | 0 | brightness, color_temp, state |
+| aqara.hlqdq01lm | 0 | 0 | 0 | brightness, state |
+| aqara.jwdl001a | 0 | 0 | 0 | brightness, color_temp, state |
+| aqara.jwsp001a | 0 | 0 | 0 | brightness, color_temp, state |
+| aqara.kd_r01d | 0 | 0 | 0 | brightness, state |
+| aqara.lb_l13d | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| aqara.lb_l15d | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| aqara.lb_l18d | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| aqara.lgycdd01lm | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| aqara.llkzmk11lm | 0 | 0 | 0 | EP1 state, EP2 state |
+| aqara.llkzmk12lm | 0 | 0 | 0 | EP1 state, EP2 state |
+| aqara.ls_l05e | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| aqara.ls_l08d | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| aqara.mccgq11lm | 0 | 0 | 0 | identify |
+| aqara.qbcz11lm | 0 | 0 | 0 | state |
+| aqara.qbcz14lm | 0 | 0 | 0 | state |
+| aqara.qbcz15lm | 0 | 0 | 0 | EP1 state, EP2 state |
+| aqara.qbkg03lm | 0 | 0 | 0 | EP2 state, EP3 state |
+| aqara.qbkg04lm | 0 | 0 | 0 | state |
+| aqara.qbkg11lm | 0 | 0 | 0 | state |
+| aqara.qbkg12lm | 0 | 0 | 0 | EP1 state, EP2 state |
+| aqara.qbkg17lm | 0 | 0 | 0 | state |
+| aqara.qbkg18lm | 0 | 0 | 0 | EP1 state, EP2 state |
+| aqara.qbkg19lm | 0 | 0 | 0 | state |
+| aqara.qbkg20lm | 0 | 0 | 0 | EP1 state, EP2 state |
+| aqara.qbkg21lm | 0 | 0 | 0 | state |
+| aqara.qbkg22lm | 0 | 0 | 0 | EP2 state, EP3 state |
+| aqara.qbkg23lm | 0 | 0 | 0 | state |
+| aqara.qbkg24lm | 0 | 0 | 0 | EP1 state, EP2 state |
+| aqara.qbkg25lm | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| aqara.qbkg26lm | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| aqara.qbkg27lm | 0 | 0 | 0 | state |
+| aqara.qbkg28lm | 0 | 0 | 0 | EP1 state, EP2 state |
+| aqara.qbkg29lm | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| aqara.qbkg30lm | 0 | 0 | 0 | state |
+| aqara.qbkg31lm | 0 | 0 | 0 | EP1 state, EP2 state |
+| aqara.qbkg32lm | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| aqara.qbkg33lm | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| aqara.qbkg34lm | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| aqara.qbkg38lm | 0 | 0 | 0 | state |
+| aqara.qbkg39lm | 0 | 0 | 0 | EP1 state, EP2 state |
+| aqara.qbkg40lm | 0 | 0 | 0 | state |
+| aqara.qbkg41lm | 0 | 0 | 0 | EP1 state, EP2 state |
+| aqara.sp_euc01 | 0 | 0 | 0 | state |
+| aqara.sp_p05d | 0 | 0 | 0 | identify |
+| aqara.sp_p05e | 0 | 0 | 0 | state, identify |
+| aqara.sp_p06d | 0 | 0 | 0 | identify |
+| aqara.sp_p06e | 0 | 0 | 0 | state, identify |
+| aqara.ssm_u01 | 0 | 0 | 0 | state |
+| aqara.ssm_u02 | 0 | 0 | 0 | state |
+| aqara.sswqd02lm | 0 | 0 | 0 | brightness, color_temp, state |
+| aqara.sswqd03lm | 0 | 0 | 0 | brightness, color_temp, state |
+| aqara.sswqd22lm | 0 | 0 | 0 | brightness, color_temp, state |
+| aqara.sswqdyh02 | 0 | 0 | 0 | brightness, color_temp, state |
+| aqara.t2_e27 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| aqara.t2_e27_cct | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| aqara.tdl01lm | 0 | 0 | 0 | brightness, color_temp, state |
+| aqara.ut_a01e | 0 | 0 | 0 | identify |
+| aqara.vc_x01d | 0 | 0 | 0 | state |
+| aqara.wp_p01d | 0 | 0 | 0 | state |
+| aqara.wp_p09d | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| aqara.ws_euk01 | 0 | 0 | 0 | state |
+| aqara.ws_euk02 | 0 | 0 | 0 | EP1 state, EP2 state |
+| aqara.ws_euk03 | 0 | 0 | 0 | state |
+| aqara.ws_euk04 | 0 | 0 | 0 | EP1 state, EP2 state |
+| aqara.ws_k01d | 0 | 0 | 0 | state |
+| aqara.ws_k03e | 0 | 0 | 0 | EP1 state, EP2 state |
+| aqara.ws_k04e | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| aqara.ws_k08e | 0 | 0 | 0 | EP1 state, EP2 state |
+| aqara.ws_usc01 | 0 | 0 | 0 | state |
+| aqara.ws_usc02 | 0 | 0 | 0 | EP1 state, EP2 state |
+| aqara.ws_usc03 | 0 | 0 | 0 | state |
+| aqara.ws_usc04 | 0 | 0 | 0 | EP1 state, EP2 state |
+| aqara.wt_a03e | 0 | 0 | 0 | identify |
+| aqara.wxkg11lm | 0 | 0 | 0 | identify |
+| aqara.xdd11lm | 0 | 0 | 0 | brightness, color_temp, state |
+| aqara.xdd12lm | 0 | 0 | 0 | brightness, color_temp, state |
+| aqara.xdd13lm | 0 | 0 | 0 | brightness, color_temp, state |
+| aqara.zncjmb14lm | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| aqara.znclbl01lm | 0 | 0 | 0 | identify |
+| aqara.zncldj01lm | 0 | 0 | 0 | position, identify |
+| aqara.zncz11lm | 0 | 0 | 0 | state |
+| aqara.zncz12lm | 0 | 0 | 0 | state |
+| aqara.zncz15lm | 0 | 0 | 0 | state |
+| aqara.znddqdq11lm | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| aqara.znddqdq12lm | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| aqara.znddqdq13lm | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| aqara.znldp12lm | 0 | 0 | 0 | brightness, color_temp, state |
+| aqara.znldp13lm | 0 | 0 | 0 | brightness, color_temp, state |
+| aqara.znmhldj01lm | 0 | 0 | 0 | position, identify |
+| aqara.znqbcz11lm | 0 | 0 | 0 | EP1 state, EP2 state |
+| aqara.znqbkg24lm | 0 | 0 | 0 | state |
+| aqara.znqbkg25lm | 0 | 0 | 0 | EP1 state, EP2 state |
+| aqara.znqbkg26lm | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| aqara.znqbkg31lm | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| aqara.znqbkg38lm | 0 | 0 | 0 | state |
+| aqara.znqbkg39lm | 0 | 0 | 0 | EP1 state, EP2 state |
+| aqara.znqbkg40lm | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| aqara.znqbkg41lm | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| aqara.znqbkg42lm | 0 | 0 | 0 | state |
+| aqara.znqbkg43lm | 0 | 0 | 0 | EP1 state, EP2 state |
+| aqara.znqbkg44lm | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| aqara.znqbkg45lm | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| aqara.zntgmk11lm | 0 | 0 | 0 | brightness, color_temp, state |
+| aqara.zntgmk12lm | 0 | 0 | 0 | brightness, color_temp, state |
+| aqara.znxdd01lm | 0 | 0 | 0 | brightness, color_temp, state |
+| aqara.znxnkg01lm | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| aqara.znyb01lm | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ariston.rem4_heater | 0 | 0 | 0 | state |
+| atlantic_group.100040070400 | 0 | 0 | 0 | identify |
+| atlantic_group.100050072300 | 0 | 0 | 0 | identify |
+| atsmart.z6 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| aurora_lighting.au_a1ce14zcx6 | 0 | 0 | 0 | brightness, color_temp, state |
+| aurora_lighting.au_a1gsz9b_27 | 0 | 0 | 0 | brightness, state |
+| aurora_lighting.au_a1gsz9cx | 0 | 0 | 0 | brightness, color_temp, state |
+| aurora_lighting.au_a1gsz9rgbw_hv_gscxzb269k | 0 | 0 | 0 | brightness, color_temp, state |
+| aurora_lighting.au_a1guzb5_30 | 0 | 0 | 0 | brightness, state |
+| aurora_lighting.au_a1guzbcx5 | 0 | 0 | 0 | brightness, color_temp, state |
+| aurora_lighting.au_a1guzbrgbw | 0 | 0 | 0 | brightness, color_temp, state |
+| aurora_lighting.au_a1vg125z5e_19 | 0 | 0 | 0 | brightness, state |
+| aurora_lighting.au_a1vgsz5e_19 | 0 | 0 | 0 | brightness, state |
+| aurora_lighting.au_a1zb110 | 0 | 0 | 0 | brightness, state, identify |
+| aurora_lighting.au_a1zb2wdm | 0 | 0 | 0 | brightness, state |
+| aurora_lighting.au_a1zbmpro1zx | 0 | 0 | 0 | brightness, color_temp, state |
+| aurora_lighting.au_a1zbpia | 0 | 0 | 0 | state |
+| aurora_lighting.au_a1zbpiab | 0 | 0 | 0 | state |
+| aurora_lighting.au_a1zbr16a | 0 | 0 | 0 | state |
+| aurora_lighting.au_a1zbscrgbcx | 0 | 0 | 0 | brightness, color_temp, state |
+| automaton.aut000069 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state |
+| avatto.lzwsm16_1 | 0 | 0 | 0 | state |
+| awox.110308 | 0 | 0 | 0 | brightness, color_temp, state |
+| awox.110385 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| awox.12226 | 0 | 0 | 0 | brightness, state |
+| awox.33943_33944_33946 | 0 | 0 | 0 | brightness, color_temp, state |
+| awox.33955 | 0 | 0 | 0 | brightness, color_temp, state |
+| awox.33957 | 0 | 0 | 0 | brightness, color_temp, state |
+| awox.awox_light | 0 | 0 | 0 | brightness, state |
+| awox.ebf_rgb_zm | 0 | 0 | 0 | brightness, color_temp, state |
+| awox.eglo_zm_rgb_w | 0 | 0 | 0 | brightness, state |
+| awox.ezmb_rgb_tw_i2c | 0 | 0 | 0 | brightness, color_temp, state |
+| axis.gr_zb01_w | 0 | 0 | 0 | position |
+| bankamp.2189_1_xx | 0 | 0 | 0 | brightness, state |
+| bega.13557 | 0 | 0 | 0 | brightness, color_temp, state |
+| bega.70049 | 0 | 0 | 0 | brightness, state |
+| bega.85000 | 0 | 0 | 0 | brightness, color_temp, state |
+| belkin.f7c033 | 0 | 0 | 0 | brightness, state |
+| besisglas.ms01 | 0 | 0 | 0 | identify |
+| bituo_technik.sdm01b_u01 | 0 | 0 | 0 | state, identify |
+| bituo_technik.sdm01w_u01 | 0 | 0 | 0 | state, identify |
+| bituo_technik.sdm02_u00 | 0 | 0 | 0 | state, identify |
+| bituo_technik.sdm02_u01 | 0 | 0 | 0 | state |
+| bituo_technik.spm01_u00 | 0 | 0 | 0 | state, identify |
+| bituo_technik.spm01_u01 | 0 | 0 | 0 | state |
+| bituo_technik.spm02_u00 | 0 | 0 | 0 | state, identify |
+| bituo_technik.spm02_u01 | 0 | 0 | 0 | state |
+| blitzwolf.bw_ss7_1gang | 0 | 0 | 0 | state |
+| blitzwolf.bw_ss7_2gang | 0 | 0 | 0 | EP1 state, EP2 state |
+| bouffalolab.rmc002 | 0 | 0 | 0 | state |
+| bticino.4411c_l4411c_n4411c_nt4411c | 0 | 0 | 0 | brightness, state |
+| bticino.k4003c_l4003c_n4003c_nt4003c | 0 | 0 | 0 | state |
+| bticino.l4531c | 0 | 0 | 0 | state |
+| bubendorff.mono_id4 | 0 | 0 | 0 | position |
+| busch_jaeger.6717_84 | 0 | 0 | 0 | state |
+| calex.421786 | 0 | 0 | 0 | brightness, state |
+| calex.421792 | 0 | 0 | 0 | brightness, color_temp, state |
+| candeo.c201 | 0 | 0 | 0 | brightness, state |
+| candeo.c202 | 0 | 0 | 0 | brightness, state |
+| candeo.c202_1 | 0 | 0 | 0 | brightness, state |
+| candeo.c203 | 0 | 0 | 0 | brightness, state |
+| candeo.c204 | 0 | 0 | 0 | brightness, state |
+| candeo.c205 | 0 | 0 | 0 | state |
+| candeo.c210 | 0 | 0 | 0 | brightness, state |
+| candeo.c_rfzb_sm1 | 0 | 0 | 0 | state |
+| candeo.c_zb_dm204 | 0 | 0 | 0 | brightness, state |
+| candeo.c_zb_dm204v2 | 0 | 0 | 0 | brightness, state |
+| candeo.c_zb_lc20_cct | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| candeo.c_zb_lc20_dim | 0 | 0 | 0 | brightness, state, identify |
+| candeo.c_zb_lc20_rgb | 0 | 0 | 0 | brightness, state, identify |
+| candeo.c_zb_lc20_rgbcct | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| candeo.c_zb_lc20_rgbw | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| candeo.c_zb_rd1 | 0 | 0 | 0 | brightness, state |
+| candeo.c_zb_rd1p_dim | 0 | 0 | 0 | brightness, state |
+| candeo.c_zb_rd1p_dpm | 0 | 0 | 0 | brightness, state |
+| candeo.c_zb_rd1pv2_dim | 0 | 0 | 0 | brightness, state |
+| candeo.c_zb_sm205_2g | 0 | 0 | 0 | EP1 state, EP2 state |
+| candeo.c_zb_sm30_2g | 0 | 0 | 0 | EP1 state, EP2 state |
+| casaia.ccb432 | 0 | 0 | 0 | state |
+| casaia.csac451_wtc_e | 0 | 0 | 0 | state |
+| casaia.cslc601_d_e | 0 | 0 | 0 | state |
+| centralite.3200_fr | 0 | 0 | 0 | state |
+| centralite.3420_g | 0 | 0 | 0 | brightness, state |
+| centralite.4200_c | 0 | 0 | 0 | state |
+| centralite.4256050_rzhac | 0 | 0 | 0 | state |
+| centralite.4256251_rzhac | 0 | 0 | 0 | state |
+| centralite.4257050_rzhac | 0 | 0 | 0 | state |
+| chacon.zb_ersm_01 | 0 | 0 | 0 | position |
+| chacon.zb_pm_01 | 0 | 0 | 0 | state |
+| cleode.zplug_boost | 0 | 0 | 0 | state |
+| clicksmart.cma30651 | 0 | 0 | 0 | state |
+| clicksmart.csp041 | 0 | 0 | 0 | state |
+| clicksmart.csp042 | 0 | 0 | 0 | EP1 state, EP2 state |
+| clicksmart.csp043 | 0 | 0 | 0 | state |
+| clicksmart.csp051 | 0 | 0 | 0 | brightness, state |
+| climax.prl_1zbs_12_24v | 0 | 0 | 0 | state, identify |
+| climax.psm_29zbs | 0 | 0 | 0 | state |
+| climax.psm_29zbsr | 0 | 0 | 0 | state |
+| climax.pss_23zbs | 0 | 0 | 0 | state |
+| commercial_electric.53170161 | 0 | 0 | 0 | brightness, color_temp, state |
+| control4.vb_ftw_a19 | 0 | 0 | 0 | color_temp, identify |
+| control4.vb_rgbtw_a19 | 0 | 0 | 0 | color_temp, identify |
+| coswall.sm_pw801ez | 0 | 0 | 0 | EP1 state, EP2 state |
+| cree.b00tn589zg | 0 | 0 | 0 | brightness, state |
+| ctm_lyng.4503145 | 0 | 0 | 0 | brightness, state, identify |
+| ctm_lyng.mkomfy25 | 0 | 0 | 0 | state |
+| ctm_lyng.mstikk_outlet | 0 | 0 | 0 | state |
+| custom_devices_diy.dnckatsd001 | 0 | 0 | 0 | brightness, state |
+| custom_devices_diy.dnckatsw001 | 0 | 0 | 0 | state |
+| custom_devices_diy.dnckatsw002 | 0 | 0 | 0 | EP1 state, EP2 state |
+| custom_devices_diy.dnckatsw003 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| custom_devices_diy.dnckatsw004 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| custom_devices_diy.m5nanoc6 | 0 | 0 | 0 | brightness, state |
+| custom_devices_diy.tlsr_diy_zr01_light_cct | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| custom_devices_diy.zbee154 | 0 | 0 | 0 | identify |
+| custom_devices_diy.zbee213 | 0 | 0 | 0 | identify |
+| custom_devices_diy.zbee350 | 0 | 0 | 0 | identify |
+| custom_devices_diy.zbee420 | 0 | 0 | 0 | identify |
+| custom_devices_diy.zbee437 | 0 | 0 | 0 | identify |
+| custom_devices_diy.zigup | 0 | 0 | 0 | state |
+| cwd.hll6948v1 | 0 | 0 | 0 | brightness, color_temp, state |
+| cy_lighting.dm_a60f | 0 | 0 | 0 | brightness, state |
+| databyte_ch.ed2004_012 | 0 | 0 | 0 | state |
+| datek.hlu2909k | 0 | 0 | 0 | state |
+| dawon_dns.kb_b540r_zb | 0 | 0 | 0 | state |
+| dawon_dns.pm_b430_zb | 0 | 0 | 0 | state |
+| dawon_dns.pm_b530_zb | 0 | 0 | 0 | state |
+| dawon_dns.pm_b540_zb | 0 | 0 | 0 | state |
+| dawon_dns.pm_c140_zb | 0 | 0 | 0 | state |
+| dawon_dns.pm_c150_zb | 0 | 0 | 0 | state |
+| dawon_dns.pm_s140_zb | 0 | 0 | 0 | state |
+| dawon_dns.pm_s140r_zb | 0 | 0 | 0 | state |
+| dawon_dns.pm_s150_zb | 0 | 0 | 0 | state |
+| dawon_dns.pm_s240_zb | 0 | 0 | 0 | EP1 state, EP2 state |
+| dawon_dns.pm_s240r_zb | 0 | 0 | 0 | EP1 state, EP2 state |
+| dawon_dns.pm_s250_zb | 0 | 0 | 0 | EP1 state, EP2 state |
+| dawon_dns.pm_s340_zb | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| dawon_dns.pm_s340r_zb | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| dawon_dns.pm_s350_zb | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| develco.co019 | 0 | 0 | 0 | state |
+| develco.iomzb_110 | 0 | 0 | 0 | EP116 state, EP117 state |
+| develco.rexzb_111 | 0 | 0 | 0 | identify |
+| develco.smrzb_143 | 0 | 0 | 0 | state |
+| develco.smrzb_332 | 0 | 0 | 0 | state |
+| develco.splzb_131 | 0 | 0 | 0 | state |
+| develco.splzb_132 | 0 | 0 | 0 | state |
+| develco.splzb_134 | 0 | 0 | 0 | state |
+| develco.splzb_137 | 0 | 0 | 0 | state |
+| develco.splzb_141 | 0 | 0 | 0 | state |
+| directsigns.ds_z_001de | 0 | 0 | 0 | brightness, color_temp, state |
+| diyruz.diyruz_r4_5 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state |
+| diyruz.diyruz_r8_8 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state, EP6 state, EP7 state, EP8 state |
+| diyruz.diyruz_rspm | 0 | 0 | 0 | state |
+| diyruz.diyruz_rt | 0 | 0 | 0 | state |
+| dnake.cs_z_cz_2402 | 0 | 0 | 0 | state |
+| domraem.dom_z_105p_cct | 0 | 0 | 0 | brightness, color_temp, state |
+| domraem.dom_z_105p_dimmer | 0 | 0 | 0 | brightness, state |
+| domraem.dom_z_105p_rgb | 0 | 0 | 0 | brightness, state |
+| domraem.dom_z_105p_rgbcct | 0 | 0 | 0 | brightness, color_temp, state |
+| domraem.dom_z_105p_rgbw | 0 | 0 | 0 | brightness, color_temp, state |
+| domraem.dom_z_105p_ww_cw | 0 | 0 | 0 | brightness, color_temp, state |
+| dowsing_reynolds.dr3000 | 0 | 0 | 0 | brightness, state |
+| dqhome.dqhome_re4 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| dresden_elektronik.fls_ct | 0 | 0 | 0 | brightness, color_temp, state |
+| dresden_elektronik.fls_h | 0 | 0 | 0 | brightness, color_temp, state |
+| dresden_elektronik.kobold | 0 | 0 | 0 | brightness, state |
+| easyiot.zb_mpl01 | 0 | 0 | 0 | state |
+| easyiot.zb_pm01 | 0 | 0 | 0 | state |
+| easyiot.zb_psw04 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| easyiot.zb_sw02_easyiot | 0 | 0 | 0 | EP1 state, EP2 state |
+| easyiot.zb_sw03_easyiot | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| easyiot.zb_sw04_easyiot | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| easyiot.zb_sw08 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state, EP6 state, EP7 state, EP8 state |
+| easyiot.zb_wc01 | 0 | 0 | 0 | position |
+| easyiot.zb_wc02 | 0 | 0 | 0 | position |
+| eaton_halo_led.rl460whzha69 | 0 | 0 | 0 | brightness, color_temp, state |
+| ecodim.eco_dim_06_zgb | 0 | 0 | 0 | brightness, state |
+| ecodim.eco_dim_07_eco_dim_10 | 0 | 0 | 0 | brightness, state |
+| ecodim.eco_dim_13 | 0 | 0 | 0 | brightness, state |
+| ecodim.ed_10041 | 0 | 0 | 0 | brightness, color_temp, state |
+| ecodim.ed_10042 | 0 | 0 | 0 | brightness, state |
+| ecodo.ecd_zb_repeater | 0 | 0 | 0 | brightness, state |
+| ecosmart.a9a19a60wesdz02 | 0 | 0 | 0 | brightness, color_temp, state |
+| ecosmart.a9br3065wesdz02 | 0 | 0 | 0 | brightness, color_temp, state |
+| ecosmart.d1523 | 0 | 0 | 0 | brightness, state |
+| ecosmart.d1531 | 0 | 0 | 0 | brightness, state |
+| ecosmart.d1532 | 0 | 0 | 0 | brightness, state |
+| ecosmart.d1533 | 0 | 0 | 0 | brightness, state |
+| ecosmart.d1542 | 0 | 0 | 0 | brightness, color_temp, state |
+| ecosmart.d1821 | 0 | 0 | 0 | brightness, color_temp, state |
+| edflab.zigbee_erl | 0 | 0 | 0 | state, identify |
+| edp.plug_edp_re_dy | 0 | 0 | 0 | state |
+| edp.switch_edp_re_dy | 0 | 0 | 0 | state |
+| efekta.diyruz_airsense_reloaded | 0 | 0 | 0 | identify |
+| efekta.diyruz_airsense_reloaded_2 | 0 | 0 | 0 | identify |
+| efekta.efekta_aq_smart_monitor | 0 | 0 | 0 | identify |
+| efekta.efekta_co2_smart_monitor | 0 | 0 | 0 | identify |
+| efekta.efekta_pixel_open_air | 0 | 0 | 0 | identify |
+| efekta.efekta_pixel_open_air_ii | 0 | 0 | 0 | identify |
+| efekta.efekta_smart_aq_box_r3 | 0 | 0 | 0 | identify |
+| efekta.efekta_t1_max | 0 | 0 | 0 | identify |
+| efekta.efekta_t1_ntc10k | 0 | 0 | 0 | identify |
+| efekta.efekta_t1_pow_ntc10k | 0 | 0 | 0 | identify |
+| efekta.efekta_t1_v2 | 0 | 0 | 0 | identify |
+| efekta.efekta_t1_v2_lr | 0 | 0 | 0 | identify |
+| efekta.efekta_th_max | 0 | 0 | 0 | identify |
+| efekta.efekta_th_max_lr | 0 | 0 | 0 | identify |
+| efekta.efekta_th_pow | 0 | 0 | 0 | identify |
+| efekta.efekta_th_v1 | 0 | 0 | 0 | identify |
+| efekta.efekta_th_v1_lr | 0 | 0 | 0 | identify |
+| efekta.efekta_th_v2 | 0 | 0 | 0 | identify |
+| efekta.efekta_th_v2_lr | 0 | 0 | 0 | identify |
+| efekta.netuya_co2_smart_box | 0 | 0 | 0 | brightness, state, identify |
+| efekta.open_pm_monitor | 0 | 0 | 0 | brightness, state, identify |
+| efekta.zflora_s | 0 | 0 | 0 | identify |
+| eglo.12242 | 0 | 0 | 0 | brightness, color_temp, state |
+| eglo.300686 | 0 | 0 | 0 | brightness, color_temp, state |
+| eglo.900024_12253 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| eglo.900091 | 0 | 0 | 0 | brightness, color_temp, state |
+| eglo.901471_1 | 0 | 0 | 0 | brightness, color_temp, state |
+| eglo.98847 | 0 | 0 | 0 | brightness, color_temp, state |
+| ekaza.ekac_t3095z | 0 | 0 | 0 | state |
+| ekaza.mercurio_3 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| enbrighten.43076 | 0 | 0 | 0 | state, identify |
+| enbrighten.43078 | 0 | 0 | 0 | state, identify |
+| enbrighten.43080 | 0 | 0 | 0 | brightness, state, identify |
+| enbrighten.43082 | 0 | 0 | 0 | brightness, state, identify |
+| engo.erel_16zb | 0 | 0 | 0 | state |
+| enkin.zdm150 | 0 | 0 | 0 | brightness, state |
+| ensystec.ensystec_leak_protect_zigbee | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| envilar.1ch_hp_relay_7853 | 0 | 0 | 0 | state, identify |
+| envilar.2ch_zg_box_relay | 0 | 0 | 0 | EP1 state, EP2 state |
+| envilar.5463 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| envilar.5480 | 0 | 0 | 0 | brightness, state |
+| envilar.5491 | 0 | 0 | 0 | brightness, color_temp, state |
+| envilar.7848 | 0 | 0 | 0 | brightness, state |
+| envilar.7859 | 0 | 0 | 0 | brightness, state |
+| envilar.zg102_box_unidim | 0 | 0 | 0 | brightness, state |
+| envilar.zg302_box_relay | 0 | 0 | 0 | state |
+| envilar.zg50cc_cct_driver | 0 | 0 | 0 | brightness, color_temp, state |
+| envilar.zg_led_driver42cc | 0 | 0 | 0 | brightness, state |
+| essentielb.eb_e14_fla_cct | 0 | 0 | 0 | brightness, color_temp, state |
+| essentielb.eb_e14_p45_rgbw | 0 | 0 | 0 | brightness, color_temp, state |
+| essentielb.eb_e27_a60_cct | 0 | 0 | 0 | brightness, color_temp, state |
+| essentielb.eb_e27_a60_cct_fc | 0 | 0 | 0 | brightness, color_temp, state |
+| essentielb.eb_e27_a60_rgbw | 0 | 0 | 0 | brightness, color_temp, state |
+| essentielb.eb_e27_g95_cct_fv | 0 | 0 | 0 | brightness, color_temp, state |
+| essentielb.eb_e27_st64_cct_fv | 0 | 0 | 0 | brightness, color_temp, state |
+| essentielb.eb_gu10_mr16_cct | 0 | 0 | 0 | brightness, color_temp, state |
+| essentielb.eb_gu10_mr16_rgbw | 0 | 0 | 0 | brightness, color_temp, state |
+| eucontrols.lcm_1c09_zb | 0 | 0 | 0 | brightness, state |
+| evn.zb24100vs | 0 | 0 | 0 | brightness, color_temp, state |
+| evn.zbpd23400 | 0 | 0 | 0 | brightness, state |
+| evvr.srb01 | 0 | 0 | 0 | state |
+| ewelink.am25b_1_25_es_e_z | 0 | 0 | 0 | position |
+| ewelink.ck_bl702_al_01_1 | 0 | 0 | 0 | color_temp, state |
+| ewelink.ck_mg22_jldj_01_7015 | 0 | 0 | 0 | position |
+| ewelink.ck_tlsr8258_l5pi_01_7009 | 0 | 0 | 0 | brightness, color_temp, state |
+| ewelink.myrx25z_1 | 0 | 0 | 0 | position |
+| ewelink.zb_sw02 | 0 | 0 | 0 | EP1 state, EP2 state |
+| ewelink.zb_sw03 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| ewelink.zb_sw04 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| ewelink.zb_sw05 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state |
+| ezex.ecw_100_a03 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| fantem.zb006_x | 0 | 0 | 0 | brightness, state |
+| feibit.fmrc209w | 0 | 0 | 0 | identify |
+| feibit.fzcwd2hw_yh | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| feibit.fzcwf2lw_bw | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| feibit.sfs01zb | 0 | 0 | 0 | state |
+| feibit.sky01_ts1_101 | 0 | 0 | 0 | state |
+| feibit.sls301zb_2 | 0 | 0 | 0 | EP16 state, EP17 state |
+| feibit.sls301zb_3 | 0 | 0 | 0 | EP16 state, EP17 state, EP18 state |
+| feibit.sskt11iw_f1 | 0 | 0 | 0 | state |
+| feibit.sss401zb_t | 0 | 0 | 0 | state |
+| feibit.szt211_aw_p1 | 0 | 0 | 0 | position |
+| feibit.tskt106w_m1 | 0 | 0 | 0 | EP16 state, EP17 state |
+| feibit.tskt113w_h4 | 0 | 0 | 0 | state |
+| feibit.tskt222w_h4 | 0 | 0 | 0 | state |
+| feibit.tzsc302w_v1 | 0 | 0 | 0 | brightness, state |
+| feibit.tzsw22fw_l4 | 0 | 0 | 0 | EP16 state, EP17 state |
+| fischer_honsel.020b0b | 0 | 0 | 0 | brightness, color_temp, state |
+| freelux.frx104 | 0 | 0 | 0 | state |
+| frient.smrzb_153 | 0 | 0 | 0 | state |
+| frient.smrzb_342 | 0 | 0 | 0 | state |
+| futurehome.4509243 | 0 | 0 | 0 | brightness, state |
+| futurehome.fh9127 | 0 | 0 | 0 | brightness, state |
+| ge.22670 | 0 | 0 | 0 | brightness, state |
+| ge.45852ge | 0 | 0 | 0 | brightness, state |
+| ge.45853ge | 0 | 0 | 0 | state |
+| ge.45856ge | 0 | 0 | 0 | state |
+| ge.45857ge | 0 | 0 | 0 | brightness, state |
+| ge.potlk_wh02 | 0 | 0 | 0 | state |
+| ge.pqc19_dy01 | 0 | 0 | 0 | brightness, state |
+| ge.psb19_sw27 | 0 | 0 | 0 | brightness, state |
+| ge.ptapt_wh02 | 0 | 0 | 0 | state |
+| gewiss.gwa1201 | 0 | 0 | 0 | state, identify |
+| gewiss.gwa1221 | 0 | 0 | 0 | brightness, state, identify |
+| gewiss.gwa1231 | 0 | 0 | 0 | position |
+| gewiss.gwa1521 | 0 | 0 | 0 | state |
+| gewiss.gwa1522 | 0 | 0 | 0 | EP1 state, EP2 state |
+| gidealed.zc05m | 0 | 0 | 0 | brightness, color_temp, state |
+| giderwel.gd_zcrgb012 | 0 | 0 | 0 | brightness, state |
+| girier.jr_zds01 | 0 | 0 | 0 | state |
+| gledopto.gd_cz_006 | 0 | 0 | 0 | brightness, state |
+| gledopto.gl_b_001p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_b_001z | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_b_001zs | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_b_002p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_b_003p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_b_004p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_b_007p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_b_007z | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_b_007zs | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_b_008p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_b_008z | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_b_008zs | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_c_003p | 0 | 0 | 0 | brightness, state, identify |
+| gledopto.gl_c_004p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_c_006 | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_c_006p | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| gledopto.gl_c_006s | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_c_007_2id | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_c_007p | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| gledopto.gl_c_007s | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_c_009 | 0 | 0 | 0 | brightness |
+| gledopto.gl_c_009p | 0 | 0 | 0 | brightness, state, identify |
+| gledopto.gl_c_009s | 0 | 0 | 0 | brightness, state |
+| gledopto.gl_c_103p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_c_310p | 0 | 0 | 0 | state |
+| gledopto.gl_d_001p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_d_002p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_d_003p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_d_003z | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_d_003zs | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_d_004p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_d_004z | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_d_004zs | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_d_005p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_d_005z | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_d_005zs | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_d_006p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_d_007p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_d_008p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_d_009p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_d_010p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_d_013p | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| gledopto.gl_d_015p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_fl_001p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_fl_004p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_fl_004tz | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_fl_004tzs | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_fl_005p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_fl_005tz | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_fl_005tzs | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_fl_006p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_fl_006tz | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_fl_006tzs | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_fl_007p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_g_001p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_g_001z | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_g_001zs | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_g_002p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_g_003p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_g_004p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_g_005p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_g_007z | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_g_101p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_h_001 | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_lb_001p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_mc_001 | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_mc_001p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_mc_002p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_p_101p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_s_003z | 0 | 0 | 0 | brightness, state |
+| gledopto.gl_s_004p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_s_004z | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_s_004zs | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_s_005z | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_s_006p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_s_007p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_s_007z | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_s_007zs | 0 | 0 | 0 | brightness, color_temp |
+| gledopto.gl_s_008z | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_s_014p | 0 | 0 | 0 | brightness, color_temp, state |
+| gledopto.gl_sd_001p | 0 | 0 | 0 | brightness, state |
+| gledopto.gl_sd_002 | 0 | 0 | 0 | state |
+| gledopto.gl_sd_301p | 0 | 0 | 0 | brightness, state |
+| gledopto.gl_w_001z | 0 | 0 | 0 | state |
+| gmy_smart_bulb.b07kg5kf5r | 0 | 0 | 0 | brightness, color_temp, state |
+| gs.bdhm8e27w70_i1 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| gs.brhm8e27w70_i1 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| gs.skhmp30_i1 | 0 | 0 | 0 | state, identify |
+| gumax.lst103 | 0 | 0 | 0 | brightness, color_temp, state |
+| halemeier.ha_zgmw2_e | 0 | 0 | 0 | brightness, color_temp, state |
+| halemeier.ha_zm12_24_1k | 0 | 0 | 0 | brightness, state |
+| halemeier.ha_zm12_24_mw2 | 0 | 0 | 0 | brightness, color_temp, state |
+| halemeier.ha_zx1 | 0 | 0 | 0 | identify |
+| hampton_bay.54668161 | 0 | 0 | 0 | brightness, color_temp, state |
+| haozee.hz_wt02 | 0 | 0 | 0 | state |
+| heatit.1444420 | 0 | 0 | 0 | brightness, state |
+| heiman.c1_m | 0 | 0 | 0 | identify |
+| heiman.d1_e | 0 | 0 | 0 | identify |
+| heiman.h1_e | 0 | 0 | 0 | identify |
+| heiman.hm_5ha_e | 0 | 0 | 0 | identify |
+| heiman.hm_636thv_ac_m | 0 | 0 | 0 | identify |
+| heiman.hm_722esy_e_plus | 0 | 0 | 0 | identify |
+| heiman.hs1ca_e_plus | 0 | 0 | 0 | identify |
+| heiman.hs1rgb | 0 | 0 | 0 | brightness, color_temp, state |
+| heiman.hs1rm_e | 0 | 0 | 0 | EP1 state, EP2 state |
+| heiman.hs1sa_e_lover | 0 | 0 | 0 | identify |
+| heiman.hs1sa_e_plus | 3 | 2 | 6 | EP1 identify, EP1 trigger_selftest, EP1 temporary_mute, EP1 heartbeat_indicator, EP1 siren, EP1 temperature_offset |
+| heiman.hs1zt | 0 | 0 | 0 | state |
+| heiman.hs2esk_e | 0 | 0 | 0 | state |
+| heiman.hs2ht | 0 | 0 | 0 | identify |
+| heiman.hs2nlv | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| heiman.hs2rnl | 0 | 0 | 0 | state |
+| heiman.hs2sk | 0 | 0 | 0 | state |
+| heiman.hs2sk_nxp | 0 | 0 | 0 | state |
+| heiman.hs2sw1a_hs2sw1a_n | 0 | 0 | 0 | state |
+| heiman.hs2sw2a_hs2sw2a_n | 0 | 0 | 0 | EP1 state, EP2 state |
+| heiman.hs2sw3a_hs2sw3a_n | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| heiman.hs2td | 0 | 0 | 0 | identify |
+| heiman.hs2vtd | 0 | 0 | 0 | identify |
+| heiman.hs2wds | 0 | 0 | 0 | brightness, color_temp, state |
 | heiman.hs3ds | 1 | 1 | 1 | - |
+| heiman.hs8mls_ef1_3_0 | 0 | 0 | 0 | state |
+| heiman.hs_720es_zb | 0 | 0 | 0 | identify |
+| heiman.l1_e | 0 | 0 | 0 | identify |
+| heiman.s1_e | 0 | 0 | 0 | identify |
+| heiman.s1_m | 0 | 0 | 0 | identify |
+| heiman.s1_tl | 0 | 0 | 0 | identify |
+| heiman.s1_tl_ai | 0 | 0 | 0 | identify |
+| heiman.s2_e_edge | 0 | 0 | 0 | identify |
+| heimgard_technologies.hc_iwdim_1 | 0 | 0 | 0 | brightness, state |
+| heimgard_technologies.hc_iwswi_1 | 0 | 0 | 0 | state |
+| hej.glsk3zb_1711 | 0 | 0 | 0 | state |
+| hej.glsk3zb_1712 | 0 | 0 | 0 | EP1 state, EP2 state |
+| hej.glsk3zb_1713 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| hej.glsk6zb_1714 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| hej.glsk6zb_1715 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state |
+| hej.glsk6zb_1716 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state, EP6 state |
+| hejhome.gkz_lb431rgbcw_e26 | 0 | 0 | 0 | brightness, color_temp, state |
+| hfh_solutions.303_0136 | 0 | 0 | 0 | brightness, color_temp, state |
+| hilux.d160_zg | 0 | 0 | 0 | brightness, state |
+| hilux.dz8 | 0 | 0 | 0 | brightness, color_temp, state |
+| hive.1613v | 0 | 0 | 0 | state |
+| hive.fwgu10bulb02uk | 0 | 0 | 0 | brightness, state |
+| hive.fwgu10bulb03uk | 0 | 0 | 0 | brightness, state |
+| hive.halightdimwwb22 | 0 | 0 | 0 | brightness, state |
+| hive.halightdimwwe14 | 0 | 0 | 0 | brightness, state |
+| hive.halightdimwwe27 | 0 | 0 | 0 | brightness, state |
+| hive.hv_ce14cxzb6 | 0 | 0 | 0 | brightness, color_temp, state |
+| hive.hv_gscxzb229b | 0 | 0 | 0 | brightness, color_temp, state |
+| hive.hv_gscxzb269 | 0 | 0 | 0 | brightness, color_temp, state |
+| hive.hv_gscxzb279_hv_gscxzb229_hv_gscxzb229k | 0 | 0 | 0 | brightness, color_temp, state |
+| hive.hv_gucxzb5 | 0 | 0 | 0 | brightness, color_temp, state |
+| hobeian.zg_204z_z | 0 | 0 | 0 | state |
+| hobeian.zg_301z | 0 | 0 | 0 | state |
+| hobeian.zg_301z_2ch | 0 | 0 | 0 | EP1 state, EP2 state |
+| hobeian.zg_301z_3ch | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| hobeian.zg_305z | 0 | 0 | 0 | EP1 state, EP2 state |
+| hoftronic.hd300w_zb | 0 | 0 | 0 | brightness, state, identify |
+| honyar.u86k31nd6 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| honyar.u86z13a16_zjh_ha | 0 | 0 | 0 | state |
+| honyar.u86z223a10_zju01_gd | 0 | 0 | 0 | EP1 state, EP2 state |
+| hornbach.10011722 | 0 | 0 | 0 | brightness, color_temp, state |
+| hornbach.10011723 | 0 | 0 | 0 | brightness, color_temp, state |
+| hornbach.10011724 | 0 | 0 | 0 | brightness, color_temp, state |
+| hornbach.10011725 | 0 | 0 | 0 | brightness, color_temp, state |
+| hornbach.10297665 | 0 | 0 | 0 | brightness, color_temp, state |
+| hornbach.10297666 | 0 | 0 | 0 | brightness, color_temp, state |
+| hornbach.10297667 | 0 | 0 | 0 | brightness, color_temp, state |
+| hornbach.10447293 | 0 | 0 | 0 | brightness, color_temp, state |
+| hornbach.10454466 | 0 | 0 | 0 | brightness, color_temp, state |
+| hornbach.10454467 | 0 | 0 | 0 | brightness, color_temp, state |
+| hornbach.10454468 | 0 | 0 | 0 | brightness, color_temp, state |
+| hornbach.10454469 | 0 | 0 | 0 | brightness, color_temp, state |
+| hornbach.10454470 | 0 | 0 | 0 | brightness, color_temp, state |
+| hornbach.10454471 | 0 | 0 | 0 | brightness, color_temp, state |
+| hzc_electric.d077_zg | 0 | 0 | 0 | brightness, state |
+| hzc_electric.d692_zg | 0 | 0 | 0 | brightness, state |
+| icasa.iczb_b1fc60_b3fc64_b2fc95_b2fc125 | 0 | 0 | 0 | brightness, color_temp, state |
+| icasa.iczb_dc11 | 0 | 0 | 0 | brightness, state |
+| icasa.iczb_iw11d | 0 | 0 | 0 | brightness, state |
+| icasa.iczb_iw11sw | 0 | 0 | 0 | state |
+| icasa.iczb_iw21d | 0 | 0 | 0 | brightness, state |
+| icasa.iczb_r11d | 0 | 0 | 0 | brightness, state |
+| icasa.iczb_r12d | 0 | 0 | 0 | brightness, state |
+| idinio.0140302 | 0 | 0 | 0 | brightness, state |
+| ihseno.tz3000_pgq7ormg | 0 | 0 | 0 | state |
+| ikea.90504044 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.e1524_e1810 | 0 | 0 | 0 | identify |
+| ikea.e1525_e1745 | 0 | 0 | 0 | identify |
+| ikea.e160x_e170x_e190x | 0 | 0 | 0 | state, identify |
+| ikea.e1743 | 0 | 0 | 0 | identify |
+| ikea.e1744 | 0 | 0 | 0 | identify |
+| ikea.e1746 | 0 | 0 | 0 | identify |
+| ikea.e1757 | 0 | 0 | 0 | position, identify |
+| ikea.e1766 | 0 | 0 | 0 | identify |
+| ikea.e1812 | 0 | 0 | 0 | identify |
+| ikea.e1836 | 0 | 0 | 0 | state, identify |
+| ikea.e1841 | 0 | 0 | 0 | identify |
+| ikea.e1842 | 0 | 0 | 0 | state, identify |
+| ikea.e1926 | 0 | 0 | 0 | position, identify |
+| ikea.e2001_e2002_e2313 | 0 | 0 | 0 | identify |
+| ikea.e2007 | 0 | 0 | 0 | identify |
+| ikea.e2102 | 0 | 0 | 0 | position, identify |
+| ikea.e2103 | 0 | 0 | 0 | position, identify |
+| ikea.e2201 | 0 | 0 | 0 | identify |
+| ikea.e2202 | 0 | 0 | 0 | identify |
+| ikea.e2435_e2491 | 0 | 0 | 0 | state, identify |
+| ikea.e2435_na | 0 | 0 | 0 | EP1 state, EP2 state |
+| ikea.e2489 | 0 | 0 | 0 | identify |
+| ikea.e2490 | 0 | 0 | 0 | identify |
+| ikea.e2499 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.g2015 | 0 | 0 | 0 | brightness, state, identify |
+| ikea.icpshc24_10eu_il_1_icpshc24_10eu_il_2 | 0 | 0 | 0 | brightness, state, identify |
+| ikea.icpshc24_30_il44_1 | 0 | 0 | 0 | brightness, state, identify |
+| ikea.icpshc24_30eu_il_1_icpshc24_10eu_il_2 | 0 | 0 | 0 | brightness, state, identify |
+| ikea.ictc_g_1 | 0 | 0 | 0 | identify |
+| ikea.kajplats_cws | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.kajplats_ws | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.kajplats_ws_clear | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.l1527 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.l1528 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.l1529 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.l1530 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.l1531 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.l2112 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.l2205 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.l2206 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.l2207 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.l2208 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.led1536g5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.led1537r6_led1739r5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.led1545g12 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.led1546g12 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.led1622g12 | 0 | 0 | 0 | brightness, state, identify |
+| ikea.led1623g12 | 0 | 0 | 0 | brightness, state, identify |
+| ikea.led1624g9 | 0 | 0 | 0 | brightness, state, identify |
+| ikea.led1649c5 | 0 | 0 | 0 | brightness, state, identify |
+| ikea.led1650r5 | 0 | 0 | 0 | brightness, state, identify |
+| ikea.led1732g11 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.led1733g7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.led1736g9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.led1738g7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.led1835c6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.led1836g9 | 0 | 0 | 0 | brightness, state, identify |
+| ikea.led1837r5 | 0 | 0 | 0 | brightness, state, identify |
+| ikea.led1842g3 | 0 | 0 | 0 | brightness, state, identify |
+| ikea.led1923r5 | 0 | 0 | 0 | brightness, state, identify |
+| ikea.led1924g9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.led1925g6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.led1934g3 | 0 | 0 | 0 | brightness, state, identify |
+| ikea.led1935c3 | 0 | 0 | 0 | brightness, state, identify |
+| ikea.led1936g5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.led1937t5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.led1949c5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.led2002g5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.led2003g10 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.led2004g8 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.led2005r5_led2106r3 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.led2006r9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.led2008g3 | 0 | 0 | 0 | brightness, state, identify |
+| ikea.led2009c3 | 0 | 0 | 0 | brightness, state, identify |
+| ikea.led2035g10 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.led2101g4 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.led2102g3 | 0 | 0 | 0 | brightness, state, identify |
+| ikea.led2103g5 | 0 | 0 | 0 | brightness, state, identify |
+| ikea.led2104r3 | 0 | 0 | 0 | brightness, state, identify |
+| ikea.led2107c4 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.led2109g6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.led2110r3 | 0 | 0 | 0 | brightness, state, identify |
+| ikea.led2111g6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.led2201g8 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.t1820 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.t1828 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.t1829 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.t2011 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| ikea.t2030 | 0 | 0 | 0 | brightness, state, identify |
+| ikea.t2035 | 0 | 0 | 0 | brightness, state, identify |
+| ikea.t2037 | 0 | 0 | 0 | brightness, state, identify |
+| ikea.t2105 | 0 | 0 | 0 | brightness, state, identify |
+| ikea.t2106 | 0 | 0 | 0 | brightness, state, identify |
+| ilightsin.hlc610 | 0 | 0 | 0 | brightness, state |
+| iluminize.5110_40 | 0 | 0 | 0 | brightness, color_temp, state |
+| iluminize.5112_80 | 0 | 0 | 0 | brightness, state |
+| iluminize.511_000 | 0 | 0 | 0 | brightness, color_temp, state |
+| iluminize.511_010 | 0 | 0 | 0 | brightness, state |
+| iluminize.511_012 | 0 | 0 | 0 | brightness, state |
+| iluminize.511_020 | 0 | 0 | 0 | brightness, color_temp, state |
+| iluminize.511_040 | 0 | 0 | 0 | brightness, color_temp, state |
+| iluminize.511_050 | 0 | 0 | 0 | brightness, color_temp, state |
+| iluminize.511_10 | 0 | 0 | 0 | brightness, state |
+| iluminize.511_201 | 0 | 0 | 0 | brightness, state |
+| iluminize.511_202 | 0 | 0 | 0 | state |
+| iluminize.5120_1100 | 0 | 0 | 0 | brightness, state |
+| iluminize.5120_1110 | 0 | 0 | 0 | brightness, state |
+| iluminize.5120_1200 | 0 | 0 | 0 | state |
+| iluminize.5120_1210 | 0 | 0 | 0 | state |
+| iluminize.5120_2110 | 0 | 0 | 0 | brightness, state |
+| iluminize.5120_2210 | 0 | 0 | 0 | state |
+| iluminize.5121_10 | 0 | 0 | 0 | brightness, state |
+| iluminize.5123_1110 | 0 | 0 | 0 | brightness, state |
+| iluminize.5144_01 | 0 | 0 | 0 | identify |
+| iluminize.5144_11 | 0 | 0 | 0 | identify |
+| iluminize.5144_21 | 0 | 0 | 0 | identify |
+| iluminize.5715 | 0 | 0 | 0 | brightness, state |
+| iluminize.5717 | 0 | 0 | 0 | brightness, state |
+| ilux.900008_ww | 0 | 0 | 0 | brightness, state |
+| immax.07001l_07005b | 0 | 0 | 0 | brightness, state |
+| immax.07004d_07005l | 0 | 0 | 0 | brightness, color_temp, state |
+| immax.07008l | 0 | 0 | 0 | brightness, color_temp, state |
+| immax.07042l | 0 | 0 | 0 | brightness, color_temp, state |
+| immax.07048l | 0 | 0 | 0 | state |
+| immax.07073l | 0 | 0 | 0 | brightness, color_temp, state |
+| immax.07088l | 0 | 0 | 0 | brightness, state |
+| immax.07089l | 0 | 0 | 0 | brightness, color_temp, state |
+| immax.07115l | 0 | 0 | 0 | brightness, color_temp, state |
+| immax.07743l | 0 | 0 | 0 | brightness, color_temp, state |
+| immax.07752l | 0 | 0 | 0 | EP1 state, EP2 state |
+| immax.ts0502c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.ae_260 | 0 | 0 | 0 | brightness, state |
+| innr.ae_262 | 0 | 0 | 0 | brightness, state |
+| innr.ae_264 | 0 | 0 | 0 | brightness, state |
+| innr.ae_270_t | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.ae_270_t_2 | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.ae_280_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.ae_282_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.ae_287_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.bb_262 | 0 | 0 | 0 | brightness, state |
+| innr.bb_282_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.bb_287_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.bb_287_c_2 | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.be_220 | 0 | 0 | 0 | brightness, state |
+| innr.bf_263 | 0 | 0 | 0 | brightness, state |
+| innr.bf_265 | 0 | 0 | 0 | brightness, state |
+| innr.by_165 | 0 | 0 | 0 | brightness, state |
+| innr.by_178_t | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.by_185_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.by_266 | 0 | 0 | 0 | brightness, state |
+| innr.by_285_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.by_286_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.dl_110_n | 0 | 0 | 0 | brightness, state |
+| innr.dl_110_w | 0 | 0 | 0 | brightness, state |
+| innr.fl_120_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.fl_122_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.fl_130_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.fl_140_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.fl_142_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.fl_230_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.fl_250_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.fl_290_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.ofl_120_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.ofl_122_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.ofl_140_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.ofl_142_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.ofl_250_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.ofl_290_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.ogl_130_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.ols_210 | 0 | 0 | 0 | brightness, state |
+| innr.opl_130_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.osl_130_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.osl_132_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.osl_140_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.osl_232_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.osp_210 | 0 | 0 | 0 | state |
+| innr.osp_240 | 0 | 0 | 0 | state |
+| innr.pl_110 | 0 | 0 | 0 | brightness, state |
+| innr.pl_115 | 0 | 0 | 0 | brightness, state |
+| innr.rb_145 | 0 | 0 | 0 | brightness, state |
+| innr.rb_148_t | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rb_162 | 0 | 0 | 0 | brightness, state |
+| innr.rb_165 | 0 | 0 | 0 | brightness, state |
+| innr.rb_172_w | 0 | 0 | 0 | brightness, state |
+| innr.rb_175_w | 0 | 0 | 0 | brightness, state |
+| innr.rb_178_t | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rb_185_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rb_243 | 0 | 0 | 0 | brightness, state |
+| innr.rb_245 | 0 | 0 | 0 | brightness, state |
+| innr.rb_246_t | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rb_247_t | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rb_248_t | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rb_249_t | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rb_250_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rb_251_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rb_252_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rb_255_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rb_256_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rb_262 | 0 | 0 | 0 | brightness, state |
+| innr.rb_265 | 0 | 0 | 0 | brightness, state |
+| innr.rb_266 | 0 | 0 | 0 | brightness, state |
+| innr.rb_267 | 0 | 0 | 0 | brightness, state |
+| innr.rb_272_t | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rb_278_t | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rb_279_t | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rb_282_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rb_285_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rb_286_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rb_287_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rcl_110 | 0 | 0 | 0 | brightness, state |
+| innr.rcl_231_t | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rcl_232_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rcl_240_t | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rcl_241_t | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rcl_242_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rf_261 | 0 | 0 | 0 | brightness, state |
+| innr.rf_262 | 0 | 0 | 0 | brightness, state |
+| innr.rf_263 | 0 | 0 | 0 | brightness, state |
+| innr.rf_264 | 0 | 0 | 0 | brightness, state |
+| innr.rf_265 | 0 | 0 | 0 | brightness, state |
+| innr.rf_271_t | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rf_273_t | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rf_274_t | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rs_122 | 0 | 0 | 0 | brightness, state |
+| innr.rs_125 | 0 | 0 | 0 | brightness, state |
+| innr.rs_128_t | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rs_225 | 0 | 0 | 0 | brightness, state |
+| innr.rs_226 | 0 | 0 | 0 | brightness, state |
+| innr.rs_227_t | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rs_228_t | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rs_229_t | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rs_230_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rs_232_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rs_240 | 0 | 0 | 0 | brightness, state |
+| innr.rs_241_t | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rs_242_c | 0 | 0 | 0 | brightness, color_temp, state |
+| innr.rsl_110 | 0 | 0 | 0 | brightness, state |
+| innr.rsl_115 | 0 | 0 | 0 | brightness, state |
+| innr.sl_110_m | 0 | 0 | 0 | brightness, state |
+| innr.sl_110_n | 0 | 0 | 0 | brightness, state |
+| innr.sl_110_w | 0 | 0 | 0 | brightness, state |
+| innr.sp_110 | 0 | 0 | 0 | state |
+| innr.sp_120 | 0 | 0 | 0 | state |
+| innr.sp_220 | 0 | 0 | 0 | state |
+| innr.sp_222 | 0 | 0 | 0 | state |
+| innr.sp_224 | 0 | 0 | 0 | state |
+| innr.sp_234 | 0 | 0 | 0 | state |
+| innr.sp_240 | 0 | 0 | 0 | state |
+| innr.st_110 | 0 | 0 | 0 | brightness, state |
+| innr.uc_110 | 0 | 0 | 0 | brightness, state |
+| insta.57005000 | 0 | 0 | 0 | state |
+| insta.57008000 | 0 | 0 | 0 | position |
+| iolloi.id_uk21fw09 | 0 | 0 | 0 | brightness, state |
+| iris.27087_03 | 0 | 0 | 0 | state |
+| iris.3210_l | 0 | 0 | 0 | state |
+| iris.il03_1 | 0 | 0 | 0 | state |
+| istar.sccv2401_1 | 0 | 0 | 0 | brightness, state |
+| istar.sccv2401_4 | 0 | 0 | 0 | brightness, color_temp, state |
+| istar.sccv2403_2 | 0 | 0 | 0 | brightness, color_temp, state |
+| j_xuan.spz01 | 0 | 0 | 0 | state |
+| jasco.43132 | 0 | 0 | 0 | state |
+| jasco_products.43095 | 0 | 0 | 0 | state |
+| jasco_products.zb3102 | 0 | 0 | 0 | brightness, state |
+| jiawen.jw_a04_ct | 0 | 0 | 0 | brightness, state |
+| jiawen.k2rgbw01 | 0 | 0 | 0 | brightness, color_temp, state |
+| jinvoo.ts011f_2_gang_usb_wall | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| jumitech_aps.j2182548 | 0 | 0 | 0 | brightness, state |
+| klikaanklikuit.zcc_250 | 0 | 0 | 0 | brightness, state |
+| klikaanklikuit.zcc_3500 | 0 | 0 | 0 | state |
+| klikaanklikuit.zcm_1800 | 0 | 0 | 0 | state |
+| konke.kk_lp_q01d | 0 | 0 | 0 | state |
+| konke.kk_lp_q02d | 0 | 0 | 0 | EP1 state, EP2 state |
+| konke.kk_lp_q03d | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| konke.kk_qd_y01w | 0 | 0 | 0 | brightness, color_temp, state |
+| ksentry_electronics.ks_sm001 | 0 | 0 | 0 | state |
+| kurvia.zb_cl01 | 0 | 0 | 0 | brightness, color_temp, state |
+| l_s_lighting.756200027 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| lanesto.322054 | 0 | 0 | 0 | brightness, state |
+| lds.fwbulb03uk | 0 | 0 | 0 | brightness, state |
+| lds.zbt_rgbwlight_a0000 | 0 | 0 | 0 | brightness, color_temp, state |
+| led_trading.9134 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state |
+| led_trading.9135 | 0 | 0 | 0 | position |
+| led_trading.hk_ln_dim_a | 0 | 0 | 0 | brightness, state |
+| ledron.qs_zigbee_d04 | 0 | 0 | 0 | state |
+| ledvance.4058075168572 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.4058075173989 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.4058075181472 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.4058075208339 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.4058075208353 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.4058075208360 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.4058075208384 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.4058075208391 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.4058075208414 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.4058075208421 | 0 | 0 | 0 | brightness, state |
+| ledvance.4058075364547 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.4058075364561 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.4058075485174 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.4058075724587 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.4058075728981 | 0 | 0 | 0 | brightness, state |
+| ledvance.4058075729001 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.4058075729025 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.4058075729049 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.4058075729063 | 0 | 0 | 0 | brightness, state |
+| ledvance.4058075729087 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.4058075729100 | 0 | 0 | 0 | brightness, state |
+| ledvance.4058075729124 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.4058075729148 | 0 | 0 | 0 | brightness, state |
+| ledvance.4058075729162 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.4058075729186 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.4058075729209 | 0 | 0 | 0 | brightness, state |
+| ledvance.4058075729223 | 0 | 0 | 0 | brightness, state |
+| ledvance.4058075729247 | 0 | 0 | 0 | brightness, state |
+| ledvance.4058075729285 | 0 | 0 | 0 | state |
+| ledvance.4058075729308 | 0 | 0 | 0 | state |
+| ledvance.4058075729322 | 0 | 0 | 0 | state |
+| ledvance.4058075729346 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.4058075729360 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.4058075729384 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.4058075823976 | 0 | 0 | 0 | brightness, state, identify |
+| ledvance.4058075824010 | 0 | 0 | 0 | brightness, state |
+| ledvance.4099854293276 | 0 | 0 | 0 | state, identify |
+| ledvance.4099854295232 | 0 | 0 | 0 | state, identify |
+| ledvance.4099854513718 | 0 | 0 | 0 | brightness, state |
+| ledvance.74746 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.ac08560 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.ac23684 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.ac25697 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.ac25702 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.ac25704 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.ac26940_ac31266 | 0 | 0 | 0 | state |
+| ledvance.ac33901 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.ac33903 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.ac33905 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.ac33906 | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.gpdrplop401100ce | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.smartzba60rgbw | 0 | 0 | 0 | brightness, color_temp, state |
+| ledvance.st8em_con | 0 | 0 | 0 | brightness, state |
+| leedarson.6xy_m350st_w1z | 0 | 0 | 0 | brightness, color_temp, state |
+| leedarson.a806s_q1g | 0 | 0 | 0 | brightness, color_temp, state |
+| leedarson.a806s_q1r | 0 | 0 | 0 | brightness, state |
+| leedarson.m350stw1 | 0 | 0 | 0 | brightness, state |
+| leedarson.za806sq1tcf | 0 | 0 | 0 | brightness, color_temp, state |
+| leedarson.zbt_cctlight_candle0904 | 0 | 0 | 0 | brightness, color_temp, state |
+| leedarson.zbt_cctlight_gls0904 | 0 | 0 | 0 | brightness, color_temp, state |
+| leedarson.zbt_dimlight_gls0800 | 0 | 0 | 0 | brightness, state |
+| leedarson.zm350stw1tcf | 0 | 0 | 0 | brightness, color_temp, state |
+| legrand.064888 | 0 | 0 | 0 | state |
+| legrand.067766 | 0 | 0 | 0 | state |
+| legrand.067771 | 0 | 0 | 0 | brightness, state |
+| legrand.067772 | 0 | 0 | 0 | EP1 state, EP2 state |
+| legrand.067775_741811 | 0 | 0 | 0 | state |
+| legrand.067776_inverted | 0 | 0 | 0 | position |
+| legrand.067797 | 0 | 0 | 0 | brightness, state |
+| legrand.199182 | 0 | 0 | 0 | brightness, state |
+| legrand.281506 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| legrand.412170 | 0 | 0 | 0 | state |
+| legrand.412171 | 0 | 0 | 0 | state |
+| legrand.412173 | 0 | 0 | 0 | state |
+| legrand.cn1408 | 0 | 0 | 0 | brightness, state, identify |
+| legrand.wnal10_wnrl10 | 0 | 0 | 0 | state |
+| legrand.wnal50_wnrl50 | 0 | 0 | 0 | brightness, state |
+| legrand.wnp10 | 0 | 0 | 0 | state, identify |
+| legrand.wnrr15_wnrr20 | 0 | 0 | 0 | state |
+| lellki.cm001 | 0 | 0 | 0 | state |
+| lellki.jz_zb_001 | 0 | 0 | 0 | state |
+| lellki.jz_zb_002 | 0 | 0 | 0 | EP1 state, EP2 state |
+| lellki.jz_zb_003 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| lellki.wk34_eu | 0 | 0 | 0 | state |
+| lellki.wp33_eu_wp34_eu | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state |
+| lellki.xf_eu_s100_1_m | 0 | 0 | 0 | state |
+| lerlink.zb_sw02_lerlink | 0 | 0 | 0 | EP1 state, EP2 state |
+| lerlink.zb_sw03_lerlink | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| lerlink.zb_sw04_lerlink | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| letsleds.hlc929_z_rgbw_4c_ia_ota_3_0 | 0 | 0 | 0 | brightness, color_temp, state |
+| leviton.dg15a_1bw | 0 | 0 | 0 | state |
+| leviton.dg15s_1bw | 0 | 0 | 0 | state |
+| leviton.dg3hl_1bw | 0 | 0 | 0 | brightness, state, identify |
+| leviton.dg6hd_1bw | 0 | 0 | 0 | brightness, state |
+| leviton.dl15s_1bz | 0 | 0 | 0 | state |
+| lg_electronics.b1027eb0z01 | 0 | 0 | 0 | brightness, state |
+| lg_electronics.b1027eb0z02 | 0 | 0 | 0 | brightness, state |
+| lg_electronics.b1027eb4z01 | 0 | 0 | 0 | brightness, state |
+| librasoft.visspoint_io4 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| lidl.14149505l_14149506l_2 | 0 | 0 | 0 | state |
+| lidl.14153806l | 0 | 0 | 0 | brightness, color_temp, state |
+| lidl.hg06337 | 0 | 0 | 0 | state |
+| lidl.hg06338 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| lidl.hg06467 | 0 | 0 | 0 | state |
+| lidl.hg06619 | 0 | 0 | 0 | state |
+| lidl.hg06620 | 0 | 0 | 0 | state |
+| lidl.hg08633 | 0 | 0 | 0 | brightness, color_temp, state |
+| lidl.hg08673 | 0 | 0 | 0 | state |
+| lifecontrol.mclh_02 | 0 | 0 | 0 | brightness, color_temp, state |
+| lifecontrol.mclh_03 | 0 | 0 | 0 | state |
+| light_solutions.200106v3 | 0 | 0 | 0 | state |
+| light_solutions.200403v2_b | 0 | 0 | 0 | brightness, state |
+| light_solutions.3004482_3137308_3137309 | 0 | 0 | 0 | brightness, state |
+| light_solutions.42_032 | 0 | 0 | 0 | brightness, color_temp, state |
+| light_solutions.42_050 | 0 | 0 | 0 | brightness, color_temp, state |
+| light_solutions.91_943 | 0 | 0 | 0 | brightness, color_temp, state |
+| light_solutions.91_943_pro | 0 | 0 | 0 | brightness, state |
+| light_solutions.91_943_pro_rgbcw | 0 | 0 | 0 | brightness, color_temp, state |
+| light_solutions.91_947_micro | 0 | 0 | 0 | brightness, state |
+| lincukoo.pze2612 | 0 | 0 | 0 | EP1 state, EP2 state |
+| lincukoo.szt06 | 0 | 0 | 0 | identify |
+| linkind.zl00030014 | 0 | 0 | 0 | brightness, color_temp, state |
+| linkind.zl100010008 | 0 | 0 | 0 | brightness, state |
+| linkind.zl1000100_cct_us_v1a02 | 0 | 0 | 0 | brightness, color_temp, state |
+| linkind.zl1000400_cct_eu_2_v1a02 | 0 | 0 | 0 | brightness, color_temp, state |
+| linkind.zl100050004 | 0 | 0 | 0 | brightness, color_temp, state |
+| linkind.zl1000700_22_eu_v1a02 | 0 | 0 | 0 | brightness, state |
+| linkind.zl1000701_27_eu_v1a02 | 0 | 0 | 0 | brightness, state |
+| linkind.zl13100314 | 0 | 0 | 0 | brightness, color_temp, state |
+| linkind.zs190000118 | 0 | 0 | 0 | state |
+| livingwise.lvs_zb15r | 0 | 0 | 0 | state |
+| livingwise.lvs_zb15s | 0 | 0 | 0 | state |
+| livingwise.lvs_zb500d | 0 | 0 | 0 | brightness, state |
+| lonsonho.11830304 | 0 | 0 | 0 | position |
+| lonsonho.4000116784070 | 0 | 0 | 0 | state |
+| lonsonho.qs_zigbee_c01 | 0 | 0 | 0 | position |
+| lonsonho.qs_zigbee_d02_triac_ln | 0 | 0 | 0 | brightness, state |
+| lonsonho.qs_zigbee_s04_2c_ln | 0 | 0 | 0 | EP1 state, EP2 state |
+| lonsonho.qs_zigbee_s05_ln | 0 | 0 | 0 | state |
+| lonsonho.x701a | 0 | 0 | 0 | state |
+| lonsonho.zb_rgbcw | 0 | 0 | 0 | brightness, color_temp, state |
+| lorenz_brun.fanbee | 0 | 0 | 0 | state |
+| lubeez.12ab | 0 | 0 | 0 | brightness, state |
+| lupus.12050 | 0 | 0 | 0 | state |
+| lupus.12126 | 0 | 0 | 0 | state |
+| lupus.12127 | 0 | 0 | 0 | EP1 state, EP2 state |
+| lupus.ls12136 | 0 | 0 | 0 | EP1 state, EP2 state |
+| m_elec.ml_st_bp_dim | 0 | 0 | 0 | brightness, state |
+| m_elec.ml_st_d200 | 0 | 0 | 0 | brightness, state |
+| m_elec.ml_st_d200_nf | 0 | 0 | 0 | brightness, state |
+| m_elec.ml_st_r200 | 0 | 0 | 0 | state |
+| m_ller_licht.404001 | 0 | 0 | 0 | brightness, state |
+| m_ller_licht.404006_404008_404004 | 0 | 0 | 0 | brightness, color_temp, state |
+| m_ller_licht.404017 | 0 | 0 | 0 | state |
+| m_ller_licht.404021 | 0 | 0 | 0 | state |
+| m_ller_licht.404023 | 0 | 0 | 0 | brightness, state |
+| m_ller_licht.404024 | 0 | 0 | 0 | brightness, color_temp, state |
+| m_ller_licht.404028_44435 | 0 | 0 | 0 | brightness, color_temp, state |
+| m_ller_licht.404031 | 0 | 0 | 0 | brightness, color_temp, state |
+| m_ller_licht.404036_45327_45317_45328 | 0 | 0 | 0 | brightness, color_temp, state |
+| m_ller_licht.404037_404038 | 0 | 0 | 0 | brightness, color_temp, state |
+| m_ller_licht.404051 | 0 | 0 | 0 | brightness, color_temp, state |
+| m_ller_licht.404062 | 0 | 0 | 0 | brightness, color_temp, state |
+| m_ller_licht.404065 | 0 | 0 | 0 | brightness, color_temp, state |
+| m_ller_licht.404122_404123 | 0 | 0 | 0 | brightness, color_temp, state |
+| m_ller_licht.404127 | 0 | 0 | 0 | brightness, color_temp, state |
+| m_ller_licht.4041xx | 0 | 0 | 0 | brightness, color_temp, state |
+| m_ller_licht.44435 | 0 | 0 | 0 | brightness, color_temp, state |
+| m_ller_licht.45391 | 0 | 0 | 0 | state |
+| m_ller_licht.45723 | 0 | 0 | 0 | brightness, color_temp, state |
+| m_ller_licht.45727 | 0 | 0 | 0 | brightness, color_temp, state |
+| m_ller_licht.45728 | 0 | 0 | 0 | brightness, color_temp, state |
+| m_ller_licht.45730 | 0 | 0 | 0 | brightness, color_temp, state |
+| m_ller_licht.mdgard401 | 0 | 0 | 0 | brightness, color_temp, state |
+| makegood.mg_auzg01 | 0 | 0 | 0 | EP1 state, EP2 state |
+| makegood.mg_gpo01 | 0 | 0 | 0 | EP1 state, EP2 state |
+| matcall.zg401224 | 0 | 0 | 0 | brightness, state |
+| matcall.zg430700 | 0 | 0 | 0 | brightness, state |
+| meazon.meazon_bizy_plug | 0 | 0 | 0 | state |
+| meazon.meazon_dinrail | 0 | 0 | 0 | state |
+| megaman.lc201060 | 0 | 0 | 0 | brightness, state |
+| mercator_iku.smd4109w_rgb_zb | 0 | 0 | 0 | brightness, color_temp, state |
+| mercator_iku.spp02g | 0 | 0 | 0 | EP1 state, EP2 state |
+| mercator_iku.spp02gip | 0 | 0 | 0 | EP1 state, EP2 state |
+| mercator_iku.spp04g | 0 | 0 | 0 | EP1 state, EP2 state |
+| mercator_iku.sppusb02 | 0 | 0 | 0 | EP1 state, EP2 state |
+| mercator_iku.ssw03g | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| mercator_iku.sswf01g | 0 | 0 | 0 | state |
+| miboxer.fut038z | 0 | 0 | 0 | brightness, color_temp, state |
+| micro_matic_norge_as.zb250 | 0 | 0 | 0 | brightness, state |
+| mill.mill_gen_4 | 0 | 0 | 0 | identify |
+| mli.404078 | 0 | 0 | 0 | state |
+| mli.404114 | 0 | 0 | 0 | brightness, color_temp, state |
+| modular.lwm005 | 0 | 0 | 0 | brightness, state |
+| modular.mwm002 | 0 | 0 | 0 | brightness, state |
+| moes.ms_104bz | 0 | 0 | 0 | EP1 state, EP2 state |
+| moes.ms_104z | 0 | 0 | 0 | state |
+| moes.ms_108zr | 0 | 0 | 0 | position |
+| moes.sr_zs | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| moes.zk_eu_2u | 0 | 0 | 0 | EP1 state, EP2 state |
+| moes.zp_lz_fr2u | 0 | 0 | 0 | EP1 state, EP2 state |
+| moes.zs_eub_1gang | 0 | 0 | 0 | state |
+| moes.zwv_yc | 0 | 0 | 0 | state |
+| mumubiz.tyzgth1ch_d1rf | 0 | 0 | 0 | state |
+| mumubiz.tyzgth4ch_d1rf | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| nabu_casa.zbt_2 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| namron.1402755 | 0 | 0 | 0 | brightness, state |
+| namron.1402768 | 0 | 0 | 0 | brightness, color_temp, state |
+| namron.1402769 | 0 | 0 | 0 | brightness, state |
+| namron.3308431 | 0 | 0 | 0 | brightness, color_temp, state |
+| namron.3802960 | 0 | 0 | 0 | brightness, state |
+| namron.3802961 | 0 | 0 | 0 | brightness, color_temp, state |
+| namron.3802962 | 0 | 0 | 0 | brightness, color_temp, state |
+| namron.3802963 | 0 | 0 | 0 | brightness, state |
+| namron.3802964 | 0 | 0 | 0 | brightness, color_temp, state |
+| namron.3802965 | 0 | 0 | 0 | brightness, state |
+| namron.3802966 | 0 | 0 | 0 | brightness, color_temp, state |
+| namron.3802967 | 0 | 0 | 0 | brightness, color_temp, state |
+| namron.3802968 | 0 | 0 | 0 | brightness, color_temp, state |
+| namron.4512700 | 0 | 0 | 0 | brightness, state |
+| namron.4512704 | 0 | 0 | 0 | state |
+| namron.4512707 | 0 | 0 | 0 | brightness, state |
+| namron.4512708 | 0 | 0 | 0 | brightness, state |
+| namron.4512733 | 0 | 0 | 0 | brightness, state |
+| namron.4512735 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state |
+| namron.4512739 | 0 | 0 | 0 | brightness, color_temp, state |
+| namron.4512747 | 0 | 0 | 0 | position |
+| namron.4512749 | 0 | 0 | 0 | state |
+| namron.4512749_n | 0 | 0 | 0 | state |
+| namron.4512750 | 0 | 0 | 0 | brightness, state |
+| namron.4512758 | 0 | 0 | 0 | state |
+| namron.4512760 | 0 | 0 | 0 | brightness, state |
+| namron.4512761 | 0 | 0 | 0 | state |
+| namron.4512766 | 0 | 0 | 0 | state |
+| namron.4512767 | 0 | 0 | 0 | state |
+| namron.4512768 | 0 | 0 | 0 | EP1 state, EP2 state |
+| namron.4512785 | 0 | 0 | 0 | state |
+| namron.4512789 | 0 | 0 | 0 | state |
+| namron.4512791 | 0 | 0 | 0 | brightness, state |
+| namron.4512792 | 0 | 0 | 0 | state |
+| namron.4512795 | 0 | 0 | 0 | state, identify |
+| namron.4566700 | 0 | 0 | 0 | brightness, state |
+| namron.4566702 | 0 | 0 | 0 | state |
+| namron.89665 | 0 | 0 | 0 | brightness, color_temp, state |
+| nanoleaf.nl08_0800 | 0 | 0 | 0 | brightness, state |
+| neo.nas_wv10b6 | 0 | 0 | 0 | state |
+| neo.nas_wv11b6 | 0 | 0 | 0 | state |
+| net2grid.n2g_sp | 0 | 0 | 0 | state |
+| netvox.z809a | 0 | 0 | 0 | state |
+| nexelec.open_r | 0 | 0 | 0 | identify |
+| niko.170_33505_170_34605 | 0 | 0 | 0 | state |
+| niko.552_721x1 | 0 | 0 | 0 | state |
+| niko.552_721x2 | 0 | 0 | 0 | EP1 state, EP2 state |
+| niko.552_72201 | 0 | 0 | 0 | brightness, state |
+| niko.552_72301 | 0 | 0 | 0 | position |
+| niko.552_80698 | 0 | 0 | 0 | state |
+| niko.552_80699 | 0 | 0 | 0 | state |
+| ninja_blocks.z809af | 0 | 0 | 0 | state |
+| niviss.ps_zigbee_smart_controler_1ch_dimmable | 0 | 0 | 0 | brightness, state |
+| nob.spc_iz | 0 | 0 | 0 | identify |
+| nob.swt_iz | 0 | 0 | 0 | identify |
+| nodon.fps_4_1_00 | 0 | 0 | 0 | state |
+| nodon.irb_4_1_00 | 0 | 0 | 0 | identify |
+| nodon.sem_4_1_00 | 0 | 0 | 0 | identify |
+| nodon.sem_4_3_20 | 0 | 0 | 0 | identify |
+| nodon.sin_4_fp_20 | 0 | 0 | 0 | state |
+| nodon.sin_4_fp_21 | 0 | 0 | 0 | state |
+| nordtronic.98423051 | 0 | 0 | 0 | state |
+| nordtronic.98424072 | 0 | 0 | 0 | brightness, state |
+| nordtronic.98425031 | 0 | 0 | 0 | brightness, state |
+| nordtronic.98425033 | 0 | 0 | 0 | brightness, state |
+| nordtronic.98425034 | 0 | 0 | 0 | brightness, state |
+| nordtronic.98425271 | 0 | 0 | 0 | brightness, state |
+| nordtronic.98426061 | 0 | 0 | 0 | identify |
+| nous.a11z | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| nova_digital.fzb_1 | 0 | 0 | 0 | state |
+| nova_digital.nfzb_2 | 0 | 0 | 0 | EP1 state, EP2 state |
+| nova_digital.sa_4w | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| novato.zrm01 | 0 | 0 | 0 | state |
+| novato.zrm02 | 0 | 0 | 0 | EP1 state, EP2 state |
+| nue_3a.3a12s_15 | 0 | 0 | 0 | brightness, color_temp, state |
+| nue_3a.hgzb_01 | 0 | 0 | 0 | state |
+| nue_3a.hgzb_01a | 0 | 0 | 0 | state |
+| nue_3a.hgzb_02a | 0 | 0 | 0 | brightness, state |
+| nue_3a.hgzb_042 | 0 | 0 | 0 | EP16 state, EP17 state |
+| nue_3a.hgzb_043 | 0 | 0 | 0 | EP16 state, EP17 state, EP18 state |
+| nue_3a.hgzb_04d_hgzb_4d_uk | 0 | 0 | 0 | brightness, state |
+| nue_3a.hgzb_06a | 0 | 0 | 0 | brightness, color_temp, state |
+| nue_3a.hgzb_20_uk | 0 | 0 | 0 | state |
+| nue_3a.hgzb_20a | 0 | 0 | 0 | state |
+| nue_3a.hgzb_41 | 0 | 0 | 0 | state |
+| nue_3a.hgzb_42 | 0 | 0 | 0 | EP11 state, EP12 state |
+| nue_3a.hgzb_42_uk_hgzb_41_hgzb_41_uk | 0 | 0 | 0 | state |
+| nue_3a.hgzb_43 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| nue_3a.hgzb_44 | 0 | 0 | 0 | EP16 state, EP17 state, EP18 state, EP19 state |
+| nue_3a.hgzb_4s | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| nue_3a.hgzb_dlc4_n12b | 0 | 0 | 0 | brightness, color_temp, state |
+| nue_3a.lxn56_ts27lx1_2 | 0 | 0 | 0 | EP1 state, EP2 state |
+| nue_3a.lxn59_2s7lx1_0 | 0 | 0 | 0 | EP1 state, EP2 state |
+| nue_3a.lxzb_02a | 0 | 0 | 0 | brightness, state |
+| nue_3a.mg_auws01 | 0 | 0 | 0 | EP11 state, EP12 state |
+| nue_3a.nue_auwzo2 | 0 | 0 | 0 | EP1 state, EP2 state |
+| nue_3a.nue_zbflb | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| nue_3a.wl_sd001_9w | 0 | 0 | 0 | brightness, color_temp, state |
+| nue_3a.xy12s_15 | 0 | 0 | 0 | brightness, color_temp, state |
+| nue_3a.zw_ec_01 | 0 | 0 | 0 | state |
+| onesti_products_as.s4rx_110 | 0 | 0 | 0 | state |
+| onokom.aux_1_zb_s | 0 | 0 | 0 | state |
+| onokom.dk_1_zb_s | 0 | 0 | 0 | state |
+| onokom.gr_3_zb_s | 0 | 0 | 0 | state |
+| onokom.hr_1_zb_s | 0 | 0 | 0 | state |
+| onokom.hs_3_zb_s | 0 | 0 | 0 | state |
+| onokom.ht_1_zb_s | 0 | 0 | 0 | state |
+| onokom.md_1_zb_s | 0 | 0 | 0 | state |
+| onokom.md_3_zb_s | 0 | 0 | 0 | state |
+| onokom.me_1_zb_s | 0 | 0 | 0 | state |
+| onokom.ok_ac_h_aux_1_zb_s_a | 0 | 0 | 0 | state |
+| onokom.ok_ac_h_dk_1_zb_s_a | 0 | 0 | 0 | state |
+| onokom.ok_ac_h_gr_1_zb_s_a | 0 | 0 | 0 | state |
+| onokom.ok_ac_h_hr_1_zb_s_a | 0 | 0 | 0 | state |
+| onokom.ok_ac_h_hs_3_zb_s_a | 0 | 0 | 0 | state |
+| onokom.ok_ac_h_ht_1_zb_s_a | 0 | 0 | 0 | state |
+| onokom.ok_ac_h_md_1_zb_s_a | 0 | 0 | 0 | state |
+| onokom.ok_ac_h_md_3_zb_s_a | 0 | 0 | 0 | state |
+| onokom.ok_ac_h_me_1_zb_s_a | 0 | 0 | 0 | state |
+| onokom.ok_ac_h_tcl_1_zb_s_a | 0 | 0 | 0 | state |
+| onokom.ok_ac_h_tcl_3_zb_s_a | 0 | 0 | 0 | state |
+| onokom.tcl_1_zb_s | 0 | 0 | 0 | state |
+| onokom.tcl_3_zb_s | 0 | 0 | 0 | state |
+| orvibo.am25 | 0 | 0 | 0 | position |
+| orvibo.cm10zw | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| orvibo.dm10zw | 0 | 0 | 0 | brightness, color_temp, state |
+| orvibo.ds20z07b | 0 | 0 | 0 | brightness, color_temp, state |
+| orvibo.dsz12060 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| orvibo.dtz09039 | 0 | 0 | 0 | brightness, state |
+| orvibo.or_zb_s010_3c | 0 | 0 | 0 | state |
+| orvibo.r11w2z | 0 | 0 | 0 | EP1 state, EP2 state |
+| orvibo.r20w2z | 0 | 0 | 0 | EP1 state, EP2 state |
+| orvibo.r30w3z | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| orvibo.rl804czb | 0 | 0 | 0 | brightness, color_temp, state |
+| orvibo.rl804qzb | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| orvibo.t18w3z | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| orvibo.t21w1z | 0 | 0 | 0 | state |
+| orvibo.t21w2z | 0 | 0 | 0 | EP1 state, EP2 state |
+| orvibo.t30w3z | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| orvibo.t40w1z | 0 | 0 | 0 | state |
+| orvibo.t40w2z | 0 | 0 | 0 | EP1 state, EP2 state |
+| orvibo.t40w3z_v1 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| orvibo.t40w3z_v2 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| orvibo.t40w4z | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state, EP6 state |
+| orvibo.t41w1z | 0 | 0 | 0 | state |
+| orvibo.t41w2z | 0 | 0 | 0 | EP1 state, EP2 state |
+| orvibo.w40cz | 0 | 0 | 0 | position |
+| orvibo.w45cz | 0 | 0 | 0 | position |
+| osram.4052899926110 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.4052899926127 | 0 | 0 | 0 | brightness, state |
+| osram.4052899926158 | 0 | 0 | 0 | brightness, state |
+| osram.4058075036147 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.4058075036185 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.4058075047853 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.4058075148338 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.4058075816718 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.4058075816732 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.4058075816794 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.4062172044776_1 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.4062172044776_2 | 0 | 0 | 0 | brightness, state |
+| osram.4099854461767_4099854461774 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.595ugr22 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.71150 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.73699 | 0 | 0 | 0 | brightness, state |
+| osram.73741_lightify | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.73889 | 0 | 0 | 0 | brightness, state |
+| osram.aa68199 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.aa69697 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.aa70155 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.ab3257001nj | 0 | 0 | 0 | state |
+| osram.ab32840 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.ab35996 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.ab390020055 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.ab401130055 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.ac0363900nj | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.ac03641 | 0 | 0 | 0 | brightness, state |
+| osram.ac03642 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.ac03645 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.ac03647 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.ac03648 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.ac08559 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.ac08560_dim | 0 | 0 | 0 | brightness, state |
+| osram.ac08562 | 0 | 0 | 0 | brightness, state |
+| osram.ac10691 | 0 | 0 | 0 | state |
+| osram.ac10786_dim | 0 | 0 | 0 | brightness, state |
+| osram.ac10787 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.ac16381 | 0 | 0 | 0 | brightness, color_temp, state |
+| osram.st8au_con | 0 | 0 | 0 | brightness, state |
+| ouellet.oth3600_ga_zb | 0 | 0 | 0 | identify |
+| owon.cb432 | 0 | 0 | 0 | state |
+| owon.slc611 | 0 | 0 | 0 | state |
+| owon.slc631 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| owon.wsp402 | 0 | 0 | 0 | state |
+| owon.wsp403 | 0 | 0 | 0 | state |
+| owon.wsp404 | 0 | 0 | 0 | state |
+| owon.wsp406 | 0 | 0 | 0 | state |
+| oz_smart_things.dl41_03_10_r_zb | 0 | 0 | 0 | brightness, color_temp, state |
+| paul_neuhaus.100_001_96 | 0 | 0 | 0 | state |
+| paul_neuhaus.100_075_74 | 0 | 0 | 0 | state |
+| paul_neuhaus.100_110_51 | 0 | 0 | 0 | state |
+| paul_neuhaus.100_425_90 | 0 | 0 | 0 | state |
+| paul_neuhaus.100_491_61 | 0 | 0 | 0 | state |
+| paul_neuhaus.nlg_cct_light | 0 | 0 | 0 | state |
+| paul_neuhaus.nlg_rgb_tw_light | 0 | 0 | 0 | state |
+| paul_neuhaus.nlg_rgbw_light | 0 | 0 | 0 | state |
+| paul_neuhaus.nlg_rgbw_light_3b6811d0 | 0 | 0 | 0 | state |
+| paul_neuhaus.nlg_tw_light | 0 | 0 | 0 | state |
+| paulmann.150257 | 0 | 0 | 0 | brightness, state |
+| paulmann.291_45 | 0 | 0 | 0 | brightness, color_temp, state |
+| paulmann.291_46 | 0 | 0 | 0 | brightness, color_temp, state |
+| paulmann.291_48 | 0 | 0 | 0 | brightness, color_temp, state |
+| paulmann.371000001 | 0 | 0 | 0 | brightness, color_temp, state |
+| paulmann.371000002 | 0 | 0 | 0 | brightness, color_temp, state |
+| paulmann.371050043 | 0 | 0 | 0 | state |
+| paulmann.371222402 | 0 | 0 | 0 | brightness, state |
+| paulmann.371232040 | 0 | 0 | 0 | brightness, color_temp, state |
+| paulmann.4137 | 0 | 0 | 0 | brightness, color_temp, state |
+| paulmann.50043 | 0 | 0 | 0 | state |
+| paulmann.50044_50045 | 0 | 0 | 0 | brightness, state |
+| paulmann.50049_500_63 | 0 | 0 | 0 | brightness, color_temp, state |
+| paulmann.50064 | 0 | 0 | 0 | brightness, color_temp, state |
+| paulmann.500_43 | 0 | 0 | 0 | state |
+| paulmann.500_44 | 0 | 0 | 0 | brightness, state |
+| paulmann.500_45 | 0 | 0 | 0 | brightness, state |
+| paulmann.500_46 | 0 | 0 | 0 | brightness, color_temp, state |
+| paulmann.500_47 | 0 | 0 | 0 | brightness, color_temp, state |
+| paulmann.500_48 | 0 | 0 | 0 | brightness, state |
+| paulmann.500_54 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| paulmann.501_22 | 0 | 0 | 0 | brightness, state |
+| paulmann.501_31 | 0 | 0 | 0 | state |
+| paulmann.501_39 | 0 | 0 | 0 | state |
+| paulmann.798_15 | 0 | 0 | 0 | brightness, state |
+| paulmann.924_70 | 0 | 0 | 0 | brightness, color_temp, state |
+| paulmann.929_60 | 0 | 0 | 0 | brightness, state |
+| paulmann.929_63 | 0 | 0 | 0 | brightness, color_temp, state |
+| paulmann.929_66 | 0 | 0 | 0 | brightness, color_temp, state |
+| paulmann.93999 | 0 | 0 | 0 | brightness, state |
+| paulmann.94191 | 0 | 0 | 0 | brightness, color_temp, state |
+| paulmann.94842 | 0 | 0 | 0 | brightness, color_temp, state |
+| paulmann.948_47_29165 | 0 | 0 | 0 | brightness, color_temp, state |
+| paulmann.968_93 | 0 | 0 | 0 | brightness, state |
+| paulmann.984_42 | 0 | 0 | 0 | brightness, color_temp, state |
+| paulmann.cct_i | 0 | 0 | 0 | brightness, color_temp, state |
+| paulmann.paulmann_cct_light_2200_6500k | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| perenio.pehpl0x | 0 | 0 | 0 | state |
+| perenio.pehwe20 | 0 | 0 | 0 | EP1 state, EP2 state |
+| philips.046677476816 | 0 | 0 | 0 | brightness, state, identify |
+| philips.046677551780 | 0 | 0 | 0 | brightness, state, identify |
+| philips.046677562229 | 0 | 0 | 0 | brightness, state, identify |
+| philips.046677577490 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.046677577520 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.046677577957 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.046677578138 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.046677584658 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.046677584719 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.046677590161 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.046677592530 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.046677592622 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.046677803087 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.13190230 | 0 | 0 | 0 | brightness, state, identify |
+| philips.1740193p0 | 0 | 0 | 0 | brightness, state, identify |
+| philips.1740293p0 | 0 | 0 | 0 | brightness, state, identify |
+| philips.1740393p0 | 0 | 0 | 0 | brightness, state, identify |
+| philips.1741530p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1741730v7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1741830p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1741930v7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1742030p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1742330p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1742830p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1742930p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1743030p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1743130p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1743230p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1743430p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.17435_30_p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.17436_30_p7 | 0 | 0 | 0 | brightness, state, identify |
+| philips.1743730p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1743830p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1743830v7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1743930p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1744130p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1744230p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1745130p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1745430p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1745530p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1745630p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1745730v7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1745930p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1745930v7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1746130p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1746230v7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1746330p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1746430p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1746447p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1746530p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1746547p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1746630p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1746630v7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.1746730v7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3115331ph | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.31154 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3216131p5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3216131p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3216231p5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3216231p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3216331p5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3216331p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3216431p5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3216431p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3261030p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3261030p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3261031p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3261048p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3261330p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3261331p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3261331p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3261348p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3306431p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.33850000 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3402831p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3417511p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3417711p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3417831p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3417931p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3418031p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3418131p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3418331p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3418411p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3418631p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3418931p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3435011p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.3435731p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4023330p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4023330p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4023331p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4033930p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4033930p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4033931p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4034030p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4034031p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4034031p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4076130p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4076131p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4080148p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4080148p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4080148u9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4080248p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4080248p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4080248u9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4090130p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4090130p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4090230p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4090231p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4090330p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4090331p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4090431p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4090531p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4090531p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4090631p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4090631p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4090631u9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4096730p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4096730u7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4098430p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4100448u9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.433714 | 0 | 0 | 0 | brightness, state, identify |
+| philips.442296118491 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4440156p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4503748c6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4503848c5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4505748c5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4505848c5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.4507748c5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.464800 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5041131p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5042131p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5042148p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5045131p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5045148p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5047130p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5047130p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5047131p8 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5047131p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5047230p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5047231p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5047330p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5047331p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5047430p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5055131p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5055148p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5060730p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5060731p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5060830p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5060831p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5060930p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5060931p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5061030p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5061031p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5062131p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5062148p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5062231p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5062248p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5062331p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5062348p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5062431p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5062448p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5063130p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5063131p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5063230p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5063231p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5063330p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5063331p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5063430p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5063431p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5110131h5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5110731h5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5111531h5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5309030p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5309031p8 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5309230p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5309331p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.548727 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5633030p6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5633031p9 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.578526 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.579573 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5900131c5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5995111u5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5996311u5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5996411u5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5996511u5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.5996611u5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.6109231c5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.6109331c5 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.7099860ph | 0 | 0 | 0 | brightness, state, identify |
+| philips.7099930ph | 0 | 0 | 0 | brightness, state, identify |
+| philips.7121131pu_7120031ph_7120131ph_7120231pu | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.7146060ph | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.7199960ph | 0 | 0 | 0 | brightness, state, identify |
+| philips.7299355ph | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.7299760ph | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.7531609 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.7602031k6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.7602031n6 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.7602031p7 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.800094 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.801480 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8718696126523 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8718696153055 | 0 | 0 | 0 | brightness, state, identify |
+| philips.8718696153062 | 0 | 0 | 0 | brightness, state, identify |
+| philips.8718696166079 | 0 | 0 | 0 | brightness, state, identify |
+| philips.8718696167991 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8718696170557 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8718696170625 | 0 | 0 | 0 | brightness, state, identify |
+| philips.8718696170656 | 0 | 0 | 0 | brightness, state, identify |
+| philips.8718696174548 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8718696175798 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8718696485880 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8718696548738 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8718696598283 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8718696695203 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8718699673147 | 0 | 0 | 0 | brightness, state, identify |
+| philips.8718699688820 | 0 | 0 | 0 | brightness, state, identify |
+| philips.8718699688882 | 0 | 0 | 0 | brightness, state, identify |
+| philips.8718699689308 | 0 | 0 | 0 | state, identify |
+| philips.8718699703424 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8719514279131 | 0 | 0 | 0 | brightness, state, identify |
+| philips.8719514279155 | 0 | 0 | 0 | brightness, state, identify |
+| philips.8719514279193 | 0 | 0 | 0 | brightness, state, identify |
+| philips.8719514301443 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8719514301481 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8719514301528 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8719514301542 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8719514302235 | 0 | 0 | 0 | brightness, state, identify |
+| philips.8719514328242 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8719514329843 | 0 | 0 | 0 | brightness, state, identify |
+| philips.8719514338142 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8719514338487 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8719514338524 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.871951433908 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8719514339125 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8719514339163 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8719514342361 | 0 | 0 | 0 | state, identify |
+| philips.8719514343320 | 0 | 0 | 0 | brightness, state, identify |
+| philips.8719514344723 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8719514382350 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8719514392830 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8719514419155 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8719514419278 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8719514434479 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8719514434530 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8719514434592 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8719514491106 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8719514491229 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8719514491342 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8720169264151 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8720169277243 | 0 | 0 | 0 | identify |
+| philips.8720169363649 | 0 | 0 | 0 | brightness, state, identify |
+| philips.8720169364066 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8720169392182 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.8720169392540 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.912401483126 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005106701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005587401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005732902 | 0 | 0 | 0 | brightness, state, identify |
+| philips.915005733701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005821901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005914501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005914601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005916901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005986901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005987001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005987101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005987301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005987401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005987501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005987601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005987701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005987801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005987901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005988001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005988101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005988201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005988401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005988501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005988502 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005988602 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005996401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005996601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005996701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005996901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005997001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005997301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005997501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005997601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005997701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005997801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005997901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005998001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005998101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.915005998201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290002269a | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290002579a | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290011370 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290011998b | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290012573a | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290018187b | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290018189 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290018194 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290018195 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290018215 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290018216 | 0 | 0 | 0 | brightness, state, identify |
+| philips.929001821618 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290018216a | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290018217 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290018609 | 0 | 0 | 0 | brightness, state, identify |
+| philips.929001953101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290019532 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290019533 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929001953301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290019534 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290019536 | 0 | 0 | 0 | brightness, state, identify |
+| philips.929002039801 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290020399 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290020400 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290022166 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290022167 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290022169 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290022266a | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290022267 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290022267a | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290022268 | 0 | 0 | 0 | brightness, state, identify |
+| philips.929002240401 | 0 | 0 | 0 | state, identify |
+| philips.9290022407 | 0 | 0 | 0 | state, identify |
+| philips.9290022408 | 0 | 0 | 0 | state, identify |
+| philips.9290022411 | 0 | 0 | 0 | brightness, state, identify |
+| philips.929002241201 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290022415 | 0 | 0 | 0 | brightness, state, identify |
+| philips.929002277501 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290022890 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290022891 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929002294101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929002294102 | 0 | 0 | 0 | brightness, state, identify |
+| philips.929002294203 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290022943 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290022944 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290022975 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929002297503 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290023349 | 0 | 0 | 0 | brightness, state, identify |
+| philips.929002335001 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290023351 | 0 | 0 | 0 | brightness, state, identify |
+| philips.929002335105 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290023351b | 0 | 0 | 0 | brightness, state, identify |
+| philips.929002375901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929002376001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929002376101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929002376201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929002376301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929002376401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929002376501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929002376701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929002376703 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929002376801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929002376803 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929002376901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929002401001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929002401101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929002401201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929002422702 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929002422801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929002422901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290024406 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290024406a | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290024426 | 0 | 0 | 0 | state, identify |
+| philips.92900244777 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929002459201 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290024683 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290024684 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290024687 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290024688 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290024691 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290024691a | 0 | 0 | 0 | brightness, state, identify |
+| philips.929002469202 | 0 | 0 | 0 | brightness, state, identify |
+| philips.929002469216 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290024693 | 0 | 0 | 0 | brightness, state, identify |
+| philips.929002471601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290024717 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929002471901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929002477901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290024782 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290024783 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929002478401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290024785 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290024796 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290024896 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929002966501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290029808 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929002980901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929002994901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290030211 | 0 | 0 | 0 | brightness, state, identify |
+| philips.929003021301 | 0 | 0 | 0 | brightness, state, identify |
+| philips.929003045201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003045301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003045401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003045501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003045901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003046201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003046601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003047001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003047101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003047401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003047501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003047601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003047801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003048201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003050601 | 0 | 0 | 0 | state, identify |
+| philips.9290030509 | 0 | 0 | 0 | state, identify |
+| philips.9290030514 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290030516 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290030517 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290030518 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290030519 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290030520 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290030521 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290030523 | 0 | 0 | 0 | brightness, state, identify |
+| philips.929003052601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003052701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003052901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003053001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003053201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003053401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003054001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003054101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003054201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003054301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003054401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003054501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003054601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003054701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003054801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003055201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003055401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003055501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003055701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003055801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003055901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003056001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003056701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003056801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003056901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003074701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003074801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003089301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003098601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003098901 | 0 | 0 | 0 | brightness, state, identify |
+| philips.929003099001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003099101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003099301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003103601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003115701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003116001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003116101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003116401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003116601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003117201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003117401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003117801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003128401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003128501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003128601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003128701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003128801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003128901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003129001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290031345 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290031346 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290031347 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003134801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290031451 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290031452 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290031508 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290031509 | 0 | 0 | 0 | brightness, state, identify |
+| philips.9290031512 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003151501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003151601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003151701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.92900336667 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003479901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003498601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003516101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003521401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003521501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003521601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003521701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003526301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003531502 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003531702 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003535301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003536001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003553001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003555701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290035639 | 0 | 0 | 0 | identify |
+| philips.9290035753 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003575501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003575701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290035842 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003596001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003596101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003597601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003597701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003597702 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003597802 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003597901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003621101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003621301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003666501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003666701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003666901 | 0 | 0 | 0 | brightness, state, identify |
+| philips.929003667001 | 0 | 0 | 0 | brightness, state, identify |
+| philips.929003693901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290037121 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003736101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003736201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003736301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003736401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003736501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003736601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003736701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003736801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003777301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003802101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290038022 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003808401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003808501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003808601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003808701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003808801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003808901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003809001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003809101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003809301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003809401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003809501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003809601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003809701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003810901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003812301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003812701 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003812901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003816901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003817002 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003822701 | 0 | 0 | 0 | brightness, state, identify |
+| philips.929003822901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003823501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003853404 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290038535a | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290038536h | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290038539 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003853901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290038548h | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290038549a | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290038549h | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290038550h | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290038551 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290038552 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929003855201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290038561 | 0 | 0 | 0 | brightness, state, identify |
+| philips.929003856201 | 0 | 0 | 0 | brightness, state, identify |
+| philips.929003856303 | 0 | 0 | 0 | brightness, state, identify |
+| philips.929003856401 | 0 | 0 | 0 | brightness, state, identify |
+| philips.929003856501 | 0 | 0 | 0 | brightness, state, identify |
+| philips.929003858301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929004276602 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929004276902 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929004284702 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929004291001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929004291501 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929004291601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929004294901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929004294903 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929004295101 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929004295401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929004295601 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.9290042959 | 0 | 0 | 0 | brightness, state, identify |
+| philips.929004296801 | 0 | 0 | 0 | EP11 state, EP12 state |
+| philips.929004296901 | 0 | 0 | 0 | brightness, state, identify |
+| philips.929004297401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929004308301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929004308401 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929004320801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929004320901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929004321001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929004440102 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929004456604 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929004581801 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929004581901 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929004582001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929004608001 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929004610402 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929004611002 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929004611201 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.929004611301 | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| philips.lp_cf_7904008_eu | 0 | 0 | 0 | brightness, state, identify |
+| philips.lwg004 | 0 | 0 | 0 | brightness, state, identify |
+| phoscon.hive | 0 | 0 | 0 | brightness, color_temp, state |
+| plugwise.160_01 | 0 | 0 | 0 | state |
+| prolight.5412748727364 | 0 | 0 | 0 | brightness, state |
+| prolight.5412748727371 | 0 | 0 | 0 | brightness, color_temp, state |
+| prolight.5412748727395 | 0 | 0 | 0 | brightness, state |
+| prolight.5412748727401 | 0 | 0 | 0 | brightness, color_temp, state |
+| prolight.5412748727432 | 0 | 0 | 0 | brightness, state |
+| pushok_hardware.pok001 | 0 | 0 | 0 | state, identify |
+| pushok_hardware.pok006 | 0 | 0 | 0 | state, identify |
+| pushok_hardware.pok008 | 0 | 0 | 0 | state |
+| pushok_hardware.pok009 | 0 | 0 | 0 | identify |
+| pushok_hardware.pok016 | 0 | 0 | 0 | position |
+| pushok_hardware.pok017 | 0 | 0 | 0 | position |
+| pushok_hardware.pok019 | 0 | 0 | 0 | position |
+| pushok_hardware.pok020 | 0 | 0 | 0 | state |
+| qa.qafz200 | 0 | 0 | 0 | brightness, color_temp, state |
+| qa.qarz2lr | 0 | 0 | 0 | EP1 state, EP2 state |
+| qa.qarz3lr | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| qa.qarz4lr | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| qa.qat42z2 | 0 | 0 | 0 | EP1 state, EP2 state |
+| qa.qat42z2h | 0 | 0 | 0 | EP1 state, EP2 state |
+| qa.qat42z3 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| qa.qat42z3h | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| qmotion.hdm40pv620 | 0 | 0 | 0 | position |
+| quotra.b07cvl9szf | 0 | 0 | 0 | brightness, state |
+| quotra.b07jhl6drv | 0 | 0 | 0 | brightness, color_temp, state |
+| rademacher.35104001 | 0 | 0 | 0 | brightness, color_temp, state |
+| rademacher.35144001 | 0 | 0 | 0 | brightness, color_temp, state |
+| rademacher.rdm_35274001 | 0 | 0 | 0 | brightness, color_temp, state |
+| radium.lmza4376 | 0 | 0 | 0 | brightness, state |
+| raex.tql25_2211 | 0 | 0 | 0 | position |
+| repenic_ltd.rd_250zg | 0 | 0 | 0 | brightness, state |
+| repenic_ltd.rs_t03azg | 0 | 0 | 0 | state |
+| repenic_ltd.rst_2gcczg | 0 | 0 | 0 | EP1 state, EP2 state |
+| rgb_genie.zb_1026 | 0 | 0 | 0 | brightness, state |
+| ribag_licht.ribag_air_o | 0 | 0 | 0 | state |
+| robb.rob_200_003_0 | 0 | 0 | 0 | state |
+| robb.rob_200_003_1 | 0 | 0 | 0 | state |
+| robb.rob_200_004_0 | 0 | 0 | 0 | brightness, state |
+| robb.rob_200_004_1 | 0 | 0 | 0 | brightness, state |
+| robb.rob_200_006_0 | 0 | 0 | 0 | brightness, state |
+| robb.rob_200_010_0 | 0 | 0 | 0 | position |
+| robb.rob_200_011_0 | 0 | 0 | 0 | brightness, state |
+| robb.rob_200_011_1 | 0 | 0 | 0 | brightness, state |
+| robb.rob_200_014_0 | 0 | 0 | 0 | brightness, state |
+| robb.rob_200_017_0 | 0 | 0 | 0 | state |
+| robb.rob_200_017_1 | 0 | 0 | 0 | state |
+| robb.rob_200_026_0 | 0 | 0 | 0 | EP1 state, EP2 state |
+| robb.rob_200_029_0 | 0 | 0 | 0 | position |
+| robb.rob_200_030_0 | 0 | 0 | 0 | state |
+| robb.rob_200_030_1 | 0 | 0 | 0 | state |
+| robb.rob_200_035_0 | 0 | 0 | 0 | state |
+| robb.rob_200_050_0 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state |
+| robb.rob_200_060_0 | 0 | 0 | 0 | brightness, color_temp, state |
+| robb.rob_200_061_0 | 0 | 0 | 0 | brightness, color_temp, state |
+| robb.rob_200_063_0 | 0 | 0 | 0 | brightness, state |
+| robb.rob_200_065_0 | 0 | 0 | 0 | brightness, color_temp, state |
+| robb_smarrt.rob_200_026_1 | 0 | 0 | 0 | EP1 state, EP2 state |
+| salus_controls.sp600 | 0 | 0 | 0 | state |
+| salus_controls.spe600 | 0 | 0 | 0 | state |
+| salus_controls.sr600 | 0 | 0 | 0 | state |
+| salus_controls.sx885zb | 0 | 0 | 0 | state |
+| samotech.sm308 | 0 | 0 | 0 | state |
+| samotech.sm308_2ch | 0 | 0 | 0 | EP1 state, EP2 state |
+| samotech.sm308_s | 0 | 0 | 0 | state |
+| samotech.sm309 | 0 | 0 | 0 | brightness, state |
+| samotech.sm309_s | 0 | 0 | 0 | brightness, state |
+| samotech.sm315 | 0 | 0 | 0 | brightness, state |
+| samotech.sm323_v1 | 0 | 0 | 0 | brightness, state |
+| samotech.sm323_v2 | 0 | 0 | 0 | brightness, state |
+| samotech.sm324 | 0 | 0 | 0 | brightness, color_temp, state |
+| samotech.sm325_zg | 0 | 0 | 0 | brightness, state |
+| savolar.sav_dl6in_24v_12w | 0 | 0 | 0 | brightness, color_temp, state |
+| sber.sbdv_00202 | 0 | 0 | 0 | state, identify |
+| sber.sbdv_00205 | 0 | 0 | 0 | identify |
+| sber.sbdv_00301 | 0 | 0 | 0 | state, identify |
+| scan_products.12501 | 0 | 0 | 0 | brightness, state |
+| scan_products.12502 | 0 | 0 | 0 | state |
+| schneider_electric.3025csgz | 0 | 0 | 0 | EP1 state, EP2 state |
+| schneider_electric.545d6115 | 0 | 0 | 0 | state |
+| schneider_electric.cct5010_0001 | 0 | 0 | 0 | brightness, state |
+| schneider_electric.cct5011_0001_cct5011_0002_meg5011_0001 | 0 | 0 | 0 | state |
+| schneider_electric.cct5015_0001 | 0 | 0 | 0 | position |
+| schneider_electric.cct711119 | 0 | 0 | 0 | state |
+| schneider_electric.cctfr6000 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state, EP6 state, EP7 state, EP8 state |
+| schneider_electric.cctfr6730 | 0 | 0 | 0 | state, identify |
+| schneider_electric.e8331dst300zb | 0 | 0 | 0 | brightness, state |
+| schneider_electric.e8332sry800zb | 0 | 0 | 0 | EP10 state, EP11 state |
+| schneider_electric.e8332sry800zb_new | 0 | 0 | 0 | EP10 state, EP11 state |
+| schneider_electric.e8333sry800zb | 0 | 0 | 0 | EP10 state, EP11 state, EP12 state |
+| schneider_electric.e8333sry800zb_new | 0 | 0 | 0 | EP10 state, EP11 state, EP12 state |
+| schneider_electric.eer40030 | 0 | 0 | 0 | state |
+| schneider_electric.eer42000 | 0 | 0 | 0 | state |
+| schneider_electric.eko09716 | 0 | 0 | 0 | state |
+| schneider_electric.eko09738 | 0 | 0 | 0 | state |
+| schneider_electric.meg5113_0300_meg5165_0000 | 0 | 0 | 0 | position |
+| schneider_electric.meg5116_0300_meg5162_0000 | 0 | 0 | 0 | EP1 state, EP2 state |
+| schneider_electric.meg5116_0300_meg5171_0000 | 0 | 0 | 0 | brightness, state |
+| schneider_electric.meg5126_0300 | 0 | 0 | 0 | EP1 state, EP2 state |
+| schneider_electric.meg5126_0300_meg5152_0000 | 0 | 0 | 0 | EP1 state, EP2 state |
+| schneider_electric.meg5161_0000 | 0 | 0 | 0 | state |
+| schneider_electric.mur36014 | 0 | 0 | 0 | state |
+| schneider_electric.s520530w | 0 | 0 | 0 | state |
+| schneider_electric.u201dst600zb | 0 | 0 | 0 | brightness, state |
+| schneider_electric.u201sry2kwzb | 0 | 0 | 0 | state |
+| schneider_electric.u202sry2kwzb | 0 | 0 | 0 | EP10 state, EP11 state |
+| schneider_electric.wde002334 | 0 | 0 | 0 | brightness, state |
+| schneider_electric.wde002386 | 0 | 0 | 0 | state, identify |
+| schneider_electric.wde002960 | 0 | 0 | 0 | brightness, state |
+| schwaiger.hal300 | 0 | 0 | 0 | brightness, color_temp, state |
+| schwaiger.hal400 | 0 | 0 | 0 | brightness, state |
+| schwaiger.hal500 | 0 | 0 | 0 | brightness, color_temp, state |
+| schwaiger.hal550 | 0 | 0 | 0 | brightness, color_temp, state |
+| schwaiger.hal600 | 0 | 0 | 0 | brightness, state |
+| schwaiger.hal800 | 0 | 0 | 0 | brightness, color_temp, state |
+| schwaiger.zhs_15 | 0 | 0 | 0 | state |
+| securifi.pp_wht_us | 0 | 0 | 0 | state |
+| sengled.e11_g13 | 0 | 0 | 0 | brightness, state |
+| sengled.e11_g23_e11_g33 | 0 | 0 | 0 | brightness, state |
+| sengled.e11_n13_e11_n13a_e11_n14_e11_n14a | 0 | 0 | 0 | brightness, state |
+| sengled.e11_n1ea | 0 | 0 | 0 | brightness, color_temp, state |
+| sengled.e11_n1g | 0 | 0 | 0 | brightness, state |
+| sengled.e11_u21u31 | 0 | 0 | 0 | brightness, state |
+| sengled.e11_u2e | 0 | 0 | 0 | brightness, color_temp, state |
+| sengled.e11_u3e | 0 | 0 | 0 | brightness, color_temp, state |
+| sengled.e12_n14 | 0 | 0 | 0 | brightness, state |
+| sengled.e12_n1e | 0 | 0 | 0 | brightness, color_temp, state |
+| sengled.e13_a21 | 0 | 0 | 0 | brightness, state, identify |
+| sengled.e13_n11 | 0 | 0 | 0 | brightness, state |
+| sengled.e1aca4abe38a | 0 | 0 | 0 | brightness, state |
+| sengled.e1c_nb6 | 0 | 0 | 0 | state |
+| sengled.e1c_nb7 | 0 | 0 | 0 | state |
+| sengled.e1f_n5e | 0 | 0 | 0 | brightness, color_temp, state |
+| sengled.e1f_n9g | 0 | 0 | 0 | brightness, state |
+| sengled.e1g_g8e | 0 | 0 | 0 | brightness, color_temp, state |
+| sengled.e21_n13a | 0 | 0 | 0 | brightness, state |
+| sengled.e21_n14a | 0 | 0 | 0 | brightness, state |
+| sengled.e21_n1ea | 0 | 0 | 0 | brightness, color_temp, state |
+| sengled.e22_n1e | 0 | 0 | 0 | brightness, color_temp, state |
+| sengled.z01_a19nae26 | 0 | 0 | 0 | brightness, color_temp, state |
+| sengled.z01_a60eae27 | 0 | 0 | 0 | brightness, color_temp, state |
+| sengled.z01_cia19nae26 | 0 | 0 | 0 | brightness, state |
+| sensy_one.airbee | 0 | 0 | 0 | identify |
+| sercomm.se_rz11 | 0 | 0 | 0 | state |
+| sercomm.sz_esw01 | 0 | 0 | 0 | state |
+| sercomm.sz_esw01_au | 0 | 0 | 0 | state |
+| sercomm.sz_esw02 | 0 | 0 | 0 | state |
+| sercomm.sz_esw02n_cz3 | 0 | 0 | 0 | state |
+| shada.0190015 | 0 | 0 | 0 | brightness, state |
+| shade_control.mc_02 | 0 | 0 | 0 | position |
+| shelly.blu_inkbird_iam_t1 | 0 | 0 | 0 | identify |
+| shelly.s4em_001pxceu16 | 0 | 0 | 0 | identify |
+| shelly.s4pl_00116us | 0 | 0 | 0 | state, identify |
+| shelly.s4pl_00416eu | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| shelly.s4sn_0071a | 0 | 0 | 0 | identify |
+| shelly.sbdw_103c | 0 | 0 | 0 | identify |
+| shelly.sbdw_203c | 0 | 0 | 0 | identify |
+| shelly.sbdw_302c | 0 | 0 | 0 | identify |
+| shelly.sbht_103c | 0 | 0 | 0 | identify |
+| shelly.sbht_203c | 0 | 0 | 0 | identify |
+| shelly.sbmo_103z | 0 | 0 | 0 | identify |
+| shelly.sbrc_005b_b | 0 | 0 | 0 | identify |
+| shelly.sbtr_001aeu | 0 | 0 | 0 | identify |
+| shenzhen_homa.hlc610_z | 0 | 0 | 0 | brightness, state |
+| shenzhen_homa.hlc614_zll | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| shenzhen_homa.hlc821_z_sc | 0 | 0 | 0 | brightness, state |
+| shenzhen_homa.hlc833_z_sc | 0 | 0 | 0 | brightness, state |
+| shenzhen_homa.hld503_z_ct | 0 | 0 | 0 | brightness, color_temp, state |
+| shenzhen_homa.hld812_z_sc | 0 | 0 | 0 | brightness, state |
+| shenzhen_homa.homa1001_ct | 0 | 0 | 0 | brightness, state |
+| shenzhen_homa.homa1001_rgb | 0 | 0 | 0 | brightness, state |
+| shenzhen_homa.homa1001_sc | 0 | 0 | 0 | brightness, state |
+| shinasystem.ccm_300_wz | 0 | 0 | 0 | state |
+| shinasystem.dio_300z | 0 | 0 | 0 | state |
+| shinasystem.ism300z3 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| shinasystem.sbm300z1 | 0 | 0 | 0 | state |
+| shinasystem.sbm300z2 | 0 | 0 | 0 | EP1 state, EP2 state |
+| shinasystem.sbm300z3 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| shinasystem.sbm300z4 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| shinasystem.sbm300z5 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state |
+| shinasystem.sbm300z6 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state, EP6 state |
+| shinasystem.sqm300z1 | 0 | 0 | 0 | state |
+| shinasystem.sqm300z2 | 0 | 0 | 0 | EP1 state, EP2 state |
+| shinasystem.sqm300z3 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| shinasystem.sqm300z4 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| shinasystem.sqm300z6 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state, EP6 state |
+| shinasystem.wcm_300z | 0 | 0 | 0 | EP2 state, EP3 state, EP4 state, EP5 state |
+| sikom.300_9715v10 | 0 | 0 | 0 | state |
+| silicon_labs.rb_electricitydsp_061_3 | 0 | 0 | 0 | state |
+| simon.70e839ty | 0 | 0 | 0 | EP1 state, EP2 state |
+| simon.70e840ty | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| simon.70e851ty | 0 | 0 | 0 | EP1 state, EP2 state |
+| simon.70e852ty | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| simon.s2100_1002 | 0 | 0 | 0 | EP1 state, EP2 state |
+| simon.s2100_1003 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| sinop.dm2500zb | 0 | 0 | 0 | brightness, state |
+| sinop.dm2550zb | 0 | 0 | 0 | brightness, state |
+| sinop.rm3250zb | 0 | 0 | 0 | state |
+| sinop.rm3500zb | 0 | 0 | 0 | state |
+| sinop.sp2600zb | 0 | 0 | 0 | state |
+| sinop.sp2610zb | 0 | 0 | 0 | state |
+| sinop.sw2500zb | 0 | 0 | 0 | state |
+| skydance.wzs2 | 0 | 0 | 0 | brightness, color_temp, state |
+| skydance.wzs5 | 0 | 0 | 0 | state |
+| slacky_diy.rcs_st16_z_sld | 0 | 0 | 0 | state |
+| slacky_diy.ts0001_power_sld | 0 | 0 | 0 | state |
+| slacky_diy.ts011f_plug_sld | 0 | 0 | 0 | state |
+| slacky_diy.tsm1_sld | 0 | 0 | 0 | state |
+| slc.s32052 | 0 | 0 | 0 | brightness, color_temp, state |
+| slv.1001248 | 0 | 0 | 0 | brightness, color_temp, state |
+| slv.1001923 | 0 | 0 | 0 | brightness, color_temp, state |
+| slv.1005314 | 0 | 0 | 0 | brightness, color_temp, state |
+| slv.1005318 | 0 | 0 | 0 | brightness, color_temp, state |
+| smabit_bitron_video.av2010_16 | 0 | 0 | 0 | brightness, state |
+| smabit_bitron_video.av2010_18 | 0 | 0 | 0 | state |
+| smabit_bitron_video.av2010_25 | 0 | 0 | 0 | state |
+| smabit_bitron_video.av2010_26 | 0 | 0 | 0 | brightness, state |
+| smabit_bitron_video.av2010_28 | 0 | 0 | 0 | state |
+| smarli.s_zb_1re1_r251 | 0 | 0 | 0 | EP1 state, EP2 state |
+| smarli.s_zb_pdm1_r251 | 0 | 0 | 0 | brightness, state |
+| smart_home_pty.hgzb_07a | 0 | 0 | 0 | brightness, color_temp, state |
+| smart_home_pty.hgzb_20_de | 0 | 0 | 0 | state |
+| smartthings.7za_a806st_q1r | 0 | 0 | 0 | brightness, state |
+| smartthings.f_app_uk_v2 | 0 | 0 | 0 | state |
+| smartthings.gp_lbu019bbawu | 0 | 0 | 0 | brightness, state |
+| smartthings.gp_wou019bbdwg | 0 | 0 | 0 | state |
+| smartthings.im6001_otp05 | 0 | 0 | 0 | state |
+| smartthings.sts_out_us_2 | 0 | 0 | 0 | state |
+| smartwings.wm25l_z | 0 | 0 | 0 | position |
+| smlight.slzb_06m | 0 | 0 | 0 | state |
+| smlight.zrel | 0 | 0 | 0 | identify |
+| sohan_electric.rdcbc_z | 0 | 0 | 0 | state |
+| solaredge.sehazb_dr_switch_2 | 0 | 0 | 0 | state |
+| soma.smartshades3 | 0 | 0 | 0 | position |
+| somfy.1003296 | 0 | 0 | 0 | position |
+| somfy.1241754 | 0 | 0 | 0 | position |
+| somfy.1241755 | 0 | 0 | 0 | position |
+| somfy.1241970 | 0 | 0 | 0 | position |
+| somfy.1245602 | 0 | 0 | 0 | position, identify |
+| somfy.1245920 | 0 | 0 | 0 | position |
+| somfy.1245943 | 0 | 0 | 0 | position |
+| somfy.1245993 | 0 | 0 | 0 | position |
+| somfy.1246037 | 0 | 0 | 0 | position |
+| somfy.1246595 | 0 | 0 | 0 | position |
+| somfy.1811680 | 0 | 0 | 0 | identify |
+| somfy.1811681 | 0 | 0 | 0 | identify |
+| somfy.1822647a | 0 | 0 | 0 | state |
+| somfy.1871215b | 0 | 0 | 0 | state |
+| somfy.somfy_1241752 | 0 | 0 | 0 | position |
+| sonoff.mini_zb1gs | 0 | 0 | 0 | state |
+| sonoff.mini_zb1gsp | 0 | 0 | 0 | state |
+| sonoff.mini_zbdim | 0 | 0 | 0 | brightness, state |
+| sonoff.s26r2zb | 0 | 0 | 0 | state |
+| sonoff.sa_028_sa_029 | 0 | 0 | 0 | state |
 | sonoff.snzb_02 | 3 | 4 | 2 | - |
+| sonoff.z111pl0h_1jx | 0 | 0 | 0 | state |
+| sonoff.zbcurtain | 0 | 0 | 0 | position |
 | sonoff.zbm5_2c_120 | 2 | 2 | 2 | EP1 state, EP2 state |
 | sonoff.zbm5_3c_120 | 3 | 3 | 3 | EP1 state, EP2 state, EP3 state |
+| sonoff.zbmicro | 0 | 0 | 0 | state |
+| sonoff.zbmini | 0 | 0 | 0 | state |
+| sonoff.zbmini_l | 0 | 0 | 0 | state |
+| sowilo_ds.l258 | 0 | 0 | 0 | brightness, color_temp, state |
+| spotmau.sp_ps1_02 | 0 | 0 | 0 | state |
+| spotmau.sp_ps2_02 | 0 | 0 | 0 | EP16 state, EP17 state |
+| spotmau.sp_ps3_02 | 0 | 0 | 0 | EP16 state, EP17 state, EP18 state |
+| spotmau.sp_ws_02 | 0 | 0 | 0 | state |
+| sprut_device.bed_box | 0 | 0 | 0 | EP1 state, EP7 state, EP8 state, EP9 state, EP10 state, EP16 state, EP21 state, EP24 state, EP26 state, EP27 state |
+| sprut_device.drivent | 0 | 0 | 0 | position |
+| sprut_device.neptun_smart | 0 | 0 | 0 | EP2 state, EP3 state |
+| stello.stlo_23 | 0 | 0 | 0 | state |
+| sunricher.50208702 | 0 | 0 | 0 | brightness, state |
+| sunricher.hk_sl_dim_au_r_a | 0 | 0 | 0 | brightness, state, identify |
+| sunricher.hk_sl_dim_us_a | 0 | 0 | 0 | brightness, state |
+| sunricher.hk_zd_cct_a | 0 | 0 | 0 | brightness, color_temp, state |
+| sunricher.sr_zg2835pac_au | 0 | 0 | 0 | brightness, state |
+| sunricher.sr_zg2835rac_nk4 | 0 | 0 | 0 | brightness, state |
+| sunricher.sr_zg2835rac_uk | 0 | 0 | 0 | brightness, state |
+| sunricher.sr_zg9001t2_sw | 0 | 0 | 0 | EP1 state, EP2 state |
+| sunricher.sr_zg9021a | 0 | 0 | 0 | state |
+| sunricher.sr_zg9023a_eu | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state |
+| sunricher.sr_zg9040a_s | 0 | 0 | 0 | brightness, state |
+| sunricher.sr_zg9040a_zg9041a_d | 0 | 0 | 0 | brightness, state |
+| sunricher.sr_zg9041a_2r | 0 | 0 | 0 | EP1 state, EP2 state |
+| sunricher.sr_zg9041a_r | 0 | 0 | 0 | state |
+| sunricher.sr_zg9080a | 0 | 0 | 0 | position |
+| sunricher.sr_zg9093trv | 0 | 0 | 0 | identify |
+| sunricher.sr_zg9098a_light | 0 | 0 | 0 | EP1 state, EP2 state |
+| sunricher.sr_zg9100a_s | 0 | 0 | 0 | state |
+| sunricher.sr_zg9101cs | 0 | 0 | 0 | brightness, state |
+| sunricher.sr_zg9101sac_hp_cln | 0 | 0 | 0 | brightness, state |
+| sunricher.sr_zg9101sac_hp_switch_2ch | 0 | 0 | 0 | EP1 state, EP2 state |
+| sunricher.srp_zg9105_cc | 0 | 0 | 0 | brightness, state |
+| sunricher.srp_zg9105_cv | 0 | 0 | 0 | brightness, color_temp, state |
+| sunricher.zg192910_4 | 0 | 0 | 0 | brightness, color_temp, state |
+| sunricher.zg2835rac | 0 | 0 | 0 | brightness, state |
+| sunricher.zg9101sac_hp | 0 | 0 | 0 | brightness, state |
+| sunricher.zg9101sac_hp_switch | 0 | 0 | 0 | state, identify |
+| sunricher.zg9101sac_hp_switch_b | 0 | 0 | 0 | state, identify |
+| superled.70012 | 0 | 0 | 0 | brightness, state |
+| svetomaniya.ldr_gu10_mod | 0 | 0 | 0 | brightness, color_temp, state |
+| svetomaniya.lf101w2_mod | 0 | 0 | 0 | brightness, color_temp, state |
+| svetomaniya.qs_zigbee_sec01_mod | 0 | 0 | 0 | state |
+| sylvania.484719 | 0 | 0 | 0 | brightness, state |
+| sylvania.70552 | 0 | 0 | 0 | brightness, state |
+| sylvania.71831 | 0 | 0 | 0 | brightness, color_temp, state |
+| sylvania.72567 | 0 | 0 | 0 | brightness, color_temp, state |
+| sylvania.72569 | 0 | 0 | 0 | brightness, color_temp, state |
+| sylvania.72922_a | 0 | 0 | 0 | state |
+| sylvania.73693 | 0 | 0 | 0 | brightness, color_temp, state |
+| sylvania.73739 | 0 | 0 | 0 | brightness, color_temp, state |
+| sylvania.73740 | 0 | 0 | 0 | brightness, color_temp, state |
+| sylvania.73741 | 0 | 0 | 0 | brightness, color_temp, state |
+| sylvania.73742 | 0 | 0 | 0 | brightness, color_temp, state |
+| sylvania.73773 | 0 | 0 | 0 | brightness, color_temp, state |
+| sylvania.73807 | 0 | 0 | 0 | brightness, state |
+| sylvania.74282 | 0 | 0 | 0 | brightness, color_temp, state |
+| sylvania.74283 | 0 | 0 | 0 | brightness, state |
+| sylvania.74453 | 0 | 0 | 0 | brightness, state |
+| sylvania.74580 | 0 | 0 | 0 | brightness, state |
+| sylvania.74696 | 0 | 0 | 0 | brightness, state |
+| sylvania.75541 | 0 | 0 | 0 | brightness, color_temp, state |
+| sylvania.75564 | 0 | 0 | 0 | brightness, color_temp, state |
+| sylvania.ltfy004 | 0 | 0 | 0 | brightness, state |
+| task_lighting.t_twav_60w_psr | 0 | 0 | 0 | brightness, color_temp, state |
+| tci.122576 | 0 | 0 | 0 | brightness, state |
+| tci.151570 | 0 | 0 | 0 | brightness, state |
+| tci.676_00301024955z | 0 | 0 | 0 | brightness, state |
+| tci.tci_mini_zll_i | 0 | 0 | 0 | brightness, state |
+| teelicht_pro.teelicht | 0 | 0 | 0 | brightness, color_temp, state, identify |
+| terncy.cl001 | 0 | 0 | 0 | brightness, color_temp, state |
+| terncy.dim002 | 0 | 0 | 0 | brightness, color_temp, state |
+| terncy.dim003 | 0 | 0 | 0 | brightness, color_temp, state |
+| terncy.dim004 | 0 | 0 | 0 | brightness, color_temp, state |
+| terncy.dl001 | 0 | 0 | 0 | brightness, color_temp, state |
+| terncy.terncy_ls01 | 0 | 0 | 0 | state |
+| terncy.terncy_ws07_d3 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| the_light_group.s24013 | 0 | 0 | 0 | brightness, state |
+| the_light_group.s24019 | 0 | 0 | 0 | brightness, state |
+| the_light_group.s32053 | 0 | 0 | 0 | brightness, state |
+| the_light_group.s32055 | 0 | 0 | 0 | brightness, color_temp, state |
+| third_reality.3rcb01057z | 0 | 0 | 0 | brightness, color_temp, state |
+| third_reality.3rdp01072z | 0 | 0 | 0 | EP1 state, EP2 state |
+| third_reality.3rfs1108z | 0 | 0 | 0 | identify |
+| third_reality.3rsb015bz | 0 | 0 | 0 | position |
+| third_reality.3rsb02015z | 0 | 0 | 0 | position |
+| third_reality.3rsl011z | 0 | 0 | 0 | brightness, color_temp, state |
+| third_reality.3rsl012z | 0 | 0 | 0 | brightness, color_temp, state |
+| third_reality.3rsp019bz | 0 | 0 | 0 | state |
+| third_reality.3rsp02028bz | 0 | 0 | 0 | state |
+| third_reality.3rsp02064z | 0 | 0 | 0 | state |
+| third_reality.3rspe01044bz | 0 | 0 | 0 | state |
+| third_reality.3rss008z | 0 | 0 | 0 | state |
+| third_reality.3rss009z | 0 | 0 | 0 | state |
+| third_reality.3rwk0148z | 0 | 0 | 0 | state |
+| third_reality.3rws18bz | 0 | 0 | 0 | state |
+| third_reality.trzb3 | 0 | 0 | 0 | position |
+| third_reality_inc.3rre0194z | 0 | 0 | 0 | state |
+| tlw_global.k10_1220z | 0 | 0 | 0 | brightness, state |
+| tlw_global.k10_1230z | 0 | 0 | 0 | brightness, state |
+| tlw_global.k10_1250z | 0 | 0 | 0 | brightness, state |
+| trust.zcm_300 | 0 | 0 | 0 | brightness, state |
+| trust.zled_2709 | 0 | 0 | 0 | brightness, state |
+| trust.zled_rgb9 | 0 | 0 | 0 | brightness, color_temp, state |
+| trust.zled_tune9 | 0 | 0 | 0 | brightness, color_temp, state |
+| tuya.atms1601z | 0 | 0 | 0 | state |
+| tuya.ck_bl702_al_01 | 0 | 0 | 0 | color_temp, state |
+| tuya.ck_bl702_al_01_7008_z102lg01_1 | 0 | 0 | 0 | color_temp, state |
+| tuya.qs_zigbee_sec01_dc | 0 | 0 | 0 | state |
+| tuya.qs_zigbee_sec01_u | 0 | 0 | 0 | state |
+| tuya.qs_zigbee_sec02_u | 0 | 0 | 0 | EP1 state, EP2 state |
+| tuya.sm0001 | 0 | 0 | 0 | state |
+| tuya.szt06_v2_0 | 0 | 0 | 0 | identify |
+| tuya.ts0001_1_gang_switch | 0 | 0 | 0 | state |
+| tuya.ts0001_switch_module_1 | 0 | 0 | 0 | state |
+| tuya.ts0001_switch_module_2 | 0 | 0 | 0 | state |
+| tuya.ts0002_power | 0 | 0 | 0 | EP1 state, EP2 state |
+| tuya.ts0003_3_gang_switch | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| tuya.ts0003_switch_module_1 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| tuya.ts0004_fan_light_switch | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| tuya.ts0004_switch_module | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| tuya.ts000f_power | 0 | 0 | 0 | state |
+| tuya.ts0011 | 0 | 0 | 0 | state |
+| tuya.ts0011_switch_module | 0 | 0 | 0 | state |
+| tuya.ts0012 | 0 | 0 | 0 | EP1 state, EP2 state |
+| tuya.ts0012_switch_module | 0 | 0 | 0 | EP1 state, EP2 state |
+| tuya.ts0013 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| tuya.ts0013_switch_module | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| tuya.ts0014 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| tuya.ts004f | 0 | 0 | 0 | identify |
+| tuya.ts0052 | 0 | 0 | 0 | brightness, state |
+| tuya.ts0101 | 0 | 0 | 0 | state |
+| tuya.ts0111 | 0 | 0 | 0 | state |
+| tuya.ts0111_valve | 0 | 0 | 0 | state |
+| tuya.ts0115 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP7 state |
+| tuya.ts011f_1 | 0 | 0 | 0 | state |
+| tuya.ts011f_2_gang_2_usb_wall | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| tuya.ts011f_2_gang_power | 0 | 0 | 0 | EP1 state, EP2 state |
+| tuya.ts011f_2_gang_wall | 0 | 0 | 0 | EP1 state, EP2 state |
+| tuya.ts011f_3_gang | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| tuya.ts011f_4 | 0 | 0 | 0 | EP1 state, EP2 state |
+| tuya.ts011f_5 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state |
+| tuya.ts011f_din_smart_relay | 0 | 0 | 0 | state |
+| tuya.ts011f_din_smart_relay_polling | 0 | 0 | 0 | state |
+| tuya.ts011f_plug_2 | 0 | 0 | 0 | state |
+| tuya.ts011f_plug_3 | 0 | 0 | 0 | state |
+| tuya.ts011f_quad_power1 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| tuya.ts011f_socket_module | 0 | 0 | 0 | state |
+| tuya.ts011f_switch_5_gang | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state, EP5 state |
+| tuya.ts011f_wall_outlet | 0 | 0 | 0 | state |
+| tuya.ts0121_plug | 0 | 0 | 0 | state |
+| tuya.ts0301 | 0 | 0 | 0 | position |
+| tuya.ts030f | 0 | 0 | 0 | position |
+| tuya.ts0501a | 0 | 0 | 0 | brightness, state |
+| tuya.ts0501b | 0 | 0 | 0 | brightness, state |
+| tuya.ts0501b_dimmer | 0 | 0 | 0 | brightness, color_temp, state |
+| tuya.ts0501b_dimmer_2 | 0 | 0 | 0 | brightness, state |
+| tuya.ts0502a | 0 | 0 | 0 | brightness, color_temp, state |
+| tuya.ts0502b | 0 | 0 | 0 | brightness, color_temp, state |
+| tuya.ts0503a | 0 | 0 | 0 | brightness, state |
+| tuya.ts0503b | 0 | 0 | 0 | brightness, state |
+| tuya.ts0503b_hs | 0 | 0 | 0 | brightness, state |
+| tuya.ts0504a | 0 | 0 | 0 | brightness, color_temp, state |
+| tuya.ts0504b | 0 | 0 | 0 | brightness, color_temp, state |
+| tuya.ts0505 | 0 | 0 | 0 | brightness, color_temp, state |
+| tuya.ts0505a | 0 | 0 | 0 | brightness, color_temp, state |
+| tuya.ts0505a_led | 0 | 0 | 0 | state |
+| tuya.ts0505b_1 | 0 | 0 | 0 | color_temp |
+| tuya.ts0505b_2 | 0 | 0 | 0 | brightness, color_temp, state |
+| tuya.ts0505b_3 | 0 | 0 | 0 | brightness, color_temp, state |
+| tuya.ts0505b_hs | 0 | 0 | 0 | brightness, color_temp, state |
+| tuya.ts0726_1_gang | 0 | 0 | 0 | state |
+| tuya.ts0726_2_gang | 0 | 0 | 0 | EP1 state, EP2 state |
+| tuya.ts0726_2_gang_scene_switch | 0 | 0 | 0 | EP1 state, EP2 state |
+| tuya.ts0726_3_gang | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| tuya.ts0726_4_gang | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| tuya.ts0726_4_gang_switch_and_2_scene | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| tuya.ts0726_4_gang_switch_and_4_scene | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| tuya.ts0726_multi_1_gang | 0 | 0 | 0 | state |
+| tuya.ts0726_multi_3_gang | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| tuya.ts0726_multi_4_gang | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| tuya.ts0726_switch_4g_2s | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| tuya.ts0901 | 0 | 0 | 0 | brightness, state |
+| tuya.ts1101_dimmer_module_1ch | 0 | 0 | 0 | brightness, state |
+| tuya.ts110e_2gang_2 | 0 | 0 | 0 | EP1 state, EP2 state |
+| tuya.ts202pir1_z | 0 | 0 | 0 | state |
+| tuya.ts202pir2_z | 0 | 0 | 0 | state |
+| tuya.ts202pir3_z | 0 | 0 | 0 | state |
+| tuya.tw_03 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| tuya.tyzs1l | 0 | 0 | 0 | brightness |
+| tuya.tz3000_a8mhmsol | 0 | 0 | 0 | EP1 state, EP2 state |
+| tuya.tz3000_h1ipgkwn | 0 | 0 | 0 | EP1 state, EP2 state |
+| tuya.tz3000_mw1pqqqt | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| tuya.wz5_rgb_1 | 0 | 0 | 0 | brightness, state |
+| tuya.zn231392 | 0 | 0 | 0 | state |
+| ubisys.s1 | 0 | 0 | 0 | state |
+| ubisys.s1_r | 0 | 0 | 0 | state |
+| uhome.twv | 0 | 0 | 0 | state |
+| vav.vav_256215_mod1 | 0 | 0 | 0 | state |
+| vav.vav_256215_mod2 | 0 | 0 | 0 | state |
+| vbled.43023 | 0 | 0 | 0 | brightness, state |
+| vesternet.ves_zb_dim_004 | 0 | 0 | 0 | brightness, state |
+| vesternet.ves_zb_hld_017 | 0 | 0 | 0 | state |
+| vesternet.ves_zb_mot_019 | 0 | 0 | 0 | position |
+| vesternet.ves_zb_swi_005 | 0 | 0 | 0 | state |
+| vesternet.ves_zb_swi_015 | 0 | 0 | 0 | EP1 state, EP2 state |
+| villeroy_boch.c0040000 | 0 | 0 | 0 | brightness, color_temp, state |
+| villeroy_boch.c5850000 | 0 | 0 | 0 | brightness, color_temp, state |
+| villeroy_boch.ec1366 | 0 | 0 | 0 | brightness, color_temp, state |
+| vimar.03981 | 0 | 0 | 0 | state |
+| vimar.03982 | 0 | 0 | 0 | position |
+| vimar.14592_0 | 0 | 0 | 0 | state |
+| vimar.14593 | 0 | 0 | 0 | state |
+| vimar.14594 | 0 | 0 | 0 | position |
+| vimar.14595_0 | 0 | 0 | 0 | brightness, state |
+| vrey.vr_x701u | 0 | 0 | 0 | state |
+| vsmart.hs_sw100zb_vnm | 0 | 0 | 0 | state |
+| vsmart.hs_sw200zb_vnm | 0 | 0 | 0 | EP1 state, EP2 state |
+| vsmart.hs_sw300zb_vnm | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| vsmart.hs_sw400zb_vnm | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| waxman.8850100 | 0 | 0 | 0 | state |
+| weten.1gnnts | 0 | 0 | 0 | state |
+| wisdom.dmz250 | 0 | 0 | 0 | brightness, state |
+| woox.r9077 | 0 | 0 | 0 | brightness, color_temp, state |
+| xal.050_0131558m | 0 | 0 | 0 | brightness, state |
+| xal.050_0511558f | 0 | 0 | 0 | brightness, state |
+| xal.050_1212558h | 0 | 0 | 0 | brightness, state |
+| xiaomi.zncz02lm | 0 | 0 | 0 | state |
+| xiaomi.zncz03lm | 0 | 0 | 0 | state |
+| xiaomi.zncz04lm | 0 | 0 | 0 | state |
+| xinghuoyuan.x2sk11 | 0 | 0 | 0 | state |
+| yandex.yndx_00518 | 0 | 0 | 0 | state |
+| yandex.yndx_00530 | 0 | 0 | 0 | brightness, state |
+| yandex.yndx_00532 | 0 | 0 | 0 | EP1 state, EP2 state |
+| yandex.yndx_00538 | 0 | 0 | 0 | EP1 state, EP2 state |
+| yandex.yndx_00591 | 0 | 0 | 0 | position |
+| ynoa.8718801528204 | 0 | 0 | 0 | brightness, color_temp, state |
+| ynoa.8718801528273 | 0 | 0 | 0 | brightness, color_temp, state |
+| ynoa.la_a60_cct | 0 | 0 | 0 | brightness, color_temp, state |
+| ynoa.la_gu10_rgbw | 0 | 0 | 0 | brightness, color_temp, state |
+| ynoa.la_plug_10amp | 0 | 0 | 0 | state |
+| yokis.mfp_up | 0 | 0 | 0 | identify |
+| yokis.mtr1300e_up | 0 | 0 | 0 | state, identify |
+| yokis.mtr2000e_up | 0 | 0 | 0 | state, identify |
+| yokis.mtr500e_up | 0 | 0 | 0 | state, identify |
+| yokis.mtv300e_up | 0 | 0 | 0 | brightness, state, identify |
+| yokis.mvr500e_up | 0 | 0 | 0 | position, identify |
+| yokis.tlc1_up | 0 | 0 | 0 | identify |
+| yokis.tlm1_up | 0 | 0 | 0 | identify |
+| yookee.d10110 | 0 | 0 | 0 | position |
+| ysrsai.ysr_mini_01_dimmer | 0 | 0 | 0 | brightness, state |
+| ysrsai.ysr_mini_01_rgbcct | 0 | 0 | 0 | brightness, color_temp, state |
+| ysrsai.ysr_mini_01_wwcw | 0 | 0 | 0 | brightness, color_temp, state |
+| zbeacon.th03 | 0 | 0 | 0 | identify |
+| zbeacon.ts0721 | 0 | 0 | 0 | state |
+| zemismart.hgzb_dlc4_n15b | 0 | 0 | 0 | brightness, color_temp, state |
+| zemismart.kes_606us_l1 | 0 | 0 | 0 | state |
+| zemismart.kes_606us_l4 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state, EP4 state |
+| zemismart.lxn56_ss27lx1_1 | 0 | 0 | 0 | state |
+| zemismart.lxzb_12a | 0 | 0 | 0 | brightness, color_temp, state |
+| zemismart.tb25 | 0 | 0 | 0 | EP1 state, EP2 state, EP3 state |
+| zemismart.zigbee_b09_uk | 0 | 0 | 0 | EP1 state, EP2 state |
+| zemismart.zmo_606_20a | 0 | 0 | 0 | state, identify |
+| zemismart.zmo_606_p2 | 0 | 0 | 0 | EP1 state, EP2 state |
+| zipato.rgbw2_zbee27 | 0 | 0 | 0 | brightness, color_temp, state |
 
 ## Pending value decoders
 
@@ -24,7 +2584,6 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [adeo.zb_keyfob_d0000](../devices/adeo/zb_keyfob_d0000.cpp) | - | 0 | 2 |
 | [adurosmart.15090054](../devices/adurosmart/15090054.cpp) | - | 0 | 1 |
 | [adurosmart.81825](../devices/adurosmart/81825.cpp) | - | 0 | 1 |
-| [adurosmart.81868](../devices/adurosmart/81868.cpp) | - | 0 | 3 |
 | [aeotec.wg001](../devices/aeotec/wg001.cpp) | - | 0 | 2 |
 | [alecto.smart_heat10](../devices/alecto/smart_heat10.cpp) | - | 0 | 2 |
 | [alecto.smart_smoke10](../devices/alecto/smart_smoke10.cpp) | - | 0 | 2 |
@@ -145,7 +2704,6 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [ikea.e2007](../devices/ikea/e2007.cpp) | - | 0 | 2 |
 | [immax.07046l](../devices/immax/07046l.cpp) | - | 0 | 2 |
 | [immax.07703l](../devices/immax/07703l.cpp) | - | 0 | 8 |
-| [imou.zga1_en](../devices/imou/zga1_en.cpp) | - | 0 | 3 |
 | [inovelli.vzm35_sn](../devices/inovelli/vzm35_sn.cpp) | - | 0 | 8 |
 | [intelbras.ifr_3000](../devices/intelbras/ifr_3000.cpp) | - | 0 | 5 |
 | [intelbras.ifr_7001](../devices/intelbras/ifr_7001.cpp) | - | 0 | 5 |
@@ -448,6 +3006,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [adurosmart.81856](../devices/adurosmart/81856.cpp) | switch | 0 | 2 |
 | [adurosmart.81860](../devices/adurosmart/81860.cpp) | level, switch | 0 | 4 |
 | [adurosmart.81863](../devices/adurosmart/81863.cpp) | level, mired, switch | 0 | 6 |
+| [adurosmart.81868](../devices/adurosmart/81868.cpp) | alarm | 0 | 3 |
 | [adurosmart.81869](../devices/adurosmart/81869.cpp) | switch | 0 | 2 |
 | [adurosmart.81883](../devices/adurosmart/81883.cpp) | level, switch | 0 | 8 |
 | [adurosmart.81895](../devices/adurosmart/81895.cpp) | level, mired, switch | 0 | 6 |
@@ -506,7 +3065,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [aqara.hlqdq01lm](../devices/aqara/hlqdq01lm.cpp) | level, switch | 0 | 4 |
 | [aqara.jwdl001a](../devices/aqara/jwdl001a.cpp) | level, mired, switch | 0 | 18 |
 | [aqara.jwsp001a](../devices/aqara/jwsp001a.cpp) | level, mired, switch | 0 | 18 |
-| [aqara.jy_gz_01aq](../devices/aqara/jy_gz_01aq.cpp) | low_battery, tamper, voltage | 0 | 7 |
+| [aqara.jy_gz_01aq](../devices/aqara/jy_gz_01aq.cpp) | low_battery, smoke, tamper, test, voltage | 0 | 7 |
 | [aqara.kd_r01d](../devices/aqara/kd_r01d.cpp) | level, switch | 0 | 10 |
 | [aqara.kqjcmb11lm](../devices/aqara/kqjcmb11lm.cpp) | humidity, temperature | 0 | 8 |
 | [aqara.lb_l13d](../devices/aqara/lb_l13d.cpp) | level, mired, switch | 0 | 8 |
@@ -554,10 +3113,10 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [aqara.rtcgq13lm](../devices/aqara/rtcgq13lm.cpp) | voltage | 0 | 6 |
 | [aqara.rtcgq14lm](../devices/aqara/rtcgq14lm.cpp) | voltage | 0 | 4 |
 | [aqara.rtcgq15lm](../devices/aqara/rtcgq15lm.cpp) | voltage | 0 | 4 |
-| [aqara.sjcgq11lm](../devices/aqara/sjcgq11lm.cpp) | low_battery | 0 | 5 |
-| [aqara.sjcgq12lm](../devices/aqara/sjcgq12lm.cpp) | low_battery, tamper | 0 | 5 |
-| [aqara.sjcgq12lm_es](../devices/aqara/sjcgq12lm_es.cpp) | low_battery | 0 | 3 |
-| [aqara.sjcgq13lm](../devices/aqara/sjcgq13lm.cpp) | low_battery, tamper, voltage | 0 | 5 |
+| [aqara.sjcgq11lm](../devices/aqara/sjcgq11lm.cpp) | low_battery, water_leak | 0 | 5 |
+| [aqara.sjcgq12lm](../devices/aqara/sjcgq12lm.cpp) | low_battery, tamper, water_leak | 0 | 5 |
+| [aqara.sjcgq12lm_es](../devices/aqara/sjcgq12lm_es.cpp) | low_battery, water_leak | 0 | 3 |
+| [aqara.sjcgq13lm](../devices/aqara/sjcgq13lm.cpp) | low_battery, tamper, voltage, water_leak | 0 | 5 |
 | [aqara.sp_euc01](../devices/aqara/sp_euc01.cpp) | switch | 0 | 14 |
 | [aqara.sp_p05d](../devices/aqara/sp_p05d.cpp) | level, mired, switch | 0 | 10 |
 | [aqara.sp_p05e](../devices/aqara/sp_p05e.cpp) | switch | 0 | 6 |
@@ -734,7 +3293,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [belkin.f7c033](../devices/belkin/f7c033.cpp) | level, switch | 0 | 4 |
 | [beok.bot_r9v_zb](../devices/beok/bot_r9v_zb.cpp) | - | 9 | 8 |
 | [besisglas.ms01](../devices/besisglas/ms01.cpp) | battery, low_battery, motion, motion_attribute | 0 | 5 |
-| [besisglas.wl01](../devices/besisglas/wl01.cpp) | battery, low_battery | 0 | 5 |
+| [besisglas.wl01](../devices/besisglas/wl01.cpp) | battery, low_battery, water_leak | 0 | 5 |
 | [bituo_technik.sdm01b_u01](../devices/bituo_technik/sdm01b_u01.cpp) | switch | 0 | 6 |
 | [bituo_technik.sdm01w_u01](../devices/bituo_technik/sdm01w_u01.cpp) | switch | 0 | 6 |
 | [bituo_technik.sdm02_u00](../devices/bituo_technik/sdm02_u00.cpp) | switch | 0 | 6 |
@@ -750,12 +3309,12 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [bosch.bmct_dz](../devices/bosch/bmct_dz.cpp) | level, switch | 0 | 7 |
 | [bosch.bmct_rz](../devices/bosch/bmct_rz.cpp) | switch | 0 | 5 |
 | [bosch.bmct_slz](../devices/bosch/bmct_slz.cpp) | lift_inverse, switch | 0 | 11 |
-| [bosch.bsd_2](../devices/bosch/bsd_2.cpp) | battery | 0 | 5 |
+| [bosch.bsd_2](../devices/bosch/bsd_2.cpp) | battery, smoke | 0 | 5 |
 | [bosch.bsen_c2](../devices/bosch/bsen_c2.cpp) | battery, contact, contact_attribute | 0 | 7 |
 | [bosch.bsen_c2d](../devices/bosch/bsen_c2d.cpp) | battery, contact, contact_attribute | 0 | 7 |
 | [bosch.bsen_cv](../devices/bosch/bsen_cv.cpp) | battery, contact, contact_attribute | 0 | 7 |
 | [bosch.bsen_m](../devices/bosch/bsen_m.cpp) | battery, temperature, voltage | 0 | 9 |
-| [bosch.bsen_w](../devices/bosch/bsen_w.cpp) | battery, tamper | 0 | 8 |
+| [bosch.bsen_w](../devices/bosch/bsen_w.cpp) | battery, tamper, water_leak | 0 | 8 |
 | [bosch.bsir_ez](../devices/bosch/bsir_ez.cpp) | battery | 0 | 7 |
 | [bosch.bsp_fd](../devices/bosch/bsp_fd.cpp) | switch | 0 | 8 |
 | [bosch.bsp_fz2](../devices/bosch/bsp_fz2.cpp) | switch | 0 | 8 |
@@ -799,7 +3358,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [candeo.c_zb_sedc](../devices/candeo/c_zb_sedc.cpp) | battery, contact, contact_attribute | 0 | 5 |
 | [candeo.c_zb_semo](../devices/candeo/c_zb_semo.cpp) | battery, motion, motion_attribute | 1 | 15 |
 | [candeo.c_zb_sete](../devices/candeo/c_zb_sete.cpp) | battery, humidity, temperature | 0 | 6 |
-| [candeo.c_zb_sewa](../devices/candeo/c_zb_sewa.cpp) | battery | 0 | 5 |
+| [candeo.c_zb_sewa](../devices/candeo/c_zb_sewa.cpp) | battery, water_leak | 0 | 5 |
 | [candeo.c_zb_sm205_2g](../devices/candeo/c_zb_sm205_2g.cpp) | switch | 0 | 8 |
 | [candeo.c_zb_sm30_2g](../devices/candeo/c_zb_sm30_2g.cpp) | switch | 0 | 6 |
 | [candeo.c_zb_sr5br](../devices/candeo/c_zb_sr5br.cpp) | battery | 0 | 3 |
@@ -813,7 +3372,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [centralite.3157100](../devices/centralite/3157100.cpp) | heating, local_temperature, voltage | 0 | 6 |
 | [centralite.3200_fr](../devices/centralite/3200_fr.cpp) | switch | 0 | 4 |
 | [centralite.3310_g](../devices/centralite/3310_g.cpp) | temperature, voltage | 0 | 6 |
-| [centralite.3315_geu](../devices/centralite/3315_geu.cpp) | low_battery, tamper, temperature, voltage | 0 | 5 |
+| [centralite.3315_geu](../devices/centralite/3315_geu.cpp) | low_battery, tamper, temperature, voltage, water_leak | 0 | 5 |
 | [centralite.3323_g](../devices/centralite/3323_g.cpp) | contact, low_battery, tamper, temperature | 0 | 3 |
 | [centralite.3328_g](../devices/centralite/3328_g.cpp) | low_battery, tamper, temperature | 0 | 3 |
 | [centralite.3400_d](../devices/centralite/3400_d.cpp) | temperature, voltage | 0 | 6 |
@@ -839,17 +3398,17 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [clicksmart.csp043](../devices/clicksmart/csp043.cpp) | switch | 0 | 2 |
 | [clicksmart.csp051](../devices/clicksmart/csp051.cpp) | level, switch | 0 | 4 |
 | [clicksmart.csp052](../devices/clicksmart/csp052.cpp) | level, switch | 0 | 4 |
-| [climax.co_8zbs](../devices/climax/co_8zbs.cpp) | battery, low_battery, tamper, voltage | 0 | 3 |
+| [climax.co_8zbs](../devices/climax/co_8zbs.cpp) | battery, carbon_monoxide, low_battery, tamper, voltage | 0 | 3 |
 | [climax.kp_23el_zbs_ace](../devices/climax/kp_23el_zbs_ace.cpp) | battery, low_battery, tamper, voltage | 0 | 6 |
 | [climax.prl_1zbs_12_24v](../devices/climax/prl_1zbs_12_24v.cpp) | switch | 0 | 2 |
 | [climax.psm_29zbs](../devices/climax/psm_29zbs.cpp) | switch | 0 | 6 |
 | [climax.psm_29zbsr](../devices/climax/psm_29zbsr.cpp) | switch | 0 | 4 |
 | [climax.pss_23zbs](../devices/climax/pss_23zbs.cpp) | switch | 0 | 2 |
 | [climax.rs_23zbs](../devices/climax/rs_23zbs.cpp) | humidity, temperature | 0 | 4 |
-| [climax.sd_8sczbs](../devices/climax/sd_8sczbs.cpp) | battery, low_battery, tamper, voltage | 0 | 5 |
-| [climax.srac_23b_zbsr](../devices/climax/srac_23b_zbsr.cpp) | battery, tamper | 0 | 7 |
-| [climax.wls_15zbs](../devices/climax/wls_15zbs.cpp) | battery, low_battery, tamper, voltage | 0 | 3 |
-| [climax.ws_15zbs](../devices/climax/ws_15zbs.cpp) | low_battery, tamper | 0 | 1 |
+| [climax.sd_8sczbs](../devices/climax/sd_8sczbs.cpp) | battery, low_battery, smoke, tamper, voltage | 0 | 5 |
+| [climax.srac_23b_zbsr](../devices/climax/srac_23b_zbsr.cpp) | alarm, battery, tamper | 0 | 7 |
+| [climax.wls_15zbs](../devices/climax/wls_15zbs.cpp) | battery, low_battery, tamper, voltage, water_leak | 0 | 3 |
+| [climax.ws_15zbs](../devices/climax/ws_15zbs.cpp) | low_battery, tamper, water_leak | 0 | 1 |
 | [commercial_electric.53170161](../devices/commercial_electric/53170161.cpp) | level, mired, switch | 0 | 6 |
 | [control4.vb_ftw_a19](../devices/control4/vb_ftw_a19.cpp) | mired, switch | 0 | 6 |
 | [control4.vb_rgbtw_a19](../devices/control4/vb_rgbtw_a19.cpp) | mired, switch | 0 | 6 |
@@ -866,7 +3425,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [ctm_lyng.mkomfy25](../devices/ctm_lyng/mkomfy25.cpp) | low_battery, switch, tamper | 0 | 7 |
 | [ctm_lyng.mkomfy_sensor](../devices/ctm_lyng/mkomfy_sensor.cpp) | battery, temperature, voltage | 0 | 6 |
 | [ctm_lyng.mstikk_outlet](../devices/ctm_lyng/mstikk_outlet.cpp) | switch | 0 | 6 |
-| [ctm_lyng.mswitch_mic](../devices/ctm_lyng/mswitch_mic.cpp) | action_off, action_on, low_battery, tamper, temperature, voltage | 0 | 11 |
+| [ctm_lyng.mswitch_mic](../devices/ctm_lyng/mswitch_mic.cpp) | action_off, action_on, low_battery, smoke, tamper, temperature, voltage | 0 | 11 |
 | [ctm_lyng.mtouch_air_sensor](../devices/ctm_lyng/mtouch_air_sensor.cpp) | humidity, temperature, voltage | 0 | 6 |
 | [ctm_lyng.mtouch_astro](../devices/ctm_lyng/mtouch_astro.cpp) | action_off, action_on, switch | 0 | 6 |
 | [ctm_lyng.mtouch_bryter](../devices/ctm_lyng/mtouch_bryter.cpp) | action_off, action_on, action_stop, action_toggle, temperature, voltage | 0 | 14 |
@@ -898,7 +3457,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [cwd.hll6948v1](../devices/cwd/hll6948v1.cpp) | level, mired, switch | 0 | 6 |
 | [cy_lighting.dm_a60f](../devices/cy_lighting/dm_a60f.cpp) | level, switch | 0 | 4 |
 | [d_link.dch_b112](../devices/d_link/dch_b112.cpp) | battery, contact, low_battery, tamper, voltage | 0 | 3 |
-| [daewoo.wke502z](../devices/daewoo/wke502z.cpp) | - | 11 | 8 |
+| [daewoo.wke502z](../devices/daewoo/wke502z.cpp) | - | 9 | 8 |
 | [danalock.v3_btzb_v3_btzbe](../devices/danalock/v3_btzb_v3_btzbe.cpp) | battery, voltage | 0 | 7 |
 | [danfoss.014g2461](../devices/danfoss/014g2461.cpp) | battery, heating, local_temperature | 0 | 9 |
 | [danfoss.icon](../devices/danfoss/icon.cpp) | battery, heating, local_temperature, temperature | 0 | 10 |
@@ -909,7 +3468,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [datek.hbr2917e](../devices/datek/hbr2917e.cpp) | action_off, action_on, action_stop, temperature, voltage | 0 | 11 |
 | [datek.hlu2909k](../devices/datek/hlu2909k.cpp) | switch, temperature | 0 | 6 |
 | [datek.hse2905e](../devices/datek/hse2905e.cpp) | temperature | 0 | 8 |
-| [datek.hse2919e](../devices/datek/hse2919e.cpp) | low_battery, tamper, temperature, voltage | 0 | 7 |
+| [datek.hse2919e](../devices/datek/hse2919e.cpp) | low_battery, tamper, temperature, voltage, water_leak | 0 | 7 |
 | [datek.hse2920e](../devices/datek/hse2920e.cpp) | contact, contact_attribute, low_battery, tamper, temperature | 0 | 5 |
 | [datek.hse2927e](../devices/datek/hse2927e.cpp) | battery, low_battery, motion, motion_attribute, occupancy, tamper, temperature, voltage | 0 | 11 |
 | [datek.hse2936t](../devices/datek/hse2936t.cpp) | contact, contact_attribute, low_battery, tamper, temperature | 0 | 5 |
@@ -933,8 +3492,8 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [dawon_dns.th_110_zb](../devices/dawon_dns/th_110_zb.cpp) | battery_full, humidity, temperature, voltage | 0 | 6 |
 | [develco.aqszb_110](../devices/develco/aqszb_110.cpp) | battery, humidity, temperature, voltage | 0 | 8 |
 | [develco.co019](../devices/develco/co019.cpp) | switch | 0 | 6 |
-| [develco.flszb_110](../devices/develco/flszb_110.cpp) | battery, low_battery, tamper, temperature, voltage | 0 | 5 |
-| [develco.heszb_120](../devices/develco/heszb_120.cpp) | battery, low_battery, temperature, voltage | 0 | 11 |
+| [develco.flszb_110](../devices/develco/flszb_110.cpp) | battery, low_battery, tamper, temperature, voltage, water_leak | 0 | 5 |
+| [develco.heszb_120](../devices/develco/heszb_120.cpp) | battery, low_battery, smoke, temperature, test, voltage | 0 | 11 |
 | [develco.hmszb_110](../devices/develco/hmszb_110.cpp) | battery, humidity, temperature, voltage | 0 | 6 |
 | [develco.iomzb_110](../devices/develco/iomzb_110.cpp) | switch | 0 | 4 |
 | [develco.keyzb_110](../devices/develco/keyzb_110.cpp) | battery, low_battery, tamper, voltage | 0 | 8 |
@@ -944,11 +3503,11 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [develco.moszb_153](../devices/develco/moszb_153.cpp) | battery, motion, motion_attribute, temperature, voltage | 0 | 11 |
 | [develco.rexzb_111](../devices/develco/rexzb_111.cpp) | battery, low_battery, voltage | 0 | 7 |
 | [develco.sbtzb_110](../devices/develco/sbtzb_110.cpp) | battery, voltage | 0 | 5 |
-| [develco.sirzb_110](../devices/develco/sirzb_110.cpp) | battery, low_battery, temperature, voltage | 0 | 9 |
-| [develco.sirzb_111](../devices/develco/sirzb_111.cpp) | battery, low_battery, voltage | 0 | 7 |
+| [develco.sirzb_110](../devices/develco/sirzb_110.cpp) | battery, low_battery, smoke, temperature, test, voltage | 0 | 9 |
+| [develco.sirzb_111](../devices/develco/sirzb_111.cpp) | battery, low_battery, smoke, test, voltage | 0 | 7 |
 | [develco.smrzb_143](../devices/develco/smrzb_143.cpp) | switch | 0 | 8 |
 | [develco.smrzb_332](../devices/develco/smrzb_332.cpp) | switch | 0 | 4 |
-| [develco.smszb_120](../devices/develco/smszb_120.cpp) | battery, low_battery, temperature, voltage | 0 | 11 |
+| [develco.smszb_120](../devices/develco/smszb_120.cpp) | battery, low_battery, smoke, temperature, test, voltage | 0 | 11 |
 | [develco.splzb_131](../devices/develco/splzb_131.cpp) | switch | 0 | 8 |
 | [develco.splzb_132](../devices/develco/splzb_132.cpp) | switch | 0 | 8 |
 | [develco.splzb_134](../devices/develco/splzb_134.cpp) | switch | 0 | 8 |
@@ -957,7 +3516,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [develco.wiszb_120](../devices/develco/wiszb_120.cpp) | battery, contact, low_battery, tamper, temperature, voltage | 0 | 5 |
 | [develco.wiszb_121](../devices/develco/wiszb_121.cpp) | battery, contact, low_battery, tamper, voltage | 0 | 3 |
 | [develco.wiszb_134](../devices/develco/wiszb_134.cpp) | battery, contact, contact_attribute, low_battery, tamper, voltage | 0 | 5 |
-| [develco.wiszb_137](../devices/develco/wiszb_137.cpp) | battery, low_battery, tamper, temperature, voltage | 0 | 5 |
+| [develco.wiszb_137](../devices/develco/wiszb_137.cpp) | battery, low_battery, tamper, temperature, vibration, voltage | 0 | 5 |
 | [develco.wiszb_138](../devices/develco/wiszb_138.cpp) | battery, contact, low_battery, tamper, temperature, voltage | 0 | 5 |
 | [develco.zhot201](../devices/develco/zhot201.cpp) | low_battery, occupancy, tamper, temperature | 0 | 10 |
 | [devi.140f1170](../devices/devi/140f1170.cpp) | heating, local_temperature | 0 | 6 |
@@ -1025,7 +3584,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [ecodim.ed_10042](../devices/ecodim/ed_10042.cpp) | level, switch | 0 | 4 |
 | [ecodo.ecd_zb_repeater](../devices/ecodo/ecd_zb_repeater.cpp) | level, switch | 0 | 4 |
 | [ecolink.4655bc0_r](../devices/ecolink/4655bc0_r.cpp) | battery, contact, low_battery, tamper, temperature, voltage | 0 | 5 |
-| [ecolink.ffzb1_sm_eco](../devices/ecolink/ffzb1_sm_eco.cpp) | battery, low_battery, tamper, temperature, voltage | 0 | 7 |
+| [ecolink.ffzb1_sm_eco](../devices/ecolink/ffzb1_sm_eco.cpp) | alarm, battery, low_battery, tamper, temperature, voltage | 0 | 7 |
 | [ecosmart.a9a19a60wesdz02](../devices/ecosmart/a9a19a60wesdz02.cpp) | level, mired, switch | 0 | 6 |
 | [ecosmart.a9br3065wesdz02](../devices/ecosmart/a9br3065wesdz02.cpp) | level, mired, switch | 0 | 6 |
 | [ecosmart.d1523](../devices/ecosmart/d1523.cpp) | level, switch | 0 | 4 |
@@ -1185,20 +3744,20 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [evn.zb24100vs](../devices/evn/zb24100vs.cpp) | level, mired, switch | 0 | 6 |
 | [evn.zbhs4rgbw](../devices/evn/zbhs4rgbw.cpp) | action_off, action_on, action_stop, battery_full, voltage | 0 | 14 |
 | [evn.zbpd23400](../devices/evn/zbpd23400.cpp) | level, switch | 0 | 4 |
-| [evology.pse03_v1_1_0](../devices/evology/pse03_v1_1_0.cpp) | tamper | 0 | 5 |
+| [evology.pse03_v1_1_0](../devices/evology/pse03_v1_1_0.cpp) | alarm, tamper | 0 | 5 |
 | [evvr.srb01](../devices/evvr/srb01.cpp) | switch | 0 | 2 |
 | [ewelink.am25b_1_25_es_e_z](../devices/ewelink/am25b_1_25_es_e_z.cpp) | battery, lift, voltage | 0 | 5 |
 | [ewelink.ck_bl702_al_01_1](../devices/ewelink/ck_bl702_al_01_1.cpp) | level, mired, switch | 0 | 6 |
 | [ewelink.ck_mg22_jldj_01_7015](../devices/ewelink/ck_mg22_jldj_01_7015.cpp) | battery, lift, voltage | 0 | 5 |
 | [ewelink.ck_tlsr8258_l5pi_01_7009](../devices/ewelink/ck_tlsr8258_l5pi_01_7009.cpp) | level, mired, switch | 0 | 6 |
-| [ewelink.ck_tlsr8656_ss5_01_7035](../devices/ewelink/ck_tlsr8656_ss5_01_7035.cpp) | battery | 0 | 7 |
-| [ewelink.ck_tlsr8656_ss5_01_7037](../devices/ewelink/ck_tlsr8656_ss5_01_7037.cpp) | battery, voltage | 0 | 7 |
+| [ewelink.ck_tlsr8656_ss5_01_7035](../devices/ewelink/ck_tlsr8656_ss5_01_7035.cpp) | battery, smoke | 0 | 7 |
+| [ewelink.ck_tlsr8656_ss5_01_7037](../devices/ewelink/ck_tlsr8656_ss5_01_7037.cpp) | battery, carbon_monoxide, voltage | 0 | 7 |
 | [ewelink.ck_tlsr8656_ss5_02_7014](../devices/ewelink/ck_tlsr8656_ss5_02_7014.cpp) | battery, humidity, temperature | 0 | 6 |
 | [ewelink.mg3_5rz](../devices/ewelink/mg3_5rz.cpp) | occupancy | 0 | 4 |
 | [ewelink.myrx25z_1](../devices/ewelink/myrx25z_1.cpp) | battery, lift, voltage | 0 | 5 |
 | [ewelink.nas_ab03b3](../devices/ewelink/nas_ab03b3.cpp) | battery, low_battery | 0 | 9 |
 | [ewelink.nas_ab06b3](../devices/ewelink/nas_ab06b3.cpp) | battery, low_battery | 0 | 9 |
-| [ewelink.snzb_05](../devices/ewelink/snzb_05.cpp) | battery, low_battery, voltage | 0 | 5 |
+| [ewelink.snzb_05](../devices/ewelink/snzb_05.cpp) | battery, low_battery, voltage, water_leak | 0 | 5 |
 | [ewelink.zb_sw02](../devices/ewelink/zb_sw02.cpp) | switch | 0 | 2 |
 | [ewelink.zb_sw03](../devices/ewelink/zb_sw03.cpp) | switch | 0 | 2 |
 | [ewelink.zb_sw04](../devices/ewelink/zb_sw04.cpp) | switch | 0 | 2 |
@@ -1218,7 +3777,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [eyzee.ts011f_gpo](../devices/eyzee/ts011f_gpo.cpp) | switch | 2 | 7 |
 | [eyzee.tze284_0kihjsys](../devices/eyzee/tze284_0kihjsys.cpp) | - | 11 | 8 |
 | [ezex.ecw_100_a03](../devices/ezex/ecw_100_a03.cpp) | switch | 0 | 2 |
-| [ezviz.cs_t10c](../devices/ezviz/cs_t10c.cpp) | battery, low_battery, tamper | 0 | 5 |
+| [ezviz.cs_t10c](../devices/ezviz/cs_t10c.cpp) | battery, low_battery, tamper, water_leak | 0 | 5 |
 | [ezviz.cs_t2c](../devices/ezviz/cs_t2c.cpp) | battery, contact, contact_attribute, low_battery, tamper | 0 | 5 |
 | [fantem.zb003_x](../devices/fantem/zb003_x.cpp) | battery, motion, tamper, voltage | 0 | 8 |
 | [fantem.zb006_x](../devices/fantem/zb006_x.cpp) | action_off, action_on, action_stop, level, switch | 0 | 18 |
@@ -1229,7 +3788,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [feibit.nzrc106w_m2](../devices/feibit/nzrc106w_m2.cpp) | battery, voltage | 0 | 3 |
 | [feibit.nzsn421w_q](../devices/feibit/nzsn421w_q.cpp) | battery | 0 | 6 |
 | [feibit.sbm01zb](../devices/feibit/sbm01zb.cpp) | battery, low_battery, motion, tamper, voltage | 0 | 3 |
-| [feibit.sca01zb](../devices/feibit/sca01zb.cpp) | battery, low_battery, tamper, voltage | 0 | 3 |
+| [feibit.sca01zb](../devices/feibit/sca01zb.cpp) | battery, carbon_monoxide, low_battery, tamper, voltage | 0 | 3 |
 | [feibit.sdm01zb](../devices/feibit/sdm01zb.cpp) | battery, contact, low_battery, tamper, voltage | 0 | 3 |
 | [feibit.seb01zb](../devices/feibit/seb01zb.cpp) | battery, low_battery, tamper, voltage | 0 | 3 |
 | [feibit.sfs01zb](../devices/feibit/sfs01zb.cpp) | switch | 0 | 2 |
@@ -1237,11 +3796,11 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [feibit.sky01_ts1_101](../devices/feibit/sky01_ts1_101.cpp) | switch | 0 | 2 |
 | [feibit.sls301zb_2](../devices/feibit/sls301zb_2.cpp) | switch | 0 | 2 |
 | [feibit.sls301zb_3](../devices/feibit/sls301zb_3.cpp) | switch | 0 | 2 |
-| [feibit.ssa01zb](../devices/feibit/ssa01zb.cpp) | battery, low_battery, tamper, voltage | 0 | 5 |
+| [feibit.ssa01zb](../devices/feibit/ssa01zb.cpp) | battery, low_battery, smoke, tamper, voltage | 0 | 5 |
 | [feibit.sskt11iw_f1](../devices/feibit/sskt11iw_f1.cpp) | switch | 0 | 2 |
 | [feibit.sss401zb_t](../devices/feibit/sss401zb_t.cpp) | heating, local_temperature, switch | 0 | 6 |
 | [feibit.sth01zb](../devices/feibit/sth01zb.cpp) | humidity, temperature, voltage | 0 | 6 |
-| [feibit.swa01zb](../devices/feibit/swa01zb.cpp) | battery, low_battery, tamper, voltage | 0 | 3 |
+| [feibit.swa01zb](../devices/feibit/swa01zb.cpp) | battery, low_battery, tamper, voltage, water_leak | 0 | 3 |
 | [feibit.szt211_aw_p1](../devices/feibit/szt211_aw_p1.cpp) | lift_inverse | 0 | 2 |
 | [feibit.tcur218w_v1](../devices/feibit/tcur218w_v1.cpp) | lift_inverse | 0 | 2 |
 | [feibit.tskt106w_m1](../devices/feibit/tskt106w_m1.cpp) | switch | 0 | 2 |
@@ -1250,7 +3809,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [feibit.tzsc302w_v1](../devices/feibit/tzsc302w_v1.cpp) | level, switch | 0 | 4 |
 | [feibit.tzsw22fw_l4](../devices/feibit/tzsw22fw_l4.cpp) | switch | 0 | 2 |
 | [fireangel.w2_module](../devices/fireangel/w2_module.cpp) | battery, voltage | 0 | 3 |
-| [fireangel.zbco_ae_10x_eur](../devices/fireangel/zbco_ae_10x_eur.cpp) | low_battery, tamper | 0 | 1 |
+| [fireangel.zbco_ae_10x_eur](../devices/fireangel/zbco_ae_10x_eur.cpp) | carbon_monoxide, low_battery, tamper | 0 | 1 |
 | [fischer_honsel.020b0b](../devices/fischer_honsel/020b0b.cpp) | level, mired, switch | 0 | 6 |
 | [fontastic.tyst11_yfmeg60f](../devices/fontastic/tyst11_yfmeg60f.cpp) | - | 8 | 8 |
 | [foria.f00xn00_04_1](../devices/foria/f00xn00_04_1.cpp) | action_stop, battery, voltage | 0 | 15 |
@@ -1387,9 +3946,9 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [gs.smhm_i1](../devices/gs/smhm_i1.cpp) | battery, low_battery, motion, motion_attribute, tamper, voltage | 0 | 5 |
 | [gs.sohm_i1](../devices/gs/sohm_i1.cpp) | battery, contact, contact_attribute, low_battery, tamper, voltage | 0 | 5 |
 | [gs.srhmp_i1](../devices/gs/srhmp_i1.cpp) | battery | 0 | 4 |
-| [gs.sshm_i1](../devices/gs/sshm_i1.cpp) | battery, low_battery, tamper | 0 | 5 |
+| [gs.sshm_i1](../devices/gs/sshm_i1.cpp) | battery, low_battery, smoke, tamper | 0 | 5 |
 | [gs.sthm_i1h](../devices/gs/sthm_i1h.cpp) | battery, humidity, temperature, voltage | 0 | 6 |
-| [gs.swhm_i1](../devices/gs/swhm_i1.cpp) | battery, low_battery, tamper, voltage | 0 | 5 |
+| [gs.swhm_i1](../devices/gs/swhm_i1.cpp) | battery, low_battery, tamper, voltage, water_leak | 0 | 5 |
 | [gumax.lst103](../devices/gumax/lst103.cpp) | level, mired, switch | 0 | 6 |
 | [halemeier.ha_zbm_mw2](../devices/halemeier/ha_zbm_mw2.cpp) | action_off, action_on, battery, voltage | 0 | 8 |
 | [halemeier.ha_zgmw2_e](../devices/halemeier/ha_zgmw2_e.cpp) | level, mired, switch | 0 | 6 |
@@ -1411,24 +3970,24 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [heathub.hhst001](../devices/heathub/hhst001.cpp) | - | 14 | 8 |
 | [heatit.1444420](../devices/heatit/1444420.cpp) | level, switch | 0 | 4 |
 | [heatzy.micro_duo](../devices/heatzy/micro_duo.cpp) | switch | 0 | 13 |
-| [heiman.c1_m](../devices/heiman/c1_m.cpp) | battery, low_battery, temperature | 0 | 11 |
+| [heiman.c1_m](../devices/heiman/c1_m.cpp) | battery, carbon_monoxide, low_battery, temperature, test | 0 | 11 |
 | [heiman.d1_e](../devices/heiman/d1_e.cpp) | battery, contact, contact_attribute, low_battery, tamper | 0 | 7 |
 | [heiman.d1_efa](../devices/heiman/d1_efa.cpp) | battery, contact, contact_attribute, low_battery, tamper | 0 | 5 |
 | [heiman.h1_e](../devices/heiman/h1_e.cpp) | battery | 0 | 8 |
 | [heiman.heiman_m1](../devices/heiman/heiman_m1.cpp) | contact, low_battery, tamper | 0 | 1 |
 | [heiman.hm1rc_2_e](../devices/heiman/hm1rc_2_e.cpp) | battery, voltage | 0 | 4 |
-| [heiman.hm_5ha_e](../devices/heiman/hm_5ha_e.cpp) | battery, low_battery, tamper, temperature | 0 | 9 |
-| [heiman.hm_636thv_ac_m](../devices/heiman/hm_636thv_ac_m.cpp) | battery, humidity, low_battery, temperature | 0 | 13 |
-| [heiman.hm_722esy_e_plus](../devices/heiman/hm_722esy_e_plus.cpp) | battery, low_battery, temperature | 0 | 11 |
-| [heiman.hs15a_m](../devices/heiman/hs15a_m.cpp) | battery, low_battery, tamper | 0 | 5 |
-| [heiman.hs1ca_e](../devices/heiman/hs1ca_e.cpp) | battery, low_battery, tamper, voltage | 0 | 3 |
-| [heiman.hs1ca_e_plus](../devices/heiman/hs1ca_e_plus.cpp) | battery, low_battery, temperature | 0 | 11 |
-| [heiman.hs1ca_m](../devices/heiman/hs1ca_m.cpp) | battery, low_battery, tamper, voltage | 0 | 3 |
-| [heiman.hs1cg](../devices/heiman/hs1cg.cpp) | low_battery, tamper | 0 | 1 |
-| [heiman.hs1cg_e](../devices/heiman/hs1cg_e.cpp) | low_battery, tamper | 0 | 1 |
+| [heiman.hm_5ha_e](../devices/heiman/hm_5ha_e.cpp) | alarm, battery, low_battery, tamper, temperature, test | 0 | 9 |
+| [heiman.hm_636thv_ac_m](../devices/heiman/hm_636thv_ac_m.cpp) | battery, humidity, low_battery, smoke, temperature, test | 0 | 13 |
+| [heiman.hm_722esy_e_plus](../devices/heiman/hm_722esy_e_plus.cpp) | battery, carbon_monoxide, low_battery, temperature, test | 0 | 11 |
+| [heiman.hs15a_m](../devices/heiman/hs15a_m.cpp) | battery, low_battery, smoke, tamper | 0 | 5 |
+| [heiman.hs1ca_e](../devices/heiman/hs1ca_e.cpp) | battery, carbon_monoxide, low_battery, tamper, voltage | 0 | 3 |
+| [heiman.hs1ca_e_plus](../devices/heiman/hs1ca_e_plus.cpp) | battery, carbon_monoxide, low_battery, temperature, test | 0 | 11 |
+| [heiman.hs1ca_m](../devices/heiman/hs1ca_m.cpp) | battery, carbon_monoxide, low_battery, tamper, voltage | 0 | 3 |
+| [heiman.hs1cg](../devices/heiman/hs1cg.cpp) | gas, low_battery, tamper | 0 | 1 |
+| [heiman.hs1cg_e](../devices/heiman/hs1cg_e.cpp) | gas, low_battery, tamper | 0 | 1 |
 | [heiman.hs1cg_e_3_0](../devices/heiman/hs1cg_e_3_0.cpp) | low_battery, tamper | 0 | 1 |
-| [heiman.hs1cg_h](../devices/heiman/hs1cg_h.cpp) | low_battery, tamper | 0 | 1 |
-| [heiman.hs1cg_m](../devices/heiman/hs1cg_m.cpp) | low_battery, tamper | 0 | 1 |
+| [heiman.hs1cg_h](../devices/heiman/hs1cg_h.cpp) | gas, low_battery, tamper | 0 | 1 |
+| [heiman.hs1cg_m](../devices/heiman/hs1cg_m.cpp) | gas, low_battery, tamper | 0 | 1 |
 | [heiman.hs1cg_m_0d336232](../devices/heiman/hs1cg_m_0d336232.cpp) | low_battery, tamper | 0 | 1 |
 | [heiman.hs1ds](../devices/heiman/hs1ds.cpp) | battery, contact, low_battery, tamper, voltage | 0 | 3 |
 | [heiman.hs1eb_hs1eb_e](../devices/heiman/hs1eb_hs1eb_e.cpp) | battery, voltage | 0 | 3 |
@@ -1442,12 +4001,12 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [heiman.hs1rc_n](../devices/heiman/hs1rc_n.cpp) | battery, voltage | 0 | 4 |
 | [heiman.hs1rgb](../devices/heiman/hs1rgb.cpp) | level, mired, switch | 0 | 6 |
 | [heiman.hs1rm_e](../devices/heiman/hs1rm_e.cpp) | switch | 0 | 8 |
-| [heiman.hs1sa_e](../devices/heiman/hs1sa_e.cpp) | battery, low_battery, tamper, voltage | 0 | 5 |
-| [heiman.hs1sa_e_lover](../devices/heiman/hs1sa_e_lover.cpp) | battery, low_battery | 0 | 7 |
+| [heiman.hs1sa_e](../devices/heiman/hs1sa_e.cpp) | battery, low_battery, smoke, tamper, test, voltage | 0 | 5 |
+| [heiman.hs1sa_e_lover](../devices/heiman/hs1sa_e_lover.cpp) | battery, low_battery, smoke, test | 0 | 7 |
 | [heiman.hs1sa_e_plus](../devices/heiman/hs1sa_e_plus.cpp) | battery, low_battery, smoke, tamper, temperature, test, voltage | 0 | 9 |
-| [heiman.hs1vs_ef](../devices/heiman/hs1vs_ef.cpp) | battery, low_battery, tamper, voltage | 0 | 3 |
-| [heiman.hs1vs_n](../devices/heiman/hs1vs_n.cpp) | battery, low_battery, tamper, voltage | 0 | 3 |
-| [heiman.hs1wl_hs3wl](../devices/heiman/hs1wl_hs3wl.cpp) | battery, low_battery, tamper, voltage | 0 | 3 |
+| [heiman.hs1vs_ef](../devices/heiman/hs1vs_ef.cpp) | battery, low_battery, tamper, vibration, voltage | 0 | 3 |
+| [heiman.hs1vs_n](../devices/heiman/hs1vs_n.cpp) | battery, low_battery, tamper, vibration, voltage | 0 | 3 |
+| [heiman.hs1wl_hs3wl](../devices/heiman/hs1wl_hs3wl.cpp) | battery, low_battery, tamper, voltage, water_leak | 0 | 3 |
 | [heiman.hs1zt](../devices/heiman/hs1zt.cpp) | switch | 0 | 2 |
 | [heiman.hs2aq_ef_3_0](../devices/heiman/hs2aq_ef_3_0.cpp) | battery, humidity, temperature | 0 | 12 |
 | [heiman.hs2aq_em](../devices/heiman/hs2aq_em.cpp) | battery, humidity, temperature, voltage | 0 | 12 |
@@ -1458,7 +4017,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [heiman.hs2nlv](../devices/heiman/hs2nlv.cpp) | humidity, level, mired, switch, temperature | 0 | 12 |
 | [heiman.hs2rnl](../devices/heiman/hs2rnl.cpp) | battery, switch, voltage | 0 | 4 |
 | [heiman.hs2sa_1](../devices/heiman/hs2sa_1.cpp) | - | 2 | 8 |
-| [heiman.hs2sa_ef_3_0](../devices/heiman/hs2sa_ef_3_0.cpp) | battery, low_battery, tamper, voltage | 0 | 5 |
+| [heiman.hs2sa_ef_3_0](../devices/heiman/hs2sa_ef_3_0.cpp) | battery, low_battery, smoke, tamper, test, voltage | 0 | 5 |
 | [heiman.hs2sk](../devices/heiman/hs2sk.cpp) | switch | 0 | 6 |
 | [heiman.hs2sk_nxp](../devices/heiman/hs2sk_nxp.cpp) | switch | 0 | 4 |
 | [heiman.hs2ss](../devices/heiman/hs2ss.cpp) | battery, voltage | 0 | 7 |
@@ -1473,27 +4032,27 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [heiman.hs2wds](../devices/heiman/hs2wds.cpp) | level, mired, switch | 0 | 6 |
 | [heiman.hs2wdsc_e](../devices/heiman/hs2wdsc_e.cpp) | action_off, action_on, action_stop, battery, voltage | 0 | 10 |
 | [heiman.hs2wdsr_e](../devices/heiman/hs2wdsr_e.cpp) | action_off, action_on, action_stop, battery, voltage | 0 | 9 |
-| [heiman.hs2wl](../devices/heiman/hs2wl.cpp) | battery, temperature | 0 | 7 |
+| [heiman.hs2wl](../devices/heiman/hs2wl.cpp) | battery, temperature, water_leak | 0 | 7 |
 | [heiman.hs3aq](../devices/heiman/hs3aq.cpp) | battery, humidity, temperature, voltage | 0 | 8 |
 | [heiman.hs3cg](../devices/heiman/hs3cg.cpp) | low_battery, tamper | 0 | 1 |
 | [heiman.hs3ds](../devices/heiman/hs3ds.cpp) | battery, contact, low_battery, tamper, voltage | 0 | 3 |
 | [heiman.hs3ht](../devices/heiman/hs3ht.cpp) | battery, humidity, temperature, voltage | 0 | 6 |
 | [heiman.hs3ms](../devices/heiman/hs3ms.cpp) | low_battery, motion, tamper | 0 | 1 |
-| [heiman.hs3sa_hs1sa](../devices/heiman/hs3sa_hs1sa.cpp) | battery, low_battery, tamper, voltage | 0 | 5 |
+| [heiman.hs3sa_hs1sa](../devices/heiman/hs3sa_hs1sa.cpp) | battery, low_battery, smoke, tamper, test, voltage | 0 | 5 |
 | [heiman.hs8ds_efa](../devices/heiman/hs8ds_efa.cpp) | battery, contact, contact_attribute, low_battery | 0 | 5 |
 | [heiman.hs8mis_ef1_3_0](../devices/heiman/hs8mis_ef1_3_0.cpp) | occupancy | 0 | 6 |
 | [heiman.hs8mls_ef1_3_0](../devices/heiman/hs8mls_ef1_3_0.cpp) | occupancy, switch | 0 | 8 |
 | [heiman.hs8os_ef1_3_0](../devices/heiman/hs8os_ef1_3_0.cpp) | occupancy | 0 | 6 |
 | [heiman.hs9ms_e](../devices/heiman/hs9ms_e.cpp) | battery, low_battery, motion, motion_attribute, tamper | 0 | 9 |
-| [heiman.hs_720es_zb](../devices/heiman/hs_720es_zb.cpp) | battery, low_battery, tamper | 0 | 5 |
-| [heiman.l1_e](../devices/heiman/l1_e.cpp) | battery, low_battery | 0 | 7 |
+| [heiman.hs_720es_zb](../devices/heiman/hs_720es_zb.cpp) | battery, carbon_monoxide, low_battery, tamper | 0 | 5 |
+| [heiman.l1_e](../devices/heiman/l1_e.cpp) | battery, low_battery, water_leak | 0 | 7 |
 | [heiman.m1p_e](../devices/heiman/m1p_e.cpp) | battery, humidity, occupancy, temperature | 0 | 12 |
 | [heiman.pir_tpv12](../devices/heiman/pir_tpv12.cpp) | battery, low_battery, motion, motion_attribute, tamper, voltage | 0 | 5 |
-| [heiman.s1_e](../devices/heiman/s1_e.cpp) | battery, humidity, low_battery, temperature | 0 | 11 |
-| [heiman.s1_m](../devices/heiman/s1_m.cpp) | battery, low_battery, temperature | 0 | 9 |
-| [heiman.s1_tl](../devices/heiman/s1_tl.cpp) | battery, humidity, low_battery, temperature | 0 | 11 |
-| [heiman.s1_tl_ai](../devices/heiman/s1_tl_ai.cpp) | battery, humidity, low_battery, temperature | 0 | 12 |
-| [heiman.s2_e_edge](../devices/heiman/s2_e_edge.cpp) | battery, low_battery, tamper, temperature | 0 | 9 |
+| [heiman.s1_e](../devices/heiman/s1_e.cpp) | battery, humidity, low_battery, smoke, temperature, test | 0 | 11 |
+| [heiman.s1_m](../devices/heiman/s1_m.cpp) | battery, low_battery, smoke, temperature, test | 0 | 9 |
+| [heiman.s1_tl](../devices/heiman/s1_tl.cpp) | battery, humidity, low_battery, smoke, temperature, test | 0 | 11 |
+| [heiman.s1_tl_ai](../devices/heiman/s1_tl_ai.cpp) | battery, humidity, low_battery, smoke, temperature, test | 0 | 12 |
+| [heiman.s2_e_edge](../devices/heiman/s2_e_edge.cpp) | battery, low_battery, smoke, tamper, temperature, test | 0 | 9 |
 | [heiman.sc6](../devices/heiman/sc6.cpp) | battery, humidity, low_battery, temperature | 0 | 17 |
 | [heimgard_technologies.hc_bpw4_1](../devices/heimgard_technologies/hc_bpw4_1.cpp) | action_stop, battery | 0 | 27 |
 | [heimgard_technologies.hc_iwdim_1](../devices/heimgard_technologies/hc_iwdim_1.cpp) | level, switch | 0 | 8 |
@@ -1504,7 +4063,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [heimgard_technologies.ht_mot_2](../devices/heimgard_technologies/ht_mot_2.cpp) | battery, low_battery, motion, motion_attribute, tamper, voltage | 0 | 5 |
 | [heimgard_technologies.ht_slm_2](../devices/heimgard_technologies/ht_slm_2.cpp) | battery, voltage | 0 | 6 |
 | [heimgard_technologies.ht_slm_3](../devices/heimgard_technologies/ht_slm_3.cpp) | battery, voltage | 0 | 6 |
-| [heimgard_technologies.ht_smo_2](../devices/heimgard_technologies/ht_smo_2.cpp) | battery, low_battery, tamper, voltage | 0 | 5 |
+| [heimgard_technologies.ht_smo_2](../devices/heimgard_technologies/ht_smo_2.cpp) | battery, low_battery, smoke, tamper, voltage | 0 | 5 |
 | [hej.glsk3zb_1711](../devices/hej/glsk3zb_1711.cpp) | switch | 0 | 2 |
 | [hej.glsk3zb_1712](../devices/hej/glsk3zb_1712.cpp) | switch | 0 | 2 |
 | [hej.glsk3zb_1713](../devices/hej/glsk3zb_1713.cpp) | switch | 0 | 2 |
@@ -1599,7 +4158,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [homcloud.hy_szlumpir](../devices/homcloud/hy_szlumpir.cpp) | - | 2 | 8 |
 | [homeseer.ds150zb](../devices/homeseer/ds150zb.cpp) | battery, contact, contact_attribute, low_battery | 0 | 5 |
 | [hommyn.ms_20_z](../devices/hommyn/ms_20_z.cpp) | battery, voltage | 0 | 3 |
-| [hommyn.ws_20_z](../devices/hommyn/ws_20_z.cpp) | low_battery, tamper | 0 | 1 |
+| [hommyn.ws_20_z](../devices/hommyn/ws_20_z.cpp) | low_battery, tamper, water_leak | 0 | 1 |
 | [homycloud.ept_a30z_gy_pl](../devices/homycloud/ept_a30z_gy_pl.cpp) | - | 5 | 8 |
 | [honyar.u2_86k11nd10_zd](../devices/honyar/u2_86k11nd10_zd.cpp) | switch | 0 | 2 |
 | [honyar.u2_86k21nd10_zd](../devices/honyar/u2_86k21nd10_zd.cpp) | switch | 0 | 2 |
@@ -1631,7 +4190,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [hzc_electric.d086_zg](../devices/hzc_electric/d086_zg.cpp) | level, switch | 0 | 4 |
 | [hzc_electric.d692_zg](../devices/hzc_electric/d692_zg.cpp) | level, switch | 0 | 8 |
 | [hzc_electric.s093th_zg](../devices/hzc_electric/s093th_zg.cpp) | humidity, temperature | 0 | 6 |
-| [hzc_electric.s900w_zg](../devices/hzc_electric/s900w_zg.cpp) | battery, low_battery, tamper, voltage | 0 | 3 |
+| [hzc_electric.s900w_zg](../devices/hzc_electric/s900w_zg.cpp) | battery, low_battery, tamper, voltage, water_leak | 0 | 3 |
 | [hzc_electric.s902m_zg](../devices/hzc_electric/s902m_zg.cpp) | battery, low_battery, motion, tamper, voltage | 0 | 5 |
 | [hzc_electric.t000r_zg](../devices/hzc_electric/t000r_zg.cpp) | battery, heating, local_temperature | 0 | 10 |
 | [ialarm.sp02_zb001](../devices/ialarm/sp02_zb001.cpp) | - | 2 | 8 |
@@ -1668,7 +4227,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [ikea.e1812](../devices/ikea/e1812.cpp) | action_stop, battery | 0 | 14 |
 | [ikea.e1836](../devices/ikea/e1836.cpp) | switch | 0 | 2 |
 | [ikea.e1841](../devices/ikea/e1841.cpp) | battery | 0 | 6 |
-| [ikea.e1842](../devices/ikea/e1842.cpp) | switch | 0 | 5 |
+| [ikea.e1842](../devices/ikea/e1842.cpp) | switch, water_leak | 0 | 5 |
 | [ikea.e1926](../devices/ikea/e1926.cpp) | battery, lift_inverse | 0 | 4 |
 | [ikea.e2001_e2002_e2313](../devices/ikea/e2001_e2002_e2313.cpp) | action_stop, battery | 0 | 17 |
 | [ikea.e2013](../devices/ikea/e2013.cpp) | battery, contact, contact_attribute, voltage | 0 | 6 |
@@ -1678,7 +4237,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [ikea.e2123](../devices/ikea/e2123.cpp) | battery, voltage | 0 | 15 |
 | [ikea.e2134](../devices/ikea/e2134.cpp) | battery, occupancy, voltage | 0 | 8 |
 | [ikea.e2201](../devices/ikea/e2201.cpp) | action_stop, battery, voltage | 0 | 14 |
-| [ikea.e2202](../devices/ikea/e2202.cpp) | battery, voltage | 0 | 5 |
+| [ikea.e2202](../devices/ikea/e2202.cpp) | battery, voltage, water_leak | 0 | 5 |
 | [ikea.e2213](../devices/ikea/e2213.cpp) | battery, voltage | 0 | 8 |
 | [ikea.e22x4](../devices/ikea/e22x4.cpp) | switch | 0 | 4 |
 | [ikea.e22xx](../devices/ikea/e22xx.cpp) | switch | 0 | 8 |
@@ -1805,7 +4364,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [immax.07115l](../devices/immax/07115l.cpp) | level, mired, switch | 0 | 6 |
 | [immax.07502l](../devices/immax/07502l.cpp) | battery, motion, tamper, voltage | 0 | 8 |
 | [immax.07504l](../devices/immax/07504l.cpp) | battery, voltage | 0 | 8 |
-| [immax.07505l](../devices/immax/07505l.cpp) | - | 10 | 8 |
+| [immax.07505l](../devices/immax/07505l.cpp) | - | 8 | 8 |
 | [immax.07519l](../devices/immax/07519l.cpp) | - | 1 | 8 |
 | [immax.07743l](../devices/immax/07743l.cpp) | level, mired, switch | 0 | 6 |
 | [immax.07752l](../devices/immax/07752l.cpp) | switch | 0 | 14 |
@@ -1813,8 +4372,9 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [immax.ts0502c](../devices/immax/ts0502c.cpp) | level, mired, switch | 0 | 6 |
 | [imou.zd1_en](../devices/imou/zd1_en.cpp) | battery, contact, contact_attribute, low_battery, tamper | 0 | 5 |
 | [imou.ze1_en](../devices/imou/ze1_en.cpp) | battery | 0 | 3 |
+| [imou.zga1_en](../devices/imou/zga1_en.cpp) | test | 0 | 3 |
 | [imou.zp1_en](../devices/imou/zp1_en.cpp) | battery | 0 | 5 |
-| [imou.zr1_en](../devices/imou/zr1_en.cpp) | battery, low_battery, tamper | 0 | 5 |
+| [imou.zr1_en](../devices/imou/zr1_en.cpp) | alarm, battery, low_battery, tamper | 0 | 5 |
 | [imou.ztm1_en](../devices/imou/ztm1_en.cpp) | battery, humidity, temperature | 0 | 6 |
 | [innr.ae_260](../devices/innr/ae_260.cpp) | level, switch | 0 | 4 |
 | [innr.ae_262](../devices/innr/ae_262.cpp) | level, switch | 0 | 4 |
@@ -1951,7 +4511,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [iotperfect.pf_pm02d_tyz](../devices/iotperfect/pf_pm02d_tyz.cpp) | - | 1 | 8 |
 | [iris.27087_03](../devices/iris/27087_03.cpp) | switch, voltage | 0 | 4 |
 | [iris.3210_l](../devices/iris/3210_l.cpp) | switch | 0 | 4 |
-| [iris.3315_l](../devices/iris/3315_l.cpp) | low_battery, tamper, temperature, voltage | 0 | 5 |
+| [iris.3315_l](../devices/iris/3315_l.cpp) | low_battery, tamper, temperature, voltage, water_leak | 0 | 5 |
 | [iris.3320_l](../devices/iris/3320_l.cpp) | contact, low_battery, tamper, temperature, voltage | 0 | 5 |
 | [iris.3326_l](../devices/iris/3326_l.cpp) | low_battery, tamper, temperature, voltage | 0 | 5 |
 | [iris.3450_l](../devices/iris/3450_l.cpp) | action_off, voltage | 0 | 5 |
@@ -2000,10 +4560,10 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [konke.kk_lp_q03d](../devices/konke/kk_lp_q03d.cpp) | switch | 0 | 2 |
 | [konke.kk_qd_y01w](../devices/konke/kk_qd_y01w.cpp) | level, mired, switch | 0 | 6 |
 | [konke.kk_tq_j01w](../devices/konke/kk_tq_j01w.cpp) | voltage | 0 | 3 |
-| [konke.kk_wa_j01w](../devices/konke/kk_wa_j01w.cpp) | battery, low_battery, tamper, voltage | 0 | 3 |
-| [konke.kk_wa_j01w_2020](../devices/konke/kk_wa_j01w_2020.cpp) | low_battery, tamper, voltage | 0 | 3 |
-| [konke.lh07321](../devices/konke/lh07321.cpp) | low_battery, tamper | 0 | 1 |
-| [konke.tw_s1](../devices/konke/tw_s1.cpp) | low_battery, tamper | 0 | 3 |
+| [konke.kk_wa_j01w](../devices/konke/kk_wa_j01w.cpp) | battery, low_battery, tamper, voltage, water_leak | 0 | 3 |
+| [konke.kk_wa_j01w_2020](../devices/konke/kk_wa_j01w_2020.cpp) | low_battery, tamper, voltage, water_leak | 0 | 3 |
+| [konke.lh07321](../devices/konke/lh07321.cpp) | low_battery, tamper, water_leak | 0 | 1 |
+| [konke.tw_s1](../devices/konke/tw_s1.cpp) | low_battery, smoke, tamper | 0 | 3 |
 | [ksentry_electronics.ks_sm001](../devices/ksentry_electronics/ks_sm001.cpp) | switch | 0 | 2 |
 | [kurvia.zb_cl01](../devices/kurvia/zb_cl01.cpp) | level, mired, switch | 0 | 6 |
 | [kwikset.66492_001](../devices/kwikset/66492_001.cpp) | battery, voltage | 0 | 5 |
@@ -2170,7 +4730,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [lifecontrol.mclh_03](../devices/lifecontrol/mclh_03.cpp) | switch | 0 | 6 |
 | [lifecontrol.mclh_04](../devices/lifecontrol/mclh_04.cpp) | battery_full, contact, contact_attribute, low_battery, tamper | 0 | 5 |
 | [lifecontrol.mclh_05](../devices/lifecontrol/mclh_05.cpp) | battery_full, low_battery, motion, motion_attribute, tamper | 0 | 5 |
-| [lifecontrol.mclh_07](../devices/lifecontrol/mclh_07.cpp) | battery_full, low_battery, tamper | 0 | 5 |
+| [lifecontrol.mclh_07](../devices/lifecontrol/mclh_07.cpp) | battery_full, low_battery, tamper, water_leak | 0 | 5 |
 | [lifecontrol.mclh_08](../devices/lifecontrol/mclh_08.cpp) | battery_full, temperature | 0 | 4 |
 | [light_solutions.200106v3](../devices/light_solutions/200106v3.cpp) | switch | 0 | 2 |
 | [light_solutions.200403v2_b](../devices/light_solutions/200403v2_b.cpp) | level, switch | 0 | 4 |
@@ -2205,7 +4765,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [lincukoo.szt06](../devices/lincukoo/szt06.cpp) | battery, humidity, temperature, voltage | 0 | 6 |
 | [lincukoo.szw08](../devices/lincukoo/szw08.cpp) | - | 1 | 8 |
 | [lincukoo.w04_z10t](../devices/lincukoo/w04_z10t.cpp) | - | 1 | 8 |
-| [linkind.ls21001](../devices/linkind/ls21001.cpp) | battery, low_battery, tamper, voltage | 0 | 3 |
+| [linkind.ls21001](../devices/linkind/ls21001.cpp) | battery, low_battery, tamper, voltage, water_leak | 0 | 3 |
 | [linkind.zl00030014](../devices/linkind/zl00030014.cpp) | level, mired, switch | 0 | 6 |
 | [linkind.zl100010008](../devices/linkind/zl100010008.cpp) | level, switch | 0 | 4 |
 | [linkind.zl1000100_cct_us_v1a02](../devices/linkind/zl1000100_cct_us_v1a02.cpp) | level, mired, switch | 0 | 6 |
@@ -2393,11 +4953,11 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [multir.mir_ir100](../devices/multir/mir_ir100.cpp) | battery, low_battery, motion, motion_attribute, tamper | 0 | 7 |
 | [multir.mir_mc100](../devices/multir/mir_mc100.cpp) | battery, contact, contact_attribute, low_battery, tamper | 0 | 5 |
 | [multir.mir_sm100_e](../devices/multir/mir_sm100_e.cpp) | battery, low_battery, tamper | 0 | 5 |
-| [multir.mir_sm200](../devices/multir/mir_sm200.cpp) | battery, low_battery, tamper | 0 | 5 |
+| [multir.mir_sm200](../devices/multir/mir_sm200.cpp) | battery, low_battery, smoke, tamper | 0 | 5 |
 | [multir.mir_so100](../devices/multir/mir_so100.cpp) | battery | 0 | 3 |
-| [multir.mir_sr100](../devices/multir/mir_sr100.cpp) | switch, tamper | 0 | 5 |
+| [multir.mir_sr100](../devices/multir/mir_sr100.cpp) | alarm, switch, tamper | 0 | 5 |
 | [multir.mir_te600](../devices/multir/mir_te600.cpp) | battery, humidity, temperature | 0 | 6 |
-| [multir.mir_wa100](../devices/multir/mir_wa100.cpp) | battery, low_battery | 0 | 5 |
+| [multir.mir_wa100](../devices/multir/mir_wa100.cpp) | battery, low_battery, water_leak | 0 | 5 |
 | [mumubiz.tyzgth1ch_d1rf](../devices/mumubiz/tyzgth1ch_d1rf.cpp) | switch | 0 | 10 |
 | [mumubiz.tyzgth4ch_d1rf](../devices/mumubiz/tyzgth4ch_d1rf.cpp) | switch | 0 | 14 |
 | [mysmarthouse.msh_airqmon](../devices/mysmarthouse/msh_airqmon.cpp) | temperature | 0 | 8 |
@@ -2448,7 +5008,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [namron.4512761](../devices/namron/4512761.cpp) | switch | 0 | 6 |
 | [namron.4512762](../devices/namron/4512762.cpp) | battery, contact, contact_attribute, voltage | 0 | 5 |
 | [namron.4512763](../devices/namron/4512763.cpp) | battery, motion, motion_attribute, tamper, voltage | 0 | 5 |
-| [namron.4512764](../devices/namron/4512764.cpp) | battery, low_battery | 0 | 5 |
+| [namron.4512764](../devices/namron/4512764.cpp) | battery, low_battery, water_leak | 0 | 5 |
 | [namron.4512765](../devices/namron/4512765.cpp) | battery, humidity, temperature | 0 | 6 |
 | [namron.4512766](../devices/namron/4512766.cpp) | switch | 0 | 6 |
 | [namron.4512767](../devices/namron/4512767.cpp) | switch | 0 | 8 |
@@ -2569,7 +5129,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [nue_3a.hgzb_04d_hgzb_4d_uk](../devices/nue_3a/hgzb_04d_hgzb_4d_uk.cpp) | level, switch | 0 | 4 |
 | [nue_3a.hgzb_06a](../devices/nue_3a/hgzb_06a.cpp) | level, mired, switch | 0 | 6 |
 | [nue_3a.hgzb_13a](../devices/nue_3a/hgzb_13a.cpp) | contact, low_battery, tamper | 0 | 1 |
-| [nue_3a.hgzb_14a](../devices/nue_3a/hgzb_14a.cpp) | battery, low_battery, tamper, voltage | 0 | 3 |
+| [nue_3a.hgzb_14a](../devices/nue_3a/hgzb_14a.cpp) | battery, low_battery, tamper, voltage, water_leak | 0 | 3 |
 | [nue_3a.hgzb_20_uk](../devices/nue_3a/hgzb_20_uk.cpp) | switch | 0 | 2 |
 | [nue_3a.hgzb_20a](../devices/nue_3a/hgzb_20a.cpp) | switch | 0 | 2 |
 | [nue_3a.hgzb_41](../devices/nue_3a/hgzb_41.cpp) | switch | 0 | 2 |
@@ -2641,8 +5201,8 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [orvibo.st20](../devices/orvibo/st20.cpp) | humidity, temperature, voltage | 0 | 6 |
 | [orvibo.st21](../devices/orvibo/st21.cpp) | humidity, temperature, voltage | 0 | 6 |
 | [orvibo.st30](../devices/orvibo/st30.cpp) | battery, humidity, temperature | 0 | 6 |
-| [orvibo.sw21](../devices/orvibo/sw21.cpp) | low_battery, tamper | 0 | 1 |
-| [orvibo.sw30](../devices/orvibo/sw30.cpp) | low_battery, tamper | 0 | 1 |
+| [orvibo.sw21](../devices/orvibo/sw21.cpp) | low_battery, tamper, water_leak | 0 | 1 |
+| [orvibo.sw30](../devices/orvibo/sw30.cpp) | low_battery, tamper, water_leak | 0 | 1 |
 | [orvibo.t18w3z](../devices/orvibo/t18w3z.cpp) | switch | 0 | 3 |
 | [orvibo.t21w1z](../devices/orvibo/t21w1z.cpp) | switch | 0 | 3 |
 | [orvibo.t21w2z](../devices/orvibo/t21w2z.cpp) | switch | 0 | 3 |
@@ -2707,7 +5267,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [osram.ac16381](../devices/osram/ac16381.cpp) | level, mired, switch | 0 | 6 |
 | [osram.st8au_con](../devices/osram/st8au_con.cpp) | level, switch | 0 | 4 |
 | [ouellet.oth3600_ga_zb](../devices/ouellet/oth3600_ga_zb.cpp) | heating, local_temperature, temperature | 0 | 12 |
-| [oujiabao.cr701_yz](../devices/oujiabao/cr701_yz.cpp) | low_battery, tamper | 0 | 1 |
+| [oujiabao.cr701_yz](../devices/oujiabao/cr701_yz.cpp) | carbon_monoxide, low_battery, tamper | 0 | 1 |
 | [ourtop.atms10013z3](../devices/ourtop/atms10013z3.cpp) | - | 4 | 8 |
 | [owon.ac201](../devices/owon/ac201.cpp) | heating, local_temperature | 0 | 4 |
 | [owon.ac221](../devices/owon/ac221.cpp) | heating, local_temperature | 0 | 7 |
@@ -2726,7 +5286,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [owon.spm915](../devices/owon/spm915.cpp) | battery, contact, contact_attribute, low_battery, tamper | 0 | 5 |
 | [owon.ths317](../devices/owon/ths317.cpp) | battery, humidity, temperature, voltage | 0 | 6 |
 | [owon.ths317_et](../devices/owon/ths317_et.cpp) | battery, temperature, voltage | 0 | 4 |
-| [owon.wls316](../devices/owon/wls316.cpp) | low_battery | 0 | 3 |
+| [owon.wls316](../devices/owon/wls316.cpp) | low_battery, water_leak | 0 | 3 |
 | [owon.wsp402](../devices/owon/wsp402.cpp) | switch | 0 | 4 |
 | [owon.wsp403](../devices/owon/wsp403.cpp) | switch | 0 | 4 |
 | [owon.wsp404](../devices/owon/wsp404.cpp) | switch | 0 | 4 |
@@ -2793,12 +5353,12 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [paulmann.cct_i](../devices/paulmann/cct_i.cpp) | level, mired, switch | 0 | 6 |
 | [paulmann.paulmann_cct_light_2200_6500k](../devices/paulmann/paulmann_cct_light_2200_6500k.cpp) | level, mired, switch | 0 | 6 |
 | [peq.3300_p](../devices/peq/3300_p.cpp) | contact, low_battery, tamper, temperature, voltage | 0 | 5 |
-| [perenio.pecls01](../devices/perenio/pecls01.cpp) | battery, low_battery, tamper, voltage | 0 | 3 |
+| [perenio.pecls01](../devices/perenio/pecls01.cpp) | battery, low_battery, tamper, voltage, water_leak | 0 | 3 |
 | [perenio.pecms01](../devices/perenio/pecms01.cpp) | battery, low_battery, motion, tamper, voltage | 0 | 3 |
 | [perenio.pecws01](../devices/perenio/pecws01.cpp) | battery, contact, contact_attribute, low_battery, tamper, voltage | 0 | 5 |
 | [perenio.pehpl0x](../devices/perenio/pehpl0x.cpp) | switch | 0 | 6 |
 | [perenio.pehwe20](../devices/perenio/pehwe20.cpp) | switch | 0 | 6 |
-| [philio.pat04_a](../devices/philio/pat04_a.cpp) | battery, low_battery, tamper | 0 | 5 |
+| [philio.pat04_a](../devices/philio/pat04_a.cpp) | battery, low_battery, tamper, water_leak | 0 | 5 |
 | [philips.046677476816](../devices/philips/046677476816.cpp) | level, switch | 0 | 6 |
 | [philips.046677551780](../devices/philips/046677551780.cpp) | level, switch | 0 | 6 |
 | [philips.046677562229](../devices/philips/046677562229.cpp) | level, switch | 0 | 6 |
@@ -3479,7 +6039,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [qingping.cgg1](../devices/qingping/cgg1.cpp) | battery, humidity, temperature, voltage | 0 | 8 |
 | [qmotion.hdm40pv620](../devices/qmotion/hdm40pv620.cpp) | battery, lift_inverse, voltage | 0 | 6 |
 | [qmotion.qzr_zig2400](../devices/qmotion/qzr_zig2400.cpp) | lift_inverse | 0 | 4 |
-| [quirky.poflw_wh02](../devices/quirky/poflw_wh02.cpp) | low_battery | 0 | 3 |
+| [quirky.poflw_wh02](../devices/quirky/poflw_wh02.cpp) | low_battery, water_leak | 0 | 3 |
 | [quotra.b07cvl9szf](../devices/quotra/b07cvl9szf.cpp) | level, switch | 0 | 4 |
 | [quotra.b07jhl6drv](../devices/quotra/b07jhl6drv.cpp) | level, mired, switch | 0 | 6 |
 | [rademacher.35104001](../devices/rademacher/35104001.cpp) | level, mired, switch | 0 | 6 |
@@ -3547,7 +6107,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [salus_controls.sr600](../devices/salus_controls/sr600.cpp) | switch | 0 | 2 |
 | [salus_controls.sw600](../devices/salus_controls/sw600.cpp) | contact, low_battery, tamper | 0 | 1 |
 | [salus_controls.sx885zb](../devices/salus_controls/sx885zb.cpp) | switch | 0 | 4 |
-| [salus_controls.wls600](../devices/salus_controls/wls600.cpp) | low_battery, tamper | 0 | 1 |
+| [salus_controls.wls600](../devices/salus_controls/wls600.cpp) | low_battery, tamper, water_leak | 0 | 1 |
 | [samotech.sm308](../devices/samotech/sm308.cpp) | switch | 0 | 2 |
 | [samotech.sm308_2ch](../devices/samotech/sm308_2ch.cpp) | switch | 0 | 6 |
 | [samotech.sm308_s](../devices/samotech/sm308_s.cpp) | switch | 0 | 4 |
@@ -3565,7 +6125,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [sber.sbdv_00030](../devices/sber/sbdv_00030.cpp) | battery, contact, contact_attribute, low_battery, tamper, voltage | 0 | 7 |
 | [sber.sbdv_00032](../devices/sber/sbdv_00032.cpp) | battery | 0 | 3 |
 | [sber.sbdv_00079](../devices/sber/sbdv_00079.cpp) | battery, humidity, temperature, voltage | 0 | 6 |
-| [sber.sbdv_00154](../devices/sber/sbdv_00154.cpp) | battery, low_battery | 0 | 7 |
+| [sber.sbdv_00154](../devices/sber/sbdv_00154.cpp) | battery, low_battery, water_leak | 0 | 7 |
 | [sber.sbdv_00196](../devices/sber/sbdv_00196.cpp) | switch | 0 | 10 |
 | [sber.sbdv_00197](../devices/sber/sbdv_00197.cpp) | switch | 0 | 10 |
 | [sber.sbdv_00199](../devices/sber/sbdv_00199.cpp) | lift_inverse, switch | 0 | 11 |
@@ -3592,7 +6152,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [schneider_electric.cct5011_0001_cct5011_0002_meg5011_0001](../devices/schneider_electric/cct5011_0001_cct5011_0002_meg5011_0001.cpp) | switch | 0 | 2 |
 | [schneider_electric.cct5015_0001](../devices/schneider_electric/cct5015_0001.cpp) | lift | 0 | 2 |
 | [schneider_electric.cct591011_as](../devices/schneider_electric/cct591011_as.cpp) | contact, contact_attribute, low_battery, tamper | 0 | 3 |
-| [schneider_electric.cct592011](../devices/schneider_electric/cct592011.cpp) | low_battery, tamper | 0 | 1 |
+| [schneider_electric.cct592011](../devices/schneider_electric/cct592011.cpp) | low_battery, tamper, water_leak | 0 | 1 |
 | [schneider_electric.cct595011](../devices/schneider_electric/cct595011.cpp) | battery, low_battery | 0 | 7 |
 | [schneider_electric.cct711119](../devices/schneider_electric/cct711119.cpp) | switch | 0 | 6 |
 | [schneider_electric.cctfr6000](../devices/schneider_electric/cctfr6000.cpp) | switch | 0 | 4 |
@@ -3638,7 +6198,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [schneider_electric.u202dst600zb](../devices/schneider_electric/u202dst600zb.cpp) | level, switch | 0 | 4 |
 | [schneider_electric.u202sry2kwzb](../devices/schneider_electric/u202sry2kwzb.cpp) | switch | 0 | 2 |
 | [schneider_electric.w564100](../devices/schneider_electric/w564100.cpp) | action_stop, switch, temperature | 0 | 21 |
-| [schneider_electric.w599001](../devices/schneider_electric/w599001.cpp) | battery, low_battery, tamper, temperature, voltage | 0 | 7 |
+| [schneider_electric.w599001](../devices/schneider_electric/w599001.cpp) | battery, low_battery, smoke, tamper, temperature, test, voltage | 0 | 7 |
 | [schneider_electric.wde002334](../devices/schneider_electric/wde002334.cpp) | level, switch | 0 | 6 |
 | [schneider_electric.wde002386](../devices/schneider_electric/wde002386.cpp) | level, switch | 0 | 8 |
 | [schneider_electric.wde002497](../devices/schneider_electric/wde002497.cpp) | heating, local_temperature | 0 | 10 |
@@ -3697,7 +6257,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [sercomm.sz_esw02](../devices/sercomm/sz_esw02.cpp) | switch | 0 | 4 |
 | [sercomm.sz_esw02n_cz3](../devices/sercomm/sz_esw02n_cz3.cpp) | switch | 0 | 4 |
 | [sercomm.sz_pir04n](../devices/sercomm/sz_pir04n.cpp) | low_battery, motion, tamper, temperature, voltage | 0 | 7 |
-| [sercomm.sz_wtd03](../devices/sercomm/sz_wtd03.cpp) | battery, low_battery, tamper, voltage | 0 | 3 |
+| [sercomm.sz_wtd03](../devices/sercomm/sz_wtd03.cpp) | battery, low_battery, tamper, voltage, water_leak | 0 | 3 |
 | [sercomm.xhs2_se](../devices/sercomm/xhs2_se.cpp) | contact, low_battery, tamper, temperature, voltage | 0 | 5 |
 | [shada.0190015](../devices/shada/0190015.cpp) | level, switch | 0 | 4 |
 | [shade_control.mc_02](../devices/shade_control/mc_02.cpp) | battery, lift_inverse, voltage | 0 | 4 |
@@ -3707,7 +6267,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [shelly.s4em_002cxceu](../devices/shelly/s4em_002cxceu.cpp) | switch | 0 | 8 |
 | [shelly.s4pl_00116us](../devices/shelly/s4pl_00116us.cpp) | switch | 0 | 8 |
 | [shelly.s4pl_00416eu](../devices/shelly/s4pl_00416eu.cpp) | switch | 0 | 8 |
-| [shelly.s4sn_0071a](../devices/shelly/s4sn_0071a.cpp) | battery, low_battery, tamper | 0 | 5 |
+| [shelly.s4sn_0071a](../devices/shelly/s4sn_0071a.cpp) | battery, low_battery, tamper, water_leak | 0 | 5 |
 | [shelly.s4sn_0u61x](../devices/shelly/s4sn_0u61x.cpp) | occupancy | 0 | 6 |
 | [shelly.s4sw_001p8eu](../devices/shelly/s4sw_001p8eu.cpp) | switch | 0 | 14 |
 | [shelly.s4sw_001x8eu](../devices/shelly/s4sw_001x8eu.cpp) | switch | 0 | 10 |
@@ -3744,7 +6304,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [shinasystem.dlm_300z](../devices/shinasystem/dlm_300z.cpp) | battery, voltage | 0 | 7 |
 | [shinasystem.dms_300zb](../devices/shinasystem/dms_300zb.cpp) | voltage | 0 | 5 |
 | [shinasystem.dsm_300zb](../devices/shinasystem/dsm_300zb.cpp) | contact, low_battery, tamper, voltage | 0 | 3 |
-| [shinasystem.fam_300z](../devices/shinasystem/fam_300z.cpp) | battery | 0 | 5 |
+| [shinasystem.fam_300z](../devices/shinasystem/fam_300z.cpp) | battery, smoke | 0 | 5 |
 | [shinasystem.gcm_300z](../devices/shinasystem/gcm_300z.cpp) | battery, voltage | 0 | 4 |
 | [shinasystem.hpm_300_wz](../devices/shinasystem/hpm_300_wz.cpp) | occupancy | 0 | 2 |
 | [shinasystem.hqm_300z](../devices/shinasystem/hqm_300z.cpp) | battery, heating, humidity, local_temperature | 0 | 8 |
@@ -3801,7 +6361,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [sinop.hp6000zb](../devices/sinop/hp6000zb.cpp) | heating, local_temperature | 0 | 8 |
 | [sinop.lm4110zb](../devices/sinop/lm4110zb.cpp) | battery, temperature, voltage | 0 | 6 |
 | [sinop.rm3250zb](../devices/sinop/rm3250zb.cpp) | switch | 0 | 6 |
-| [sinop.rm3500zb](../devices/sinop/rm3500zb.cpp) | switch, tamper, temperature | 0 | 13 |
+| [sinop.rm3500zb](../devices/sinop/rm3500zb.cpp) | switch, tamper, temperature, water_leak | 0 | 13 |
 | [sinop.sp2600zb](../devices/sinop/sp2600zb.cpp) | switch | 0 | 6 |
 | [sinop.sp2610zb](../devices/sinop/sp2610zb.cpp) | switch | 0 | 6 |
 | [sinop.sw2500zb](../devices/sinop/sw2500zb.cpp) | switch | 0 | 6 |
@@ -3815,9 +6375,9 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [sinop.va4200wz](../devices/sinop/va4200wz.cpp) | battery, voltage | 0 | 6 |
 | [sinop.va4201wz](../devices/sinop/va4201wz.cpp) | battery, voltage | 0 | 6 |
 | [sinop.va4220zb](../devices/sinop/va4220zb.cpp) | voltage | 0 | 9 |
-| [sinop.wl4200](../devices/sinop/wl4200.cpp) | battery, low_battery, tamper, temperature, voltage | 0 | 5 |
-| [sinop.wl4200s](../devices/sinop/wl4200s.cpp) | battery, low_battery, tamper, temperature, voltage | 0 | 5 |
-| [sinop.wl4210](../devices/sinop/wl4210.cpp) | battery, low_battery, tamper, temperature, voltage | 0 | 5 |
+| [sinop.wl4200](../devices/sinop/wl4200.cpp) | battery, low_battery, tamper, temperature, voltage, water_leak | 0 | 5 |
+| [sinop.wl4200s](../devices/sinop/wl4200s.cpp) | battery, low_battery, tamper, temperature, voltage, water_leak | 0 | 5 |
+| [sinop.wl4210](../devices/sinop/wl4210.cpp) | battery, low_battery, tamper, temperature, voltage, water_leak | 0 | 5 |
 | [skydance.wzs2](../devices/skydance/wzs2.cpp) | level, mired, switch | 0 | 6 |
 | [skydance.wzs5](../devices/skydance/wzs5.cpp) | level, mired, switch | 0 | 6 |
 | [slacky_diy.airq_monitor_s01](../devices/slacky_diy/airq_monitor_s01.cpp) | humidity, level, pressure, temperature | 0 | 20 |
@@ -3830,7 +6390,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [slacky_diy.rcs_st16_z_sld](../devices/slacky_diy/rcs_st16_z_sld.cpp) | switch | 0 | 6 |
 | [slacky_diy.router_zg_807z_sld](../devices/slacky_diy/router_zg_807z_sld.cpp) | battery, voltage | 0 | 8 |
 | [slacky_diy.slacky_diy_co2_sensor_r02](../devices/slacky_diy/slacky_diy_co2_sensor_r02.cpp) | humidity, temperature | 0 | 10 |
-| [slacky_diy.smoke_sensor_tlsr8258](../devices/slacky_diy/smoke_sensor_tlsr8258.cpp) | battery, low_battery, tamper, voltage | 0 | 11 |
+| [slacky_diy.smoke_sensor_tlsr8258](../devices/slacky_diy/smoke_sensor_tlsr8258.cpp) | battery, low_battery, smoke, tamper, voltage | 0 | 11 |
 | [slacky_diy.therm_slacky_diy_r01](../devices/slacky_diy/therm_slacky_diy_r01.cpp) | heating, humidity, level, local_temperature | 0 | 12 |
 | [slacky_diy.therm_slacky_diy_r02](../devices/slacky_diy/therm_slacky_diy_r02.cpp) | heating, humidity, level, local_temperature | 0 | 12 |
 | [slacky_diy.therm_slacky_diy_r03](../devices/slacky_diy/therm_slacky_diy_r03.cpp) | heating, humidity, level, local_temperature | 0 | 12 |
@@ -3856,7 +6416,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [slacky_diy.ts0203_z_sld](../devices/slacky_diy/ts0203_z_sld.cpp) | battery, contact, contact_attribute, voltage | 0 | 9 |
 | [slacky_diy.tsm1_sld](../devices/slacky_diy/tsm1_sld.cpp) | action_stop, switch | 0 | 22 |
 | [slacky_diy.watermeter_tlsr8258](../devices/slacky_diy/watermeter_tlsr8258.cpp) | battery, voltage | 0 | 9 |
-| [slacky_diy.zg_222za_z_sld](../devices/slacky_diy/zg_222za_z_sld.cpp) | battery, low_battery, voltage | 0 | 11 |
+| [slacky_diy.zg_222za_z_sld](../devices/slacky_diy/zg_222za_z_sld.cpp) | battery, low_battery, voltage, water_leak | 0 | 11 |
 | [slc.s32052](../devices/slc/s32052.cpp) | level, mired, switch | 0 | 6 |
 | [slv.1001248](../devices/slv/1001248.cpp) | level, mired, switch | 0 | 6 |
 | [slv.1001923](../devices/slv/1001923.cpp) | level, mired, switch | 0 | 6 |
@@ -3868,8 +6428,8 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [smabit_bitron_video.av2010_21b](../devices/smabit_bitron_video/av2010_21b.cpp) | contact, low_battery, tamper | 0 | 1 |
 | [smabit_bitron_video.av2010_21c](../devices/smabit_bitron_video/av2010_21c.cpp) | contact, low_battery, tamper | 0 | 1 |
 | [smabit_bitron_video.av2010_23](../devices/smabit_bitron_video/av2010_23.cpp) | action_off, action_on, low_battery, tamper | 0 | 7 |
-| [smabit_bitron_video.av2010_24](../devices/smabit_bitron_video/av2010_24.cpp) | low_battery, tamper | 0 | 3 |
-| [smabit_bitron_video.av2010_24a](../devices/smabit_bitron_video/av2010_24a.cpp) | low_battery, tamper | 0 | 3 |
+| [smabit_bitron_video.av2010_24](../devices/smabit_bitron_video/av2010_24.cpp) | low_battery, smoke, tamper | 0 | 3 |
+| [smabit_bitron_video.av2010_24a](../devices/smabit_bitron_video/av2010_24a.cpp) | low_battery, smoke, tamper | 0 | 3 |
 | [smabit_bitron_video.av2010_25](../devices/smabit_bitron_video/av2010_25.cpp) | switch | 0 | 4 |
 | [smabit_bitron_video.av2010_26](../devices/smabit_bitron_video/av2010_26.cpp) | level, switch | 0 | 4 |
 | [smabit_bitron_video.av2010_28](../devices/smabit_bitron_video/av2010_28.cpp) | switch | 0 | 2 |
@@ -3877,7 +6437,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [smabit_bitron_video.av2010_29a](../devices/smabit_bitron_video/av2010_29a.cpp) | low_battery, tamper | 0 | 1 |
 | [smabit_bitron_video.av2010_32](../devices/smabit_bitron_video/av2010_32.cpp) | heating, local_temperature, voltage | 0 | 6 |
 | [smabit_bitron_video.av2010_33](../devices/smabit_bitron_video/av2010_33.cpp) | low_battery, tamper | 0 | 1 |
-| [smabit_bitron_video.av2010_37](../devices/smabit_bitron_video/av2010_37.cpp) | low_battery, tamper | 0 | 1 |
+| [smabit_bitron_video.av2010_37](../devices/smabit_bitron_video/av2010_37.cpp) | low_battery, tamper, water_leak | 0 | 1 |
 | [smarli.s_zb_1re1_r251](../devices/smarli/s_zb_1re1_r251.cpp) | switch | 0 | 11 |
 | [smarli.s_zb_cov1_r251](../devices/smarli/s_zb_cov1_r251.cpp) | lift | 0 | 6 |
 | [smarli.s_zb_pdm1_r251](../devices/smarli/s_zb_pdm1_r251.cpp) | level, switch | 0 | 10 |
@@ -3892,12 +6452,12 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [smartthings.3300_s](../devices/smartthings/3300_s.cpp) | contact, contact_attribute, low_battery, tamper, temperature, voltage | 0 | 7 |
 | [smartthings.3305_s](../devices/smartthings/3305_s.cpp) | low_battery, tamper, temperature, voltage | 0 | 5 |
 | [smartthings.3310_s](../devices/smartthings/3310_s.cpp) | temperature, voltage | 0 | 6 |
-| [smartthings.3315_g](../devices/smartthings/3315_g.cpp) | low_battery, tamper, temperature, voltage | 0 | 5 |
-| [smartthings.3315_s](../devices/smartthings/3315_s.cpp) | low_battery, tamper, temperature, voltage | 0 | 5 |
+| [smartthings.3315_g](../devices/smartthings/3315_g.cpp) | low_battery, tamper, temperature, voltage, water_leak | 0 | 5 |
+| [smartthings.3315_s](../devices/smartthings/3315_s.cpp) | low_battery, tamper, temperature, voltage, water_leak | 0 | 5 |
 | [smartthings.3321_s](../devices/smartthings/3321_s.cpp) | contact, contact_attribute, low_battery, tamper, temperature, voltage | 0 | 9 |
 | [smartthings.3325_s](../devices/smartthings/3325_s.cpp) | low_battery, tamper, temperature, voltage | 0 | 5 |
 | [smartthings.7za_a806st_q1r](../devices/smartthings/7za_a806st_q1r.cpp) | level, switch | 0 | 4 |
-| [smartthings.f_adt_wtr_1](../devices/smartthings/f_adt_wtr_1.cpp) | low_battery, tamper, temperature, voltage | 0 | 5 |
+| [smartthings.f_adt_wtr_1](../devices/smartthings/f_adt_wtr_1.cpp) | low_battery, tamper, temperature, voltage, water_leak | 0 | 5 |
 | [smartthings.f_app_uk_v2](../devices/smartthings/f_app_uk_v2.cpp) | switch | 0 | 4 |
 | [smartthings.f_mlt_us_2](../devices/smartthings/f_mlt_us_2.cpp) | contact, low_battery, tamper, temperature, voltage | 0 | 7 |
 | [smartthings.gp_lbu019bbawu](../devices/smartthings/gp_lbu019bbawu.cpp) | level, switch | 0 | 4 |
@@ -3906,16 +6466,16 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [smartthings.im6001_mpp01](../devices/smartthings/im6001_mpp01.cpp) | battery, contact, low_battery, tamper, temperature, voltage | 0 | 7 |
 | [smartthings.im6001_mtp01](../devices/smartthings/im6001_mtp01.cpp) | low_battery, motion, tamper, temperature, voltage | 0 | 7 |
 | [smartthings.im6001_otp05](../devices/smartthings/im6001_otp05.cpp) | switch | 0 | 4 |
-| [smartthings.im6001_wlp01](../devices/smartthings/im6001_wlp01.cpp) | battery, low_battery, tamper, temperature, voltage | 0 | 6 |
+| [smartthings.im6001_wlp01](../devices/smartthings/im6001_wlp01.cpp) | battery, low_battery, tamper, temperature, voltage, water_leak | 0 | 6 |
 | [smartthings.sts_irm_250](../devices/smartthings/sts_irm_250.cpp) | low_battery, motion, tamper, temperature, voltage | 0 | 5 |
 | [smartthings.sts_irm_251](../devices/smartthings/sts_irm_251.cpp) | low_battery, motion, tamper, temperature, voltage | 0 | 5 |
 | [smartthings.sts_out_us_2](../devices/smartthings/sts_out_us_2.cpp) | switch | 0 | 4 |
 | [smartthings.sts_prs_251](../devices/smartthings/sts_prs_251.cpp) | voltage | 0 | 6 |
-| [smartthings.sts_wtr_250](../devices/smartthings/sts_wtr_250.cpp) | low_battery, tamper, temperature, voltage | 0 | 5 |
+| [smartthings.sts_wtr_250](../devices/smartthings/sts_wtr_250.cpp) | low_battery, tamper, temperature, voltage, water_leak | 0 | 5 |
 | [smartthings.stss_irm_001](../devices/smartthings/stss_irm_001.cpp) | low_battery, motion, tamper | 0 | 1 |
 | [smartthings.stss_mult_001](../devices/smartthings/stss_mult_001.cpp) | contact, low_battery, tamper | 0 | 1 |
 | [smartthings.stss_pres_001](../devices/smartthings/stss_pres_001.cpp) | battery, voltage | 0 | 3 |
-| [smartthings.wtr_uk_v2](../devices/smartthings/wtr_uk_v2.cpp) | low_battery, tamper, temperature, voltage | 0 | 5 |
+| [smartthings.wtr_uk_v2](../devices/smartthings/wtr_uk_v2.cpp) | low_battery, tamper, temperature, voltage, water_leak | 0 | 5 |
 | [smartwings.wm25l_z](../devices/smartwings/wm25l_z.cpp) | battery_full, lift, voltage | 0 | 4 |
 | [smlight.slzb_06m](../devices/smlight/slzb_06m.cpp) | switch | 0 | 4 |
 | [smtonoff.zxb3_125](../devices/smtonoff/zxb3_125.cpp) | - | 4 | 8 |
@@ -3974,7 +6534,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [sonoff.snzb_04](../devices/sonoff/snzb_04.cpp) | battery, contact, contact_attribute, low_battery, voltage | 0 | 5 |
 | [sonoff.snzb_04p](../devices/sonoff/snzb_04p.cpp) | battery, contact, contact_attribute, low_battery, voltage | 0 | 7 |
 | [sonoff.snzb_04pr2](../devices/sonoff/snzb_04pr2.cpp) | battery, contact, contact_attribute, low_battery, voltage | 0 | 7 |
-| [sonoff.snzb_05p](../devices/sonoff/snzb_05p.cpp) | battery, low_battery | 0 | 5 |
+| [sonoff.snzb_05p](../devices/sonoff/snzb_05p.cpp) | battery, low_battery, water_leak | 0 | 5 |
 | [sonoff.snzb_06p](../devices/sonoff/snzb_06p.cpp) | occupancy | 0 | 4 |
 | [sonoff.snzb_06p24](../devices/sonoff/snzb_06p24.cpp) | occupancy | 0 | 7 |
 | [sonoff.snzb_09p](../devices/sonoff/snzb_09p.cpp) | battery | 0 | 6 |
@@ -4138,7 +6698,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [tci.151570](../devices/tci/151570.cpp) | level, switch | 0 | 4 |
 | [tci.676_00301024955z](../devices/tci/676_00301024955z.cpp) | level, switch | 0 | 4 |
 | [tci.tci_mini_zll_i](../devices/tci/tci_mini_zll_i.cpp) | action_stop, level, switch | 0 | 16 |
-| [tcl.p2_wt](../devices/tcl/p2_wt.cpp) | battery, low_battery, tamper | 0 | 5 |
+| [tcl.p2_wt](../devices/tcl/p2_wt.cpp) | battery, low_battery, tamper, water_leak | 0 | 5 |
 | [tech.vnth_t2_v1](../devices/tech/vnth_t2_v1.cpp) | - | 13 | 8 |
 | [tech.vnth_t2_v2](../devices/tech/vnth_t2_v2.cpp) | - | 14 | 8 |
 | [technicolor.xhk1_tc](../devices/technicolor/xhk1_tc.cpp) | low_battery, tamper, temperature, voltage | 0 | 9 |
@@ -4207,10 +6767,10 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [third_reality.3rths0224z](../devices/third_reality/3rths0224z.cpp) | battery, humidity, temperature | 0 | 6 |
 | [third_reality.3rths0324z](../devices/third_reality/3rths0324z.cpp) | battery, humidity, temperature | 0 | 12 |
 | [third_reality.3rths24bz](../devices/third_reality/3rths24bz.cpp) | battery, humidity, temperature | 0 | 6 |
-| [third_reality.3rvs01031z](../devices/third_reality/3rvs01031z.cpp) | battery | 0 | 7 |
+| [third_reality.3rvs01031z](../devices/third_reality/3rvs01031z.cpp) | battery, vibration | 0 | 7 |
 | [third_reality.3rwk0148z](../devices/third_reality/3rwk0148z.cpp) | battery, switch, voltage | 0 | 9 |
-| [third_reality.3rws0218z](../devices/third_reality/3rws0218z.cpp) | battery | 0 | 5 |
-| [third_reality.3rws18bz](../devices/third_reality/3rws18bz.cpp) | battery, low_battery, switch | 0 | 9 |
+| [third_reality.3rws0218z](../devices/third_reality/3rws0218z.cpp) | battery, water_leak | 0 | 5 |
+| [third_reality.3rws18bz](../devices/third_reality/3rws18bz.cpp) | battery, low_battery, switch, water_leak | 0 | 9 |
 | [third_reality.trzb3](../devices/third_reality/trzb3.cpp) | battery, lift_inverse | 0 | 4 |
 | [third_reality_inc.3rre0194z](../devices/third_reality_inc/3rre0194z.cpp) | battery, switch | 0 | 4 |
 | [tis_control.bee_pir_1](../devices/tis_control/bee_pir_1.cpp) | battery, low_battery, motion, motion_attribute, tamper | 0 | 5 |
@@ -4230,8 +6790,8 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [trust.zled_rgb9](../devices/trust/zled_rgb9.cpp) | level, mired, switch | 0 | 6 |
 | [trust.zled_tune9](../devices/trust/zled_tune9.cpp) | level, mired, switch | 0 | 6 |
 | [trust.zpir_8000](../devices/trust/zpir_8000.cpp) | battery, low_battery, tamper, voltage | 0 | 3 |
-| [trust.zsdr_850](../devices/trust/zsdr_850.cpp) | battery, low_battery, tamper, voltage | 0 | 5 |
-| [trust.zwld_100](../devices/trust/zwld_100.cpp) | battery, low_battery, tamper, voltage | 0 | 3 |
+| [trust.zsdr_850](../devices/trust/zsdr_850.cpp) | battery, low_battery, smoke, tamper, voltage | 0 | 5 |
+| [trust.zwld_100](../devices/trust/zwld_100.cpp) | battery, low_battery, tamper, voltage, water_leak | 0 | 3 |
 | [trust.zyct_202](../devices/trust/zyct_202.cpp) | action_on, action_stop | 0 | 6 |
 | [tuya.07p4](../devices/tuya/07p4.cpp) | - | 20 | 9 |
 | [tuya.228wzh](../devices/tuya/228wzh.cpp) | - | 4 | 8 |
@@ -4415,11 +6975,11 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [tuya.ts0202_3](../devices/tuya/ts0202_3.cpp) | battery, low_battery, motion, motion_attribute, tamper, voltage | 0 | 15 |
 | [tuya.ts0203](../devices/tuya/ts0203.cpp) | contact, contact_attribute, low_battery, tamper, voltage | 0 | 5 |
 | [tuya.ts0203_1](../devices/tuya/ts0203_1.cpp) | battery, contact, contact_attribute, low_battery, tamper, voltage | 0 | 13 |
-| [tuya.ts0204](../devices/tuya/ts0204.cpp) | low_battery, tamper | 0 | 1 |
-| [tuya.ts0205](../devices/tuya/ts0205.cpp) | battery, tamper, voltage | 0 | 5 |
+| [tuya.ts0204](../devices/tuya/ts0204.cpp) | gas, low_battery, tamper | 0 | 1 |
+| [tuya.ts0205](../devices/tuya/ts0205.cpp) | battery, smoke, tamper, voltage | 0 | 5 |
 | [tuya.ts0207_water_leak_detector](../devices/tuya/ts0207_water_leak_detector.cpp) | battery, low_battery, tamper, voltage | 0 | 3 |
 | [tuya.ts020c](../devices/tuya/ts020c.cpp) | battery, low_battery, motion, tamper, voltage | 3 | 12 |
-| [tuya.ts0210](../devices/tuya/ts0210.cpp) | battery, voltage | 0 | 3 |
+| [tuya.ts0210](../devices/tuya/ts0210.cpp) | battery, vibration, voltage | 0 | 3 |
 | [tuya.ts0215a_remote](../devices/tuya/ts0215a_remote.cpp) | battery, voltage | 0 | 4 |
 | [tuya.ts0215a_sos](../devices/tuya/ts0215a_sos.cpp) | battery, voltage | 0 | 3 |
 | [tuya.ts0216](../devices/tuya/ts0216.cpp) | battery, voltage | 0 | 4 |
@@ -4684,7 +7244,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [vimar.14594](../devices/vimar/14594.cpp) | lift_inverse | 0 | 2 |
 | [vimar.14595_0](../devices/vimar/14595_0.cpp) | level, switch | 0 | 4 |
 | [vimar.remotecontrol_v1_0](../devices/vimar/remotecontrol_v1_0.cpp) | action_stop | 0 | 15 |
-| [visonic.gb_540](../devices/visonic/gb_540.cpp) | low_battery, tamper | 0 | 1 |
+| [visonic.gb_540](../devices/visonic/gb_540.cpp) | low_battery, tamper, vibration | 0 | 1 |
 | [visonic.mct_302_sma](../devices/visonic/mct_302_sma.cpp) | battery, contact, contact_attribute, low_battery, tamper, temperature | 0 | 7 |
 | [visonic.mct_340_e](../devices/visonic/mct_340_e.cpp) | contact, low_battery, tamper, temperature, voltage | 0 | 5 |
 | [visonic.mct_340_sma](../devices/visonic/mct_340_sma.cpp) | contact, low_battery, tamper, temperature, voltage | 0 | 5 |
@@ -4724,8 +7284,8 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [xenon_smart.x7633](../devices/xenon_smart/x7633.cpp) | - | 1 | 8 |
 | [xenon_smart.x7726](../devices/xenon_smart/x7726.cpp) | - | 1 | 8 |
 | [xiaomi.gzcgq01lm](../devices/xiaomi/gzcgq01lm.cpp) | voltage | 0 | 6 |
-| [xiaomi.jtqj_bf_01lm_bw](../devices/xiaomi/jtqj_bf_01lm_bw.cpp) | low_battery, tamper | 0 | 5 |
-| [xiaomi.jtyj_gd_01lm_bw](../devices/xiaomi/jtyj_gd_01lm_bw.cpp) | low_battery, tamper | 0 | 3 |
+| [xiaomi.jtqj_bf_01lm_bw](../devices/xiaomi/jtqj_bf_01lm_bw.cpp) | gas, low_battery, tamper | 0 | 5 |
+| [xiaomi.jtyj_gd_01lm_bw](../devices/xiaomi/jtyj_gd_01lm_bw.cpp) | low_battery, smoke, tamper | 0 | 3 |
 | [xiaomi.lywsd03mmc_z](../devices/xiaomi/lywsd03mmc_z.cpp) | battery, humidity, temperature, voltage | 0 | 8 |
 | [xiaomi.mjwsd06mmc](../devices/xiaomi/mjwsd06mmc.cpp) | battery, humidity, temperature, voltage | 0 | 8 |
 | [xiaomi.wsdcgq01lm](../devices/xiaomi/wsdcgq01lm.cpp) | humidity, temperature | 0 | 6 |
@@ -4767,7 +7327,7 @@ Counts describe compiled requests. Device acceptance requires a matching respons
 | [yale.yrm476](../devices/yale/yrm476.cpp) | battery | 0 | 8 |
 | [yandex.yndx_00518](../devices/yandex/yndx_00518.cpp) | battery, heating, local_temperature, switch, voltage | 0 | 10 |
 | [yandex.yndx_00526](../devices/yandex/yndx_00526.cpp) | battery, contact, contact_attribute, low_battery, voltage | 0 | 5 |
-| [yandex.yndx_00527](../devices/yandex/yndx_00527.cpp) | battery, low_battery, voltage | 0 | 5 |
+| [yandex.yndx_00527](../devices/yandex/yndx_00527.cpp) | battery, low_battery, voltage, water_leak | 0 | 5 |
 | [yandex.yndx_00528](../devices/yandex/yndx_00528.cpp) | battery, occupancy, voltage | 0 | 6 |
 | [yandex.yndx_00529](../devices/yandex/yndx_00529.cpp) | battery, humidity, pressure, temperature, voltage | 0 | 8 |
 | [yandex.yndx_00530](../devices/yandex/yndx_00530.cpp) | level, switch | 0 | 8 |

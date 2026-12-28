@@ -1,3 +1,7 @@
 ZB_DEVICE("Iris", "IL06_1")
 ZB_MODEL("1116-S")
-ZB_RULES(contact, low_battery, tamper, temperature, voltage)
+ZB_PROPERTY(contact, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

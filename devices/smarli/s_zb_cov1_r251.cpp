@@ -1,3 +1,3 @@
 ZB_DEVICE("smarli.", "S-ZB-COV1-R251")
 ZB_MODEL("S-ZB-COV1-R251")
-ZB_RULES(lift)
+ZB_PROPERTY(lift, State)

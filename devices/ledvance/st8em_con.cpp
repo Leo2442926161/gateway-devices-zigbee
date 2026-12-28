@@ -1,4 +1,5 @@
 ZB_DEVICE("LEDVANCE", "ST8EM-CON")
 ZB_MODEL("Connected Tube Value II")
 ZB_MODEL("TUBE_T8_CON_600_7.5W_840ZBV\u0000")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

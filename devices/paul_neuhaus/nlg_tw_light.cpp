@@ -1,4 +1,6 @@
 ZB_DEVICE("Paul Neuhaus", "NLG-TW light")
 ZB_MODEL("Neuhaus NLG-TW light")
 ZB_MODEL("NLG-TW light")
-ZB_RULES(level, mired, switch)
+ZB_PROPERTY(level, Get)
+ZB_PROPERTY(mired, Get)
+ZB_PROPERTY(switch, GetSet)

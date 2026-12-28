@@ -1,3 +1,4 @@
 ZB_DEVICE("Sunricher", "SR-ZG9101SAC-HP-CLN")
 ZB_MODEL("HK-SL-DIM-CLN")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

@@ -1,3 +1,5 @@
 ZB_DEVICE("Philips", "LP_CF_7904008_EU")
 ZB_MODEL("LEDtube T8 5FT V2.0")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, Set, 2, 254)
+ZB_PROPERTY(switch, Set)
+ZB_IDENTIFY()

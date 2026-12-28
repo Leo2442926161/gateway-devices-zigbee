@@ -1,3 +1,4 @@
 ZB_DEVICE("Kwikset", "99140-139")
 ZB_MODEL("SMARTCODE_CONVERT_GEN1_W3")
-ZB_RULES(battery, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(voltage, State)

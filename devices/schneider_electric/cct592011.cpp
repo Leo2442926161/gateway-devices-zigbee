@@ -1,3 +1,5 @@
 ZB_DEVICE("Schneider Electric", "CCT592011")
 ZB_MODEL("CCT592011_AS")
-ZB_RULES(low_battery, tamper)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(water_leak, State)

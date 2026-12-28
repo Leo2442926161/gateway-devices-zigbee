@@ -1,3 +1,5 @@
 ZB_DEVICE("Oujiabao", "CR701-YZ")
 ZB_MODEL("OJB-CR701-YZ")
-ZB_RULES(low_battery, tamper)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(carbon_monoxide, State)

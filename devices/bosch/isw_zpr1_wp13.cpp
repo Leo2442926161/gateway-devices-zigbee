@@ -1,3 +1,7 @@
 ZB_DEVICE("Bosch", "ISW-ZPR1-WP13")
 ZB_MODEL("ISW-ZPR1-WP13")
-ZB_RULES(low_battery, motion, tamper, temperature, voltage)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(motion, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

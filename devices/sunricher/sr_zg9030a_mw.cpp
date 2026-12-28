@@ -1,3 +1,5 @@
 ZB_DEVICE("Sunricher", "SR-ZG9030A-MW")
 ZB_MODEL("ZG9030A-MW")
-ZB_RULES(action_stop, level, switch)
+ZB_PROPERTY(action_stop, State)
+ZB_PROPERTY(level, State)
+ZB_PROPERTY(switch, State)

@@ -1,3 +1,5 @@
 ZB_DEVICE("Iluminize", "5144.21")
 ZB_MODEL("ZGRC-KEY-002")
-ZB_RULES(action_stop, battery)
+ZB_PROPERTY(action_stop, State)
+ZB_PROPERTY(battery, State)
+ZB_IDENTIFY()

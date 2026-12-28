@@ -1,4 +1,4 @@
 ZB_DEVICE("Sunricher", "SR-ZG9098A-Win")
 ZB_MODEL("ZG9098A-LightWin")
 ZB_MODEL("ZG9098A-Win")
-ZB_RULES(lift)
+ZB_PROPERTY(lift, State)

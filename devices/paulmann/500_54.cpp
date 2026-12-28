@@ -1,4 +1,7 @@
 ZB_DEVICE("Paulmann", "500.54")
 ZB_FINGERPRINT(R"fp({"modelID":"RGBW light ","manufacturerName":"Paulmann Licht GmbH ","softwareBuildID":"1218-0909","dateCode":"Jan 24 2019","priority":1})fp")
 ZB_FINGERPRINT(R"fp({"modelID":"RGBW light ","manufacturerName":"Paulmann Licht GmbH ","softwareBuildID":"1218-0909","dateCode":"20160712","priority":1})fp")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 370)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

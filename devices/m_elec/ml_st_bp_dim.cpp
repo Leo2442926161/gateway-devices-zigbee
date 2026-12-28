@@ -1,3 +1,4 @@
 ZB_DEVICE("M-ELEC", "ML-ST-BP-DIM")
 ZB_MODEL("ML-ST-BP-DIM")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

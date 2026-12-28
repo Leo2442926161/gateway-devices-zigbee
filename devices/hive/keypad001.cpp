@@ -1,3 +1,5 @@
 ZB_DEVICE("Hive", "KEYPAD001")
 ZB_MODEL("KEYPAD001")
-ZB_RULES(low_battery, tamper, voltage)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(voltage, State)

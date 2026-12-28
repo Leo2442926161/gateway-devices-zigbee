@@ -1,3 +1,5 @@
 ZB_DEVICE("IKEA", "ICPSHC24-30-IL44-1")
 ZB_MODEL("SILVERGLANS IP44 LED driver")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 2, 254)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

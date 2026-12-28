@@ -1,3 +1,3 @@
 ZB_DEVICE("Leviton", "DG15S-1BW")
 ZB_MODEL("DG15S")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

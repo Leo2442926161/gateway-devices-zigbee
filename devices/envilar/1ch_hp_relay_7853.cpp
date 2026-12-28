@@ -1,3 +1,4 @@
 ZB_DEVICE("Envilar", "1CH-HP-RELAY-7853")
 ZB_MODEL("7853")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

@@ -14,10 +14,21 @@ struct Profile
     uint8_t pointCount;
     uint16_t group;
     uint16_t plan;
+    uint16_t standard;
     FrameDecoder * decoder;
 };
 
 namespace {
+struct StandardAccess
+{
+    uint32_t reads;
+    uint32_t writes;
+    uint16_t levelMin, levelMax;
+    uint16_t miredMin, miredMax;
+    uint16_t liftMin, liftMax;
+    bool identify;
+};
+
 struct Endpoint
 {
     const Profile * product;
@@ -270,6 +281,10 @@ std::optional<Reading> DecodeSensorReports(const Profile & profile, uint16_t clu
 #define ZB_DEVICE(...)
 #define ZB_MODEL(...)
 #define ZB_MATCH(...)
+#define ZB_RESERVED(...)
+#define ZB_IDENTIFY()
+#define ZB_PROPERTY(...)
+#define ZB_SLIDER(...)
 #define ZB_RULES(...)
 #define ZB_FINGERPRINT(...)
 #define ZB_POINT(...)
@@ -303,6 +318,10 @@ std::optional<Reading> DecodeSensorReports(const Profile & profile, uint16_t clu
 #undef ZB_DEVICE
 #undef ZB_MODEL
 #undef ZB_MATCH
+#undef ZB_RESERVED
+#undef ZB_IDENTIFY
+#undef ZB_PROPERTY
+#undef ZB_SLIDER
 #undef ZB_RULES
 #undef ZB_FINGERPRINT
 #undef ZB_POINT
@@ -439,6 +458,78 @@ std::optional<Request> EncodeRead(const Profile & profile, std::string_view prop
         return std::nullopt;
     }
     return AttributeRequest(*field, sequence);
+}
+
+std::optional<Request> ReadAt(const Profile & profile, uint8_t endpoint, std::string_view property, uint8_t sequence)
+{
+    if (!endpoint || endpoint > 240)
+    {
+        return std::nullopt;
+    }
+    for (const auto & row : kAttributes)
+    {
+        if ((kStandard[profile.standard].reads & row.rule) && row.property == property)
+        {
+            return AttributeRequest({ row.property, endpoint, row.field.cluster, 0, row.field.id, 0, 0, false }, sequence);
+        }
+    }
+    return std::nullopt;
+}
+
+std::optional<Request> InvokeAt(const Profile & profile, uint8_t endpoint, std::string_view property, uint8_t sequence)
+{
+    if (!endpoint || endpoint > 240 || property != "identify" || !kStandard[profile.standard].identify)
+    {
+        return std::nullopt;
+    }
+    return Request{ Operation::Command, endpoint, zcl::Identify::Id, 5, { 1, sequence, 0, 3, 0 } };
+}
+
+std::optional<Request> SetAt(const Profile & profile, uint8_t endpoint, std::string_view property, int32_t value,
+                             uint8_t sequence)
+{
+    if (!endpoint || endpoint > 240)
+    {
+        return std::nullopt;
+    }
+    const auto & access = kStandard[profile.standard];
+    for (const auto & row : kAttributes)
+    {
+        if (!(row.rule & access.writes) || row.property != property)
+        {
+            continue;
+        }
+        Request request{ Operation::Command, endpoint, row.field.cluster, 3, { 1, sequence } };
+        if (row.rule == kSwitch && (value == 0 || value == 1))
+        {
+            request.zcl[2] = static_cast<uint8_t>(value);
+        }
+        else if (row.rule == kLevel && value >= access.levelMin && value <= access.levelMax)
+        {
+            request.zcl[2] = 0x04; // Move to level with on/off, zero transition time.
+            request.zcl[3] = static_cast<uint8_t>(value);
+            request.size = 6;
+        }
+        else if (row.rule == kMired && value >= access.miredMin && value <= access.miredMax)
+        {
+            request.zcl[2] = 0x0a; // Move to color temperature, zero transition time.
+            request.zcl[3] = static_cast<uint8_t>(value);
+            request.zcl[4] = static_cast<uint8_t>(value >> 8);
+            request.size = 7;
+        }
+        else if ((row.rule == kLift || row.rule == kLiftInverse) && value >= access.liftMin && value <= access.liftMax)
+        {
+            request.zcl[2] = 0x05; // Go to lift percentage.
+            request.zcl[3] = static_cast<uint8_t>(row.rule == kLiftInverse ? 100 - value : value);
+            request.size = 4;
+        }
+        else
+        {
+            return std::nullopt;
+        }
+        return request;
+    }
+    return std::nullopt;
 }
 
 bool WithPasswordRequest(const Profile & profile, std::string_view property, std::string_view value,
@@ -677,9 +768,21 @@ std::optional<Reading> DecodeZone(const Profile & profile, std::string_view prop
     {
         return std::nullopt;
     }
-    if (property == "smoke" && (profile.rules & kSmoke))
+    struct Alarm
     {
-        return Reading{ "smoke", status & 1, 1 };
+        uint32_t rule;
+        const char * key;
+    };
+    constexpr Alarm alarms[] = {
+        { kSmoke, "smoke" }, { kWaterLeak, "water_leak" }, { kGas, "gas" },
+        { kCarbonMonoxide, "carbon_monoxide" }, { kVibration, "vibration" }, { kAlarm, "alarm" },
+    };
+    for (const auto & alarm : alarms)
+    {
+        if ((profile.rules & alarm.rule) && property == alarm.key)
+        {
+            return Reading{ alarm.key, status & 1, 1 };
+        }
     }
     if (property == "test" && (profile.rules & kTest))
     {

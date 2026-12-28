@@ -1,3 +1,3 @@
 ZB_DEVICE("Sinop\u00e9", "TH1400ZB")
 ZB_MODEL("TH1400ZB")
-ZB_RULES(heating)
+ZB_PROPERTY(heating, Get)

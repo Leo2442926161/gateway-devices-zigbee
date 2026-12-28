@@ -1,3 +1,6 @@
 ZB_DEVICE("Aqara", "SJCGQ13LM")
 ZB_MODEL("lumi.flood.acn001")
-ZB_RULES(low_battery, tamper, voltage)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(voltage, State)
+ZB_PROPERTY(water_leak, State)

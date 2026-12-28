@@ -1,3 +1,5 @@
 ZB_DEVICE("LifeControl", "MCLH-02")
 ZB_MODEL("vivi ZLight")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 167, 333)
+ZB_PROPERTY(switch, GetSet)

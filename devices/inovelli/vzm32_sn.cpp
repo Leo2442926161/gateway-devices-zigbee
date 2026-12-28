@@ -1,3 +1,5 @@
 ZB_DEVICE("Inovelli", "VZM32-SN")
 ZB_MODEL("VZM32-SN")
-ZB_RULES(level, occupancy, switch)
+ZB_PROPERTY(level, State)
+ZB_PROPERTY(occupancy, State)
+ZB_PROPERTY(switch, State)

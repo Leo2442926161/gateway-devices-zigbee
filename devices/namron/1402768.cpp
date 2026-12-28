@@ -1,3 +1,5 @@
 ZB_DEVICE("Namron", "1402768")
 ZB_MODEL("1402768")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 250, 65279)
+ZB_PROPERTY(switch, GetSet)

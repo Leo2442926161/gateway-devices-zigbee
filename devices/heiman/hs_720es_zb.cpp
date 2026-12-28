@@ -1,3 +1,7 @@
 ZB_DEVICE("Heiman", "HS-720ES-ZB")
 ZB_MODEL("JM720ES-EF-3.0")
-ZB_RULES(battery, low_battery, tamper)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_IDENTIFY()
+ZB_PROPERTY(carbon_monoxide, State)

@@ -1,3 +1,5 @@
 ZB_DEVICE("Innr", "FL 250 C")
 ZB_MODEL("FL 250 C")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 50, 1000)
+ZB_PROPERTY(switch, GetSet)

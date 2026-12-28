@@ -1,3 +1,4 @@
 ZB_DEVICE("Niviss", "PS-ZIGBEE-SMART-CONTROLER-1CH-DIMMABLE")
 ZB_MODEL("NIV-ZC-OFD")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

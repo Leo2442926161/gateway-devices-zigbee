@@ -1,3 +1,5 @@
 ZB_DEVICE("Innr", "RS 241 T")
 ZB_MODEL("RS 241 T")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 2, 254)
+ZB_SLIDER(mired, GetSet, 153, 455)
+ZB_PROPERTY(switch, GetSet)

@@ -33,7 +33,7 @@ def _device(source: Path, details: dict) -> dict:
     row = dict(id=name, kind="product", matches=[], decoders=[], points=[], cases=[], custom=False, setup=[], controls=[],
                views=[], converters=[], aliases=[], capabilities=[], conditional=False, messages=[])
     row.update(details.get(name, {}))
-    row.update(endpoints=[], texts=[], gets=[], secrets=[])
+    row.update(endpoints=[], texts=[], gets=[], secrets=[], standard={}, identify=False, reserved=[])
     product = row
     operations = Operations()
     for number, line in enumerate(source.read_text(encoding="ascii").splitlines(), 1):
@@ -59,10 +59,10 @@ def _device(source: Path, details: dict) -> dict:
                     or not label.isascii() or not label.isprintable() or not label.strip()
                     or any(child["endpoint"] == endpoint for child in product["endpoints"])):
                 raise ValueError(f"{source}:{number}: invalid or duplicate endpoint")
-            if any(product[k] for k in ("decoders", "points", "cases", "setup", "controls", "views", "texts", "gets", "secrets")):
+            if product["identify"] or any(product[k] for k in ("decoders", "points", "cases", "setup", "controls", "views", "texts", "gets", "secrets", "reserved")):
                 raise ValueError(f"{source}:{number}: put all properties inside endpoint sections")
             row = dict(id=name, endpoint=endpoint, endpointLabel=label, decoders=[], points=[], cases=[], custom=False,
-                       setup=[], controls=[], views=[], converters=[], texts=[], gets=[], secrets=[], capabilities=[], messages=[])
+                       setup=[], controls=[], views=[], converters=[], texts=[], gets=[], secrets=[], standard={}, identify=False, reserved=[], capabilities=[], messages=[])
             product["endpoints"].append(row)
         elif kind == "RELAY":
             label, = json.loads("[" + args + "]")
@@ -102,6 +102,31 @@ def _device(source: Path, details: dict) -> dict:
                 raise ValueError(f"{source}:{number}: {exc}") from exc
             if values:
                 row["controls" if kind in ("WRITE", "COMMAND") else "setup"].append([kind, values])
+        elif kind == "IDENTIFY":
+            if args or row["identify"] or "endpoint" in row:
+                raise ValueError("Use one discovered identify command per product")
+            row["identify"] = True
+        elif kind in ("PROPERTY", "SLIDER"):
+            rule, access, *bounds = [s.strip() for s in args.split(",")]
+            if rule in row["standard"] or access not in ("State", "Get", "Set", "GetSet"):
+                raise ValueError("Duplicate property or invalid access")
+            limits = {"level": (1, 254), "mired": (1, 65534), "lift": (0, 100), "lift_inverse": (0, 100)}
+            if kind == "SLIDER":
+                low, high = map(int, bounds)
+                if rule not in limits or "Set" not in access or not limits[rule][0] <= low < high <= limits[rule][1]:
+                    raise ValueError("Invalid slider range or access")
+            elif bounds or ("Set" in access and rule != "switch"):
+                raise ValueError("Only switches and sliders support standard commands")
+            else:
+                low, high = 0, 1
+            if "Get" in access and rule not in {*limits, "switch", "temperature", "humidity", "occupancy",
+                    "battery", "battery_full", "voltage", "local_temperature", "heating", "pressure",
+                    "contact_attribute", "motion_attribute"}:
+                raise ValueError("No standard attribute for this rule")
+            if "endpoint" in row and access != "State":
+                raise ValueError("Use fixed operations in endpoint sections")
+            row["standard"][rule] = [access, low, high]
+            row["decoders"].append(rule)
         elif kind == "RULES":
             row["decoders"].extend(s.strip() for s in args.split(","))
         elif kind == "FINGERPRINT" and args.startswith('R"fp(') and args.endswith(')fp"'):
@@ -120,6 +145,10 @@ def _device(source: Path, details: dict) -> dict:
                 add_alias(row, *values)
             elif kind in VIEWS:
                 row["views"].append([kind.lower(), *values])
+            elif kind == "RESERVED":
+                if not values or any(type(n) is not int or not 1 <= n <= 255 for n in values):
+                    raise ValueError("Expected reserved point numbers")
+                row["reserved"].extend(values)
             elif kind == "POINT":
                 row["points"].append(values)
             elif kind == "MESSAGE":
@@ -158,6 +187,11 @@ def _device(source: Path, details: dict) -> dict:
 
 
 def _validate_access(section: dict) -> None:
+    reserved_points = section["reserved"]
+    if len(set(reserved_points)) != len(reserved_points) or any(
+            n in reserved_points or key.lower() in {"admin_code", "last_added_user_code", "password", "pin_code"}
+            for n, key, _ in section["points"]):
+        raise ValueError("Reserved or sensitive point")
     keys = set()
     for key, ep, cluster, code, attr in section["gets"]:
         if key in keys or type(ep) is not int or not 1 <= ep <= 240 or any(

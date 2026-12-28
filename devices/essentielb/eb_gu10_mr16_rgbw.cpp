@@ -1,3 +1,5 @@
 ZB_DEVICE("EssentielB", "EB-GU10-MR16-RGBW")
 ZB_MODEL("EB-GU10-MR16-RGBW")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 370)
+ZB_PROPERTY(switch, GetSet)

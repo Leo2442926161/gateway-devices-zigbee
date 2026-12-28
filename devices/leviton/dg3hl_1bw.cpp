@@ -1,3 +1,5 @@
 ZB_DEVICE("Leviton", "DG3HL-1BW")
 ZB_MODEL("DG3HL")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

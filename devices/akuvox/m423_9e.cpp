@@ -1,3 +1,5 @@
 ZB_DEVICE("Akuvox", "M423-9E")
 ZB_MATCH("_TYZB01_ujfk3xd9", "TS0201")
-ZB_RULES(humidity, temperature, voltage)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

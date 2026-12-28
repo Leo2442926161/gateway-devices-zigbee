@@ -1,3 +1,5 @@
 ZB_DEVICE("Nob\u00f8", "SWT-IZ")
 ZB_MODEL("SWT-IZ")
-ZB_RULES(heating, local_temperature)
+ZB_PROPERTY(heating, Get)
+ZB_PROPERTY(local_temperature, Get)
+ZB_IDENTIFY()

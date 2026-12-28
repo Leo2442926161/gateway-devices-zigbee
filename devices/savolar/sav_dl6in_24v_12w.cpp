@@ -1,3 +1,5 @@
 ZB_DEVICE("Savolar", "SAV-DL6IN-24V-12W")
 ZB_MODEL("SAV-DL6IN-24V-12W")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 158, 495)
+ZB_PROPERTY(switch, GetSet)

@@ -1,3 +1,5 @@
 ZB_DEVICE("Sengled", "E1G-G8E")
 ZB_MODEL("E1G-G8E")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

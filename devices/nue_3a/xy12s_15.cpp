@@ -1,3 +1,5 @@
 ZB_DEVICE("Nue / 3A", "XY12S-15")
 ZB_MODEL("FNB56-ZCW25FB1.9")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

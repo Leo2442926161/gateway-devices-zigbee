@@ -1,3 +1,7 @@
 ZB_DEVICE("Heiman", "D1-EFA")
 ZB_MODEL("D1-EF2-3.0")
-ZB_RULES(battery, contact, contact_attribute, low_battery, tamper)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(contact, State)
+ZB_PROPERTY(contact_attribute, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)

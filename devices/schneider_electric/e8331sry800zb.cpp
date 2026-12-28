@@ -1,3 +1,3 @@
 ZB_DEVICE("Schneider Electric", "E8331SRY800ZB")
 ZB_MODEL("E8331SRY800ZB")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, State)

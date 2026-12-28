@@ -1,4 +1,6 @@
 ZB_DEVICE("Villeroy & Boch", "C5850000")
 ZB_MODEL("5991711")
 ZB_MODEL("5991713")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 160, 450)
+ZB_PROPERTY(switch, GetSet)

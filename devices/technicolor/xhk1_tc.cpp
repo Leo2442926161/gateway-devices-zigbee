@@ -1,3 +1,6 @@
 ZB_DEVICE("Technicolor", "XHK1-TC")
 ZB_MODEL("TKA105")
-ZB_RULES(low_battery, tamper, temperature, voltage)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

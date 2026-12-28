@@ -1,4 +1,5 @@
 ZB_DEVICE("Sylvania", "74283")
 ZB_MODEL("LIGHTIFY A19 ON/OFF/DIM")
 ZB_MODEL("LIGHTIFY A19 ON/OFF/DIM 10 Year")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

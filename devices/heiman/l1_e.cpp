@@ -1,3 +1,6 @@
 ZB_DEVICE("Heiman", "L1-E")
 ZB_MODEL("L1-E")
-ZB_RULES(battery, low_battery)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_IDENTIFY()
+ZB_PROPERTY(water_leak, State)

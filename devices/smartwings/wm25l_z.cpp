@@ -1,3 +1,5 @@
 ZB_DEVICE("Smartwings", "WM25L-Z")
 ZB_MODEL("WM25/L-Z")
-ZB_RULES(battery_full, lift, voltage)
+ZB_PROPERTY(battery_full, State)
+ZB_SLIDER(lift, GetSet, 0, 100)
+ZB_PROPERTY(voltage, State)

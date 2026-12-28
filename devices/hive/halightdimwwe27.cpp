@@ -1,3 +1,4 @@
 ZB_DEVICE("Hive", "HALIGHTDIMWWE27")
 ZB_MODEL("FWBulb01")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

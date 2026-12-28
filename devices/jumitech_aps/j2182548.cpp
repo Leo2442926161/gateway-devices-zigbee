@@ -1,3 +1,4 @@
 ZB_DEVICE("JUMITECH APS", "J2182548")
 ZB_MODEL("J2182548")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

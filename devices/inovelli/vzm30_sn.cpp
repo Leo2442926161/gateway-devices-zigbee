@@ -1,3 +1,6 @@
 ZB_DEVICE("Inovelli", "VZM30-SN")
 ZB_MODEL("VZM30-SN")
-ZB_RULES(humidity, level, switch, temperature)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(level, State)
+ZB_PROPERTY(switch, State)
+ZB_PROPERTY(temperature, State)

@@ -1,3 +1,5 @@
 ZB_DEVICE("LEDVANCE", "4058075724587")
 ZB_MODEL("PL HCL300x1200 01")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 370)
+ZB_PROPERTY(switch, GetSet)

@@ -1,3 +1,5 @@
 ZB_DEVICE("QA", "QAFZ200")
 ZB_MATCH("_TZ3218_op6ztaju", "TS0502B")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 500)
+ZB_PROPERTY(switch, GetSet)

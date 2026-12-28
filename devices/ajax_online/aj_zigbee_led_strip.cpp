@@ -1,3 +1,5 @@
 ZB_DEVICE("Ajax Online", "Aj_Zigbee_Led_Strip")
 ZB_MODEL("AJ-RGBCCT 5 in 1")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

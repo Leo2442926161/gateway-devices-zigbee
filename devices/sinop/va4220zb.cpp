@@ -1,3 +1,3 @@
 ZB_DEVICE("Sinop\u00e9", "VA4220ZB")
 ZB_MODEL("VA4220ZB")
-ZB_RULES(voltage)
+ZB_PROPERTY(voltage, State)

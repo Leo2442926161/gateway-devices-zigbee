@@ -31,6 +31,19 @@ bool Check(const zigbee::Profile & profile, const std::string & operation)
     {
         bytes.push_back(static_cast<char>(std::stoul(hex.substr(i, 2), nullptr, 16)));
     }
+    if (operation == "invokeAt" || operation == "readAt" || operation == "setAt" || operation == "relay")
+    {
+        const auto request = operation == "invokeAt" ? InvokeAt(profile, attr, field, 42) :
+            operation == "readAt" ? ReadAt(profile, attr, field, 42) :
+            operation == "setAt" ? SetAt(profile, attr, field, expected, 42) : EncodeCommand(profile, field, expected, 42);
+        if (divisor == 0)
+        {
+            return !request;
+        }
+        return request && request->endpoint == attr && request->cluster == cluster &&
+            request->operation == (operation == "readAt" ? Operation::Read : Operation::Command) &&
+            std::string_view(reinterpret_cast<const char *>(request->zcl), request->size) == bytes;
+    }
     std::optional<Reading> result;
     if (operation == "text" || operation == "inspectText")
     {

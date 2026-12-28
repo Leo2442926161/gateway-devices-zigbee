@@ -1,3 +1,7 @@
 ZB_DEVICE("HOBEIAN", "ZG-102ZA")
 ZB_MODEL("ZG-102Z")
-ZB_RULES(contact, contact_attribute, low_battery, tamper, voltage)
+ZB_PROPERTY(contact, State)
+ZB_PROPERTY(contact_attribute, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(voltage, State)

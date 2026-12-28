@@ -1,3 +1,7 @@
 ZB_DEVICE("Sengled", "E1M-G7H")
 ZB_MODEL("E1M-G7H")
-ZB_RULES(battery, low_battery, motion, motion_attribute, tamper)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(motion, State)
+ZB_PROPERTY(motion_attribute, State)
+ZB_PROPERTY(tamper, State)

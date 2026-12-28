@@ -1,3 +1,5 @@
 ZB_DEVICE("Innr", "OSL 232 C")
 ZB_MODEL("OSL 232 C")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 50, 1000)
+ZB_PROPERTY(switch, GetSet)

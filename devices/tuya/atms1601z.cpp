@@ -1,4 +1,4 @@
 ZB_DEVICE("Tuya", "ATMS1601Z")
 ZB_MATCH("_TZ3000_7issjl2q", "TS011F")
 ZB_MATCH("_TZ3000_gzvniqjb", "TS0011")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

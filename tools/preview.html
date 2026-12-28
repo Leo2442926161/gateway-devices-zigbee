@@ -27,6 +27,7 @@ select,input,button{font:inherit;color:inherit;border:1px solid #cad7dc;border-r
 button{cursor:pointer;border:0;background:#116657;color:white;font-weight:600;padding:9px 14px}
 button:disabled{background:#71828c;cursor:default}
 button:enabled:hover{background:#084d41}
+input[type=range]{width:132px;accent-color:#116657;padding:0}
 input[type=number]{width:94px}
 input[type=password]{width:150px}
 .refresh{font-size:12px;background:#e5f3ef;color:#116657;padding:5px 9px;margin-top:5px}
@@ -109,11 +110,12 @@ function render() {
             row.dataset.endpoint = f.endpoint;
             add(label, "small", "Endpoint " + f.endpoint);
         }
+        const route = f.discoverEndpoint ? "discovered server" : "endpoint " + (f.getEndpoint ?? f.endpoint);
         if (f.canGet) {
             const refresh = add(label, "button", "Preview read", "refresh");
             refresh.setAttribute("aria-label", "Read " + name);
             refresh.onclick = () => {
-                el("result").textContent = "Preview only / read " + f.key + " / endpoint " + f.getEndpoint + ". No request sent.";
+                el("result").textContent = "Preview only / read " + f.key + " / " + route + ". No request sent.";
             };
         }
         const current = readings.format(f);
@@ -158,23 +160,30 @@ function render() {
                 input.disabled = current === "Unavailable";
             } else {
                 input = add(edit, "input");
-                input.type = "number";
+                input.type = f.widget === "slider" ? "range" : "number";
                 input.min = f.rawMin / f.scale;
                 input.max = f.rawMax / f.scale;
                 input.step = f.rawStep / f.scale;
                 add(label, "small", input.min + " to " + input.max + " " + f.unit + " / step " + input.step);
                 if (current !== "Unavailable") input.value = parseFloat(current);
+                if (f.widget === "slider") {
+                    const proposal = add(label, "small", "Move to propose a value");
+                    input.oninput = () => {
+                        proposal.textContent = "Proposed " + input.value + " " + f.unit;
+                        button.disabled = false;
+                    };
+                }
             }
             input.setAttribute("aria-label", name);
         }
         const button = add(edit, "button", "Preview");
         button.setAttribute("aria-label", "Preview " + name);
-        button.disabled = Boolean(input?.disabled);
+        button.disabled = f.widget === "slider" || Boolean(input?.disabled);
         button.onclick = () => {
             const value = input?.type === "checkbox" ? Number(input.checked) : input?.value;
             const raw = input?.disabled ? null : commandInput(f, value);
             el("result").textContent = raw === null ? "Choose a valid value within the range and step." :
-                "Preview only / " + f.key + " = " + raw + " / endpoint " + f.endpoint + ". No command sent.";
+                "Preview only / " + f.key + " = " + raw + " / " + route + ". No command sent.";
         };
     }
     if (!el("values").children.length) add(el("values"), "p", "No read-only fields", "note");

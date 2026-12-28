@@ -1,3 +1,6 @@
 ZB_DEVICE("EFEKTA", "EFEKTA_THP_LR")
 ZB_MODEL("EFEKTA_THP_LR")
-ZB_RULES(battery, humidity, temperature, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(humidity, Get)
+ZB_PROPERTY(temperature, Get)
+ZB_PROPERTY(voltage, State)

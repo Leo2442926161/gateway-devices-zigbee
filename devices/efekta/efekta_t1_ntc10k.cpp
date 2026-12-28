@@ -1,3 +1,5 @@
 ZB_DEVICE("EFEKTA", "EFEKTA_T1_NTC10K")
 ZB_MODEL("EFEKTA_T1_NTC10K")
-ZB_RULES(battery, temperature)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(temperature, State)
+ZB_IDENTIFY()

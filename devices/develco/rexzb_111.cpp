@@ -1,3 +1,6 @@
 ZB_DEVICE("Develco", "REXZB-111")
 ZB_MODEL("REXZB-111")
-ZB_RULES(battery, low_battery, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(voltage, State)
+ZB_IDENTIFY()

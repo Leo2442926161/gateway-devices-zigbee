@@ -1,4 +1,6 @@
 ZB_DEVICE("Aqara", "CL-L02D")
 ZB_MODEL("lumi.light.acn032")
 ZB_MODEL("lumi.light.acn031")
-ZB_RULES(level, mired, switch)
+ZB_PROPERTY(level, State)
+ZB_PROPERTY(mired, State)
+ZB_PROPERTY(switch, State)

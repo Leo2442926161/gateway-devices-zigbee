@@ -1,3 +1,5 @@
 ZB_DEVICE("Prolight", "5412748727401")
 ZB_MODEL("PROLIGHT GU10 WHITE AND COLOUR")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 555)
+ZB_PROPERTY(switch, GetSet)

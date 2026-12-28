@@ -1,3 +1,4 @@
 ZB_DEVICE("EchoStar", "SAGE206611")
 ZB_MODEL(" Switch")
-ZB_RULES(action_off, action_on)
+ZB_PROPERTY(action_off, State)
+ZB_PROPERTY(action_on, State)

@@ -1,3 +1,5 @@
 ZB_DEVICE("iStar", "SCCV2401-4")
 ZB_MODEL("iStar RGBW Light")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 275, 295)
+ZB_PROPERTY(switch, GetSet)

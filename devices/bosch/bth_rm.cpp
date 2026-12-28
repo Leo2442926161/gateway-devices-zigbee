@@ -1,3 +1,7 @@
 ZB_DEVICE("Bosch", "BTH-RM")
 ZB_MODEL("RBSH-RTH0-BAT-ZB-EU")
-ZB_RULES(battery, heating, humidity, local_temperature, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(heating, Get)
+ZB_PROPERTY(humidity, Get)
+ZB_PROPERTY(local_temperature, Get)
+ZB_PROPERTY(voltage, State)

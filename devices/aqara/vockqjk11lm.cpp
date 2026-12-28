@@ -1,3 +1,5 @@
 ZB_DEVICE("Aqara", "VOCKQJK11LM")
 ZB_MODEL("lumi.airmonitor.acn01")
-ZB_RULES(humidity, temperature, voltage)
+ZB_PROPERTY(humidity, Get)
+ZB_PROPERTY(temperature, Get)
+ZB_PROPERTY(voltage, State)

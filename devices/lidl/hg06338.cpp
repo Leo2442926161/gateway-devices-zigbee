@@ -6,4 +6,15 @@ ZB_MATCH("_TZ3000_4uf3d0ax", "TS011F")
 ZB_MATCH("_TZ3000_vzopcetz", "TS011F")
 ZB_MATCH("_TZ3000_vmpbygs5", "TS011F")
 ZB_MATCH("_TZ3000_rzrykyhb", "TS011F")
-ZB_RULES(switch)
+
+ZB_ENDPOINT(1, "Channel 1")
+ZB_RELAY("Power")
+ZB_GET("state", Endpoint(1), OnOff, OnOff)
+
+ZB_ENDPOINT(2, "Channel 2")
+ZB_RELAY("Power")
+ZB_GET("state", Endpoint(2), OnOff, OnOff)
+
+ZB_ENDPOINT(3, "Channel 3")
+ZB_RELAY("Power")
+ZB_GET("state", Endpoint(3), OnOff, OnOff)

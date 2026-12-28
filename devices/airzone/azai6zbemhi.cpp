@@ -1,3 +1,5 @@
 ZB_DEVICE("Airzone", "AZAI6ZBEMHI")
 ZB_MODEL("Aidoo Zigbee")
-ZB_RULES(heating, local_temperature, switch)
+ZB_PROPERTY(heating, Get)
+ZB_PROPERTY(local_temperature, Get)
+ZB_PROPERTY(switch, GetSet)

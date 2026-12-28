@@ -1,3 +1,4 @@
 ZB_DEVICE("Legrand", "067797")
 ZB_MATCH(" Legrand\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000", " Dimmer switch with neutral\u0000\u0000\u0000\u0000")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

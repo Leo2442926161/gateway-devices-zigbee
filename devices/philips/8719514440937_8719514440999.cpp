@@ -1,3 +1,4 @@
 ZB_DEVICE("Philips", "8719514440937/8719514440999")
 ZB_MODEL("RDM002")
-ZB_RULES(battery, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(voltage, State)

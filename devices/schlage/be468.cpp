@@ -1,3 +1,4 @@
 ZB_DEVICE("Schlage", "BE468")
 ZB_MODEL("BE468")
-ZB_RULES(battery, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(voltage, State)

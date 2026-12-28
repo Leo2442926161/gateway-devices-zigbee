@@ -1,3 +1,3 @@
 ZB_DEVICE("NodOn", "SIN-4-1-21")
 ZB_MODEL("SIN-4-1-21")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, State)

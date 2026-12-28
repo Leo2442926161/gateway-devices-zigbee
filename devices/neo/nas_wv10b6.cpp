@@ -1,3 +1,5 @@
 ZB_DEVICE("NEO", "NAS-WV10B6")
 ZB_MODEL("NAS-WV10B6")
-ZB_RULES(battery, switch, temperature)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(switch, GetSet)
+ZB_PROPERTY(temperature, Get)

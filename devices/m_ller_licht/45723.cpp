@@ -1,3 +1,5 @@
 ZB_DEVICE("M\u00fcller Licht", "45723")
 ZB_MATCH("MLI", "GU10 white+color")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 555)
+ZB_PROPERTY(switch, GetSet)

@@ -1,3 +1,5 @@
 ZB_DEVICE("LiXee", "ZiPulses")
 ZB_MODEL("ZiPulses")
-ZB_RULES(battery, temperature, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

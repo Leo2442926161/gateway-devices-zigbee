@@ -1,3 +1,5 @@
 ZB_DEVICE("Gewiss", "GWA1221")
 ZB_MODEL("GWA1221_DIMMER")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

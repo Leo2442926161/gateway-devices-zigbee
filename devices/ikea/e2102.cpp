@@ -1,3 +1,5 @@
 ZB_DEVICE("IKEA", "E2102")
 ZB_MODEL("PRAKTLYSING cellular blind")
-ZB_RULES(battery, lift_inverse)
+ZB_PROPERTY(battery, Get)
+ZB_SLIDER(lift_inverse, GetSet, 0, 100)
+ZB_IDENTIFY()

@@ -1,3 +1,4 @@
 ZB_DEVICE("Prolight", "5412748727364")
 ZB_MODEL("PROLIGHT E27 WARM WHITE")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

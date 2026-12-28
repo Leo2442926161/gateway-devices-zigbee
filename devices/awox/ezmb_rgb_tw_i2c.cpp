@@ -1,3 +1,5 @@
 ZB_DEVICE("AwoX", "EZMB-RGB-TW-I2C")
 ZB_MODEL("EZMB-RGB-TW-I2C")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 370)
+ZB_PROPERTY(switch, GetSet)

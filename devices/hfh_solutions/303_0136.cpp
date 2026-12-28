@@ -1,3 +1,5 @@
 ZB_DEVICE("HFH Solutions", "303-0136")
 ZB_MODEL("On-Air Combi CTW,303-0136")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 155, 495)
+ZB_PROPERTY(switch, GetSet)

@@ -1,3 +1,7 @@
 ZB_DEVICE("LifeControl", "MCLH-05")
 ZB_MODEL("Motion_Sensor")
-ZB_RULES(battery_full, low_battery, motion, motion_attribute, tamper)
+ZB_PROPERTY(battery_full, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(motion, State)
+ZB_PROPERTY(motion_attribute, State)
+ZB_PROPERTY(tamper, State)

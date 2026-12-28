@@ -1,3 +1,5 @@
 ZB_DEVICE("Sunricher", "SR-ZG9050C-WS")
 ZB_MODEL("HK-SENSOR-WT1")
-ZB_RULES(battery, low_battery, tamper)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)

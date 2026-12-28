@@ -1,3 +1,5 @@
 ZB_DEVICE("Aqara", "WT-A03E")
 ZB_MODEL("lumi.airrtc.aeu005")
-ZB_RULES(heating, local_temperature)
+ZB_PROPERTY(heating, Get)
+ZB_PROPERTY(local_temperature, Get)
+ZB_IDENTIFY()

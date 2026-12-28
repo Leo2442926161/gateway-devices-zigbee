@@ -1,4 +1,4 @@
 ZB_DEVICE("Yandex", "YNDX-00591")
 ZB_MODEL("YNDX-00591")
 ZB_MODEL("YNDX-00592")
-ZB_RULES(lift_inverse)
+ZB_SLIDER(lift_inverse, GetSet, 0, 100)

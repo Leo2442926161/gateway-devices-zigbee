@@ -1,4 +1,6 @@
 ZB_DEVICE("Tuya", "MG-ZG02W")
 ZB_MATCH("_TZE200_nh9m9emk", "TS0601")
 ZB_POINT(1, "state_l1", 0)
+ZB_STATUS("state_l1", "State l1", "Off", "On")
 ZB_POINT(2, "state_l2", 0)
+ZB_STATUS("state_l2", "State l2", "Off", "On")

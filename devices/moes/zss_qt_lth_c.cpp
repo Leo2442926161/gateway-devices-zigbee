@@ -1,3 +1,5 @@
 ZB_DEVICE("Moes", "ZSS-QT-LTH-C")
 ZB_MATCH("_TZ3000_ubuikmgo", "TS0222")
-ZB_RULES(battery, humidity, temperature)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(temperature, State)

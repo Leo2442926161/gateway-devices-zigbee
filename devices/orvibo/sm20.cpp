@@ -1,3 +1,7 @@
 ZB_DEVICE("ORVIBO", "SM20")
 ZB_MODEL("0e93fa9c36bb417a90ad5d8a184b683a")
-ZB_RULES(battery, contact, low_battery, tamper, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(contact, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(voltage, State)

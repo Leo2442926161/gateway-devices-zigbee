@@ -6,4 +6,15 @@ ZB_MODEL("HS6SW3A-W-EF-3.0")
 ZB_MODEL("HS5SW3A-W-EF-3.0")
 ZB_MATCH("HEIMAN", "HS2SW3A-EF-3.0")
 ZB_MATCH("HEIMAN", "HS2SW3A-EFR-3.0")
-ZB_RULES(switch)
+
+ZB_ENDPOINT(1, "Left")
+ZB_RELAY("Power")
+ZB_GET("state", Endpoint(1), OnOff, OnOff)
+
+ZB_ENDPOINT(2, "Center")
+ZB_RELAY("Power")
+ZB_GET("state", Endpoint(2), OnOff, OnOff)
+
+ZB_ENDPOINT(3, "Right")
+ZB_RELAY("Power")
+ZB_GET("state", Endpoint(3), OnOff, OnOff)

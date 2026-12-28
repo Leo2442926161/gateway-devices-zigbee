@@ -1,3 +1,3 @@
 ZB_DEVICE("Feibit", "SZT211_AW-P1")
 ZB_MODEL("FEB56-ZT21AAK1.6")
-ZB_RULES(lift_inverse)
+ZB_SLIDER(lift_inverse, GetSet, 0, 100)

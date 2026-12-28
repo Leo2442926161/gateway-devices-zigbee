@@ -1,3 +1,6 @@
 ZB_DEVICE("IKEA", "E2202")
 ZB_MODEL("BADRING Water Leakage Sensor")
-ZB_RULES(battery, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(voltage, State)
+ZB_IDENTIFY()
+ZB_PROPERTY(water_leak, State)

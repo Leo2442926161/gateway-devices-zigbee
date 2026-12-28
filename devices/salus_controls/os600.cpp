@@ -1,3 +1,5 @@
 ZB_DEVICE("Salus Controls", "OS600")
 ZB_MODEL("OS600")
-ZB_RULES(contact, low_battery, tamper)
+ZB_PROPERTY(contact, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)

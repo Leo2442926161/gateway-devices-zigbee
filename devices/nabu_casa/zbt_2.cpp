@@ -1,3 +1,6 @@
 ZB_DEVICE("Nabu Casa", "ZBT-2")
 ZB_MODEL("ZBT-2 (router)")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 625)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

@@ -1,5 +1,8 @@
 ZB_DEVICE("Tuya", "TS0601_water_meter")
 ZB_MATCH("_TZE284_ajlu4cud", "TS0601")
 ZB_POINT(1, "water_consumed", 1000)
+ZB_VALUE("water_consumed", "Water consumed", "")
 ZB_POINT(16, "meter_id", 1)
+ZB_VALUE("meter_id", "Meter id", "")
 ZB_POINT(22, "temperature", 100)
+ZB_VALUE("temperature", "Temperature", "Celsius")

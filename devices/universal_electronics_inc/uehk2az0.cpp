@@ -1,3 +1,6 @@
 ZB_DEVICE("Universal Electronics Inc", "UEHK2AZ0")
 ZB_MODEL("H34450BA00-00007")
-ZB_RULES(low_battery, tamper, temperature, voltage)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

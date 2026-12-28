@@ -1,3 +1,3 @@
 ZB_DEVICE("Stello", "STLO-23")
 ZB_MODEL("STLO-23")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

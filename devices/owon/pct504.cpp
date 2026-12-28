@@ -1,4 +1,7 @@
 ZB_DEVICE("OWON", "PCT504")
 ZB_MODEL("PCT504")
 ZB_MODEL("PCT504-E")
-ZB_RULES(heating, humidity, local_temperature, occupancy)
+ZB_PROPERTY(heating, Get)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(local_temperature, Get)
+ZB_PROPERTY(occupancy, State)

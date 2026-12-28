@@ -1,3 +1,5 @@
 ZB_DEVICE("Tuya", "TS0204")
 ZB_MODEL("TS0204")
-ZB_RULES(low_battery, tamper)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(gas, State)

@@ -1,3 +1,6 @@
 ZB_DEVICE("Envilar", "5463")
 ZB_MODEL("5463")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 160, 450)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

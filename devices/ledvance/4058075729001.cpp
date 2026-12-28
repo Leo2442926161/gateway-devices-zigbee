@@ -1,3 +1,5 @@
 ZB_DEVICE("LEDVANCE", "4058075729001")
 ZB_MODEL("A60 TW T")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 370)
+ZB_PROPERTY(switch, GetSet)

@@ -1,4 +1,5 @@
 ZB_DEVICE("ROBB", "ROB_200-017-0")
 ZB_MODEL("ROB_200-017-0")
 ZB_MODEL("HK-PLUG-A")
-ZB_RULES(switch, temperature)
+ZB_PROPERTY(switch, GetSet)
+ZB_PROPERTY(temperature, State)

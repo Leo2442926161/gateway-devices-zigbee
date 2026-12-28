@@ -1,3 +1,3 @@
 ZB_DEVICE("Aqara", "RTCGQ12LM")
 ZB_MODEL("lumi.motion.agl02")
-ZB_RULES(voltage)
+ZB_PROPERTY(voltage, State)

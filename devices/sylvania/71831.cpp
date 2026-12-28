@@ -1,3 +1,5 @@
 ZB_DEVICE("Sylvania", "71831")
 ZB_MODEL("A19 TW 10 year")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

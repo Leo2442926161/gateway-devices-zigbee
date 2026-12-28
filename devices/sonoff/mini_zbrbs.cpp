@@ -1,3 +1,3 @@
 ZB_DEVICE("SONOFF", "MINI-ZBRBS")
 ZB_MODEL("MINI-ZBRBS")
-ZB_RULES(lift_inverse)
+ZB_PROPERTY(lift_inverse, State)

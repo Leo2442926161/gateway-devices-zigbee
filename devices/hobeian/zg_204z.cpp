@@ -1,3 +1,5 @@
 ZB_DEVICE("HOBEIAN", "ZG-204Z")
 ZB_MODEL("ZG-204Z")
-ZB_RULES(battery, motion_attribute, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(motion_attribute, State)
+ZB_PROPERTY(voltage, State)

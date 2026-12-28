@@ -1,3 +1,6 @@
 ZB_DEVICE("Niko", "552-80401")
 ZB_MODEL("Connectable motion sensor,Zigbee")
-ZB_RULES(low_battery, motion, tamper, voltage)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(motion, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(voltage, State)

@@ -1,3 +1,3 @@
 ZB_DEVICE("Aqara", "ZNQBKG38LM")
 ZB_MODEL("lumi.switch.acn048")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

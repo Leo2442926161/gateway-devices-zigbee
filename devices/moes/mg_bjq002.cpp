@@ -1,4 +1,6 @@
 ZB_DEVICE("Moes", "MG-BJQ002")
 ZB_MATCH("_TZE20C_tjz9ad5g", "TS0601")
 ZB_POINT(7, "duration", 1)
+ZB_VALUE("duration", "Duration", "s")
 ZB_POINT(22, "night_light", 0)
+ZB_STATUS("night_light", "Night light", "OFF", "ON")

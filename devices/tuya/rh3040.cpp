@@ -1,3 +1,7 @@
 ZB_DEVICE("Tuya", "RH3040")
 ZB_MODEL("RH3040")
-ZB_RULES(battery, low_battery, motion, tamper, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(motion, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(voltage, State)

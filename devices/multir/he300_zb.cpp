@@ -1,3 +1,3 @@
 ZB_DEVICE("MultIR", "HE300_ZB")
 ZB_MODEL("HE300_ZB")
-ZB_RULES(occupancy)
+ZB_PROPERTY(occupancy, State)

@@ -1,3 +1,5 @@
 ZB_DEVICE("Ynoa", "LA-GU10-RGBW")
 ZB_MODEL("ZBT-RGBWLight-M0000")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 526)
+ZB_PROPERTY(switch, GetSet)

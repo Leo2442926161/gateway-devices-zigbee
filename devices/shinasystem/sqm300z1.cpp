@@ -1,3 +1,3 @@
 ZB_DEVICE("ShinaSystem", "SQM300Z1")
 ZB_MODEL("SQM300Z1")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

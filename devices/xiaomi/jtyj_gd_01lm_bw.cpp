@@ -1,3 +1,5 @@
 ZB_DEVICE("Xiaomi", "JTYJ-GD-01LM/BW")
 ZB_MODEL("lumi.sensor_smoke")
-ZB_RULES(low_battery, tamper)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(smoke, State)

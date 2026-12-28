@@ -1,3 +1,3 @@
 ZB_DEVICE("Philips", "929004296701")
 ZB_MODEL("LOM013")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, State)

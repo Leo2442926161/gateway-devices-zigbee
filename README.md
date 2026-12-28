@@ -26,6 +26,15 @@ See [a standard sensor](devices/sonoff/snzb_02.cpp), [a custom door contact](dev
 
 See the [HS1SA-E-PLUS adapter](devices/heiman/hs1sa_e_plus.cpp) for binding, reporting configuration, initial reads, smoke measurements and explicit command encoding. Read the [transport contract](docs/adapters.md#bind-configure-reporting-and-read-initial-values) before using these operations.
 
+## Standard controls
+
+See the [light with two sliders](devices/ikea/90504044.cpp), [cover position](devices/aqara/c200.cpp) and [access guide](docs/adapters.md#standard-properties-and-discovered-endpoints). For discovered fields, resolve a single verified server endpoint before enabling a command. Use the inventory to review missing properties.
+
+```sh
+python3 -B tools/watch.py --profile ikea.90504044 --once
+python3 -B tools/coverage_report.py --inventory build/access.csv
+```
+
 ## Multiple endpoints
 
 See the [two-channel switch](devices/sonoff/zbm5_2c_120.cpp) and [three-channel switch](devices/sonoff/zbm5_3c_120.cpp). Their channels share the same property key. Each endpoint has its own decoder, setup and controls. Read the [endpoint and widget contract](docs/adapters.md#route-multiple-endpoints) before binding a product.

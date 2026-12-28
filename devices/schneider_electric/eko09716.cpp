@@ -1,3 +1,3 @@
 ZB_DEVICE("Schneider Electric", "EKO09716")
 ZB_MODEL("SOCKET/OUTLET/1")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

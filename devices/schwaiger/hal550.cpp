@@ -1,3 +1,5 @@
 ZB_DEVICE("Schwaiger", "HAL550")
 ZB_MODEL("ZBT-RGBWLight-GU100114")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 555)
+ZB_PROPERTY(switch, GetSet)

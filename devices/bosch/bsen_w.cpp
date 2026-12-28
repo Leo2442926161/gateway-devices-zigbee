@@ -1,3 +1,5 @@
 ZB_DEVICE("Bosch", "BSEN-W")
 ZB_MODEL("RBSH-WS-ZB-EU")
-ZB_RULES(battery, tamper)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(water_leak, State)

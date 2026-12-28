@@ -1,4 +1,5 @@
 ZB_DEVICE("PLAID SYSTEMS", "PS-SPRZMS-SLP3")
 ZB_MODEL("PS-SPRZMS-SLP3")
 ZB_MATCH("PLAID SYSTEMS", "PS-SPRZMS-SLP3")
-ZB_RULES(humidity, temperature)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(temperature, State)

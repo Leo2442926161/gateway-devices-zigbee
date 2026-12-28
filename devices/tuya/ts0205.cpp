@@ -1,3 +1,6 @@
 ZB_DEVICE("Tuya", "TS0205")
 ZB_MODEL("TS0205")
-ZB_RULES(battery, tamper, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(voltage, State)
+ZB_PROPERTY(smoke, State)

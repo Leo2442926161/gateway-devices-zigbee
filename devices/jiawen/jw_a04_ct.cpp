@@ -1,3 +1,4 @@
 ZB_DEVICE("JIAWEN", "JW-A04-CT")
 ZB_MODEL("FB56-ZBW02KU1.5")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

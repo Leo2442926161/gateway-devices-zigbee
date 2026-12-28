@@ -1,3 +1,6 @@
 ZB_DEVICE("Netica", "FRZ1")
 ZB_MODEL("FRZ1")
-ZB_RULES(heating, humidity, local_temperature, temperature)
+ZB_PROPERTY(heating, Get)
+ZB_PROPERTY(humidity, Get)
+ZB_PROPERTY(local_temperature, Get)
+ZB_PROPERTY(temperature, Get)

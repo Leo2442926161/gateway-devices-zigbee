@@ -1,3 +1,5 @@
 ZB_DEVICE("Nous", "E5")
 ZB_MATCH("_TZ3000_lbtpiody", "TS0201")
-ZB_RULES(battery, humidity, temperature)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(temperature, State)

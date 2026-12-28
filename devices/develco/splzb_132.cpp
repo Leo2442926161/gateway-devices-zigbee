@@ -1,3 +1,3 @@
 ZB_DEVICE("Develco", "SPLZB-132")
 ZB_MODEL("SPLZB-132")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

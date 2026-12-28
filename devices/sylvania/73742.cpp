@@ -1,4 +1,6 @@
 ZB_DEVICE("Sylvania", "73742")
 ZB_MODEL("LIGHTIFY RT Tunable White")
 ZB_MODEL("RT TW")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

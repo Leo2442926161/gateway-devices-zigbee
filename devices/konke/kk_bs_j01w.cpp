@@ -1,4 +1,5 @@
 ZB_DEVICE("Konke", "KK-BS-J01W")
 ZB_MODEL("3AFE07010402100D")
 ZB_MODEL("3AFE08010402100D")
-ZB_RULES(battery, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(voltage, State)

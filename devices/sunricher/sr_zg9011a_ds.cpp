@@ -1,3 +1,6 @@
 ZB_DEVICE("Sunricher", "SR-ZG9011A-DS")
 ZB_MODEL("HK-SENSOR-CT-MINI")
-ZB_RULES(battery, contact, contact_attribute, low_battery)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(contact, State)
+ZB_PROPERTY(contact_attribute, State)
+ZB_PROPERTY(low_battery, State)

@@ -1,4 +1,6 @@
 ZB_DEVICE("Sylvania", "72569")
 ZB_MODEL("Edge-lit Under Cabinet TW")
 ZB_MODEL("LIGHTIFY Conv Under Cabinet TW")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

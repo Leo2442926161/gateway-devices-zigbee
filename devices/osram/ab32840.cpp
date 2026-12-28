@@ -1,3 +1,5 @@
 ZB_DEVICE("OSRAM", "AB32840")
 ZB_MODEL("Classic B40 TW - LIGHTIFY")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 370)
+ZB_PROPERTY(switch, GetSet)

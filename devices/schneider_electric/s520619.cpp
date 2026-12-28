@@ -1,3 +1,6 @@
 ZB_DEVICE("Schneider Electric", "S520619")
 ZB_MODEL("S520619")
-ZB_RULES(heating, local_temperature, occupancy, temperature)
+ZB_PROPERTY(heating, Get)
+ZB_PROPERTY(local_temperature, Get)
+ZB_PROPERTY(occupancy, State)
+ZB_PROPERTY(temperature, State)

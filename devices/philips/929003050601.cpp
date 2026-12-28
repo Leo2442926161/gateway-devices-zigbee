@@ -1,3 +1,4 @@
 ZB_DEVICE("Philips", "929003050601")
 ZB_MODEL("LOM007")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

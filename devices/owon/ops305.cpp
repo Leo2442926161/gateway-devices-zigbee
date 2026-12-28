@@ -1,4 +1,4 @@
 ZB_DEVICE("OWON", "OPS305")
 ZB_MODEL("OCP305")
 ZB_MODEL("OCP_305")
-ZB_RULES(occupancy)
+ZB_PROPERTY(occupancy, Get)

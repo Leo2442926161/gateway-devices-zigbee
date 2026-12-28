@@ -1,3 +1,4 @@
 ZB_DEVICE("YOKIS", "MVR500E-UP")
 ZB_MODEL("MVR500E-UP")
-ZB_RULES(lift_inverse)
+ZB_SLIDER(lift_inverse, GetSet, 0, 100)
+ZB_IDENTIFY()

@@ -1,3 +1,5 @@
 ZB_DEVICE("IKEA", "E2103")
 ZB_MODEL("TREDANSEN block-out cellul blind")
-ZB_RULES(battery, lift_inverse)
+ZB_PROPERTY(battery, Get)
+ZB_SLIDER(lift_inverse, GetSet, 0, 100)
+ZB_IDENTIFY()

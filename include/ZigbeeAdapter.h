@@ -33,6 +33,12 @@ using Confirm = bool (*)(void * context, const Request & request);
 bool Configure(const Profile & profile, size_t & next, uint8_t & sequence, Confirm confirm, void * context);
 std::optional<Request> EncodeCommand(const Profile & profile, std::string_view property, int32_t value, uint8_t sequence);
 
+// For discoverEndpoint fields, pass the confirmed server endpoint for this attribute.
+std::optional<Request> ReadAt(const Profile & profile, uint8_t endpoint, std::string_view property, uint8_t sequence);
+std::optional<Request> InvokeAt(const Profile & profile, uint8_t endpoint, std::string_view property, uint8_t sequence);
+std::optional<Request> SetAt(const Profile & profile, uint8_t endpoint, std::string_view property, int32_t value,
+                             uint8_t sequence);
+
 // An explicit, property-specific read. Setup reads alone do not grant this operation.
 std::optional<Request> EncodeRead(const Profile & profile, std::string_view property, uint8_t sequence);
 // The synchronous callback borrows a sensitive request until it returns. Never log or retain its bytes.

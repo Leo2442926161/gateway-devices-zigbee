@@ -1,3 +1,5 @@
 ZB_DEVICE("Samotech", "SM324")
 ZB_MODEL("SM324")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

@@ -1,3 +1,3 @@
 ZB_DEVICE("ONOKOM", "AUX-1-ZB-S")
 ZB_MODEL("AUX-1-ZB-S")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

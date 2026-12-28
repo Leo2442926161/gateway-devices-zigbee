@@ -1,3 +1,3 @@
 ZB_DEVICE("SONOFF", "MG1_5RZ")
 ZB_MODEL("MG1_5RZ")
-ZB_RULES(occupancy)
+ZB_PROPERTY(occupancy, Get)

@@ -1,3 +1,4 @@
 ZB_DEVICE("Sber", "SBDV-00202")
 ZB_MATCH("SDevices", "SBDV-00202")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

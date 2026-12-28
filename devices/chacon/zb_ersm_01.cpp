@@ -1,3 +1,3 @@
 ZB_DEVICE("Chacon", "ZB-ERSM-01")
 ZB_MODEL("ZB-ERSM-01")
-ZB_RULES(lift)
+ZB_SLIDER(lift, GetSet, 0, 100)

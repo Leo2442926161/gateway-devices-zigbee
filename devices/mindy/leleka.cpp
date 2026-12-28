@@ -1,3 +1,7 @@
 ZB_DEVICE("MindY", "Leleka")
 ZB_MODEL("Leleka")
-ZB_RULES(humidity, level, pressure, switch, temperature)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(level, State)
+ZB_PROPERTY(pressure, State)
+ZB_PROPERTY(switch, State)
+ZB_PROPERTY(temperature, State)

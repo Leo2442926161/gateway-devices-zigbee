@@ -1,3 +1,5 @@
 ZB_DEVICE("Somfy", "1245602")
 ZB_MODEL("Tilt & Lift 25 WF Roller")
-ZB_RULES(battery, lift_inverse)
+ZB_PROPERTY(battery, State)
+ZB_SLIDER(lift_inverse, GetSet, 0, 100)
+ZB_IDENTIFY()

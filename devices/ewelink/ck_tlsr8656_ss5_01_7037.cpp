@@ -1,4 +1,6 @@
 ZB_DEVICE("eWeLink", "CK-TLSR8656-SS5-01(7037)")
 ZB_MODEL("CK-TLSR8656-SS5-01(7037)")
 ZB_MODEL("CK-TLSR8656-Z123SE24DY-01(7037)")
-ZB_RULES(battery, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(voltage, State)
+ZB_PROPERTY(carbon_monoxide, State)

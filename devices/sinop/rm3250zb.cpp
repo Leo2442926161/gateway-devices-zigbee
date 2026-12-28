@@ -1,3 +1,3 @@
 ZB_DEVICE("Sinop\u00e9", "RM3250ZB")
 ZB_MODEL("RM3250ZB")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

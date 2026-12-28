@@ -1,4 +1,6 @@
 ZB_DEVICE("Philips", "046677585235")
 ZB_MODEL("LCW004")
 ZB_MODEL("LCW005")
-ZB_RULES(level, mired, switch)
+ZB_PROPERTY(level, State)
+ZB_PROPERTY(mired, State)
+ZB_PROPERTY(switch, State)

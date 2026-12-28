@@ -1,3 +1,3 @@
 ZB_DEVICE("Envilar", "ZG302-BOX-RELAY")
 ZB_MODEL("ZG302-BOX-RELAY")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

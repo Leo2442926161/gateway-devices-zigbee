@@ -1,3 +1,3 @@
 ZB_DEVICE("CTM Lyng", "MBD-S")
 ZB_MODEL("MBD-S")
-ZB_RULES(occupancy)
+ZB_PROPERTY(occupancy, State)

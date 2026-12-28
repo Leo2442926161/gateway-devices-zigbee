@@ -1,3 +1,3 @@
 ZB_DEVICE("HOBEIAN", "ZG-301Z")
 ZB_MODEL("ZG-301Z")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

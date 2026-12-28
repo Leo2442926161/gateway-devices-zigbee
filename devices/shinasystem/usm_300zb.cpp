@@ -1,3 +1,6 @@
 ZB_DEVICE("ShinaSystem", "USM-300ZB")
 ZB_MODEL("USM-300Z")
-ZB_RULES(humidity, occupancy, temperature, voltage)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(occupancy, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

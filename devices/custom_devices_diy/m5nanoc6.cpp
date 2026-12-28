@@ -1,3 +1,5 @@
 ZB_DEVICE("Custom devices (DiY)", "m5NanoC6")
 ZB_MODEL("ZBColorLightBulb")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(mired, State)
+ZB_PROPERTY(switch, GetSet)

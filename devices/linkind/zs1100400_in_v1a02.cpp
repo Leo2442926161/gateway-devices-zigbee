@@ -1,3 +1,7 @@
 ZB_DEVICE("Linkind", "ZS1100400-IN-V1A02")
 ZB_MODEL("ZB-MotionSensor-D0003")
-ZB_RULES(battery, low_battery, motion, tamper, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(motion, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(voltage, State)

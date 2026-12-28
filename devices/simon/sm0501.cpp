@@ -1,3 +1,4 @@
 ZB_DEVICE("SIMON", "SM0501")
 ZB_MODEL("SM0501")
-ZB_RULES(level, switch)
+ZB_PROPERTY(level, State)
+ZB_PROPERTY(switch, State)

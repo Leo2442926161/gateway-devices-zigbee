@@ -1,3 +1,5 @@
 ZB_DEVICE("SLV", "1001923")
 ZB_MODEL("ZBT-RGBWLight-AR0844")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 556)
+ZB_PROPERTY(switch, GetSet)

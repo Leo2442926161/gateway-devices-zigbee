@@ -10,6 +10,11 @@ from display import DEFAULTS, describe
 
 # Operation, cluster, attribute/command/status, type, bytes, property, numerator, divisor.
 CASES = {
+    "water_leak": "zone 0 1 0 00 water_leak 1 1",
+    "gas": "zone 0 1 0 00 gas 1 1",
+    "carbon_monoxide": "zone 0 1 0 00 carbon_monoxide 1 1",
+    "alarm": "zone 0 1 0 00 alarm 1 1",
+    "vibration": "zone 0 1 0 00 vibration 1 1",
     "smoke": "zone 0 1 0 00 smoke 1 1",
     "test": "zone 0 256 0 00 test 1 1",
     "switch": "attr 6 0 16 01 state 1 1",
@@ -72,6 +77,36 @@ def _cases(row: dict, cases: list):
                 raise ValueError(f"{row['id']}: missing positive replay for {field['key']}")
     if custom and outcomes != {False, True}:
         raise ValueError(f"Missing frame cases in {fixture}")
+    yield f"invokeAt 3 17 0 012a000300 identify 0 {int(row['identify'])}"
+    for rule in set(row["decoders"]) & {"water_leak", "gas", "carbon_monoxide", "alarm", "vibration", "smoke"}:
+        yield f"zone 0 4 0 00 {rule} 0 1"
+    for rule, (mode, low, high) in row["standard"].items():
+        if rule not in DEFAULTS or not CASES[rule].startswith("attr "):
+            continue
+        _, cluster, attr, _, _, key, *_ = CASES[rule].split()
+        read = "002a00" + int(attr).to_bytes(2, "little").hex()
+        yield f"readAt {cluster} 17 0 {read} {key} 0 {int('Get' in mode)}"
+        yield f"readAt {cluster} 0 0 00 {key} 0 0"
+        if "Set" not in mode:
+            yield f"setAt {cluster} 17 0 00 {key} 1 0"
+            continue
+        for value in (low, high, (low + high) // 2):
+            if rule == "switch":
+                payload = bytes([value])
+            elif rule == "level":
+                payload = bytes([4, value, 0, 0])
+            elif rule == "mired":
+                payload = bytes([10, value & 255, value >> 8, 0, 0])
+            else:
+                payload = bytes([5, 100 - value if rule == "lift_inverse" else value])
+            yield f"setAt {cluster} 17 0 012a{payload.hex()} {key} {value} 1"
+        for value in (low - 1, high + 1):
+            yield f"setAt {cluster} 17 0 00 {key} {value} 0"
+        yield f"setAt {cluster} 241 0 00 {key} {low} 0"
+    for kind, args in row["controls"]:
+        if kind == "RELAY":
+            for value in (0, 1):
+                yield f"relay 6 {args[1]} 0 012a0{value} state {value} 1"
     for name in row["messages"]:
         yield "message " + name
     for rule in row["decoders"]:
@@ -81,6 +116,9 @@ def _cases(row: dict, cases: list):
             data = int(attr).to_bytes(2, "little").hex() + "00" + f"{int(typ):02x}" + raw
             yield f"frame {cluster} 0 0 180101{data} {field} {value} {divisor}"
             yield f"frame {cluster} 0 0 180101{data[:4]}86 {field} 0 0"
+    for number in row["reserved"]:
+        yield f"point 0 {number} 2 00000000 reject 0 1"
+        yield f"point 0 {number} 1 01 reject 0 1"
     for number, field, divisor in row["points"]:
         if divisor:
             yield f"point 0 {number} 2 000001a5 {field} 421 {divisor}"

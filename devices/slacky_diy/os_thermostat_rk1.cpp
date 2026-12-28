@@ -1,3 +1,6 @@
 ZB_DEVICE("Slacky-DIY", "OS_Thermostat_rK1")
 ZB_MODEL("OS_Thermostat_rK1")
-ZB_RULES(heating, level, local_temperature, switch)
+ZB_PROPERTY(heating, State)
+ZB_PROPERTY(level, State)
+ZB_PROPERTY(local_temperature, State)
+ZB_PROPERTY(switch, State)

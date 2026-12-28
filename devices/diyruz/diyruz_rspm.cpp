@@ -1,3 +1,3 @@
 ZB_DEVICE("DIYRuZ", "DIYRuZ_rspm")
 ZB_MODEL("DIYRuZ_rspm")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

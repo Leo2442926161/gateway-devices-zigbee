@@ -1,3 +1,3 @@
 ZB_DEVICE("Feibit", "TCUR218W-V1")
 ZB_MODEL("FB56+CUR18SB2.0")
-ZB_RULES(lift_inverse)
+ZB_PROPERTY(lift_inverse, State)

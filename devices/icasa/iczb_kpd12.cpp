@@ -1,3 +1,7 @@
 ZB_DEVICE("iCasa", "ICZB-KPD12")
 ZB_MODEL("ICZB-KPD12")
-ZB_RULES(action_off, action_on, action_stop, battery_full, voltage)
+ZB_PROPERTY(action_off, State)
+ZB_PROPERTY(action_on, State)
+ZB_PROPERTY(action_stop, State)
+ZB_PROPERTY(battery_full, State)
+ZB_PROPERTY(voltage, State)

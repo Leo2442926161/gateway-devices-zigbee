@@ -1,3 +1,3 @@
 ZB_DEVICE("Schneider Electric", "CCT711119")
 ZB_MODEL("SMARTPLUG/1")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

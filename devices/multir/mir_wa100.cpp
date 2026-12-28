@@ -1,3 +1,5 @@
 ZB_DEVICE("MultIR", "MIR-WA100")
 ZB_MODEL("MIR-WA100")
-ZB_RULES(battery, low_battery)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(water_leak, State)

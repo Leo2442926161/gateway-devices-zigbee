@@ -1,3 +1,5 @@
 ZB_DEVICE("SONOFF", "SNZT-04P")
 ZB_MODEL("SNZT-04P")
-ZB_RULES(battery, contact, contact_attribute)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(contact, State)
+ZB_PROPERTY(contact_attribute, State)

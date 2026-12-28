@@ -1,3 +1,5 @@
 ZB_DEVICE("Visonic", "MCT-370 SMA")
 ZB_MODEL("MCT-370 SMA")
-ZB_RULES(contact, low_battery, tamper)
+ZB_PROPERTY(contact, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)

@@ -1,5 +1,8 @@
 ZB_DEVICE("EARU", "EAYCBM-Z-1P")
 ZB_MATCH("_TZE204_davzgqq0", "TS0601")
 ZB_POINT(1, "energy", 100)
+ZB_VALUE("energy", "Energy", "kWh")
 ZB_POINT(16, "state", 0)
+ZB_STATUS("state", "State", "OFF", "ON")
 ZB_POINT(19, "breaker_id", 1)
+ZB_VALUE("breaker_id", "Breaker id", "")

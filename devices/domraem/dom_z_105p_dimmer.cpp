@@ -1,3 +1,4 @@
 ZB_DEVICE("DOMRAEM", "DOM-Z-105P_DIMMER")
 ZB_MATCH("DOMRAEM", "DIMMER")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

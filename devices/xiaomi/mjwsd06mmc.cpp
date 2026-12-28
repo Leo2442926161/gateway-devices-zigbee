@@ -1,4 +1,7 @@
 ZB_DEVICE("Xiaomi", "MJWSD06MMC")
 ZB_MODEL("MJWSD06MMC-z")
 ZB_MODEL("MJWSD06MMC-bz")
-ZB_RULES(battery, humidity, temperature, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(humidity, Get)
+ZB_PROPERTY(temperature, Get)
+ZB_PROPERTY(voltage, State)

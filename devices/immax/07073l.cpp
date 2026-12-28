@@ -1,4 +1,6 @@
 ZB_DEVICE("Immax", "07073L")
 ZB_MODEL("ColorTemperature")
 ZB_MATCH("Seastar Intelligence", "07073L")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 370)
+ZB_PROPERTY(switch, GetSet)

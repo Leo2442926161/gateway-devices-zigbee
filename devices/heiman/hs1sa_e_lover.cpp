@@ -1,3 +1,7 @@
 ZB_DEVICE("Heiman", "HS1SA-E Lover")
 ZB_MODEL("Smokesensor-EF2-3.0")
-ZB_RULES(battery, low_battery)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_IDENTIFY()
+ZB_PROPERTY(smoke, State)
+ZB_PROPERTY(test, State)

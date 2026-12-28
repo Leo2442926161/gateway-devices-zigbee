@@ -1,3 +1,5 @@
 ZB_DEVICE("Schneider Electric", "NH3527A")
 ZB_MODEL("NHMOTION/DIMMER/1")
-ZB_RULES(level, occupancy, switch)
+ZB_PROPERTY(level, State)
+ZB_PROPERTY(occupancy, State)
+ZB_PROPERTY(switch, State)

@@ -1,3 +1,5 @@
 ZB_DEVICE("Tapestry", "THPZ1")
 ZB_MODEL("Presence Z1")
-ZB_RULES(humidity, occupancy, temperature)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(occupancy, State)
+ZB_PROPERTY(temperature, State)

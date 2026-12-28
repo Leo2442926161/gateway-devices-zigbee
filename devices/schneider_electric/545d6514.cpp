@@ -1,3 +1,5 @@
 ZB_DEVICE("Schneider Electric", "545D6514")
 ZB_MODEL("LK Switch")
-ZB_RULES(action_off, action_on, switch)
+ZB_PROPERTY(action_off, State)
+ZB_PROPERTY(action_on, State)
+ZB_PROPERTY(switch, State)

@@ -1,3 +1,3 @@
 ZB_DEVICE("TERNCY", "TERNCY-PP01")
 ZB_MODEL("TERNCY-PP01")
-ZB_RULES(battery_full)
+ZB_PROPERTY(battery_full, State)

@@ -1,3 +1,5 @@
 ZB_DEVICE("Besisglas", "WL01")
 ZB_MATCH("Zbeacon", "SNZB-05P")
-ZB_RULES(battery, low_battery)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(water_leak, State)

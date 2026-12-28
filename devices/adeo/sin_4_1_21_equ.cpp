@@ -1,3 +1,3 @@
 ZB_DEVICE("ADEO", "SIN-4-1-21_EQU")
 ZB_MODEL("SIN-4-1-21_EQU")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

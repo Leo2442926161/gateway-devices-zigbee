@@ -1,3 +1,6 @@
 ZB_DEVICE("Tuya", "TS202PIR2-z")
 ZB_MODEL("TS202PIR2-z")
-ZB_RULES(battery, occupancy, switch, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(occupancy, Get)
+ZB_PROPERTY(switch, GetSet)
+ZB_PROPERTY(voltage, State)

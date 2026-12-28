@@ -1,3 +1,6 @@
 ZB_DEVICE("IKEA", "L1531")
 ZB_MODEL("SURTE door WS 38x64")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 250, 454)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

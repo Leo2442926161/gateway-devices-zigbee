@@ -1,3 +1,5 @@
 ZB_DEVICE("Schneider Electric", "WV704R0A0902")
 ZB_MODEL("iTRV")
-ZB_RULES(heating, local_temperature, voltage)
+ZB_PROPERTY(heating, Get)
+ZB_PROPERTY(local_temperature, State)
+ZB_PROPERTY(voltage, State)

@@ -1,3 +1,4 @@
 ZB_DEVICE("XAL", "050-1212558H")
 ZB_MODEL("050-1212558H")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

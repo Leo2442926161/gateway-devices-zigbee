@@ -1,3 +1,7 @@
 ZB_DEVICE("Shelly", "WS90")
 ZB_MATCH("Shelly", "Ecowitt WS90")
-ZB_RULES(battery, humidity, pressure, temperature, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(pressure, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

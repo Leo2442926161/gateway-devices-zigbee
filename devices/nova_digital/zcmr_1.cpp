@@ -1,4 +1,6 @@
 ZB_DEVICE("Nova Digital", "ZCMR-1")
 ZB_MATCH("_TZE204_dqy15zxy", "TS0601")
 ZB_POINT(10, "travel_time", 1)
+ZB_VALUE("travel_time", "Travel time", "ms")
 ZB_POINT(19, "position_best", 1)
+ZB_VALUE("position_best", "Position best", "%")

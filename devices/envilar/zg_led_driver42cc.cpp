@@ -1,3 +1,4 @@
 ZB_DEVICE("Envilar", "ZG_LED_DRIVER42CC")
 ZB_MODEL("ZG_LED_DRIVER42CC")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

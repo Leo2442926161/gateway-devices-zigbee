@@ -1,3 +1,6 @@
 ZB_DEVICE("MultIR", "MIR-SM200")
 ZB_MODEL("MIR-SM200")
-ZB_RULES(battery, low_battery, tamper)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(smoke, State)

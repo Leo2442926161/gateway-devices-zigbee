@@ -1,3 +1,6 @@
 ZB_DEVICE("Smartenit", "ZBHT-1")
 ZB_MODEL("ZBHT-1")
-ZB_RULES(battery, humidity, temperature, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

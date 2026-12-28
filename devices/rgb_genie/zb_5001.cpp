@@ -1,3 +1,5 @@
 ZB_DEVICE("RGB Genie", "ZB-5001")
 ZB_MODEL("RGBgenie ZB-5001")
-ZB_RULES(action_stop, battery, voltage)
+ZB_PROPERTY(action_stop, State)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(voltage, State)

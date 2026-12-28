@@ -1,3 +1,7 @@
 ZB_DEVICE("SmartThings", "IM6001-MTP01")
 ZB_MODEL("motion")
-ZB_RULES(low_battery, motion, tamper, temperature, voltage)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(motion, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

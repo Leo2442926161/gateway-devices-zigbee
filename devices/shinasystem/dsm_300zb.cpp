@@ -1,3 +1,6 @@
 ZB_DEVICE("ShinaSystem", "DSM-300ZB")
 ZB_MODEL("DSM-300Z")
-ZB_RULES(contact, low_battery, tamper, voltage)
+ZB_PROPERTY(contact, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(voltage, State)

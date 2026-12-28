@@ -1,4 +1,7 @@
 ZB_DEVICE("Immax", "07502L")
 ZB_MATCH("_TZ3210_jijr1sss", "TS0202")
 ZB_MATCH("_TZ3210_m3mxv66l", "TS0202")
-ZB_RULES(battery, motion, tamper, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(motion, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(voltage, State)

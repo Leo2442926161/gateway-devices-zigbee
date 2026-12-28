@@ -1,3 +1,5 @@
 ZB_DEVICE("Third Reality", "3RTHS0224Z")
 ZB_MODEL("3RTHS0224Z")
-ZB_RULES(battery, humidity, temperature)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(humidity, Get)
+ZB_PROPERTY(temperature, Get)

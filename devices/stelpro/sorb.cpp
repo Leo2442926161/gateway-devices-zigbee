@@ -1,3 +1,4 @@
 ZB_DEVICE("Stelpro", "SORB")
 ZB_MODEL("SORB")
-ZB_RULES(heating, local_temperature)
+ZB_PROPERTY(heating, Get)
+ZB_PROPERTY(local_temperature, State)

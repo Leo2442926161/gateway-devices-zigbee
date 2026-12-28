@@ -1,3 +1,6 @@
 ZB_DEVICE("HOBEIAN", "ZG-303Z-z")
 ZB_MODEL("ZG-303Z-z")
-ZB_RULES(battery, humidity, temperature, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

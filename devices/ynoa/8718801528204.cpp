@@ -1,3 +1,5 @@
 ZB_DEVICE("Ynoa", "8718801528204")
 ZB_MODEL("ZBT-CCTfilament-D0001")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 250, 454)
+ZB_PROPERTY(switch, GetSet)

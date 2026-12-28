@@ -1,3 +1,3 @@
 ZB_DEVICE("DNAKE", "CS-Z-CZ-2402")
 ZB_MODEL("CS-Z-CZ-2402")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

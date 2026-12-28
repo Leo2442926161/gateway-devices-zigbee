@@ -1,3 +1,3 @@
 ZB_DEVICE("QA", "QARZ1DC")
 ZB_MATCH("_TZ3210_a2erlvb8", "TS000F")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, State)

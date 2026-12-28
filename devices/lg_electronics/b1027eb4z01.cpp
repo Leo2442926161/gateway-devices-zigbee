@@ -1,3 +1,4 @@
 ZB_DEVICE("LG Electronics", "B1027EB4Z01")
 ZB_MODEL("B1027EB4Z01")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

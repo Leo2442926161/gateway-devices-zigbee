@@ -1,3 +1,6 @@
 ZB_DEVICE("IKEA", "L1527")
 ZB_MODEL("FLOALT panel WS 30x30")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 2, 254)
+ZB_SLIDER(mired, GetSet, 250, 454)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

@@ -1,3 +1,3 @@
 ZB_DEVICE("Namron", "4512761")
 ZB_MODEL("4512761")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

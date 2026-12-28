@@ -1,3 +1,6 @@
 ZB_DEVICE("ShinaSystem", "HQM-300Z")
 ZB_MODEL("HQM-300Z")
-ZB_RULES(battery, heating, humidity, local_temperature)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(heating, Get)
+ZB_PROPERTY(humidity, Get)
+ZB_PROPERTY(local_temperature, State)

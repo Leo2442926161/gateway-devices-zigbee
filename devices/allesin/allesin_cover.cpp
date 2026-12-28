@@ -1,3 +1,5 @@
 ZB_DEVICE("Allesin", "allesin_cover")
 ZB_MATCH("Aubor", "TLSR82xx")
-ZB_RULES(battery_full, lift_inverse)
+ZB_PROPERTY(battery_full, State)
+ZB_SLIDER(lift_inverse, GetSet, 0, 100)
+ZB_IDENTIFY()

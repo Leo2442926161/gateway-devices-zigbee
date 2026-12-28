@@ -1,3 +1,4 @@
 ZB_DEVICE("Shada", "0190015")
 ZB_MODEL("0190015")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

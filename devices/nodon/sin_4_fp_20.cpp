@@ -1,3 +1,3 @@
 ZB_DEVICE("NodOn", "SIN-4-FP-20")
 ZB_MODEL("SIN-4-FP-20")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

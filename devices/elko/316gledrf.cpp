@@ -1,3 +1,4 @@
 ZB_DEVICE("ELKO", "316GLEDRF")
 ZB_MODEL("ElkoDimmerZHA")
-ZB_RULES(level, switch)
+ZB_PROPERTY(level, Get)
+ZB_PROPERTY(switch, Get)

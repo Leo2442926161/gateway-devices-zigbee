@@ -1,3 +1,5 @@
 ZB_DEVICE("KURVIA", "ZB-CL01")
 ZB_MODEL("ZB-CL01")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 250, 454)
+ZB_PROPERTY(switch, GetSet)

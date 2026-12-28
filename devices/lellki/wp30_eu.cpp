@@ -1,4 +1,4 @@
 ZB_DEVICE("LELLKI", "WP30-EU")
 ZB_MATCH("_TZ3000_c7nc9w3c", "TS011F")
 ZB_MATCH("_TZ3210_c7nc9w3c", "TS011F")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, State)

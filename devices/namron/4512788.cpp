@@ -1,4 +1,5 @@
 ZB_DEVICE("Namron", "4512788")
 ZB_MODEL("4512788")
 ZB_MATCH("HZC", "D726-ZG")
-ZB_RULES(level, switch)
+ZB_PROPERTY(level, Get)
+ZB_PROPERTY(switch, Get)

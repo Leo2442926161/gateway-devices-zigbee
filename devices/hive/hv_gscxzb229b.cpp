@@ -1,3 +1,5 @@
 ZB_DEVICE("Hive", "HV-GSCXZB229B")
 ZB_MODEL("TWBulb02UK")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

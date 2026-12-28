@@ -1,3 +1,6 @@
 ZB_DEVICE("Siglis", "ZFP-1A-CH")
 ZB_MODEL("zigfred plus")
-ZB_RULES(level, lift_inverse, mired, switch)
+ZB_PROPERTY(level, State)
+ZB_PROPERTY(lift_inverse, State)
+ZB_PROPERTY(mired, State)
+ZB_PROPERTY(switch, State)

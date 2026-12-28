@@ -1,3 +1,5 @@
 ZB_DEVICE("IKEA", "E1842")
 ZB_MODEL("KNYCKLAN receiver")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()
+ZB_PROPERTY(water_leak, State)

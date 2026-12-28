@@ -1,3 +1,4 @@
 ZB_DEVICE("xyzroe", "ZigDC")
 ZB_MODEL("ZigDC")
-ZB_RULES(humidity, temperature)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(temperature, State)

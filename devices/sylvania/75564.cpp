@@ -1,3 +1,5 @@
 ZB_DEVICE("Sylvania", "75564")
 ZB_MODEL("A19 G2 RGBW")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 142, 555)
+ZB_PROPERTY(switch, GetSet)

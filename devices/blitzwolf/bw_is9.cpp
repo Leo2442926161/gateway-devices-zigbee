@@ -1,3 +1,5 @@
 ZB_DEVICE("BlitzWolf", "BW-IS9")
 ZB_MATCH("_TZ3000_eit7p838 ", "TS0207")
-ZB_RULES(battery, low_battery, tamper)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)

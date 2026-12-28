@@ -1,4 +1,6 @@
 ZB_DEVICE("CTM Lyng", "mKomfy_Sensor")
 ZB_MODEL("mKomfy")
 ZB_MODEL("mKomfy Tak")
-ZB_RULES(battery, temperature, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

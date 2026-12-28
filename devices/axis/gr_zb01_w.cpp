@@ -1,3 +1,5 @@
 ZB_DEVICE("AXIS", "GR-ZB01-W")
 ZB_MODEL("Gear")
-ZB_RULES(battery, lift_inverse, voltage)
+ZB_PROPERTY(battery, State)
+ZB_SLIDER(lift_inverse, GetSet, 0, 100)
+ZB_PROPERTY(voltage, State)

@@ -1,4 +1,6 @@
 ZB_DEVICE("STREDA", "SN3-1TB5-03/PW")
 ZB_MODEL("SN3-1TB5-03/PW")
 ZB_MODEL("HNB-W-1TB5-03/PW")
-ZB_RULES(level, mired, switch)
+ZB_PROPERTY(level, State)
+ZB_PROPERTY(mired, State)
+ZB_PROPERTY(switch, State)

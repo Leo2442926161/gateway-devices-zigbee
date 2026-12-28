@@ -1,3 +1,5 @@
 ZB_DEVICE("NoDieby", "ND-01")
 ZB_MODEL("ND-01")
-ZB_RULES(motion, motion_attribute, switch)
+ZB_PROPERTY(motion, State)
+ZB_PROPERTY(motion_attribute, State)
+ZB_PROPERTY(switch, State)

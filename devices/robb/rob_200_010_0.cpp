@@ -1,4 +1,4 @@
 ZB_DEVICE("ROBB", "ROB_200-010-0")
 ZB_MODEL("Motor Controller")
 ZB_MODEL("ROB_200-010-0")
-ZB_RULES(lift)
+ZB_SLIDER(lift, GetSet, 0, 100)

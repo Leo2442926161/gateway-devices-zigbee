@@ -1,3 +1,5 @@
 ZB_DEVICE("Sunricher", "SRP-ZG9105-CV")
 ZB_MODEL("3986")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 160, 450)
+ZB_PROPERTY(switch, GetSet)

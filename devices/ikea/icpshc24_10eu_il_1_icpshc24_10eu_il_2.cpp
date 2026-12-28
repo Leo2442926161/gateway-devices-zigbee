@@ -1,4 +1,6 @@
 ZB_DEVICE("IKEA", "ICPSHC24-10EU-IL-1/ICPSHC24-10EU-IL-2")
 ZB_MODEL("TRADFRI transformer 10W")
 ZB_MODEL("TRADFRI Driver 10W")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 2, 254)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

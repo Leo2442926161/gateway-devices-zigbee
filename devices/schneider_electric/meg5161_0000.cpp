@@ -1,3 +1,3 @@
 ZB_DEVICE("Schneider Electric", "MEG5161-0000")
 ZB_MODEL("1GANG/SWITCH/1")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

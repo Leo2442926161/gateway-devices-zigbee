@@ -1,3 +1,5 @@
 ZB_DEVICE("Namron", "1402790")
 ZB_MODEL("1402790")
-ZB_RULES(battery, switch, temperature)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(switch, State)
+ZB_PROPERTY(temperature, State)

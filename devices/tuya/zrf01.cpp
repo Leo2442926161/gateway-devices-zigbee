@@ -1,5 +1,8 @@
 ZB_DEVICE("Tuya", "ZRF01")
 ZB_MATCH("_TZE284_tdg4ckyh", "TS0601")
 ZB_POINT(117, "state", 1)
+ZB_VALUE("state", "State", "")
 ZB_POINT(118, "pack", 1)
+ZB_VALUE("pack", "Pack", "")
 ZB_POINT(119, "illuminance", 1)
+ZB_VALUE("illuminance", "Illuminance", "lx")

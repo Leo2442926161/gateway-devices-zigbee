@@ -1,3 +1,7 @@
 ZB_DEVICE("Lidl", "HG08164")
 ZB_MATCH("_TZ3000_rco1yzb1", "TS004F")
-ZB_RULES(action_off, action_on, action_stop, battery, voltage)
+ZB_PROPERTY(action_off, State)
+ZB_PROPERTY(action_on, State)
+ZB_PROPERTY(action_stop, State)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(voltage, State)

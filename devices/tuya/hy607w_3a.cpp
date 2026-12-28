@@ -1,5 +1,8 @@
 ZB_DEVICE("Tuya", "HY607W-3A")
 ZB_MATCH("_TZE200_khah2lkr", "TS0601")
 ZB_POINT(16, "local_temperature", 10)
+ZB_VALUE("local_temperature", "Local temperature", "Celsius")
 ZB_POINT(50, "occupied_heating_setpoint", 10)
+ZB_VALUE("occupied_heating_setpoint", "Occupied heating setpoint", "Celsius")
 ZB_POINT(125, "state", 0)
+ZB_STATUS("state", "State", "OFF", "ON")

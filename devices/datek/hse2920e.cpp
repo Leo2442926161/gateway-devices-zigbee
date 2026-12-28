@@ -1,3 +1,7 @@
 ZB_DEVICE("Datek", "HSE2920E")
 ZB_MODEL("Door/Window Sensor")
-ZB_RULES(contact, contact_attribute, low_battery, tamper, temperature)
+ZB_PROPERTY(contact, State)
+ZB_PROPERTY(contact_attribute, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(temperature, State)

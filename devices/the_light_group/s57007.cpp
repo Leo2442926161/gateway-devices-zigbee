@@ -1,3 +1,3 @@
 ZB_DEVICE("The Light Group", "S57007")
 ZB_MODEL("S57007")
-ZB_RULES(battery)
+ZB_PROPERTY(battery, State)

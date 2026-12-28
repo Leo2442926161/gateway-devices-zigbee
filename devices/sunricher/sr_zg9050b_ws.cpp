@@ -1,3 +1,6 @@
 ZB_DEVICE("Sunricher", "SR-ZG9050B-WS")
 ZB_MODEL("HK-SENSOR-WT2")
-ZB_RULES(battery, low_battery, tamper, temperature)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(temperature, Get)

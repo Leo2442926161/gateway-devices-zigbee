@@ -1,3 +1,3 @@
 ZB_DEVICE("Sunricher", "SR-ZG9030F-PS")
 ZB_MODEL("HK-SENSOR-PRE")
-ZB_RULES(occupancy)
+ZB_PROPERTY(occupancy, State)

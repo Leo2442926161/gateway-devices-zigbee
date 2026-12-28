@@ -1,3 +1,5 @@
 ZB_DEVICE("Sunricher", "ZG2819S-CCT")
 ZB_MODEL("ZG2819S-CCT")
-ZB_RULES(action_stop, battery, voltage)
+ZB_PROPERTY(action_stop, State)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(voltage, State)

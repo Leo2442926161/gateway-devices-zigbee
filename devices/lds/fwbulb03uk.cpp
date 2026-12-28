@@ -1,3 +1,4 @@
 ZB_DEVICE("LDS", "FWBulb03UK")
 ZB_MODEL("FWBulb03UK")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

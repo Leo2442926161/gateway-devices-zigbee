@@ -1,3 +1,5 @@
 ZB_DEVICE("MultIR", "MIR-TE600")
 ZB_MODEL("MIR-TE600")
-ZB_RULES(battery, humidity, temperature)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(temperature, State)

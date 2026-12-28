@@ -1,3 +1,5 @@
 ZB_DEVICE("Hive", "MOT003")
 ZB_MODEL("MOT003")
-ZB_RULES(battery, temperature, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

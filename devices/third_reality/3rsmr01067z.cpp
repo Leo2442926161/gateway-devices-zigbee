@@ -1,3 +1,7 @@
 ZB_DEVICE("Third Reality", "3RSMR01067Z")
 ZB_MODEL("3RSMR01067Z")
-ZB_RULES(battery, low_battery, motion, motion_attribute, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(motion, State)
+ZB_PROPERTY(motion_attribute, State)
+ZB_PROPERTY(voltage, State)

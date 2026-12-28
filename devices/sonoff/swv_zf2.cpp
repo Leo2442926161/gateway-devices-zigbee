@@ -1,3 +1,3 @@
 ZB_DEVICE("SONOFF", "SWV-ZF2")
 ZB_MODEL("SWV-ZF2")
-ZB_RULES(battery)
+ZB_PROPERTY(battery, State)

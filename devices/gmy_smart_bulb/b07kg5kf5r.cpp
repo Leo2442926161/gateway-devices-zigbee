@@ -1,3 +1,5 @@
 ZB_DEVICE("GMY Smart Bulb", "B07KG5KF5R")
 ZB_MODEL("CCT box")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

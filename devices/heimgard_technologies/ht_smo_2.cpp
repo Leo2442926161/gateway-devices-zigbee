@@ -1,3 +1,7 @@
 ZB_DEVICE("Heimgard Technologies", "HT-SMO-2")
 ZB_MODEL("HT-SMO-2")
-ZB_RULES(battery, low_battery, tamper, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(voltage, State)
+ZB_PROPERTY(smoke, State)

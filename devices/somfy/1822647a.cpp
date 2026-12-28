@@ -1,3 +1,3 @@
 ZB_DEVICE("Somfy", "1822647A")
 ZB_MODEL("1822647")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

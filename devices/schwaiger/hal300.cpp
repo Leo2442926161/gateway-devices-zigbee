@@ -1,4 +1,6 @@
 ZB_DEVICE("Schwaiger", "HAL300")
 ZB_MODEL("ZBT-RGBWLight-GLS0844")
 ZB_MODEL("HAL300")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

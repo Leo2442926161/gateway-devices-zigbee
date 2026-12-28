@@ -1,3 +1,5 @@
 ZB_DEVICE("OSRAM", "AC03645")
 ZB_MODEL("CLA60 RGBW OSRAM")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 526)
+ZB_PROPERTY(switch, GetSet)

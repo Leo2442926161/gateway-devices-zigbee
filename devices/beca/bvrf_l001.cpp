@@ -1,4 +1,6 @@
 ZB_DEVICE("Beca", "BVRF-L001")
 ZB_MATCH("_TZE204_6ewjlefg", "TS0601")
 ZB_POINT(1, "state", 0)
+ZB_STATUS("state", "State", "OFF", "ON")
 ZB_POINT(24, "local_temperature", 10)
+ZB_VALUE("local_temperature", "Local temperature", "Celsius")

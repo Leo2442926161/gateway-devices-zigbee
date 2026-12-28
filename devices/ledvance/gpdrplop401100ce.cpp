@@ -1,3 +1,5 @@
 ZB_DEVICE("LEDVANCE", "GPDRPLOP401100CE")
 ZB_MODEL("Panel TW 620 UGR19")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 370)
+ZB_PROPERTY(switch, GetSet)

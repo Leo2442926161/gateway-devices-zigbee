@@ -1,3 +1,5 @@
 ZB_DEVICE("Tuya", "TS0210")
 ZB_MODEL("TS0210")
-ZB_RULES(battery, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(voltage, State)
+ZB_PROPERTY(vibration, State)

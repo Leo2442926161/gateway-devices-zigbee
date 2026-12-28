@@ -1,3 +1,4 @@
 ZB_DEVICE("EFEKTA", "EFEKTA_T8_POW")
 ZB_MODEL("EFEKTA_T8_POW")
-ZB_RULES(battery, temperature)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(temperature, State)

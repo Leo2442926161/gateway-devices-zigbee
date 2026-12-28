@@ -1,3 +1,7 @@
 ZB_DEVICE("Yandex", "YNDX_00529")
 ZB_MODEL("YNDX-00529")
-ZB_RULES(battery, humidity, pressure, temperature, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(humidity, Get)
+ZB_PROPERTY(pressure, Get)
+ZB_PROPERTY(temperature, Get)
+ZB_PROPERTY(voltage, State)

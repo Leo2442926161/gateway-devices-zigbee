@@ -1,3 +1,5 @@
 ZB_DEVICE("Bega", "13557")
 ZB_MODEL("BEGA 13557 bulb E27 RGBW 805lm")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 556)
+ZB_PROPERTY(switch, GetSet)

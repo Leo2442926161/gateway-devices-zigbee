@@ -1,3 +1,5 @@
 ZB_DEVICE("Shelly", "SBRC-005B-B")
 ZB_MATCH("Shelly", "BLU Remote Control ZB")
-ZB_RULES(action_stop, battery)
+ZB_PROPERTY(action_stop, State)
+ZB_PROPERTY(battery, State)
+ZB_IDENTIFY()

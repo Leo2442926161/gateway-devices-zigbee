@@ -1,3 +1,3 @@
 ZB_DEVICE("OWON", "WSP402")
 ZB_MODEL("WSP402")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

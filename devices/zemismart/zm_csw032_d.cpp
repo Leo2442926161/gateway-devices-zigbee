@@ -1,3 +1,3 @@
 ZB_DEVICE("Zemismart", "ZM-CSW032-D")
 ZB_MODEL("TS0302")
-ZB_RULES(lift)
+ZB_PROPERTY(lift, State)

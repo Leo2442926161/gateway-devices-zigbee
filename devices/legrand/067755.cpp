@@ -1,4 +1,4 @@
 ZB_DEVICE("Legrand", "067755")
 ZB_MODEL(" Pocket remote\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000")
 ZB_MODEL(" Wireless Scenes Command\u0000\u0000\u0000\u0000\u0000\u0000\u0000")
-ZB_RULES(voltage)
+ZB_PROPERTY(voltage, State)

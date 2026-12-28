@@ -6,6 +6,17 @@ from pathlib import Path
 
 from find import profiles
 from operations import control_rules
+from zcl import dictionary
+
+SERVERS = {
+    "switch": "OnOff", "level": "LevelControl", "mired": "ColorControl",
+    "lift": "WindowCovering", "lift_inverse": "WindowCovering",
+    "temperature": "TemperatureMeasurement", "humidity": "RelativeHumidityMeasurement",
+    "pressure": "PressureMeasurement", "occupancy": "OccupancySensing",
+    "heating": "Thermostat", "local_temperature": "Thermostat",
+    "battery": "PowerConfiguration", "battery_full": "PowerConfiguration", "voltage": "PowerConfiguration",
+    "contact_attribute": "IasZone", "motion_attribute": "IasZone",
+}
 
 # Only rules with an implemented decoder contribute defaults.
 DEFAULTS = {
@@ -24,6 +35,11 @@ DEFAULTS = {
     "tamper": ("status", "tamper", "Tamper", "Clear", "Detected"),
     "low_battery": ("status", "battery_low", "Battery warning", "Normal", "Low"),
     "switch": ("status", "state", "Power", "Off", "On"),
+    "gas": ("status", "gas", "Gas alarm", "Clear", "Gas detected"),
+    "alarm": ("status", "alarm", "Alarm", "Clear", "Active"),
+    "vibration": ("status", "vibration", "Vibration", "Clear", "Detected"),
+    "water_leak": ("status", "water_leak", "Water leak", "Clear", "Leak detected"),
+    "carbon_monoxide": ("status", "carbon_monoxide", "Carbon monoxide", "Clear", "Detected"),
     "smoke": ("status", "smoke", "Smoke alarm", "Clear", "Smoke detected"),
     "test": ("status", "test", "Test", "Idle", "Running"),
 }
@@ -150,6 +166,23 @@ def describe(row: dict) -> list[dict]:
         if not field or not field["hasState"] or field.get("endpoint", endpoint) != endpoint:
             raise ValueError(f"Read needs a matching state and endpoint for {key}")
         field.update(canGet=True, getEndpoint=endpoint)
+    for rule, (access, low, high) in row.get("standard", {}).items():
+        if access == "State":
+            continue
+        key = DEFAULTS[rule][1]
+        field = fields[key]
+        if not field["hasState"] or key in controls or field["canGet"] or field.get("sensitive"):
+            raise ValueError(f"Conflicting access to {key}")
+        field.update(discoverEndpoint=True, serverCluster=dictionary()[1][SERVERS[rule]], canGet="Get" in access)
+        if "Set" in access:
+            field.update(access="readWrite", widget="switch" if rule == "switch" else "slider",
+                         canSet=True, rawMin=low, rawMax=high, rawStep=1, scale=1, confirm=True)
+    if row.get("identify"):
+        if "identify" in fields or "identify" in controls:
+            raise ValueError("Duplicate identify command")
+        fields["identify"] = dict(key="identify", widget="button", label="Identify", discoverEndpoint=True,
+                                  serverCluster=dictionary()[1]["Identify"], access="invoke", confirm=True,
+                                  hasState=False, canSet=False, canGet=False, canInvoke=True)
     return list(fields.values())
 
 

@@ -1,3 +1,5 @@
 ZB_DEVICE("ADEO", "ZBEK-37")
 ZB_MODEL("ZBEK-37")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 370)
+ZB_PROPERTY(switch, GetSet)

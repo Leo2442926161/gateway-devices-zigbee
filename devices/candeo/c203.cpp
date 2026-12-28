@@ -1,4 +1,5 @@
 ZB_DEVICE("Candeo", "C203")
 ZB_MATCH("Candeo", "C203")
 ZB_MATCH("Candeo", "HK-LN-DIM-A")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

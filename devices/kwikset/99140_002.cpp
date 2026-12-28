@@ -1,3 +1,4 @@
 ZB_DEVICE("Kwikset", "99140-002")
 ZB_MODEL("SMARTCODE_DEADBOLT_10_L")
-ZB_RULES(battery, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(voltage, State)

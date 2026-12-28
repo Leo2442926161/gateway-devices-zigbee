@@ -1,3 +1,4 @@
 ZB_DEVICE("TCI", "122576")
 ZB_MODEL("PROFESSIONALE ZB3")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

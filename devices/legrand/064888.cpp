@@ -1,3 +1,3 @@
 ZB_DEVICE("Legrand", "064888")
 ZB_MODEL(" Micromodule switch\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

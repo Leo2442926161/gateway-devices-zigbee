@@ -1,3 +1,4 @@
 ZB_DEVICE("J.XUAN", "WSZ01")
 ZB_MODEL("JD-SWITCH\u000002")
-ZB_RULES(battery, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(voltage, State)

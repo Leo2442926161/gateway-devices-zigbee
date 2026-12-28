@@ -1,3 +1,5 @@
 ZB_DEVICE("Nue / 3A", "HGZB-DLC4-N12B")
 ZB_MODEL("NUET56-DL27LX1.2")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

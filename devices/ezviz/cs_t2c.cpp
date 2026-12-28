@@ -1,3 +1,7 @@
 ZB_DEVICE("EZVIZ", "CS-T2C")
 ZB_MODEL("CS-T2C-A0-BG")
-ZB_RULES(battery, contact, contact_attribute, low_battery, tamper)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(contact, State)
+ZB_PROPERTY(contact_attribute, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)

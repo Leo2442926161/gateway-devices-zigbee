@@ -1,4 +1,6 @@
 ZB_DEVICE("Iluminize", "511.050")
 ZB_MODEL("511.050")
 ZB_MATCH("Iluminize", "RGBWW Lighting")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 155, 450)
+ZB_PROPERTY(switch, GetSet)

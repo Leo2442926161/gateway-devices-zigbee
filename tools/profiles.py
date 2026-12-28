@@ -9,7 +9,7 @@ from operations import control_rules, setup_steps
 RULES = (
     "switch level mired temperature humidity occupancy battery battery_full voltage local_temperature "
     "heating pressure contact motion contact_attribute motion_attribute lift_inverse lift "
-    "action_on action_off action_toggle action_stop tamper low_battery smoke test"
+    "action_on action_off action_toggle action_stop tamper low_battery smoke test water_leak gas carbon_monoxide vibration alarm"
 ).split()
 
 
@@ -23,7 +23,8 @@ def _validate(row: dict) -> None:
                  ("contact_attribute", "motion_attribute")]:
         if a in rules and b in rules:
             raise ValueError("Ambiguous decoder")
-    if "smoke" in rules and set(rules) & {"contact", "motion", "contact_attribute", "motion_attribute"}:
+    alarms = set(rules) & {"smoke", "water_leak", "gas", "carbon_monoxide", "vibration", "alarm"}
+    if len(alarms) > 1 or (alarms and set(rules) & {"contact", "motion", "contact_attribute", "motion_attribute"}):
         raise ValueError("Conflicting zone semantics")
     if any(not re.fullmatch(r"[A-Za-z0-9_.]{1,128}", s) for s in row["messages"]):
         raise ValueError("Invalid message")
@@ -47,6 +48,8 @@ def generate(path: Path, selected: str) -> None:
     texts = ["    {},"]
     attributes = ["    {},"]
     plans = ["    {},"]
+    shared_plans = {}
+    routes = {(0, 0, 0, 0, 0, 0, 0, 0, 0): 0}
     requests = ["    {},"]
     controls = ["    {},"]
     declarations = []
@@ -81,8 +84,12 @@ def generate(path: Path, selected: str) -> None:
         plan = 0
         steps, writes = setup_steps(row), control_rules(row)
         access = [a + [0, 0, False] for a in row["gets"]] + row["secrets"]
-        if steps or writes or row["texts"] or access:
+        signature = (tuple(steps), tuple(writes), tuple(map(tuple, row["texts"])), tuple(map(tuple, access)))
+        if signature in shared_plans:
+            plan = shared_plans[signature]
+        elif steps or writes or row["texts"] or access:
             plan = len(plans)
+            shared_plans[signature] = plan
             plans.append(f"    {{{len(requests)}, {len(steps)}, {len(controls)}, {len(writes)}, "
                          f"{len(texts)}, {len(row['texts'])}, {len(attributes)}, {len(access)}}},")
             for key, ep, cluster, code, attr, low, high, digits in access:
@@ -90,7 +97,16 @@ def generate(path: Path, selected: str) -> None:
             texts.extend(f'    {{"{key}", {cluster}, {attr}}},' for key, cluster, attr in row["texts"])
             requests.extend(f"    {step}," for step in steps)
             controls.extend(f"    {write}," for write in writes)
-        return f'{{"{name}", {mask}u, {start}, {len(points)-start}, {group}, {plan}, {decoder}}}'
+        props = row["standard"]
+        masks = [sum(1 << RULES.index(rule) for rule, spec in props.items() if op in spec[0])
+                 for op in ("Get", "Set")]
+        bounds = []
+        for rule in ("level", "mired", "lift_inverse" if "lift_inverse" in props else "lift"):
+            spec = props.get(rule, ["State"])
+            bounds.extend(spec[1:] if "Set" in spec[0] else [0, 0])
+        route = tuple(masks + bounds + [int(row["identify"])])
+        index = routes.setdefault(route, len(routes))
+        return f'{{"{name}", {mask}u, {start}, {len(points)-start}, {group}, {plan}, {index}, {decoder}}}'
 
     for row in rows:
         name = row["id"]
@@ -111,6 +127,8 @@ def generate(path: Path, selected: str) -> None:
     flags = [f"constexpr uint32_t k{r.title().replace('_', '')} = 1u << {i};" for i, r in enumerate(RULES)]
     groups = [f'    "{s}",' for s in messages]
     path.write_text("\n".join([*declarations, "namespace {", *flags,
+                              "constexpr StandardAccess kStandard[] = {",
+                              *["    {" + ", ".join(map(str, route)) + "}," for route in routes], "};",
                               "constexpr ManualAttribute kManualAttributes[] = {", *attributes, "};",
                               "constexpr Plan kPlans[] = {", *plans, "};",
                               "constexpr Request kRequests[] = {", *requests, "};",

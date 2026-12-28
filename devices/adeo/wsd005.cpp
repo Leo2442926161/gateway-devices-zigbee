@@ -1,3 +1,3 @@
 ZB_DEVICE("ADEO", "WSD005")
 ZB_MODEL("WSD005")
-ZB_RULES(lift_inverse)
+ZB_SLIDER(lift_inverse, GetSet, 0, 100)

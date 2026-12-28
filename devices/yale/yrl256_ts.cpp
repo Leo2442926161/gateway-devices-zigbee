@@ -1,3 +1,3 @@
 ZB_DEVICE("Yale", "YRL256 TS")
 ZB_MODEL("YRL256 TS")
-ZB_RULES(battery)
+ZB_PROPERTY(battery, State)

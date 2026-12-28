@@ -1,3 +1,6 @@
 ZB_DEVICE("YOKIS", "TLC1-UP")
 ZB_MODEL("TLC1-UP")
-ZB_RULES(action_stop, battery, temperature)
+ZB_PROPERTY(action_stop, State)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(temperature, Get)
+ZB_IDENTIFY()

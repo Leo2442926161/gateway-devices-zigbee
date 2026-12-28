@@ -1,3 +1,6 @@
 ZB_DEVICE("Heiman", "HS15A-M")
 ZB_MODEL("HS15A-M")
-ZB_RULES(battery, low_battery, tamper)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(smoke, State)

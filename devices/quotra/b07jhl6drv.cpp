@@ -1,3 +1,5 @@
 ZB_DEVICE("Quotra", "B07JHL6DRV")
 ZB_MODEL("QV-RGBCCT")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

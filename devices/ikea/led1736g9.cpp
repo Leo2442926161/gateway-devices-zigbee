@@ -1,4 +1,7 @@
 ZB_DEVICE("IKEA", "LED1736G9")
 ZB_MODEL("TRADFRI bulb E27 WS clear 806lm")
 ZB_MODEL("TRADFRI bulb E26 WS clear 806lm")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 250, 454)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

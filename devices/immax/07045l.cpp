@@ -1,3 +1,5 @@
 ZB_DEVICE("Immax", "07045L")
 ZB_MODEL("DoorWindow-Sensor-ZB3.0")
-ZB_RULES(contact, low_battery, tamper)
+ZB_PROPERTY(contact, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)

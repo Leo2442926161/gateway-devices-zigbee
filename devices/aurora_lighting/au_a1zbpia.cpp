@@ -1,3 +1,3 @@
 ZB_DEVICE("Aurora Lighting", "AU-A1ZBPIA")
 ZB_MODEL("SmartPlug51AU")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

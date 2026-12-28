@@ -1,3 +1,7 @@
 ZB_DEVICE("Frient", "WISZB-131")
 ZB_MODEL("WISZB-131")
-ZB_RULES(battery, contact, contact_attribute, low_battery, temperature)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(contact, State)
+ZB_PROPERTY(contact_attribute, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(temperature, Get)

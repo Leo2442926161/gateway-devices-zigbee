@@ -1,3 +1,7 @@
 ZB_DEVICE("PEQ", "3300-P")
 ZB_MODEL("3300")
-ZB_RULES(contact, low_battery, tamper, temperature, voltage)
+ZB_PROPERTY(contact, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

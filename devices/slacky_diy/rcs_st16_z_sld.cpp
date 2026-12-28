@@ -1,3 +1,3 @@
 ZB_DEVICE("Slacky-DIY", "RCS-ST16-z-SlD")
 ZB_MODEL("RCS-ST16-z-SlD")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

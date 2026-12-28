@@ -1,3 +1,5 @@
 ZB_DEVICE("Candeo", "C-ZB-SEDC")
 ZB_MATCH("Candeo", "C-ZB-SEDC")
-ZB_RULES(battery, contact, contact_attribute)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(contact, State)
+ZB_PROPERTY(contact_attribute, State)

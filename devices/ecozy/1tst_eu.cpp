@@ -1,3 +1,6 @@
 ZB_DEVICE("eCozy", "1TST-EU")
 ZB_MODEL("Thermostat")
-ZB_RULES(battery, heating, local_temperature, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(heating, Get)
+ZB_PROPERTY(local_temperature, Get)
+ZB_PROPERTY(voltage, State)

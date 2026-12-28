@@ -1,3 +1,5 @@
 ZB_DEVICE("eWeLink", "MYRX25Z-1")
 ZB_MODEL("MYRX25Z-1")
-ZB_RULES(battery, lift, voltage)
+ZB_PROPERTY(battery, State)
+ZB_SLIDER(lift, GetSet, 0, 100)
+ZB_PROPERTY(voltage, State)

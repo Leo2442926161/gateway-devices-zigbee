@@ -1,4 +1,6 @@
 ZB_DEVICE("SMaBiT (Bitron Video)", "AV2010/32")
 ZB_MODEL("AV2010/32")
 ZB_MODEL("902010/32")
-ZB_RULES(heating, local_temperature, voltage)
+ZB_PROPERTY(heating, State)
+ZB_PROPERTY(local_temperature, State)
+ZB_PROPERTY(voltage, State)

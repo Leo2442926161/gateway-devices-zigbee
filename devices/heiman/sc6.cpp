@@ -1,3 +1,6 @@
 ZB_DEVICE("Heiman", "SC6")
 ZB_MODEL("SC6")
-ZB_RULES(battery, humidity, low_battery, temperature)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(temperature, State)

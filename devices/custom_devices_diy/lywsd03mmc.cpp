@@ -1,3 +1,5 @@
 ZB_DEVICE("Custom devices (DiY)", "LYWSD03MMC")
 ZB_MODEL("LYWSD03MMC")
-ZB_RULES(battery, humidity, temperature)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(humidity, Get)
+ZB_PROPERTY(temperature, Get)

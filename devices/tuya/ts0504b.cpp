@@ -1,3 +1,5 @@
 ZB_DEVICE("Tuya", "TS0504B")
 ZB_MODEL("TS0504B")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 454, 500)
+ZB_PROPERTY(switch, GetSet)

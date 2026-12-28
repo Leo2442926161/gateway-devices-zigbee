@@ -1,3 +1,5 @@
 ZB_DEVICE("OSRAM", "4058075148338")
 ZB_MODEL("PAR16 TW Z3")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 370)
+ZB_PROPERTY(switch, GetSet)

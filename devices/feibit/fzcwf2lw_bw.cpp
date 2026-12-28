@@ -1,3 +1,6 @@
 ZB_DEVICE("Feibit", "FZCWF2LW-BW")
 ZB_MODEL("FZT56-ZCW2LBW1.2")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 370)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

@@ -1,3 +1,5 @@
 ZB_DEVICE("Xiaomi", "JTQJ-BF-01LM/BW")
 ZB_MODEL("lumi.sensor_natgas")
-ZB_RULES(low_battery, tamper)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(gas, State)

@@ -1,3 +1,3 @@
 ZB_DEVICE("Immax", "07048L")
 ZB_MODEL("Plug-230V-ZB3.0")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

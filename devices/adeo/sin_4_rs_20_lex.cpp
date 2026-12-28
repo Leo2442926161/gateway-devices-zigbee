@@ -1,3 +1,3 @@
 ZB_DEVICE("ADEO", "SIN-4-RS-20_LEX")
 ZB_MODEL("SIN-4-RS-20_LEX")
-ZB_RULES(lift_inverse)
+ZB_SLIDER(lift_inverse, GetSet, 0, 100)

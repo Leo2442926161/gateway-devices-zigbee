@@ -1,4 +1,7 @@
 ZB_DEVICE("Sercomm", "AL-PIR02")
 ZB_MODEL("SZ-PIR02_SF")
 ZB_MODEL("SZ-PIR02")
-ZB_RULES(low_battery, motion, tamper, voltage)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(motion, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(voltage, State)

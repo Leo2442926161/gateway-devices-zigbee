@@ -1,3 +1,5 @@
 ZB_DEVICE("Custom devices (DiY)", "ptvo_counter_2ch")
 ZB_MODEL("ptvo_counter_2ch")
-ZB_RULES(battery, switch, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(switch, State)
+ZB_PROPERTY(voltage, State)

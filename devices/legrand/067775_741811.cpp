@@ -1,3 +1,3 @@
 ZB_DEVICE("Legrand", "067775/741811")
 ZB_MODEL(" Connected outlet\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

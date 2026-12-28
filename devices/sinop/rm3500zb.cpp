@@ -1,3 +1,6 @@
 ZB_DEVICE("Sinop\u00e9", "RM3500ZB")
 ZB_MODEL("RM3500ZB")
-ZB_RULES(switch, tamper, temperature)
+ZB_PROPERTY(switch, GetSet)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(water_leak, State)

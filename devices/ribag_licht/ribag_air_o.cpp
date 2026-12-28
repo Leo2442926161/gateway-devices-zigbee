@@ -1,3 +1,5 @@
 ZB_DEVICE("RIBAG Licht", "Ribag Air O")
 ZB_MODEL("Ribag Air O")
-ZB_RULES(level, mired, switch)
+ZB_PROPERTY(level, Get)
+ZB_PROPERTY(mired, Get)
+ZB_PROPERTY(switch, GetSet)

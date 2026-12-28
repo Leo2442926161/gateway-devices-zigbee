@@ -1,3 +1,6 @@
 ZB_DEVICE("Third Reality", "3RMS26Z")
 ZB_MODEL("3RMS26Z")
-ZB_RULES(battery, motion, motion_attribute, tamper)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(motion, State)
+ZB_PROPERTY(motion_attribute, State)
+ZB_PROPERTY(tamper, State)

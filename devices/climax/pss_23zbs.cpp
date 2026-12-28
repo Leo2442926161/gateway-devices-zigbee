@@ -1,3 +1,3 @@
 ZB_DEVICE("Climax", "PSS-23ZBS")
 ZB_MODEL("PSS_00.00.00.15TC")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

@@ -1,3 +1,4 @@
 ZB_DEVICE("IKEA", "E2112")
 ZB_MODEL("VINDSTYRKA")
-ZB_RULES(humidity, temperature)
+ZB_PROPERTY(humidity, Get)
+ZB_PROPERTY(temperature, Get)

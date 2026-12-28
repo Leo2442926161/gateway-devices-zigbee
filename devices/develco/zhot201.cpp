@@ -1,4 +1,7 @@
 ZB_DEVICE("Develco", "ZHOT201")
 ZB_MODEL("ZHOT201")
 ZB_MODEL("ZHOT101 - ZigBee Occupancy, Temperature & Light Sensor")
-ZB_RULES(low_battery, occupancy, tamper, temperature)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(occupancy, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(temperature, State)

@@ -1,3 +1,3 @@
 ZB_DEVICE("Frient", "SMRZB-153")
 ZB_MODEL("SMRZB-153")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

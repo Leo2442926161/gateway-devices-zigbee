@@ -1,3 +1,5 @@
 ZB_DEVICE("Aqara", "WSDCGQ12LM")
 ZB_MODEL("lumi.sensor_ht.agl02")
-ZB_RULES(humidity, pressure, temperature)
+ZB_PROPERTY(humidity, Get)
+ZB_PROPERTY(pressure, Get)
+ZB_PROPERTY(temperature, Get)

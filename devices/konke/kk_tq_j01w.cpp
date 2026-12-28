@@ -1,3 +1,3 @@
 ZB_DEVICE("Konke", "KK-TQ-J01W")
 ZB_MODEL("3AFE241000040002")
-ZB_RULES(voltage)
+ZB_PROPERTY(voltage, State)

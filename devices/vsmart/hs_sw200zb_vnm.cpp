@@ -3,4 +3,11 @@ ZB_MODEL("HS-SWL200ZB-VNM")
 ZB_MODEL("HS-SWN200ZB-VNM")
 ZB_MODEL("HS-SWB200ZB-VNM")
 ZB_MODEL("HS-SRW200ZB-VNM")
-ZB_RULES(switch)
+
+ZB_ENDPOINT(1, "Channel 1")
+ZB_RELAY("Power")
+ZB_GET("state", Endpoint(1), OnOff, OnOff)
+
+ZB_ENDPOINT(2, "Channel 2")
+ZB_RELAY("Power")
+ZB_GET("state", Endpoint(2), OnOff, OnOff)

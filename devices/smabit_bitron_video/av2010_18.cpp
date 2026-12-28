@@ -1,4 +1,4 @@
 ZB_DEVICE("SMaBiT (Bitron Video)", "AV2010/18")
 ZB_MODEL("AV2010/18")
 ZB_MODEL("902010/18")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

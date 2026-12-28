@@ -1,3 +1,7 @@
 ZB_DEVICE("ADEO", "LDSENK08")
 ZB_MODEL("LDSENK08")
-ZB_RULES(battery, contact, low_battery, tamper, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(contact, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(voltage, State)

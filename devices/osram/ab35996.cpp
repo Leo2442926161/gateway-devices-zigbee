@@ -1,3 +1,5 @@
 ZB_DEVICE("OSRAM", "AB35996")
 ZB_MODEL("PAR 16 50 RGBW - LIGHTIFY")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 125, 666)
+ZB_PROPERTY(switch, GetSet)

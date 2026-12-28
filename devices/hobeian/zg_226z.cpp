@@ -1,5 +1,8 @@
 ZB_DEVICE("HOBEIAN", "ZG-226Z")
 ZB_MODEL("ZG-226Z")
 ZB_POINT(7, "muffling", 0)
+ZB_STATUS("muffling", "Muffling", "OFF", "ON")
 ZB_POINT(4, "battery", 1)
+ZB_VALUE("battery", "Battery", "%")
 ZB_POINT(102, "alarm_time", 1)
+ZB_VALUE("alarm_time", "Alarm time", "s")

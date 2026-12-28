@@ -1,3 +1,6 @@
 ZB_DEVICE("Namron", "4512726")
 ZB_MODEL("4512726")
-ZB_RULES(action_off, action_on, battery_full, voltage)
+ZB_PROPERTY(action_off, State)
+ZB_PROPERTY(action_on, State)
+ZB_PROPERTY(battery_full, State)
+ZB_PROPERTY(voltage, State)

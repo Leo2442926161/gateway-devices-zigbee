@@ -1,3 +1,5 @@
 ZB_DEVICE("Bacchus", "Bacchus Water level meter")
 ZB_MODEL("Bacchus Water level meter")
-ZB_RULES(battery, temperature, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

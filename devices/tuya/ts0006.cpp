@@ -1,3 +1,3 @@
 ZB_DEVICE("Tuya", "TS0006")
 ZB_MODEL("TS0006")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, State)

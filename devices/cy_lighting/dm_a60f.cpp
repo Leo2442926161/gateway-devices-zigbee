@@ -1,3 +1,4 @@
 ZB_DEVICE("CY-LIGHTING", "DM A60F")
 ZB_MODEL("DM A60F")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

@@ -1,3 +1,6 @@
 ZB_DEVICE("Ubisys", "C4")
 ZB_MODEL("C4 (5504)")
-ZB_RULES(action_off, action_on, action_stop, action_toggle)
+ZB_PROPERTY(action_off, State)
+ZB_PROPERTY(action_on, State)
+ZB_PROPERTY(action_stop, State)
+ZB_PROPERTY(action_toggle, State)

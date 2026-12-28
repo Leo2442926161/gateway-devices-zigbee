@@ -1,3 +1,6 @@
 ZB_DEVICE("Third Reality", "3RWS18BZ")
 ZB_MODEL("3RWS18BZ")
-ZB_RULES(battery, low_battery, switch)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(switch, GetSet)
+ZB_PROPERTY(water_leak, State)

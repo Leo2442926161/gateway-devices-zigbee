@@ -1,4 +1,7 @@
 ZB_DEVICE("Heiman", "M1P-E")
 ZB_MODEL("M1-PE")
 ZB_MODEL("M1P-E")
-ZB_RULES(battery, humidity, occupancy, temperature)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(humidity, State)
+ZB_PROPERTY(occupancy, State)
+ZB_PROPERTY(temperature, State)

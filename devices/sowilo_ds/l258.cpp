@@ -1,3 +1,5 @@
 ZB_DEVICE("Sowilo DS", "L258")
 ZB_MODEL("L258")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 2, 254)
+ZB_SLIDER(mired, GetSet, 150, 575)
+ZB_PROPERTY(switch, GetSet)

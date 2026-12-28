@@ -1,3 +1,4 @@
 ZB_DEVICE("SONOFF", "SNZB-02LD")
 ZB_MODEL("SNZB-02LD")
-ZB_RULES(battery, temperature)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(temperature, Get)

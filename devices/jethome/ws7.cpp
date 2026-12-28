@@ -1,3 +1,4 @@
 ZB_DEVICE("JetHome", "WS7")
 ZB_MATCH("JetHome", "WS7")
-ZB_RULES(battery, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(voltage, State)

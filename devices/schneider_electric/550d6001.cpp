@@ -1,3 +1,7 @@
 ZB_DEVICE("Schneider Electric", "550D6001")
 ZB_MODEL("FLS/AIRLINK/4")
-ZB_RULES(action_off, action_on, action_stop, battery, voltage)
+ZB_PROPERTY(action_off, State)
+ZB_PROPERTY(action_on, State)
+ZB_PROPERTY(action_stop, State)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(voltage, State)

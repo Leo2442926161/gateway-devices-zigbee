@@ -1,3 +1,3 @@
 ZB_DEVICE("Tuya", "TS0121_plug")
 ZB_MODEL("TS0121")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

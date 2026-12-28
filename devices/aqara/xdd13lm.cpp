@@ -1,3 +1,5 @@
 ZB_DEVICE("Aqara", "XDD13LM")
 ZB_MODEL("lumi.light.cwopcn03")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 2, 254)
+ZB_SLIDER(mired, GetSet, 175, 370)
+ZB_PROPERTY(switch, GetSet)

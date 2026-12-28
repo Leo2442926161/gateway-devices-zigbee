@@ -1,4 +1,5 @@
 ZB_DEVICE("Trust", "ZYCT-202")
 ZB_MODEL("\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000")
 ZB_MODEL("ZLL-NonColorController")
-ZB_RULES(action_on, action_stop)
+ZB_PROPERTY(action_on, State)
+ZB_PROPERTY(action_stop, State)

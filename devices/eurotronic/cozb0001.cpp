@@ -5,4 +5,7 @@ ZB_FINGERPRINT(R"fp({"modelID":"SPZB0001","manufacturerName":"Eurotronic","dateC
 ZB_FINGERPRINT(R"fp({"modelID":"SPZB0001","manufacturerName":"Eurotronic","dateCode":"20240315"})fp")
 ZB_FINGERPRINT(R"fp({"modelID":"SPZB0001","manufacturerName":"Eurotronic","dateCode":"20240510"})fp")
 ZB_FINGERPRINT(R"fp({"modelID":"SPZB0001","manufacturerName":"Eurotronic","dateCode":"20231019"})fp")
-ZB_RULES(battery, heating, local_temperature, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(heating, Get)
+ZB_PROPERTY(local_temperature, Get)
+ZB_PROPERTY(voltage, State)

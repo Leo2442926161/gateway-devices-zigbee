@@ -1,4 +1,4 @@
 ZB_DEVICE("Evvr", "SRB01")
 ZB_MODEL("SRB01")
 ZB_MODEL("SRB01A")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

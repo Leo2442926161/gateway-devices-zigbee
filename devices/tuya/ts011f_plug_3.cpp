@@ -8,4 +8,4 @@ ZB_FINGERPRINT(R"fp({"modelID":"TS011F","applicationVersion":67,"manufacturerNam
 ZB_FINGERPRINT(R"fp({"modelID":"TS011F","applicationVersion":65,"priority":-1})fp")
 ZB_FINGERPRINT(R"fp({"modelID":"TS011F","applicationVersion":64,"priority":-1})fp")
 ZB_FINGERPRINT(R"fp({"modelID":"TS011F","softwareBuildID":"1.0.5\u0000","manufacturerName":"_TZ3000_cehuw1lw","priority":-1})fp")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

@@ -1,3 +1,5 @@
 ZB_DEVICE("Woox", "R9077")
 ZB_MATCH("_TZ3000_keabpigv", "TS0505A")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

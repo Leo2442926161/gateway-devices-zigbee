@@ -1,3 +1,3 @@
 ZB_DEVICE("Iluminize", "5120.1210")
 ZB_MODEL("5120.1210")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

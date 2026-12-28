@@ -1,3 +1,3 @@
 ZB_DEVICE("M-ELEC", "ML-ST-R200")
 ZB_MODEL("ML-ST-R200")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

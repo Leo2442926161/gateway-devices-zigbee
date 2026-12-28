@@ -1,4 +1,5 @@
 ZB_DEVICE("Danalock", "V3-BTZB/V3-BTZBE")
 ZB_MODEL("V3-BTZB")
 ZB_MODEL("V3-BTZBE")
-ZB_RULES(battery, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(voltage, State)

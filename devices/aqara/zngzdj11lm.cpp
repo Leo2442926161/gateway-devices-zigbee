@@ -1,3 +1,3 @@
 ZB_DEVICE("Aqara", "ZNGZDJ11LM")
 ZB_MODEL("lumi.curtain.aq2")
-ZB_RULES(lift)
+ZB_PROPERTY(lift, State)

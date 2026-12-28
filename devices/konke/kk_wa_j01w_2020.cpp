@@ -1,3 +1,6 @@
 ZB_DEVICE("Konke", "KK-WA-J01W-2020")
 ZB_MODEL("3AFE12010402102A")
-ZB_RULES(low_battery, tamper, voltage)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(voltage, State)
+ZB_PROPERTY(water_leak, State)

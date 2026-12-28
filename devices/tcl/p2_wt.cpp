@@ -1,3 +1,6 @@
 ZB_DEVICE("TCL", "P2-WT")
 ZB_MODEL("P2-WT")
-ZB_RULES(battery, low_battery, tamper)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(water_leak, State)

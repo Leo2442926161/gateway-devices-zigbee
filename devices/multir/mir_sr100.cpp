@@ -1,3 +1,5 @@
 ZB_DEVICE("MultIR", "MIR-SR100")
 ZB_MODEL("MIR-SR100")
-ZB_RULES(switch, tamper)
+ZB_PROPERTY(switch, Get)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(alarm, State)

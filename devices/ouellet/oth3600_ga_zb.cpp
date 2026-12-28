@@ -1,3 +1,6 @@
 ZB_DEVICE("Ouellet", "OTH3600-GA-ZB")
 ZB_MODEL("OTH3600-GA-ZB")
-ZB_RULES(heating, local_temperature, temperature)
+ZB_PROPERTY(heating, Get)
+ZB_PROPERTY(local_temperature, Get)
+ZB_PROPERTY(temperature, Get)
+ZB_IDENTIFY()

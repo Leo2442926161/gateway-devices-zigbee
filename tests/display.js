@@ -64,3 +64,19 @@ assert.equal(validPassword({...secret, digitsOnly:false}, "a b!"), true);
 assert.equal(commandInput(secret, "0012"), null);
 assert.equal(protectedState.update(null, "access_code", "0012"), false);
 assert.equal(protectedState.format(secret), "Unavailable");
+
+const {bindEndpoints} = require("../tools/display.js");
+const slider = {key:"brightness", widget:"slider", access:"readWrite", discoverEndpoint:true,
+                serverCluster:8, canGet:true, rawMin:1, rawMax:254, rawStep:1, scale:1};
+for (const paths of [[], [0], [241], [1,2]]) {
+    assert.deepEqual(bindEndpoints([slider], new Map([[8, paths]])), []);
+}
+const [bound] = bindEndpoints([slider], new Map([[8, [12]]]));
+assert.equal(bound.getEndpoint, 12);
+assert.equal(commandInput(bound, "0"), null);
+assert.equal(commandInput(bound, "254"), 254);
+assert.equal(commandInput(bound, "255"), null);
+const readings = new DeviceReadings([bound]);
+assert.equal(readings.update(1, "brightness", [72,1]), false);
+assert.equal(readings.update(12, "brightness", [72,1]), true);
+assert.equal(readings.format(bound), "72");

@@ -1,3 +1,5 @@
 ZB_DEVICE("DIRECTSIGNS", "DS-Z-001DE")
 ZB_MODEL("DS-Z-001DE")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 158, 500)
+ZB_PROPERTY(switch, GetSet)

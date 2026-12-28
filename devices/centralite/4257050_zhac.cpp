@@ -1,3 +1,3 @@
 ZB_DEVICE("Centralite", "4257050-ZHAC")
 ZB_MODEL("4257050-ZHAC")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, Get)

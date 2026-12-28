@@ -1,3 +1,3 @@
 ZB_DEVICE("SONOFF", "S26R2ZB")
 ZB_MODEL("S26R2ZB")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, GetSet)

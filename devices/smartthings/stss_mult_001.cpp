@@ -1,3 +1,5 @@
 ZB_DEVICE("SmartThings", "STSS-MULT-001")
 ZB_MODEL("PGC313")
-ZB_RULES(contact, low_battery, tamper)
+ZB_PROPERTY(contact, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)

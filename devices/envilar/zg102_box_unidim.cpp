@@ -1,3 +1,4 @@
 ZB_DEVICE("Envilar", "ZG102-BOX-UNIDIM")
 ZB_MODEL("ZG102-BOX-UNIDIM")
-ZB_RULES(level, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_PROPERTY(switch, GetSet)

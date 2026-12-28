@@ -1,8 +1,35 @@
 """List the exact scope of each adapter. Write a build report."""
 import argparse
+import csv
 from pathlib import Path
 
 from find import profiles
+from display import describe
+
+
+def inventory(rows: list, output: Path) -> None:
+    """Compare implemented operations with public property names for manual review."""
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("w", encoding="ascii", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        flags = ["hasState", "canGet", "canSet", "canInvoke"]
+        writer.writerow(["product", "conditional", "fields", *flags, "events", "unmatchedCatalogKeys"])
+        for row in rows:
+            fields = describe(row)
+            def names(items: list) -> str:
+                return " ".join((f"ep{f['sourceEndpoint']}." if "sourceEndpoint" in f else "") + f["key"]
+                                for f in items)
+            keys = {k for f in fields for k in [f["key"], *f.get("aliases", [])]}
+            catalog = {item["property"] for group in row["capabilities"]
+                       for item in ([group] if "property" in group else group.get("features", []))
+                       if item.get("property")}
+            missing = " ".join(sorted(catalog - keys))
+            if missing.startswith(("=", "+", "-", "@")):
+                missing = "'" + missing
+            writer.writerow([row["id"], int(row["conditional"]), len(fields),
+                             *(names([f for f in fields if f[flag]]) for flag in flags),
+                             names([f for f in fields if f["widget"] == "event"]),
+                             missing.encode("ascii", "backslashreplace").decode()])
 
 
 def _report(rows: list) -> str:
@@ -16,15 +43,24 @@ def _report(rows: list) -> str:
              f"{len(pending)} have no value decoder. No hardware verification is implied.", "",
              "The columns list implemented rules and the number of manufacturer data points. "
              "Each ID corresponds to one adapter file."]
+    fields = {r["id"]: describe(r) for r in rows}
+    missing = [name for name, items in fields.items() if not items]
+    lines.extend(["", "## Display and access", "",
+                  f"{len(missing)} products have no exposed fields. Counts below include partial implementations.",
+                  "", "| Capability | Products | Fields |", "| --- | ---: | ---: |"])
+    for flag in ("hasState", "canGet", "canSet", "canInvoke"):
+        counts = [sum(f[flag] for f in items) for items in fields.values()]
+        lines.append(f"| {flag} | {sum(bool(n) for n in counts)} | {sum(counts)} |")
     lines.extend(["", "## Setup and controls", "",
                   "Counts describe compiled requests. Device acceptance requires a matching response.", "",
                   "| Product | Bind | Report | Read groups | Controls |", "| --- | ---: | ---: | ---: | --- |"])
     for row in rows:
         sections = row["endpoints"] or [row]
-        if any(r["setup"] or r["controls"] for r in sections):
+        writable = [f for f in fields[row["id"]] if f["canSet"] or f["canInvoke"]]
+        if writable or any(r["setup"] for r in sections):
             ops = [kind for r in sections for kind, _ in r["setup"]]
-            controls = ", ".join((f"EP{r['endpoint']} " if "endpoint" in r else "") + fields[0]
-                                 for r in sections for _, fields in r["controls"]) or "-"
+            controls = ", ".join((f"EP{f['endpoint']} " if "endpoint" in f else "") + f["key"]
+                                 for f in writable) or "-"
             lines.append(f"| {row['id']} | {ops.count('BIND')} | {ops.count('REPORT')} | "
                          f"{ops.count('READ')} | {controls} |")
     for heading, group in [("Pending value decoders", pending), ("Partial decoders", active)]:
@@ -43,6 +79,10 @@ def _report(rows: list) -> str:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, nargs="?", default=Path("build/coverage.md"))
+    parser.add_argument("--inventory", type=Path)
     args = parser.parse_args()
+    rows = list(profiles())
+    if args.inventory:
+        inventory(rows, args.inventory)
     args.output.parent.mkdir(exist_ok=True, parents=True)
-    args.output.write_text(_report(list(profiles())))
+    args.output.write_text(_report(rows))

@@ -1,3 +1,3 @@
 ZB_DEVICE("YOKIS", "E2BP-UP")
 ZB_MODEL("E2BP-UP")
-ZB_RULES(action_stop)
+ZB_PROPERTY(action_stop, State)

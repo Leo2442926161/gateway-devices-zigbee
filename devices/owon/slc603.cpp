@@ -1,3 +1,5 @@
 ZB_DEVICE("OWON", "SLC603")
 ZB_MODEL("SLC603")
-ZB_RULES(action_toggle, battery, voltage)
+ZB_PROPERTY(action_toggle, State)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(voltage, State)

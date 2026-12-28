@@ -1,4 +1,7 @@
 ZB_DEVICE("IKEA", "E2201")
 ZB_MODEL("RODRET Dimmer")
 ZB_MODEL("RODRET wireless dimmer")
-ZB_RULES(action_stop, battery, voltage)
+ZB_PROPERTY(action_stop, State)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(voltage, State)
+ZB_IDENTIFY()

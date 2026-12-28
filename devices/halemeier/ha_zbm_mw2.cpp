@@ -1,3 +1,6 @@
 ZB_DEVICE("Halemeier", "HA-ZBM-MW2")
 ZB_MODEL("HA-ZBM-MW2")
-ZB_RULES(action_off, action_on, battery, voltage)
+ZB_PROPERTY(action_off, State)
+ZB_PROPERTY(action_on, State)
+ZB_PROPERTY(battery, Get)
+ZB_PROPERTY(voltage, State)

@@ -1,3 +1,6 @@
 ZB_DEVICE("Shelly", "SBTR-001AEU")
 ZB_MODEL("BLU TRV")
-ZB_RULES(battery, heating, local_temperature)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(heating, State)
+ZB_PROPERTY(local_temperature, Get)
+ZB_IDENTIFY()

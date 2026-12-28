@@ -1,3 +1,4 @@
 ZB_DEVICE("Yale", "YDD-D4F0-TSDB")
 ZB_MODEL("YDD-D4F0 TSDB")
-ZB_RULES(battery, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(voltage, State)

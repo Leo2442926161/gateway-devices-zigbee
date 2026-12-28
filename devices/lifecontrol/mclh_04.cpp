@@ -1,3 +1,7 @@
 ZB_DEVICE("LifeControl", "MCLH-04")
 ZB_MODEL("Door_Sensor")
-ZB_RULES(battery_full, contact, contact_attribute, low_battery, tamper)
+ZB_PROPERTY(battery_full, State)
+ZB_PROPERTY(contact, State)
+ZB_PROPERTY(contact_attribute, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)

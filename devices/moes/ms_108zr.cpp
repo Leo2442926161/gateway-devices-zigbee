@@ -1,3 +1,3 @@
 ZB_DEVICE("Moes", "MS-108ZR")
 ZB_MATCH("_TZ3000_1dd0d5yi", "TS130F")
-ZB_RULES(lift)
+ZB_SLIDER(lift, GetSet, 0, 100)

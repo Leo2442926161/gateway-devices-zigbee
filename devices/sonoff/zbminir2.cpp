@@ -1,4 +1,5 @@
 ZB_DEVICE("SONOFF", "ZBMINIR2")
 ZB_MODEL("ZBMINIR2")
 ZB_MODEL("MINI-ZBD")
-ZB_RULES(action_toggle, switch)
+ZB_PROPERTY(action_toggle, State)
+ZB_PROPERTY(switch, State)

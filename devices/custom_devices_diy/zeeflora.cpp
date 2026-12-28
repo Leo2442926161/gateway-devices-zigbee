@@ -1,3 +1,5 @@
 ZB_DEVICE("Custom devices (DiY)", "ZeeFlora")
 ZB_MODEL("ZeeFlora")
-ZB_RULES(battery, temperature, voltage)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(temperature, State)
+ZB_PROPERTY(voltage, State)

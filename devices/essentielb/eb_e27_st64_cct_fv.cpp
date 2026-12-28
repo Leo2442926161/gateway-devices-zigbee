@@ -1,3 +1,5 @@
 ZB_DEVICE("EssentielB", "EB-E27-ST64-CCT-FV")
 ZB_MODEL("EB-E27-ST64-CCT-FV")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 454)
+ZB_PROPERTY(switch, GetSet)

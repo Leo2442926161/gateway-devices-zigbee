@@ -1,3 +1,3 @@
 ZB_DEVICE("YOKIS", "TLC4-UP")
 ZB_MODEL("TLC4-UP")
-ZB_RULES(action_stop)
+ZB_PROPERTY(action_stop, State)

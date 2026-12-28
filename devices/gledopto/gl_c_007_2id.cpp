@@ -3,4 +3,6 @@ ZB_FINGERPRINT(R"fp({"type":"Router","manufacturerName":"GLEDOPTO","modelID":"GL
 ZB_FINGERPRINT(R"fp({"type":"Router","manufacturerName":"GLEDOPTO","modelID":"GL-C-009","endpoints":[{"ID":11,"profileID":49246,"deviceID":528,"inputClusters":[0,3,4,5,6,8,768],"outputClusters":[]},{"ID":13,"profileID":49246,"deviceID":57694,"inputClusters":[4096],"outputClusters":[4096]},{"ID":15,"profileID":49246,"deviceID":256,"inputClusters":[0,3,4,5,6,8,768],"outputClusters":[]}]})fp")
 ZB_FINGERPRINT(R"fp({"type":"Router","manufacturerName":"GLEDOPTO","modelID":"GLEDOPTO","endpoints":[{"ID":10,"profileID":49246,"deviceID":256,"inputClusters":[0,3,4,5,6,8],"outputClusters":[]},{"ID":11,"profileID":49246,"deviceID":528,"inputClusters":[0,3,4,5,6,8,768],"outputClusters":[]},{"ID":13,"profileID":49246,"deviceID":57694,"inputClusters":[4096],"outputClusters":[4096]}]})fp")
 ZB_FINGERPRINT(R"fp({"type":"Router","manufacturerName":"GLEDOPTO","modelID":"GLEDOPTO","endpoints":[{"ID":10,"profileID":260,"deviceID":256,"inputClusters":[0,3,4,5,6,8],"outputClusters":[]},{"ID":11,"profileID":260,"deviceID":528,"inputClusters":[0,3,4,5,6,8,768],"outputClusters":[]},{"ID":13,"profileID":49246,"deviceID":57694,"inputClusters":[4096],"outputClusters":[4096]}]})fp")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 150, 500)
+ZB_PROPERTY(switch, GetSet)

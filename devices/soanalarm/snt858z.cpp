@@ -1,5 +1,8 @@
 ZB_DEVICE("Soanalarm", "SNT858Z")
 ZB_MODEL("SNT858Z")
 ZB_POINT(3, "soil_moisture", 1)
+ZB_VALUE("soil_moisture", "Soil moisture", "%")
 ZB_POINT(5, "temperature", 1)
+ZB_VALUE("temperature", "Temperature", "Celsius")
 ZB_POINT(15, "battery", 1)
+ZB_VALUE("battery", "Battery", "%")

@@ -1,3 +1,7 @@
 ZB_DEVICE("Niko", "552-720X4")
 ZB_MODEL("Battery switch, 4 button")
-ZB_RULES(action_off, action_on, action_stop, battery, voltage)
+ZB_PROPERTY(action_off, State)
+ZB_PROPERTY(action_on, State)
+ZB_PROPERTY(action_stop, State)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(voltage, State)

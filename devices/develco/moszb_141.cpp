@@ -1,3 +1,5 @@
 ZB_DEVICE("Develco", "MOSZB-141")
 ZB_MODEL("MOSZB-141")
-ZB_RULES(low_battery, motion, motion_attribute)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(motion, State)
+ZB_PROPERTY(motion_attribute, State)

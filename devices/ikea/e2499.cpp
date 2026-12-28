@@ -1,3 +1,6 @@
 ZB_DEVICE("IKEA", "E2499")
 ZB_MODEL("VARMBLIXT table/wall lamp")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 2, 254)
+ZB_SLIDER(mired, GetSet, 153, 555)
+ZB_PROPERTY(switch, GetSet)
+ZB_IDENTIFY()

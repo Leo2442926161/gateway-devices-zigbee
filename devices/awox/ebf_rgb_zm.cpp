@@ -1,3 +1,5 @@
 ZB_DEVICE("AwoX", "EBF_RGB_Zm")
 ZB_MODEL("EBF_RGB_Zm")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 370)
+ZB_PROPERTY(switch, GetSet)

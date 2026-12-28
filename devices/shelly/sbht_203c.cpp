@@ -1,3 +1,6 @@
 ZB_DEVICE("Shelly", "SBHT-203C")
 ZB_MATCH("Shelly", "BLU H&T ZB")
-ZB_RULES(battery, humidity, temperature)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(humidity, Get)
+ZB_PROPERTY(temperature, Get)
+ZB_IDENTIFY()

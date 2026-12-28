@@ -1,3 +1,6 @@
 ZB_DEVICE("EZVIZ", "CS-T10C")
 ZB_MODEL("CS-T10C-A0-BG")
-ZB_RULES(battery, low_battery, tamper)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(low_battery, State)
+ZB_PROPERTY(tamper, State)
+ZB_PROPERTY(water_leak, State)

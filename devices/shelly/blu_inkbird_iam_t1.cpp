@@ -1,3 +1,7 @@
 ZB_DEVICE("Shelly", "BLU Inkbird - IAM-T1")
 ZB_MATCH("Shelly", "BLU Inkbird - IAM-T1")
-ZB_RULES(battery, humidity, pressure, temperature)
+ZB_PROPERTY(battery, State)
+ZB_PROPERTY(humidity, Get)
+ZB_PROPERTY(pressure, Get)
+ZB_PROPERTY(temperature, Get)
+ZB_IDENTIFY()

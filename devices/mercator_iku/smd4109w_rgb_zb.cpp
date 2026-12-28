@@ -1,3 +1,5 @@
 ZB_DEVICE("Mercator Iku\u00fc", "SMD4109W-RGB-ZB")
 ZB_MATCH("_TZ3000_xr5m6kfg", "TS0505B")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 153, 500)
+ZB_PROPERTY(switch, GetSet)

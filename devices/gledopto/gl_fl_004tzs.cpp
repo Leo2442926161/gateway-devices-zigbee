@@ -1,3 +1,5 @@
 ZB_DEVICE("Gledopto", "GL-FL-004TZS")
 ZB_MODEL("GL-FL-004TZS")
-ZB_RULES(level, mired, switch)
+ZB_SLIDER(level, GetSet, 1, 254)
+ZB_SLIDER(mired, GetSet, 155, 495)
+ZB_PROPERTY(switch, GetSet)

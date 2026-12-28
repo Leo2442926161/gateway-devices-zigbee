@@ -1,3 +1,3 @@
 ZB_DEVICE("Bosch", "BSP-FD")
 ZB_MODEL("RBSH-SP2-ZB-EU")
-ZB_RULES(switch)
+ZB_PROPERTY(switch, State)
